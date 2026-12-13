@@ -1,0 +1,550 @@
+/* Cyrillic subset, same OFL family as the stock Latin face. */
+@font-face {
+  font-family: Merriweather;
+  font-weight: 300 900;
+  src: url(../merriweather-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cinzel;
+  font-weight: 600;
+  src: url(../merriweather-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+2116;
+  font-display: swap;
+}
+
+/* The tent and field share a masthead. Allow the tools to move to their own
+   row rather than reducing all of the text to fit a narrow phone. */
+body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.fl-hub-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#ui-root #content-wrapper #passages .fl-hub-tools button.dusk-badge {
+  font-size: clamp(12px, 1vw, 14px) !important;
+  padding: 6px 11px !important;
+  min-height: 38px !important;
+  margin: 0;
+  gap: 6px;
+}
+.fl-hub-tools b[data-fl-count] { line-height: 21px; }
+#ui-root #content-wrapper #passages .fl-hub-tools .fl-reputation {
+  background: linear-gradient(#754522,#4b2519) !important;
+}
+#ui-root .fl-scene-original { color: #624529; font-size: .9em; }
+#ui-root summary { cursor: pointer; }
+#ui-root .fl-scene-original summary { font: 600 12px/1.6 var(--h-type); }
+#ui-root .fl-original-copy { padding-top: .4em; }
+#ui-root .fl-hub-visit { margin: .85em 0 .3em; }
+
+/* Use one scroll surface for the four groups. The resource tally and cancel
+   button must never move below the fold. */
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan.seasonplan-grid {
+  grid-template-rows: max-content max-content !important;
+  align-content: start !important;
+  overscroll-behavior: contain;
+  scroll-padding: 8px;
+}
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-group {
+  display: flex !important;
+  flex-direction: column;
+  min-height: max-content !important;
+  overflow: visible !important;
+}
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-list {
+  height: auto !important;
+  min-height: max-content !important;
+  overflow: visible !important;
+}
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row {
+  grid-template-columns: minmax(0,1fr) 21px 28px !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-height: max-content !important;
+}
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row .seasonplan-action {
+  height: auto !important;
+  max-height: none !important;
+  text-transform: none !important;
+}
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row .seasonplan-label {
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere;
+}
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-new-plan .seasonplan-action {
+  box-shadow: inset 2px 0 #cf955d !important;
+}
+#ui-root #content-wrapper #passages button.fl-info {
+  font: italic 700 16px/1 Georgia, serif !important;
+  color: var(--h-gold) !important;
+  background: #daac6210 !important;
+  border: 1px solid #d6ab6659 !important;
+  border-radius: 50% !important;
+  width: 27px !important;
+  height: 27px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: help;
+}
+
+/* The season feed retains its ordinary actions, count bar and native tabs. */
+body[data-ui-passage="Event_Screen"] #ui-root #passages .event-screen-shell {
+  background: linear-gradient(115deg, #1b110bef, #281910d9);
+}
+body[data-ui-passage="Event_Screen"] #ui-root .event-section-heading { column-gap: 12px; flex-wrap: wrap; }
+body[data-ui-passage="Event_Screen"] #ui-root .event-screen-title { font: 600 clamp(23px,2.25vw,37px)/1.19 var(--h-type); }
+body[data-ui-passage="Event_Screen"] #ui-root .event-section-heading strong { font: 600 15px/1.35 var(--h-type); letter-spacing: .045em; }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card-title { font: 600 15px/1.38 var(--h-type); color: var(--h-paper); }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card-preview { font: 400 13px/1.52 var(--h-type); color: #e8d4af; }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card .dusk-note { grid-column: 1/-1; letter-spacing: .03em; margin: 0; }
+body[data-ui-passage="Event_Screen"] #ui-root .event-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: end; }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card-head { min-height: 49px; gap: 12px; padding-block: 9px; }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card-copy { gap: 4px 13px; }
+body[data-ui-passage="Event_Screen"] #ui-root .fl-hearing { background: linear-gradient(90deg,#763e2080,#6c382522); }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card.fl-hearing::before { background: var(--h-gold); }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card.fl-hearing .event-card-title { color: #ffcf82; }
+body[data-ui-passage="Event_Screen"] #ui-root .event-card-body .story-media__img { max-height: 176px; object-fit: cover; }
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-card .event-action,
+#ui-root #content-wrapper #passages button.fl-route,
+#ui-root #content-wrapper #passages button.fl-back {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #ffebcb !important;
+  border-radius: 5px !important;
+  background: linear-gradient(170deg,#493420,#2c2117) !important;
+  border: 1px solid #efbf7655 !important;
+  padding: 8px 12px !important;
+  font: 600 13px/1.35 var(--h-type) !important;
+  letter-spacing: .015em !important;
+  text-transform: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 100%;
+  min-height: 36px !important;
+  height: auto !important;
+}
+#ui-root #content-wrapper #passages .event-actions button.fl-route,
+#ui-root #content-wrapper #passages .fl-story button.fl-route {
+  background: linear-gradient(160deg,#6a392b,#41221a) !important;
+  border-color: #ffba9a60 !important;
+}
+#ui-root #content-wrapper #passages button.fl-route.fl-read { color: #e2d69c !important; background: #39331d !important; }
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-disclosure-label {
+  display: inline !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+  color: inherit !important;
+  font: inherit !important;
+}
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-disclosure-toggle { gap: 4px; }
+
+/* Illustrated choice pages and the inset on existing parchment scenes. */
+body[data-ui-passage="Fire_Hearing"] #ui-root #content-wrapper {
+  background: radial-gradient(ellipse at 55% 15%, #48311c, #100f0b 82%) !important;
+}
+body[data-ui-passage="Fire_Hearing"] #ui-root #content-wrapper #passages > .passage {
+  width: min(1140px, 100%) !important;
+  max-width: none !important;
+  padding: clamp(10px, 2.4vw, 36px) !important;
+  margin: auto !important;
+}
+#ui-root #passages .fl-case {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  margin: clamp(0px, 4vh, 56px) auto;
+  overflow: hidden;
+  background: linear-gradient(120deg,#1e1610,#291d13);
+  color: var(--h-paper);
+  border: 1px solid #ebba696e;
+  border-radius: 9px;
+  box-shadow: 0 22px 80px #0007, inset 0 0 0 5px #140e096e;
+  text-align: left;
+}
+#ui-root #passages .fl-case > img { width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: cover; object-position: 70% 50%; }
+.fl-case-text { padding: clamp(19px,3vw,44px); }
+.fl-case-text h2 { font: 600 clamp(24px,2.6vw,37px)/1.25 var(--h-type); margin: 9px 0 15px; color: #ffe6b3; }
+#ui-root #passages .fl-case-text p { font: 400 clamp(15px,1.3vw,18px)/1.7 var(--h-type); margin: 1em 0 1.45em; white-space: normal; }
+#ui-root #content-wrapper #passages .fl-case button.fl-option,
+.dusk-sheet .dusk-body button.fl-option {
+  display: grid !important;
+  text-align: left !important;
+  gap: 5px !important;
+  justify-items: start;
+  border-radius: 6px !important;
+  padding: 13px 17px !important;
+  background: #4a321e78 !important;
+  border: 1px solid var(--h-edge) !important;
+  white-space: normal !important;
+  width: 100% !important;
+  margin: 0 0 11px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  cursor: pointer;
+  text-transform: none !important;
+}
+#ui-root #content-wrapper #passages .fl-case button[data-fl-side="intimate"],
+.dusk-sheet .dusk-body button[data-fl-side="intimate"] { background: #602f2380 !important; border-color: #e497676b !important; }
+.fl-option[data-fl-side="intimate"] strong::before { content: "18+"; display: inline-block; font: 700 12px/1.2 var(--h-type); color: #ffb899; margin-right: .65em; vertical-align: .1em; }
+#ui-root #passages .fl-case .fl-option strong, .dusk-sheet button.fl-option strong { font: 600 16px/1.5 var(--h-type); }
+#ui-root #passages .fl-case .fl-option small, .dusk-sheet button.fl-option small { font-size: 13px; letter-spacing: 0; color: #dac49b; }
+#ui-root #content-wrapper #passages .fl-case button.fl-back { background: none !important; border-color: transparent !important; color: #d4bb92 !important; padding-left: 2px !important; }
+#ui-root #content-wrapper #passages .fl-story {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 18px;
+  background: linear-gradient(128deg,#1e1610,#3f2a1b);
+  box-shadow: 0 2px 12px #23130430;
+  color: var(--h-paper);
+  border-radius: 7px;
+  margin: 0 0 1em;
+  text-align: left;
+  padding: 15px;
+  white-space: normal;
+}
+#ui-root #content-wrapper #passages .fl-story img {
+  width: clamp(100px, 16vw, 190px) !important;
+  min-height: 105px;
+  max-height: 164px;
+  align-self: stretch;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: 69% center;
+}
+#ui-root #content-wrapper #passages .fl-story strong { color: var(--h-gold); font: 600 18px/1.4 var(--h-type); }
+#ui-root #content-wrapper #passages .fl-story p { font: 400 14px/1.6 var(--h-type) !important; color: #ffedd0 !important; margin: 5px 0 9px !important; text-align: left; }
+#ui-root #content-wrapper #passages button:is(.fl-route,.fl-info,.fl-back,.fl-option):is(:hover,:focus-visible),
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-card .event-action:is(:hover,:focus-visible),
+.dusk-sheet .dusk-body button.fl-option:is(:hover,:focus-visible) { border-color: #f6cc88 !important; filter: brightness(1.17); }
+
+/* Shared, keyboard-accessible native <dialog> used by the dusk library. */
+.dusk-sheet .fl-scores { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+.fl-score { display: grid; grid-template-rows: auto auto auto 1fr; gap: 7px; padding: 16px; border: 1px solid var(--h-edge); border-radius: 7px; background: #f9b95008; }
+.fl-score strong { font: 600 16px/1.45 var(--h-type); }
+.fl-score small, .dusk-sheet .fl-hint { color: var(--h-quiet); font: 400 13px/1.65 var(--h-type); }
+.dusk-sheet .fl-tale .fl-hint { color: #e1c18a !important; font-size: 13px !important; }
+.fl-score progress { width: 100%; height: 6px; border: 0; border-radius: 9px; background: #fff1; overflow: hidden; accent-color: var(--h-gold); }
+.fl-score progress::-webkit-progress-bar { background: #fff1; }
+.fl-score progress::-webkit-progress-value { background: var(--h-gold); }
+.fl-score progress::-moz-progress-bar { background: var(--h-gold); }
+.fl-heading { font: 600 18px/1.4 var(--h-type); margin: 22px 0 11px; color: var(--h-gold); }
+.fl-log { display: grid; gap: 5px; }
+.dusk-sheet .fl-log button.fl-row {
+  width: 100% !important;
+  display: grid;
+  grid-template-columns: minmax(88px, .67fr) minmax(0,3.8fr) auto;
+  gap: 8px;
+  align-items: center;
+  color: var(--h-paper) !important;
+  font: 400 14px/1.4 var(--h-type) !important;
+  letter-spacing: 0 !important;
+  border: 1px solid #d6b38540 !important;
+  text-align: left;
+  text-transform: none !important;
+  background: #eec58e09 !important;
+}
+.dusk-sheet .fl-log button.fl-row:disabled { opacity: .59; cursor: default; }
+.dusk-sheet .fl-log .fl-row :is(small,span) { font-size: 12px; color: var(--h-gold); }
+.fl-intro { display: grid; grid-template-columns: minmax(0, .69fr) minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 20px; }
+.fl-intro p:first-child { margin: 0 0 10px; }
+.fl-intro p:last-child { margin-bottom: 0; }
+.fl-intro img { width: 100%; height: 100%; max-height: 225px; object-fit: cover; object-position: 70% 40%; border-radius: 5px; }
+.dusk-sheet .fl-intro + .fl-option + .dusk-bar { margin-top: 1em; }
+.dusk-sheet .fl-intro + .fl-option + .dusk-bar small { margin-right: auto; }
+
+@media (max-width: 1180px) {
+  body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head .hub-scene-switch { flex-shrink: 0; }
+  body[data-ui-passage="Hub_1"] #ui-root #passages .fl-hub-tools { order: 3; flex: 1 1 100%; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-card-copy { grid-template-columns: minmax(0,1fr); }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-section-heading span { display: none; }
+}
+@media (max-width: 1050px) {
+  body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan.seasonplan-grid { grid-template-columns: minmax(0,1fr) !important; grid-auto-rows: max-content !important; }
+}
+@media (max-width: 780px) {
+  #ui-root #passages .fl-case { grid-template-columns: minmax(0,1fr); margin-top: 0; }
+  #ui-root #passages .fl-case > img { height: clamp(110px,25vh,210px); object-position: 65% 37%; }
+  .fl-case-text { padding: 17px; }
+  .fl-intro { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .fl-intro img { height: min(21vh,150px); }
+  .dusk-sheet .fl-scores { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .fl-score { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 11px; }
+  .fl-score strong { font-size: 13px; }
+  .fl-score progress { order: 1; }
+  .fl-score small { order: 2; }
+  .dusk-sheet .fl-log button.fl-row { padding: 10px 9px !important; grid-template-columns: auto minmax(0,1fr) auto; font-size: 13px !important; }
+  .dusk-sheet .fl-log .fl-row :is(small,span) { font-size: 11px; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-card-head { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-actions { justify-content: start; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-card .event-actions button { flex: 1 1 auto; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-narrative-preview { white-space: normal; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-screen-intro { display: none; }
+}
+@media (max-width: 620px) {
+  body[data-ui-passage="Hub_1"] #ui-root #content-wrapper #passages .hub-scene-head { gap: 7px; padding-bottom: 10px; margin-bottom: 10px; }
+  body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head .hub-scene-switch { width: auto; }
+  body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head .hub-scene-switch button { flex: 0 0 auto; padding-inline: 8px; }
+  body[data-ui-passage="Hub_1"] #ui-root #content-wrapper #passages .fl-hub-tools { gap: 4px; }
+  body[data-ui-passage="Hub_1"] #ui-root #content-wrapper #passages .fl-hub-tools button.dusk-badge { flex: 1 0 auto; margin: 0; font-size: 12px !important; padding: 6px !important; gap: 4px; }
+  .fl-hub-tools button.dusk-badge > span { display: none; }
+  body[data-ui-passage="Hub_1"] #ui-root #content-wrapper #passages .fl-hub-tools button.dusk-badge > b { min-width: 18px; line-height: 18px; font-size: 11px; }
+  body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row { grid-template-columns: minmax(0,1fr) 14px 29px !important; gap: 4px !important; }
+  body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row .seasonplan-mark { width: 14px !important; height: 14px !important; }
+  body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row .seasonplan-costicons { gap: 5px !important; }
+  #ui-root #content-wrapper #passages .fl-story { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  #ui-root #content-wrapper #passages .fl-story img { height: 95px !important; min-height: 0; width: 100% !important; object-position: 66% 32%; }
+  #ui-root #content-wrapper #passages .fl-story button { width: 100% !important; }
+}
+
+/* The event feed uses a hideUIbordered passage, so the original compact
+   tribal layout does not apply. Give the reading surface the full width;
+   the locked controls have no actions until resolution is complete. */
+@media (max-width: 940px) {
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-frame #ui-grid[id] {
+    grid-template-areas: "main" "stats" !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: minmax(0,1fr) 58px !important;
+    padding: 6px !important;
+    gap: 5px !important;
+  }
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-frame #ui-grid::before,
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-frame #ui-grid::after,
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-grid #sidebar-inner > :not(.sidebar-turn-module),
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-grid #primary-flow :is(.sidebar-flow-note,.sidebar-flow-kicker),
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-grid #action-panel { display: none !important; }
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-frame #ui-grid :is(.ui-panel,#passages,.passage,.sidebar-panel,#sidebar-inner,.sidebar-turn-module,#primary-flow) {
+    min-width: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body[data-ui-passage="Event_Screen"] #ui-root #ui-grid #sidebar #primary-flow {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 4px !important;
+    padding-inline: 6px !important;
+  }
+  body[data-ui-passage="Event_Screen"] #ui-root #sidebar #primary-flow .sidebar-flow-status {
+    display: block !important;
+    padding: 0 !important;
+    text-align: center;
+  }
+  body[data-ui-passage="Event_Screen"] #ui-root #sidebar #primary-flow .sidebar-flow-copy { font: 400 12px/1.3 var(--h-type) !important; }
+  body[data-ui-passage="Event_Screen"] #ui-root #sidebar #primary-flow .sidebar-flow-action { margin: 0 !important; flex: 1; max-width: 230px; }
+  body[data-ui-passage="Event_Screen"] #ui-root #sidebar #primary-flow .sidebar-flow-action button {
+    font: 600 14px/1.2 var(--h-type) !important;
+    text-transform: none !important;
+    padding: 6px 4px !important;
+    height: auto !important;
+    min-height: 36px !important;
+  }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-screen-shell { padding: 16px !important; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-screen-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 10px; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-screen-title { font-size: 21px; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-screen-intro { display: none; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-feed { gap: 12px; padding-inline: 0; overflow-x: hidden; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-feed > * { flex-shrink: 0; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-card-body { grid-template-columns: minmax(0,1fr); }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-card .event-actions { min-width: 0; flex-direction: row; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-card .event-card-preview { white-space: normal; overflow: visible; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-card .event-narrative-preview { display: block; white-space: normal; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-tab-bar { display: flex; flex-direction: row; gap: 3px; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-tab { flex: 1; justify-content: center; min-width: 0; padding: 8px 5px; font-size: 12px; letter-spacing: .01em; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-card-head button { padding: 7px 8px !important; min-width: 0; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-effect-item { white-space: normal; }
+}
+@media (max-width: 590px) {
+  body[data-ui-passage="Event_Screen"] #ui-root .event-summary-bar { display: grid; grid-template-columns: 1fr 1fr; }
+  body[data-ui-passage="Event_Screen"] #ui-root .event-summary-bar .event-summary-pill { padding: 0; border: none; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .season-ledger-head { display: flex; flex-wrap: wrap; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .season-ledger-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  body[data-ui-passage="Event_Screen"] #ui-root #sidebar #primary-flow .sidebar-flow-copy { font-size: 10.8px !important; }
+}
+
+/* Jump links keep the two groups below the fold discoverable. */
+#ui-root #content-wrapper #passages .fl-plan-nav {
+  position: absolute;
+  top: 10px;
+  left: 214px;
+  right: 166px;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+#ui-root #content-wrapper #passages .fl-plan-nav button {
+  flex: 0 1 auto;
+  border: 1px solid #bb8f4c55 !important;
+  margin: 0 !important;
+  padding: 6px clamp(6px,.8vw,14px) !important;
+  min-height: 33px !important;
+  height: auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  color: #f2d296 !important;
+  background: #160f0b33 !important;
+  font: 600 12px/1.2 var(--h-type) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  border-radius: 5px !important;
+}
+#ui-root #content-wrapper #passages .fl-plan-nav button:is(:hover,:focus-visible) { background: #71471e !important; }
+#ui-root #content-wrapper #passages .fl-plan-nav button.has-order { border-color: #f7c079 !important; color: #fff5cd !important; }
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-grid .seasonplan-row .seasonplan-label { white-space: normal !important; }
+@media (max-width: 1210px) {
+  body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-wrap:has(.fl-plan-nav) { padding-top: 94px !important; }
+  #ui-root #content-wrapper #passages .fl-plan-nav { top: 54px; left: 10px; right: 10px; }
+  #ui-root #content-wrapper #passages .fl-plan-nav button { flex: 1 1 auto; padding: 4px !important; }
+}
+@media (max-width: 430px) {
+  #ui-root #content-wrapper #passages .fl-plan-nav button { font-size: clamp(10px,2.96vw,12px) !important; padding: 4px 1px !important; }
+  body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-wrap .seasonplan-back { min-width: 84px !important; width: auto !important; font-size: 13px !important; right: 10px !important; }
+  body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-label { font-size: 12.5px !important; }
+}
+body[data-ui-passage="Vessel_Creation"] #ui-root #content-wrapper #passages .vc-trait strong { font-size: 13px !important; line-height: 1.22 !important; letter-spacing: 0 !important; }
+body[data-ui-passage="Vessel_Creation"] #ui-root #content-wrapper #passages .vessel-form-grid select { font-size: 13px !important; padding-inline: 7px !important; }
+body[data-ui-passage="Event_Screen"] #ui-root #passages .event-card-preview { max-height: none; }
+body[data-ui-passage="Event_Screen"] #ui-root #passages .event-tab-label { font: 600 12px/1.25 var(--h-type); letter-spacing: .025em; }
+@media (max-width: 480px) {
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-tab-label { letter-spacing: 0; text-transform: none; }
+  body[data-ui-passage="Event_Screen"] #ui-root #passages .event-tab { white-space: nowrap; gap: 4px; }
+}
+@media (hover: none) {
+  .seasonplan-row[data-sp-tip]::after, .seasonplan-row[data-sp-tip]::before { display: none !important; }
+}
+#ui-root #content-wrapper #passages :is(.talk-response-content, .ritual-result-text) button.fl-route {
+  width: auto !important;
+  white-space: normal !important;
+  margin: 0 0 12px !important;
+  min-height: 38px !important;
+  max-width: 100% !important;
+  text-align: left !important;
+}
+
+/* Keep enough of the conversation in view above the action dock. */
+@media (max-width: 680px) {
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-wrap {
+    width: 100% !important;
+    height: calc(100dvh - 66px) !important;
+    max-height: calc(100dvh - 66px) !important;
+    min-height: 0 !important;
+    grid-template-rows: auto minmax(120px,1fr) minmax(0,auto) !important;
+  }
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-identity { padding: 13px 16px; gap: 10px; }
+  #ui-root #passages .campfollow-head .npc-interaction-name {
+    font: 600 clamp(17px,5.1vw,24px)/1.26 var(--h-type);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  #ui-root #content-wrapper #passages .campfollow-head .campfollow-return button {
+    min-width: 70px !important;
+    width: auto !important;
+    padding-inline: 13px !important;
+    font-size: 12px !important;
+  }
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-card--response { padding: 12px 10px; margin: 6px; }
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-stage-prose { margin-top: 6px; }
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-response-content { gap: 0; }
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-opening { font-size: 14px; padding: 9px 10px; }
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-dock { min-height: 0; max-height: 36dvh; }
+  body[data-ui-passage="Talk_1"] #ui-root #passages .talk-category-tabs > :is(button,span) {
+    padding-inline: 3px !important;
+    min-width: 0;
+    font: 600 clamp(11px,3vw,14px)/1.35 var(--h-type) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-tab-panel--rumors button.fl-news {
+  width: fit-content !important;
+  justify-self: start;
+  min-height: 31px !important;
+  margin: 6px 0 0 !important;
+  padding: 5px 11px !important;
+  font-size: 13px !important;
+  text-transform: none !important;
+  background: linear-gradient(#5b3526,#3c241c) !important;
+}
+body[data-ui-passage="Event_Screen"] #ui-root #passages .foreign-report-row-summary {
+  white-space: normal;
+  line-height: 1.4;
+  text-overflow: clip;
+}
+
+/* The audience is an extra header action. Keep the tribe's name on its own
+   line on phones instead of letting the column shrink to one character. */
+body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-trait-cell { width: 78px; }
+body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-trait-cat { max-width: 100%; letter-spacing: 0; }
+@media (max-width: 760px) {
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-shell { padding: 8px !important; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px;
+  }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-name { font-size: clamp(20px,6.1vw,28px); letter-spacing: .05em; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-head-actions { grid-column: 1; grid-row: auto; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-head-actions > :is(button,a) {
+    flex: 1 1 auto;
+    min-width: 0 !important;
+    font-size: 13px !important;
+    padding: 7px 9px !important;
+  }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-body { padding: 10px 10px 0; gap: 10px; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-leader-body { flex-wrap: wrap; gap: 8px; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-leader-id { flex-basis: 145px; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-leader-action { flex-grow: 1; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-leader-action a { width: 100%; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-leader-fx { white-space: normal; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-label { white-space: normal; letter-spacing: .07em; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-stability { grid-template-columns: auto minmax(0,1fr); gap: 6px; padding: 9px; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-stab-state { grid-column: 2; min-width: 0; white-space: normal; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-stab-bar { grid-column: 1 / -1; grid-row: 2; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-actions { margin: 10px; padding: 10px; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-tabs { width: 100%; }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-tabs .tribeinfo-tab {
+    flex: 1 1 auto;
+    min-width: 0 !important;
+    justify-content: center;
+    font-size: 12px !important;
+    padding: 10px 5px !important;
+    letter-spacing: .025em !important;
+  }
+  body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-btnrow :is(.ti-btn-tip,.macro-button,button) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal !important;
+    text-align: center;
+  }
+}
