@@ -63,7 +63,7 @@ window.ChieftainBook.install = function (api) {
   }
   F.finishSeason = function () {
     const V = vars(), flags = V.seasonPlanFlags || {};
-    // Only publish reports here. Opening one is what records its outcome.
+    // Publish reports here. The optional answer alone records its outcome.
     function publish(row, source) {
       const entry = events.queueNormalEvent({ id: row.key, title: row.title, text: row.premise });
       if (entry && available()) entry.duskId = H.pending(source);
@@ -141,7 +141,7 @@ window.ChieftainBook.install = function (api) {
       const c = season.getCost(a.id);
       const costs = [`${c.energy} ОД`, c.food && `${c.food} еды`, c.resources && `${c.resources} материалов`].filter(Boolean);
       body.append(el("p", "dusk-gain", costs.join(" · ")), el("p", "", row.dataset.spTip));
-      if (available() && plans[a.id]) body.append(el("p", "fl-hint", "Хроника лагеря → «" + paths[plans[a.id].eventId].title + "» → Подробнее"));
+      if (available() && plans[a.id]) body.append(el("p", "fl-hint", "Хроника лагеря → «" + paths[plans[a.id].eventId].title + "» → Подробнее → выбрать ответ"));
       body.append(action("Закрыть", closeSheet));
     }, "fl-info");
     info.setAttribute("aria-label", "Описание: " + F.planName(a.id));
@@ -222,7 +222,7 @@ window.ChieftainBook.install = function (api) {
       return group === "child" || group === "adolescent" || Number(value) < 18;
     });
   }
-  const participantField = /^(?:npc[12]?|.*Npc|.*Person|person|partner|spouse|relative|victim|killer|saboteur|attacker|defender|challenger|lover|guest|a|b)(?:Ids?)?$/;
+  const participantField = /^(?:npc[12]?|concubine[AB]|.*Npc|.*Person|person|partner|spouse|relative|victim|killer|saboteur|attacker|defender|challenger|lover|guest|a|b)(?:Ids?)?$/;
   function hasMinor(data) {
     if (!data || typeof data !== "object") return false;
     if (underage(data)) return true;
@@ -266,6 +266,7 @@ window.ChieftainBook.install = function (api) {
   F.decorateCard = function (entry, card) {
     const id = queueId(entry), hearing = caseById(id);
     card.dataset.flId = id;
+    if (entry.entryId) card.dataset.entryId = entry.entryId;
     if (hearing) {
       card.classList.add("fl-hearing");
       card.querySelector(".event-badge").textContent = hearing.theme;
@@ -293,7 +294,7 @@ window.ChieftainBook.install = function (api) {
     const local = F.localArt(src);
     return src === local ? url(src) : `${url(src)}, ${url(local)}`;
   };
-  F.reportArt = (entry, stock) => stock || covers[F.path(entry).cover];
+  F.reportArt = (entry, stock) => (entry.event?.nsfwImg ? null : stock) || covers[F.path(entry).cover];
   F.visit = function (source) {
     const key = book.visits[source];
     if (key && available()) ledger().visits[key] = turn();
@@ -353,7 +354,7 @@ window.ChieftainBook.install = function (api) {
     // A follow-up brings its own illustration, not a second player. The
     // receipt keeps this edition the same in the chronicle and the log.
     const extra = book.stories.get(r.duskId);
-    return extra ? { ...row, text: row.text + "\n\n" + extra.text, media: extra.media } : row;
+    return extra ? { ...row, lead: row.text, text: extra.text, media: extra.media } : row;
   }
   const effects = r => [r.detail, summary(r.gains)].filter(Boolean).join(r.detail?.endsWith(".") ? " " : " · ");
   // Use the game's own figure, dialogue and result markup. Optional originals
@@ -413,72 +414,85 @@ window.ChieftainBook.install = function (api) {
     return copy;
   }
 
-  // Native disclosure controls are the single source of visibility. Don't
-  // download a library of movies or apply bonuses when building hidden tabs.
-  const readers = new WeakMap();
-  function bindReader(body, row, entry, render) {
-    body.dataset.flReader = row.key;
-    let nodes = [];
-    readers.set(body, () => {
-      if (body.closest("[hidden]") || !canIllustrate(entry)) {
-        for (const node of nodes) {
-          node.querySelector("video")?.pause();
-          node.remove();
-        }
-        nodes = [];
-        return false;
-      }
-      if (nodes.length) return false;
-      if (entry && (!(vars().eventQueue || []).includes(entry) || !events.isEntryVisible(entry))) return false;
-      const prior = receipt(row, entry);
-      nodes = render(prior || record(row, { entry }));
-      return !prior;
-    });
-  }
-  F.refreshDetails = function (root) {
-    if (State.passage !== "Event_Screen" || !root?.isConnected) return;
-    const bodies = readers.has(root) ? [root] : root.querySelectorAll("[data-fl-reader]");
-    let changed = false;
-    for (const body of bodies) if (readers.get(body)?.()) changed = true;
-    if (changed) {
-      commit();
-      setup.ui.updateStats();
-      setup.ui.updateCivilization();
+  // Reading a stock notice and taking its optional action are different.
+  // Leave the native numbers, responses and dismiss button in place. Only
+  // the selected reply opens a story passage, consumes a gift or loads art.
+  function offerReading(body, row, entry, regional) {
+    const subject = entry || regional;
+    if (!row?.choice || State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
+    const paid = receipt(row, entry);
+    const label = paid ? "Вспомнить: «" + row.title + "»" : row.choice;
+    const button = action(label, () => {
+      if (!button.isConnected || button.closest("[hidden], .passage-out") ||
+          State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
+      const v = vars();
+      const index = (v.eventQueue || []).indexOf(entry);
+      if (entry && (index < 0 || !events.isEntryVisible(entry))) return;
+      if (!receipt(row, entry)) record(row, { entry });
+      // Occurrence IDs disambiguate simultaneous reports with the same
+      // title. Pre-lifecycle slots may still have only a queue position.
+      v.fireReading = {
+        key: row.key, turn: turn(), index, entryId: entry?.entryId,
+        region: !!regional, reportId: regional?.id, replay: !!paid
+      };
+      Engine.play("Fire_Chronicle");
+    }, "event-inline-action");
+    button.dataset.fireChoice = row.key;
+    if (paid) {
+      const delta = body.querySelector(".event-delta");
+      (delta || body).append(el("div", "fl-gains", "Дополнительно: " + effects(paid)));
     }
-  };
-  F.report = function (entry, details, body, original) {
-    const row = F.path(entry);
-    bindReader(details, row, entry, r => {
-      const story = reading(row, r);
-      // imgPool was drawn by the event engine. Do not roll another plate
-      // on expand, reopen or reload. Legacy art can be disabled separately.
-      const plate = F.plate(original ? { ...story, stock: original, legacy: !entry.event.nsfwImgNew } : story);
-      const text = el("div", "event-text fl-reading", story.text);
-      const delta = body.parentElement.querySelector(".event-delta");
-      const gain = el("div", "fl-gains", (delta ? "Дополнительно: " : "") + effects(r));
-      details.prepend(plate);
-      body.after(text);
-      // Keep native breakdowns (costs, losses and multipliers) intact. The
-      // receipt accounts only for gains that weren't in the season ledger.
-      if (delta) delta.append(gain);
-      else text.after(gain);
-      return [plate, text, gain];
-    });
+    body.append(button);
+  }
+  F.report = function (entry, body) {
+    // The returning caravan and visiting traders are optional notices with
+    // their own playable encounters. Do not bypass the native Meet action.
+    const destination = entry.event?.passage;
+    if (destination === "Event_Major_TribeTrade" || destination === "Event_Major_Tomaso") return;
+    offerReading(body, F.path(entry), entry);
   };
   F.region = function (report, body) {
-    if (State.passage !== "Event_Screen" || !canIllustrate(report)) return;
     const development = { subjugate_tribe: "mishan_subjugation", establish_extraction_outpost: "mishan_extraction_outpost" };
     const key = report.activityKey || development[report.developmentKey];
     const row = book.regional[key] || book.regional[report.family] || book.regional.unknown;
-    bindReader(body, row, null, r => {
-      const scene = illustration(row, r);
-      body.prepend(scene);
-      return [scene];
-    });
+    offerReading(body, row, null, report);
   };
-  $(document).on(":passagedisplay.firelight", ev => {
-    if (ev.passage.title === "Event_Screen") F.refreshDetails(ev.content);
-  });
+  Macro.add("fireReport", { handler() {
+    const v = vars(), mark = v.fireReading, row = paths[mark?.key];
+    const entry = mark?.entryId ? events.findEntryById(mark.entryId) : v.eventQueue?.[mark?.index];
+    const saved = row && mark.turn === turn() && (mark.region || (entry && F.path(entry) === row))
+      ? receipt(row, entry) : null;
+    const box = el("div", "hub-textbox"), buttons = el("div", "hub-buttons");
+    if (saved && canIllustrate(entry)) {
+      const story = reading(row, saved);
+      const stock = entry?._imgChosen || entry?.event?.img;
+      box.append(el("h2", "", row.title));
+      F.prose(box, {
+        ...story, lead: story.lead || row.premise,
+        // Use the original pool draw, not a new random pick upon replay.
+        stock: stock || story.stock, legacy: stock ? !entry.event.nsfwImgNew : story.legacy
+      }, effects(saved), mark.replay);
+    } else box.append(el("p", "", "Совет окончен. Пора вернуться к делам племени."));
+    buttons.append(action(mark?.region ? "К вестям из региона" : "К хронике лагеря", () => {
+      if (State.passage !== "Fire_Chronicle") return;
+      delete vars().fireReading;
+      vars().reportScreenTab = mark?.region ? "rumors" : "events";
+      if (mark?.reportId) (setup.councilFireUI.foreignDisclosure ??= Object.create(null))[mark.reportId] = true;
+      Engine.play("Event_Screen");
+      // A long feed should resume at the same notice, not at its first card.
+      requestAnimationFrame(() => {
+        const root = document.querySelector('#passages > [data-passage="Event_Screen"]:not(.passage-out)');
+        const cards = root?.querySelectorAll(mark?.region ? "[data-report-id]" : ".event-card");
+        const card = Array.from(cards || []).find(node => mark?.region
+          ? node.dataset.reportId === String(mark.reportId)
+          : node.dataset.entryId === mark?.entryId);
+        const toggle = card?.querySelector(".event-disclosure-toggle, .foreign-disclosure-toggle");
+        toggle?.focus({ preventScroll: true });
+        toggle?.scrollIntoView({ block: "nearest" });
+      });
+    }, "macro-button"));
+    this.output.append(box, buttons);
+  } });
 
   $(document).on("click.firelight", "[data-fl-rep]", () => {
     if (!H.adult()) return;

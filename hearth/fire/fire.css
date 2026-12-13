@@ -243,9 +243,37 @@ body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-
   text-align: left;
   color: inherit !important;
 }
-body[data-tags~="storyScroll"] #ui-root #content-wrapper #passages .hub-textbox .fl-award .result-line {
-  color: #443018 !important;
-  text-shadow: none;
+/* The stock frame and result banners are optional textures. Keep an inset
+   around the paper and readable ink even when those textures are absent. */
+body.tribal-narrative-ui[data-tags~="storyScroll"] #ui-root #content-wrapper #passages :is(.hub-textbox,.intro-grounded) {
+  padding: clamp(25px, 4.6vw, 58px) !important;
+  --tribal-frame-border: 12px;
+  --tribal-surface-bleed-x: 8px;
+  --tribal-surface-bleed-y: 8px;
+}
+body.tribal-narrative-ui[data-tags~="storyScroll"] #ui-root #passages :is(.hub-textbox,.intro-grounded)::before {
+  box-shadow: inset 0 0 38px #633f1830, 0 6px 24px #180f094a !important;
+  outline: 1px solid #a37b43;
+  outline-offset: -7px;
+  border-radius: 4px !important;
+}
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line:not(.result-line-check-outcome):not(.federation-answer-line) {
+  background: #9e672415 !important;
+  border: 0 !important;
+  border-inline-start: 3px solid var(--result-state-color, #947443) !important;
+  padding: .7em 1em !important;
+  min-height: 0 !important;
+  text-shadow: none !important;
+  color: #372718 !important;
+}
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line :is(.label,.value) {
+  text-shadow: none !important;
+  color: inherit !important;
+}
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line::before,
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line .label::before,
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line .label::after {
+  content: none !important;
 }
 #ui-root #content-wrapper #passages .campfollow-response-text .fl-paragraph,
 #ui-root #content-wrapper #passages .fl-prose .fl-paragraph,
@@ -269,12 +297,68 @@ body[data-tags~="storyScroll"] #ui-root #content-wrapper #passages .hub-textbox 
   font-weight: 700;
 }
 #ui-root #passages .campfollow-action-grid button[data-fire-choice] { grid-column: 1 / -1; }
-#ui-root #passages .ritual-result-actions { flex-wrap: wrap; gap: .5rem; }
+
+/* Keep the offer, its new reply and the original trade actions accessible
+   even with long names. Preserve the board's own scroll on stock changes. */
+.trade-v2-actions button[data-fire-choice] { flex-basis: 100%; }
+.trade-v2 .trade-v2-item-card { grid-template-columns: minmax(0, 1fr); }
+.trade-v2 .trade-v2-article.is-bulk > .trade-v2-article-controls,
+.trade-v2 .trade-v2-good-actions { flex-wrap: wrap; }
+.trade-v2-summary:has([data-fire-choice]) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+@media (max-width: 1180px) {
+  .trade-v2 .trade-v2-shell { overflow-y: auto; overflow-wrap: anywhere; }
+  .trade-v2 .trade-v2-shell > * { flex-shrink: 0; }
+  .trade-v2 :is(.trade-v2-header,.trade-v2-board,.trade-v2-summary,.trade-v2-outcome) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
+  .trade-v2 .trade-v2-board { grid-auto-rows: max-content; min-height: 11rem; flex-basis: 0; }
+  .trade-v2 :is(.trade-v2-badge,.trade-v2-meter-label,.trade-v2-rarity,.trade-v2-bulk-hint) { white-space: normal; }
+  .trade-v2 :is(.trade-v2-meter,.trade-v2-summary) { min-width: 0; }
+  .trade-v2 .trade-v2-summary { margin: 0 12px 12px; }
+  .trade-v2 .trade-v2-meter { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (max-width: 700px) {
+  .trade-v2 :is(.trade-v2-deal-grid.is-two-sided,.trade-v2-article) { grid-template-columns: minmax(0, 1fr); }
+  .trade-v2 .trade-v2-actions .macro-button.disabled { display: grid; place-items: center; text-align: center; }
+  .trade-v2 .trade-v2-exchange-arrow { justify-self: center; transform: rotate(90deg); }
+  .trade-v2 :is(.trade-v2-deal-head,.trade-v2-counter-footer,.trade-v2-counter-head,.trade-v2-patience) { flex-wrap: wrap; }
+  .trade-v2 .trade-v2-actions { gap: 6px; }
+  .trade-v2 .trade-v2-actions > * { flex: 1 1 42%; font-size: .86rem !important; white-space: normal !important; }
+  .trade-v2 .trade-v2-actions button[data-fire-choice] { flex-basis: 100%; }
+}
 #ui-root #passages .ritual-result-actions button[data-fire-choice] { padding: .65em 1em; }
-#ui-root #passages .rr-narrative:has(.fl-plate) :is(.ritual-result-text,.fl-award) {
+#ui-root #passages .rr-narrative [data-fl-scene] {
   height: auto !important;
   max-height: none !important;
   overflow: visible;
+}
+#ui-root #passages .rr-narrative .fl-award { color: #f8d49d; }
+@media (max-width: 900px) {
+  /* Let the narrative determine its own height. A min-height:0 grid row
+     otherwise collapses behind the ledger when the illustration loads. */
+  #ui-root #passages .rr-card .rr-body {
+    display: block !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 15px 16px !important;
+  }
+  #ui-root #passages .rr-card .rr-narrative {
+    padding-right: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  #ui-root #passages .rr-card .rr-side { margin-top: 1.2em; }
+  #ui-root #passages .rr-section .ritual-result-lines { grid-template-columns: minmax(0,1fr) !important; }
+  #ui-root #passages .rr-section .ritual-result-line { flex-wrap: wrap; }
+  #ui-root #passages .rr-card .ritual-result-actions {
+    flex: none;
+    padding: 10px 16px 16px !important;
+    gap: 8px !important;
+  }
+  #ui-root #passages .rr-card .ritual-result-actions button { width: 100%; }
 }
 #ui-root #passages .fl-prose, .dusk-body .fl-prose { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .fl-prose .fl-title { display: block; margin: 0 0 .7em; font: 700 1.12em/1.32 var(--h-type); }
@@ -287,23 +371,23 @@ body[data-tags~="storyScroll"] #ui-root #content-wrapper #passages .hub-textbox 
   white-space: normal;
   overflow-wrap: anywhere;
 }
-body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-illustrated { align-items: start; }
-body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .fl-illustrated .fl-plate {
-  display: block;
-  max-width: 100%;
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  box-shadow: none;
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages button[data-fire-choice] {
+  display: block !important;
+  margin: .75rem 0 .2rem !important;
+  padding: .6em 1.1em !important;
+  width: fit-content !important;
+  font: 600 14px/1.45 var(--h-type) !important;
+  color: #ffebcb !important;
+  background: linear-gradient(170deg,#513520,#2c2117) !important;
+  border: 1px solid #efbf7677 !important;
+  border-radius: 5px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
 }
-body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .fl-media { max-height: min(37vh, 312px) !important; }
-body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-reading {
-  margin-top: .6em;
-  color: #faeccf;
-  white-space: pre-line;
-  font: 400 clamp(13px,1.04vw,16px)/1.64 var(--h-type);
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages button[data-fire-choice]:is(:focus-visible,:hover) {
+  border-color: var(--h-gold) !important;
+  background: #5c4028 !important;
 }
 body[data-ui-passage="Event_Screen"] #ui-root #passages .event-body-copy { min-width: 0; overflow-wrap: anywhere; }
 body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-illustrated .event-delta {

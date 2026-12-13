@@ -43,8 +43,9 @@ window.ChieftainBook.installScenes = function (api, state) {
   function focus(root) {
     root.tabIndex = -1;
     root.focus({ preventScroll: true });
-    for (const node of [root, root.closest(".npc-interaction-narrative, .rr-narrative"), root.closest("#passages")]) {
-      if (node) node.scrollTop = 0;
+    for (let node = root; node; node = node.parentElement) {
+      if (node.scrollTop) node.scrollTop = 0;
+      if (node.id === "passages") break;
     }
   }
   function award(row, entry) {
@@ -56,7 +57,8 @@ window.ChieftainBook.installScenes = function (api, state) {
   // the game's normal completion routine, including federation requests.
   function resolve(row, entry, plain, destination) {
     if (!active(entry) || receipt(row, entry) || (!plain && !F.canOffer(entry))) return;
-    record(row, { entry, passage: State.passage, plain });
+    if (destination === "Event_Major_TribeTrade") award(row, entry);
+    else record(row, { entry, passage: State.passage, plain });
     vars().fireOutcome = { key: storedId(row), destination };
     Engine.play("Fire_Resolve");
   }
@@ -92,8 +94,9 @@ window.ChieftainBook.installScenes = function (api, state) {
     buttons.append(action("Продолжить", () => {
       if (!active(entry)) return;
       delete vars().fireOutcome;
-      if (outcome?.destination === "Raid_V1_Defense_Setup" || outcome?.destination === "Event_Major_Nostalgia_1") {
-        Engine.play(outcome.destination);
+      const next = outcome?.destination;
+      if (["Raid_V1_Defense_Setup", "Event_Major_Nostalgia_1", "Event_Major_TribeTrade"].includes(next)) {
+        Engine.play(next);
       } else events.finishCurrentMajor();
     }, "macro-button"));
   }
@@ -111,6 +114,11 @@ window.ChieftainBook.installScenes = function (api, state) {
     button.remove();
     box.replaceChildren();
     F.prose(box, row, effects(r));
+    // Follow-up terms may use Twine locals captured in the same passage.
+    // Reveal them only once the speaker has actually named those terms.
+    for (const next of buttons.querySelectorAll("[data-fire-followup]")) {
+      next.replaceWith(...next.childNodes);
+    }
     if (inside) box.append(buttons);
     if (box.isConnected) focus(box);
   }
@@ -153,6 +161,20 @@ window.ChieftainBook.installScenes = function (api, state) {
       changed();
     }));
   } });
+
+  // The Trade V2 board replaces the entire Twine passage on display and on
+  // every edit. Return to the same proposal, not an automatically accepted deal.
+  F.tradeOffer = function (root, deal) {
+    const entry = current(), row = paths.road_Event_Major_TribeTrade;
+    const actions = root.querySelector(".trade-v2-actions");
+    if (State.passage !== "Event_Major_TribeTrade" || !actions ||
+        !canChoose(row, entry) || receipt(row, entry)) return;
+    actions.prepend(choice(row.choice, row.key, () => {
+      if (!deal.open || deal.settled || !canChoose(row, entry)) return;
+      entry.tradeV2Deal = deal;
+      resolve(row, entry, false, "Event_Major_TribeTrade");
+    }));
+  };
 
   // A conversation is an action in the existing Talk or Personal menu.
   // Opening that menu, changing tabs or seeing a greeting is not consent.

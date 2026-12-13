@@ -351,9 +351,37 @@ body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-
   text-align: left;
   color: inherit !important;
 }
-body[data-tags~="storyScroll"] #ui-root #content-wrapper #passages .hub-textbox .fl-award .result-line {
-  color: #443018 !important;
-  text-shadow: none;
+/* The stock frame and result banners are optional textures. Keep an inset
+   around the paper and readable ink even when those textures are absent. */
+body.tribal-narrative-ui[data-tags~="storyScroll"] #ui-root #content-wrapper #passages :is(.hub-textbox,.intro-grounded) {
+  padding: clamp(25px, 4.6vw, 58px) !important;
+  --tribal-frame-border: 12px;
+  --tribal-surface-bleed-x: 8px;
+  --tribal-surface-bleed-y: 8px;
+}
+body.tribal-narrative-ui[data-tags~="storyScroll"] #ui-root #passages :is(.hub-textbox,.intro-grounded)::before {
+  box-shadow: inset 0 0 38px #633f1830, 0 6px 24px #180f094a !important;
+  outline: 1px solid #a37b43;
+  outline-offset: -7px;
+  border-radius: 4px !important;
+}
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line:not(.result-line-check-outcome):not(.federation-answer-line) {
+  background: #9e672415 !important;
+  border: 0 !important;
+  border-inline-start: 3px solid var(--result-state-color, #947443) !important;
+  padding: .7em 1em !important;
+  min-height: 0 !important;
+  text-shadow: none !important;
+  color: #372718 !important;
+}
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line :is(.label,.value) {
+  text-shadow: none !important;
+  color: inherit !important;
+}
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line::before,
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line .label::before,
+body.tribal-narrative-ui #ui-root #content-wrapper #passages .result-list:not(.result-list-check) > .result-line .label::after {
+  content: none !important;
 }
 #ui-root #content-wrapper #passages .campfollow-response-text .fl-paragraph,
 #ui-root #content-wrapper #passages .fl-prose .fl-paragraph,
@@ -377,12 +405,68 @@ body[data-tags~="storyScroll"] #ui-root #content-wrapper #passages .hub-textbox 
   font-weight: 700;
 }
 #ui-root #passages .campfollow-action-grid button[data-fire-choice] { grid-column: 1 / -1; }
-#ui-root #passages .ritual-result-actions { flex-wrap: wrap; gap: .5rem; }
+
+/* Keep the offer, its new reply and the original trade actions accessible
+   even with long names. Preserve the board's own scroll on stock changes. */
+.trade-v2-actions button[data-fire-choice] { flex-basis: 100%; }
+.trade-v2 .trade-v2-item-card { grid-template-columns: minmax(0, 1fr); }
+.trade-v2 .trade-v2-article.is-bulk > .trade-v2-article-controls,
+.trade-v2 .trade-v2-good-actions { flex-wrap: wrap; }
+.trade-v2-summary:has([data-fire-choice]) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+@media (max-width: 1180px) {
+  .trade-v2 .trade-v2-shell { overflow-y: auto; overflow-wrap: anywhere; }
+  .trade-v2 .trade-v2-shell > * { flex-shrink: 0; }
+  .trade-v2 :is(.trade-v2-header,.trade-v2-board,.trade-v2-summary,.trade-v2-outcome) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
+  .trade-v2 .trade-v2-board { grid-auto-rows: max-content; min-height: 11rem; flex-basis: 0; }
+  .trade-v2 :is(.trade-v2-badge,.trade-v2-meter-label,.trade-v2-rarity,.trade-v2-bulk-hint) { white-space: normal; }
+  .trade-v2 :is(.trade-v2-meter,.trade-v2-summary) { min-width: 0; }
+  .trade-v2 .trade-v2-summary { margin: 0 12px 12px; }
+  .trade-v2 .trade-v2-meter { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (max-width: 700px) {
+  .trade-v2 :is(.trade-v2-deal-grid.is-two-sided,.trade-v2-article) { grid-template-columns: minmax(0, 1fr); }
+  .trade-v2 .trade-v2-actions .macro-button.disabled { display: grid; place-items: center; text-align: center; }
+  .trade-v2 .trade-v2-exchange-arrow { justify-self: center; transform: rotate(90deg); }
+  .trade-v2 :is(.trade-v2-deal-head,.trade-v2-counter-footer,.trade-v2-counter-head,.trade-v2-patience) { flex-wrap: wrap; }
+  .trade-v2 .trade-v2-actions { gap: 6px; }
+  .trade-v2 .trade-v2-actions > * { flex: 1 1 42%; font-size: .86rem !important; white-space: normal !important; }
+  .trade-v2 .trade-v2-actions button[data-fire-choice] { flex-basis: 100%; }
+}
 #ui-root #passages .ritual-result-actions button[data-fire-choice] { padding: .65em 1em; }
-#ui-root #passages .rr-narrative:has(.fl-plate) :is(.ritual-result-text,.fl-award) {
+#ui-root #passages .rr-narrative [data-fl-scene] {
   height: auto !important;
   max-height: none !important;
   overflow: visible;
+}
+#ui-root #passages .rr-narrative .fl-award { color: #f8d49d; }
+@media (max-width: 900px) {
+  /* Let the narrative determine its own height. A min-height:0 grid row
+     otherwise collapses behind the ledger when the illustration loads. */
+  #ui-root #passages .rr-card .rr-body {
+    display: block !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 15px 16px !important;
+  }
+  #ui-root #passages .rr-card .rr-narrative {
+    padding-right: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  #ui-root #passages .rr-card .rr-side { margin-top: 1.2em; }
+  #ui-root #passages .rr-section .ritual-result-lines { grid-template-columns: minmax(0,1fr) !important; }
+  #ui-root #passages .rr-section .ritual-result-line { flex-wrap: wrap; }
+  #ui-root #passages .rr-card .ritual-result-actions {
+    flex: none;
+    padding: 10px 16px 16px !important;
+    gap: 8px !important;
+  }
+  #ui-root #passages .rr-card .ritual-result-actions button { width: 100%; }
 }
 #ui-root #passages .fl-prose, .dusk-body .fl-prose { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .fl-prose .fl-title { display: block; margin: 0 0 .7em; font: 700 1.12em/1.32 var(--h-type); }
@@ -395,23 +479,23 @@ body[data-tags~="storyScroll"] #ui-root #content-wrapper #passages .hub-textbox 
   white-space: normal;
   overflow-wrap: anywhere;
 }
-body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-illustrated { align-items: start; }
-body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .fl-illustrated .fl-plate {
-  display: block;
-  max-width: 100%;
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  box-shadow: none;
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages button[data-fire-choice] {
+  display: block !important;
+  margin: .75rem 0 .2rem !important;
+  padding: .6em 1.1em !important;
+  width: fit-content !important;
+  font: 600 14px/1.45 var(--h-type) !important;
+  color: #ffebcb !important;
+  background: linear-gradient(170deg,#513520,#2c2117) !important;
+  border: 1px solid #efbf7677 !important;
+  border-radius: 5px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
 }
-body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .fl-media { max-height: min(37vh, 312px) !important; }
-body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-reading {
-  margin-top: .6em;
-  color: #faeccf;
-  white-space: pre-line;
-  font: 400 clamp(13px,1.04vw,16px)/1.64 var(--h-type);
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages button[data-fire-choice]:is(:focus-visible,:hover) {
+  border-color: var(--h-gold) !important;
+  background: #5c4028 !important;
 }
 body[data-ui-passage="Event_Screen"] #ui-root #passages .event-body-copy { min-width: 0; overflow-wrap: anywhere; }
 body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-illustrated .event-delta {
@@ -87634,6 +87718,7 @@ trade.getTradeStewardshipInsultModifier = function () {
    </div>
   </div>`;
   trade.bind(root);
+  if (proposalEditable && deal.fromEvent) setup.fire.tradeOffer(root, deal);
   trade.restoreUiState(root, viewState);
  };
 
@@ -132372,7 +132457,7 @@ setup.ui.isTurnFlowPassage = function (passageTitle) {
 
 setup.ui.isTurnFlowLocked = function (passageTitle) {
   const title = String(passageTitle || State.passage || "");
-  return title === "Event_Screen" || title === "Report";
+  return title === "Event_Screen" || title === "Report" || title === "Fire_Chronicle";
 };
 
 setup.ui.applyTurnFlowLock = function (passageTitle) {
@@ -139274,7 +139359,7 @@ setup.media.wrapImage = function (img, opts = {}) {
 
 setup.media.createImageFigure = function (src, alt, opts = {}) {
   if (!src) return null;
-  if (opts.nsfw && !settings.nsfwEnabled) return null;
+  if (opts.nsfw && !setup.hearth.enabled()) return null;
   // Legacy NSFW art gate — behaves exactly like the NSFW gate above,
   // but revised/replacement art (opts.revised) is exempt and always shows.
   if (opts.nsfw && !opts.revised && settings.legacyArtEnabled === false) return null;
@@ -140158,10 +140243,7 @@ const queue = all.filter(entry => entry?.event && setup.eventEngine.isEntryVisib
                         btn.setAttribute("aria-expanded", String(!!entry.expanded));
                         btn.querySelector("[aria-hidden]").textContent = entry.expanded ? "▾" : "▸";
                         btn.querySelector(".event-disclosure-label").textContent = entry.expanded ? "Hide Details" : "Read Details";
-                        if (minorDetails) {
-                            minorDetails.hidden = !entry.expanded;
-                            setup.fire.refreshDetails(minorDetails);
-                        }
+                        if (minorDetails) minorDetails.hidden = !entry.expanded;
                         const restore = () => {
                             positions.forEach(scroll => { scroll.node.scrollTop = scroll.top; scroll.node.scrollLeft = scroll.left; });
                             try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
@@ -140196,10 +140278,10 @@ const queue = all.filter(entry => entry?.event && setup.eventEngine.isEntryVisib
                         imgSrc = entry._imgChosen || imgSrc;
                     }
 
-                    // Retain the original draw, even for the lazy illustrated reading.
+                    // A chosen story uses this same draw on its result page.
                     if (!presentation.illustrated) imgSrc = setup.fire.reportArt(entry, imgSrc);
                     if (presentation.illustrated) {
-                        details.classList.add("fl-illustrated");
+                        details.classList.add("fl-illustrated", "is-text-only");
                     } else if (imgSrc) {
                         const media = setup.media.createImageFigure(
                             imgSrc,
@@ -140227,7 +140309,6 @@ const queue = all.filter(entry => entry?.event && setup.eventEngine.isEntryVisib
                     };
                     renderBody();
                     bodyCopy.appendChild(body);
-                    if (presentation.illustrated) setup.fire.report(entry, details, body, imgSrc);
 
                     if (entry.deltaLine || effectSummary || (Array.isArray(entry.effectBreakdowns) && entry.effectBreakdowns.length)) {
                         const delta = document.createElement("div");
@@ -140364,6 +140445,7 @@ const queue = all.filter(entry => entry?.event && setup.eventEngine.isEntryVisib
                         bodyCopy.appendChild(inline);
                     }
 
+                    if (presentation.illustrated) setup.fire.report(entry, bodyCopy);
                     details.appendChild(bodyCopy);
                     card.appendChild(details);
                 }
@@ -140581,7 +140663,6 @@ const queue = all.filter(entry => entry?.event && setup.eventEngine.isEntryVisib
                     });
                     eventsPanel.hidden = key !== "events";
                     rumorsPanel.hidden = key !== "rumors";
-                    setup.fire.refreshDetails(root);
                 };
                 btn.setAttribute("role", "tab");
                 btn.setAttribute("aria-selected", String(activeTab === key));
@@ -153003,6 +153084,7 @@ setup.newPairing.beginEvent = function () {
   if (!entry) return null;
   const state = setup.newPairing.ensureState(entry);
   if (!state) return null;
+  if (state.applied) return state.result?.data || null;
   if (state.data) {
     const male = setup.newPairing.getFollower(state.data.maleNpcId);
     const female = setup.newPairing.getFollower(state.data.femaleNpcId);
@@ -181951,7 +182033,6 @@ setup.foreignReports.createDisclosureButton = function (report, body, card, opti
     button.setAttribute("aria-label", (expanded ? "Hide details for " : "Read details for ") + report.title);
     body.hidden = !expanded;
     card.classList.toggle("is-expanded", expanded);
-    setup.fire.refreshDetails(body);
     button.replaceChildren();
     if (textLabels) {
       const label = document.createElement("span");
@@ -224246,34 +224327,23 @@ Whatever audience he intended to hold here is over.
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-The elders shuffle out, leaving you alone with the lingering smell of old sweat and unresolved disputes, as per usual. You crack your neck. Finally. Time to go do anything else.
-Three figures appear in the entrance.
+За последним старейшиной опускается полог. Ты разминаешь затёкшую шею. Наконец-то можно заняться чем угодно, только не чужими спорами.
 
-The hunter is a familiar face. His woman walks beside him carrying a clay bowl covered with ceremonial cloth. Something sloshes inside.
+Полог снова поднимается.
 
-Their adult daughter stands between them. The fabric does little to hide what lies beneath. Her parents stand on either side, hands on her shoulders, expressions bright with manic enthusiasm.
+Входят знакомый охотник с женой и их взрослая дочь. Жена протягивает тебе глиняную чашу, прикрытую обрядовой тканью. Внутри что-то плещется.
 
-&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;The Mother&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Chieftain! Great $user!&lt;/span&gt;
-&lt;/div&gt;
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Мать&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Великий $user! Нашей дочери исполнилось двадцать. Духи велят тебе благословить её чрево, чтобы у племени были сильные дети.&lt;/span&gt;&lt;/div&gt;
 
-The mother thrusts forward a ceremonial bowl, grin stretched wide.
+Духи велят? Уж ты бы запомнил, если бы заводил такой обычай.
 
-&lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;The Mother&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Our daughter is twenty now! The spirits demand you bless her womb! That she may bear strong children for our people!&lt;/span&gt;
-&lt;/div&gt;
+Ты оборачиваешься к Мораг. От старухи остался только качающийся полог у бокового выхода. На ткани, которой накрыта чаша, вышит белый круг. Знакомый знак.
 
-You blink.
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;$user&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Что говорят духи, я слышал. А ты?&lt;/span&gt;&lt;/div&gt;
 
-The spirits demand this? You are certain you would remember establishing this particular tradition, or that your resident shaman would tell you of one existing beforehand
+Дочь забирает у матери чашу и сама ставит её перед тобой. «Я и просила их прийти. Только дальше я хочу говорить с тобой одна».
 
-You turn to Old Morag for clarification. The old woman is already vanishing through a side exit, moving with impressive speed given her age, and clearly not in the mood to deal with this.
-
-The parents look eager. The daughter somewhere between confused and emberassed.
-
-What do you do?
+Как ты ответишь?
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -227651,7 +227721,7 @@ Then the curled end of his moustache receives another turn.
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;fireChoice &quot;major_tomaso_vellari&quot;&gt;&gt;
+  &lt;&lt;if _tomaso&gt;&gt;&lt;&lt;fireChoice &quot;major_tomaso_vellari&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;button &quot;Trade with Tomaso&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Trade&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;Send him away&quot;&gt;&gt;&lt;&lt;run setup.tomaso.sendAway()&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;Kill him and seize the caravan&quot;&gt;&gt;&lt;&lt;run setup.tomaso.kill()&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -228013,7 +228083,7 @@ They lay out their wares—objects of carved wood and woven reed, unfamiliar and
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;if _entry and _tid and _tribe&gt;&gt;&lt;&lt;fireChoice &quot;road_Event_Major_TribeTrade&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+  &lt;&lt;if _entry and _tid and _tribe&gt;&gt;&lt;&lt;fireChoice &quot;road_Event_Major_TribeTrade&quot; &quot;Event_Major_TribeTrade&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 
   &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Negotiate carefully (Stewardship)&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set _entry.tradeState.choice = &quot;stew&quot;&gt;&gt;
@@ -228419,19 +228489,18 @@ You complete the trade.
 
 &lt;&lt;nobr&gt;&gt;&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
   &lt;&lt;if _met&gt;&gt;
-    &lt;p&gt;An envoy from &lt;&lt;print _tribeRef&gt;&gt; enters your camp with two armed escorts. Their posture makes it clear that they haven&#39;t come to trade.&lt;/p&gt;
-    &lt;p&gt;The envoy demands Food, Resources, and Goods as a sign of your tribe&#39;s goodwill.&lt;/p&gt;
-    &lt;p&gt;They don&#39;t say what will happen if you refuse. Their escorts make the threat clear enough.&lt;/p&gt;
+    &lt;p&gt;В лагерь явился посол. Его прислало племя «&lt;&lt;print _tribeName&gt;&gt;». Двое сопровождающих остановились у входа. В этот раз с ними нет тюков.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;A stranger enters your camp under watch, accompanied by two hard-faced warriors who stop just outside spear range.&lt;/p&gt;
-    &lt;p&gt;The envoy raises his empty hands before demanding Food, Resources, and Goods. In exchange, he promises that his tribe won&#39;t return with a larger force.&lt;/p&gt;
-    &lt;p&gt;He speaks with the confidence of someone who believes you have little choice.&lt;/p&gt;
+    &lt;p&gt;Дозорные приводят незнакомца. Двое его спутников остаются в нескольких шагах от шатра. Незнакомец поднимает пустые ладони.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+  &lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Посол&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Нам нужны еда, материалы и товары. Знак доброй воли. Дашь сколько велено, и в следующий раз нас снова придёт только трое.&lt;/span&gt;&lt;/div&gt;
+  &lt;p&gt;Он разворачивает ладонь. К запястью привязан шнур. На нём уже три узла.&lt;/p&gt;
 &lt;/div&gt;&#39;&#39;&lt;&lt;/nobr&gt;&gt;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;if _entry and _tid and _tribe&gt;&gt;&lt;&lt;fireChoice &quot;road_Event_Major_TribeTribute&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;if _entry and _tid and _tribe and setup.fire.canOffer(_entry)&gt;&gt;
+    &lt;span hidden data-fire-followup&gt;
     &lt;&lt;button &quot;Offer a private tribute with your mouth · 4 turns of relief&quot;&gt;&gt;
       &lt;&lt;set _entry.tributeState.choice = &quot;hospitality&quot;&gt;&gt;&lt;&lt;set _entry.tributeState.duskIndex = 0&gt;&gt;
       &lt;&lt;goto &quot;Event_Major_TribeTribute_Resolve&quot;&gt;&gt;
@@ -228444,6 +228513,7 @@ You complete the trade.
       &lt;&lt;set _entry.tributeState.choice = &quot;hospitality&quot;&gt;&gt;&lt;&lt;set _entry.tributeState.duskIndex = 2&gt;&gt;
       &lt;&lt;goto &quot;Event_Major_TribeTribute_Resolve&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
+    &lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
   &lt;&lt;if _canGiveIn&gt;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Give in&lt;/span&gt;&quot;&gt;&gt;
@@ -228491,7 +228561,10 @@ You complete the trade.
 
 &lt;&lt;nobr&gt;&gt;&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
   &lt;&lt;if _choice is &quot;hospitality&quot;&gt;&gt;
-    &lt;&lt;if setup.fire.canOffer(_entry)&gt;&gt;&lt;&lt;hearthStory &quot;envoy&quot; _st.duskIndex _tribeName&gt;&gt;&lt;&lt;else&gt;&gt;&lt;p&gt;The envoy accepts your offer of hospitality and calls off the demand.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
+    &lt;&lt;if setup.fire.canOffer(_entry)&gt;&gt;
+      &lt;p&gt;Ты возвращаешь послу шнур. «&lt;&lt;print [&quot;Четыре&quot;, &quot;Шесть&quot;, &quot;Три&quot;][_st.duskIndex]&gt;&gt;. Вяжи сам. Я буду считать».&lt;/p&gt;
+      &lt;&lt;hearthStory &quot;envoy&quot; _st.duskIndex _tribeName&gt;&gt;
+    &lt;&lt;else&gt;&gt;&lt;p&gt;Посол принимает твоё гостеприимство и отказывается от дани.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;elseif _choice is &quot;give_in&quot;&gt;&gt;
     &lt;&lt;set _paid = []&gt;&gt;
     &lt;&lt;if _res and _res.foodLoss &gt; 0&gt;&gt;&lt;&lt;run _paid.push(&quot;Food&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -229479,15 +229552,13 @@ Why do you feel so... incomplete?
 &lt;&lt;run setup.unfinishedPilgrimage.enterRetryChoice()&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-As you finish up your day, and prepare to go to sleep, a memory keeps nagging at the back of your head.
+Перед сном ты, как обычно, проводишь ладонью по земле в поисках края шкуры. Пальцы нащупывают выемку в дереве.
 
-Of that place you visited.
+Но откуда у тебя в шатре деревянный порог?
 
-That... dream.
+Ты открываешь глаза. Земля как земля. Прикрываешь — под ладонью опять гладкое дерево, истёртое тысячами рук. И вот уже слышишь шум, от которого в прошлый раз проснулся.
 
-You feel it calling for you. Whatever it is.
-
-But as you recall it, one place in particular seems to take precedence in your mind.
+Тебе опять снится паломничество. С какого места ты готов продолжить путь?
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -231894,9 +231965,9 @@ Once you have spent yourself down their eager throats, marking the seal of your 
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-&lt;&lt;if setup.hearth.enabled()&gt;&gt;
-&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Kael&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Медяками твоих клиентов брюхо не набьёшь. Идём, сам посмотришь.&lt;/span&gt;&lt;/div&gt;
-Каэл показывает в сторону леса.
+&lt;&lt;if $currentEvent?.fireResult?.key is &quot;tutorial_0&quot; and setup.fire.canOffer($currentEvent)&gt;&gt;
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;За свои сапоги я с ним сам сочтусь. Ты лучше посмотри, с чем сегодня вернулись охотники.&lt;/span&gt;&lt;/div&gt;
+Каэл откидывает полог. Мимо идут трое. За плечами у первого висит тощий заяц. Остальные вернулись с пустыми руками.
 &lt;&lt;else&gt;&gt;Каэл шумно выдыхает и показывает в сторону леса за лагерем.&lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
@@ -232108,9 +232179,9 @@ Once you have spent yourself down their eager throats, marking the seal of your 
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-&lt;&lt;if setup.hearth.enabled()&gt;&gt;
-&lt;p&gt;«Я найду брата. Слухи о том, что я шлюха, хоть раз пойдут на пользу. После траха эти скоты такое рассказывают…»&lt;/p&gt;
-&lt;p&gt;She looks you up and down. “If you can get a straight answer out of one of those bastards, you’re a better chief than the one I left.” For the first time since she arrived, she almost smiles.&lt;/p&gt;
+&lt;&lt;if $currentEvent?.fireResult?.key is &quot;npc_test_shaman_arrival&quot; and setup.fire.canOffer($currentEvent)&gt;&gt;
+&lt;p&gt;Женщина смотрит на пустую тропу. «Ушли? А ты уверен, что не вернутся?»&lt;/p&gt;
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;$user&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Вернутся. Тем лучше. После ночи со мной эти скоты рассказывают всё, что видели в дороге. Найду я твоего брата.&lt;/span&gt;&lt;/div&gt;
 &lt;&lt;else&gt;&gt;&lt;p&gt;You consider her request for a moment, then nod.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 &lt;p&gt;Some of the tension leaves her shoulders. It escapes in a breath she seems not to have realized she was holding.&lt;/p&gt;
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;The Outcast&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;“Good.”&lt;/span&gt;&lt;/div&gt;
@@ -241398,6 +241469,8 @@ Whatever you were building here—whatever you meant to become—ends in silence
 
 Утром, когда ты впервые говоришь перед всем племенем, вождь называет тебя своим Серебряным Языком. Дорогое прозвище. Первое, что ты тут заслужил сам.
 
+&lt;&lt;if setup.hearth.enabled()&gt;&gt;На переправе это прозвище уже слышали. «Серебряный? — переспрашивает перевозчик. — Покажи. У нас на том берегу за хороший язык и впрямь дают серебро».&lt;&lt;/if&gt;&gt;
+
 В первые годы ты оказался полезен племени. Как именно?
 
 &lt;div class=&quot;intro-divider&quot;&gt;&lt;/div&gt;
@@ -246281,15 +246354,13 @@ It won’t be moving anymore.
   &lt;&lt;/link&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="498" name="Quest_OldBones_StrangeRemains" tags="woods hideUIscroll storyScroll" position="1975,3150" size="100,100">&lt;&lt;set _echoes = setup.oldBones.getEchoesStatus()&gt;&gt;
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-The little dead man is still here.
+Маленький мертвец по-прежнему здесь.
 
-Of course he is.
+А куда ему деться?
 
-Earth remains packed around much of the body, though your people have obeyed and left the shallow cut undisturbed. The broad ribs. The heavy arms. The strange skull.
+Люди сделали, как ты велел. Землю вокруг костей даже не тронули. Всё те же широкие рёбра, тяжёлые руки, странная форма черепа. А вот на сгибе локтя ты замечаешь три короткие чёрточки.
 
-None of it has become more familiar in your absence.
-
-Perhaps familiarity was the wrong thing to look for.
+У края ямы сидит старый резчик. Ты видел похожие насечки на вещах, вышедших из его рук.
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;if setup.oldBones.getQuest(&quot;q_old_bones_strange_remains&quot;)?.status is &quot;active&quot;&gt;&gt;&lt;&lt;fireChoice &quot;path_bones&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -247236,6 +247307,7 @@ Somehow, you doubt it.
 
 /* Choice comes from previous passage */
 &lt;&lt;set _choice = $tutorialOutcome ?? &quot;deal&quot;&gt;&gt;
+&lt;&lt;if !$questFlags&gt;&gt;&lt;&lt;set $questFlags = {}&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 /* Default: no check (deal always succeeds) */
 &lt;&lt;set _doCheck = (_choice is &quot;attack&quot; or _choice is &quot;absorb&quot;)&gt;&gt;
@@ -254330,7 +254402,7 @@ setTimeout(function () {
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell no-click-sfx&quot;&gt;
 &lt;&lt;if $introEarlyChoice is &quot;tongue&quot;&gt;&gt;
-  &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 0 &gt;&gt;&lt;&lt;else&gt;&gt;Перевозчик учит тебя речному говору. Вскоре ты уже говоришь от лица племени на обоих берегах.&lt;&lt;/if&gt;&gt;
+  &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 0&gt;&gt;&lt;&lt;else&gt;&gt;Перевозчик учит тебя речному говору. Вскоре ты уже говоришь от лица племени на обоих берегах.&lt;&lt;/if&gt;&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние и мудрость выросли.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;strength&quot;&gt;&gt;
 Ты зарабатываешь своё место в племени на охоте. Лоси, вепри и волки — ты идёшь по следу зверя, даже когда остальные готовы повернуть назад.
@@ -254351,6 +254423,8 @@ setTimeout(function () {
 У огня для тебя всегда оставляют место. Охотники без тебя не выходят. Ты чужой им по крови, но всё чаще называешь это место домом.
 
 Одного выживания тебе мало.
+
+&lt;&lt;if setup.hearth.enabled()&gt;&gt;Вечером у твоего костра появляются двое красильщиков. Оба просят рассудить их спор. Каждый уверен, что ночью ты обещал помочь именно ему. У каждого на поясе по обрывку одной и той же красной нити.&lt;&lt;/if&gt;&gt;
 
 Теперь реши, кем ты станешь для этих людей.
 
@@ -254398,7 +254472,7 @@ setTimeout(function () {
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell no-click-sfx&quot;&gt;
 &lt;&lt;if $introLateChoice is &quot;red_thread&quot;&gt;&gt;
-  &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 1 &gt;&gt;&lt;&lt;else&gt;&gt;Ты сводишь под одной крышей двух давних врагов из красильни. Удержать между ними мир оказывается делом хлопотным.&lt;&lt;/if&gt;&gt;
+  &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 1&gt;&gt;&lt;&lt;else&gt;&gt;Ты сводишь под одной крышей двух давних врагов из красильни. Удержать между ними мир оказывается делом хлопотным.&lt;&lt;/if&gt;&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Лидерство и выносливость выросли.&lt;/div&gt;
 &lt;&lt;elseif $introLateChoice is &quot;protector&quot;&gt;&gt;
 Ты становишься щитом племени. Первым выходишь навстречу опасности. Последним ложишься у огня. С тобой люди перестают вздрагивать от каждого шороха в темноте.
@@ -256314,7 +256388,7 @@ Other tribes exist on the map as camps. The goal is to &lt;b&gt;find them&lt;/b&
     &lt;div class=&quot;age-transition-card&quot;&gt;
       &lt;div class=&quot;age-transition-kicker&quot;&gt;Age I&lt;/div&gt;
       &lt;div class=&quot;age-transition-title&quot;&gt;A New World&lt;/div&gt;
-      &lt;div class=&quot;age-transition-copy&quot;&gt;Каэл кладёт красный пояс на сиденье вождя. Тебе вести первый совет, $user.&lt;&lt;if setup.hearth.enabled()&gt;&gt; «Лично к тебе тут уже очередь, — хмыкает он. — Хоть сперва дела племени реши».&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+      &lt;div class=&quot;age-transition-copy&quot;&gt;Каэл кладёт красный пояс на сиденье вождя. Тебе вести первый совет, $user.&lt;&lt;if $hearthPledge and setup.hearth.enabled()&gt;&gt; «Лично к тебе тут уже очередь, — хмыкает он. — Хоть сперва дела племени реши».&lt;&lt;/if&gt;&gt;&lt;/div&gt;
       &lt;div class=&quot;age-transition-rule&quot;&gt;&lt;/div&gt;
       &lt;div class=&quot;age-transition-meta&quot;&gt;
         &lt;span&gt;Camp Awakened&lt;/span&gt;
@@ -258763,7 +258837,7 @@ TRIBE STUFF
     &lt;/main&gt;
   &lt;/div&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="658" name="Faith" tags="Hub_EarlyTribal tribal" position="1325,400" size="100,100">&lt;&lt;hearthFaith&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Fire_Hearing" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1450,400" size="100,100">&lt;&lt;fireHearing&gt;&gt;</tw-passagedata><tw-passagedata pid="660" name="Fire_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1575,400" size="100,100">&lt;&lt;fireResult&gt;&gt;</tw-passagedata><tw-passagedata pid="661" name="Hearth_Treaty" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1700,400" size="100,100">&lt;&lt;hearthTreaty&gt;&gt;</tw-passagedata></tw-storydata>
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="658" name="Faith" tags="Hub_EarlyTribal tribal" position="1325,400" size="100,100">&lt;&lt;hearthFaith&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Fire_Hearing" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1450,400" size="100,100">&lt;&lt;fireHearing&gt;&gt;</tw-passagedata><tw-passagedata pid="660" name="Fire_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1575,400" size="100,100">&lt;&lt;fireResult&gt;&gt;</tw-passagedata><tw-passagedata pid="661" name="Hearth_Treaty" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1700,400" size="100,100">&lt;&lt;hearthTreaty&gt;&gt;</tw-passagedata><tw-passagedata pid="662" name="Fire_Chronicle" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1825,400" size="100,100">&lt;&lt;fireReport&gt;&gt;</tw-passagedata></tw-storydata>
 	<script data-fire="book.js">
 /* The Chieftain’s Tale. Classic scripts work from file:// without fetch or a server.
  * Stable keys are stored in saves; text, images and functions stay in this book.
@@ -259285,48 +259359,63 @@ window.ChieftainBook = (() => {
   }
   plan("gather_resources", "Сбор материалов", "Заготовить дерево, волокно и камень. Выход зависит от выносливости и местности.", "sp_gather",
     "Плата за вязанку", "Заготовители свалили у очага дерево и связки волокна.",
-    "Последнюю вязанку здоровяк принёс тебе в шатёр. «Ну, вождь, с тебя задница. Сам назначил цену». Ты полез на шкуры, а он, скотина, аккуратно положил сверху ещё две щепки. Чтоб весь клан знал, во что ты ему обошёлся.", 18, "craft", "river");
+    { choice: "Расплатиться с тем, кто принёс последнюю вязанку",
+      text: "Последнюю вязанку здоровяк принёс тебе в шатёр. «Ну, вождь, с тебя задница. Сам назначил цену». Ты полез на шкуры, а он, скотина, аккуратно положил сверху ещё две щепки. Чтоб весь клан знал, во что ты ему обошёлся." }, 18, "craft", "river");
   plan("craft_stockpile", "Изготовить товары", "Превратить материалы в 4–8 товаров. Помогает хозяйственность.", "sp_craft",
     "Товар лицом", "Ремни с новыми пряжками готовы к продаже.",
-    "Седельник затянул ремень на твоих голых бёдрах. «Пряжку не разглядеть, повернись жопой к покупателю». Ты послушался. За ремни торговались до хрипоты. За право сводить вождя в постель заплатили не торгуясь.", 4, "trade");
+    { choice: "Самому показать покупателям новый ремень",
+      text: "Седельник затянул ремень на твоих голых бёдрах. «Пряжку не разглядеть, повернись жопой к покупателю». Ты послушался. За ремни торговались до хрипоты. За право сводить вождя в постель заплатили не торгуясь." }, 4, "trade");
   plan("hunt_great_game", "Охота на дичь", "Увеличить добычу еды за ход. Чем выше сила вождя, тем богаче улов.", "sp_hunt",
     "Доля охотников", "Охотники разделили добычу у костра.",
-    "Оба мясника положили лучшие куски перед тобой. Ты встал между ними на колени, как уговаривались. Один велел тебе сосать, второй орал в хвост очереди: «Разойдись, мужики! Шлюха у нас одна, а жрать хочет всё племя».", 40, "feast", "river");
+    { choice: "Пойти за своей долей к обоим мясникам",
+      text: "Оба мясника положили лучшие куски перед тобой. Ты встал между ними на колени, как уговаривались. Один велел тебе сосать, второй орал в хвост очереди: «Разойдись, мужики! Шлюха у нас одна, а жрать хочет всё племя»." }, 40, "feast", "river");
   plan("preserve_food", "Запасти еду", "Переработать свежие запасы для долгого хранения. Часть еды уйдёт при заготовке.", "sp_preserve_food",
     "Цена копчёного мяса", "В коптильне развесили свежую партию мяса.",
-    "Соли ты принёс в обрез. За лишнюю горсть пришлось взять в рот у хозяина коптильни. Сволочь отсчитывал крупинки по одной. Когда ты вернулся к очагу, старуха велела прополоскать рот, прежде чем пробовать рассол.", 33, "stores");
+    { choice: "Выпросить у хозяина коптильни лишнюю горсть соли",
+      text: "Соли ты принёс в обрез. За лишнюю горсть пришлось взять в рот у хозяина коптильни. Сволочь отсчитывал крупинки по одной. Когда ты вернулся к очагу, старуха велела прополоскать рот, прежде чем пробовать рассол." }, 33, "stores");
   plan("hold_council", "Созвать совет", "Разобрать споры у огня и укрепить порядок. Помогает обаяние.", "sp_council",
     "Язык совета", "Спорщики разошлись. Порядок в лагере восстановлен.",
-    "«Кто тут у вас главный?» Ты поднял руку из-под лавки. Оба спорщика расхохотались, и на том ссору закончили. Остаток совета ты по очереди сосал им обоим, а твой помощник с каменным лицом объявлял, кому слово.", 43, "bond");
+    { choice: "Устроиться на совете под лавкой спорщиков",
+      text: "«Кто тут у вас главный?» Ты поднял руку из-под лавки. Оба спорщика расхохотались, и на том ссору закончили. Остаток совета ты по очереди сосал им обоим, а твой помощник с каменным лицом объявлял, кому слово." }, 43, "bond");
   plan("interpret_omens", "Толковать знамения", "Ободрить племя и поднять рвение. Помогает мудрость.", "sp_omens",
     "Дурной знак", "Толкование знамения вернуло людям уверенность.",
-    "По дыму ты нагадал племени добрый год. Жрец плюнул на пальцы: «Садись мне на хуй, я тебе нагадаю, кто здесь командует». Ты сам выбрал его для обряда, а краснел потом весь клан. Гадал он громко.", 16, "faith", "stone");
+    { choice: "Попросить жреца погадать и тебе",
+      text: "По дыму ты нагадал племени добрый год. Жрец плюнул на пальцы: «Садись мне на хуй, я тебе нагадаю, кто здесь командует». Ты сам выбрал его для обряда, а краснел потом весь клан. Гадал он громко." }, 16, "faith", "stone");
   plan("breed", "Размножение", "Ускорить естественный прирост населения на два хода. Цена зависит от размера племени.", "sp_breed",
     "Размножение", "После общего пира в лагере стало больше пар.",
-    "Замужние бабы сами выбрали гостей на ночь. Ты проводил их в большой шатёр, велел мужьям не маяться под пологом и вернулся к своим клиентам. «Кого ж ты нам родишь, вождь?» — заржал один. Пришлось напомнить дураку, что за минет он уже заплатил.", 46, "heat");
+    { choice: "Отвести жён к гостям большого шатра",
+      text: "Замужние бабы сами выбрали гостей на ночь. Ты проводил их в большой шатёр, велел мужьям не маяться под пологом и вернулся к своим клиентам. «Кого ж ты нам родишь, вождь?» — заржал один. Пришлось напомнить дураку, что за минет он уже заплатил." }, 46, "heat");
   plan("organize_tribe", "Распределить работу", "Получить ещё 1 очко действий на три хода.", "sp_organize",
     "Вождь в очереди", "Каждому нашлось дело. У тебя освободилось время.",
-    "Ты велел записать, у кого когда смена. Распорядитель повернул дощечку. На обороте мужики уже расписали, кто в какую ночь тебя трахает. Ты выторговал себе выходной. Никогда ещё твоей подписи не ждали с таким интересом.", 0, "peace");
+    { choice: "Узнать, кому досталась первая ночь с вождём",
+      text: "Ты велел записать, у кого когда смена. Распорядитель повернул дощечку. На обороте мужики уже расписали, кто в какую ночь тебя трахает. Ты выторговал себе выходной. Никогда ещё твоей подписи не ждали с таким интересом." }, 0, "peace");
   plan("scout_wilds", "Разведать окрестности", "На три хода открыть окрестные земли, их запасы и стоянки. Возможны находки.", "sp_scout",
     "Срамная метка", "Разведчики принесли сведения об окрестностях.",
-    "За подробную карту ты пообещал проводнику ночь. Утром он размял глину, прижал к ней твою задницу и обвёл пальцем обе половинки. «Тут брод, тут залежи, а тут я выебал вашего вождя». Ты отнёс карту совету именно в таком виде.", 17, "craft", "river");
+    { choice: "Пообещать проводнику ночь за подробную карту",
+      text: "За подробную карту ты пообещал проводнику ночь. Утром он размял глину, прижал к ней твою задницу и обвёл пальцем обе половинки. «Тут брод, тут залежи, а тут я выебал вашего вождя». Ты отнёс карту совету именно в таком виде." }, 17, "craft", "river");
   plan("relocate_camp", "Перенести лагерь", "После завершения хода выбрать новую стоянку на карте. В начале пути следуй за меткой Каэла.", "sp_relocate",
     "Первый кол на новом месте", "Лагерь перенесён. Шатры снова стоят у общего огня.",
-    "Твой шатёр поставили первым. Ты забрался внутрь с обоими носильщиками платить за спешку. Остальные ещё искали, куда воткнуть колья, а по новой стоянке уже неслось: «Вождь у них тот, который стонет, или тот, который сверху?»", 10, "bond", "river");
+    { choice: "Рассчитаться с носильщиками в новом шатре",
+      text: "Твой шатёр поставили первым. Ты забрался внутрь с обоими носильщиками платить за спешку. Остальные ещё искали, куда воткнуть колья, а по новой стоянке уже неслось: «Вождь у них тот, который стонет, или тот, который сверху?»" }, 10, "bond", "river");
   plan("seek_other_tribes", "Искать соседей", "Попытаться встретиться с ближайшим неизвестным племенем. Шанс успеха — 50–75 %, зависит от расстояния.", "sp_meet_tribe",
     "Цена знакомства", "Установлен контакт с соседним племенем.",
-    "При знакомстве посол назвал свой род до седьмого колена. Ты назвал цену за ночь. Утром мужик знал о твоей жопе больше, чем о границах клана, зато дорогу в ваш лагерь запомнил отлично.", 12, "trade", "river");
+    { choice: "Вместо родословной назвать послу свою цену",
+      text: "При знакомстве посол назвал свой род до седьмого колена. Ты назвал цену за ночь. Утром мужик знал о твоей жопе больше, чем о границах клана, зато дорогу в ваш лагерь запомнил отлично." }, 12, "trade", "river");
   add("sp_seek_fail", "Пустая дорога", "На этот раз связаться с соседями не вышло.",
-    "Чужих костров так и не нашли. «Чего добру пропадать», — решил ты и предложил проводнику то, что собирался предложить послу. К утру один паршивый ходок знал, за сколько можно снять вождя. К полудню знал весь лагерь.", 19, "bond", "river");
+    { choice: "Предложить проводнику ночлег на двоих",
+      text: "Чужих костров так и не нашли. «Чего добру пропадать», — решил ты и предложил проводнику то, что собирался предложить послу. К утру один паршивый ходок знал, за сколько можно снять вождя. К полудню знал весь лагерь." }, 19, "bond", "river");
   plan("train_hunters", "Учения охотников", "Укрепить порядок и повысить военную силу на 50 % на четыре хода.", "sp_training",
     "Плата за выучку", "Охотники вернулись с учений.",
-    "После учений наставник усадил здоровяков в ряд. Ты сам пообещал победителям минет, но про ничью не подумал. Хуже всего было видеть, как твои люди принимают ставки, на котором по счёту хуе вождь запросит передышку.", 41, "heat");
+    { choice: "Сдержать обещание, данное победителям",
+      text: "После учений наставник усадил здоровяков в ряд. Ты сам пообещал победителям минет, но про ничью не подумал. Хуже всего было видеть, как твои люди принимают ставки, на котором по счёту хуе вождь запросит передышку." }, 41, "heat");
   plan("fortify_camp", "Укрепить лагерь", "Подготовить лагерь: +2 к защите при следующем нападении. При переезде подготовка пропадает.", "sp_fortify",
     "За крепкой стеной", "Лагерь готов к следующему нападению.",
-    "Плотник получил плату у самой стены. Ты упёрся в неё ладонями, он пристроился сзади. Со стороны лагеря кто-то постучал: «Слушай, вождь, за то, чтоб он ещё и щели законопатил, сколько раз дашь?»", 20, "peace");
+    { choice: "Проверить вместе с плотником, крепка ли стена",
+      text: "Плотник получил плату у самой стены. Ты упёрся в неё ладонями, он пристроился сзади. Со стороны лагеря кто-то постучал: «Слушай, вождь, за то, чтоб он ещё и щели законопатил, сколько раз дашь?»" }, 20, "peace");
   plan("conceal_camp", "Скрыть лагерь", "На четыре хода реже случаются и набеги, и мирные визиты. Повторный выбор обновляет срок.", "sp_conceal_camp",
     "Слишком громко", "Следы у лагеря скрыты, костры почти не видны.",
-    "Спрятали всё, кроме твоего голоса. «Хочешь потише? Открой рот». Ты охотно воспользовался советом дозорного. Когда смена вернулась к огню, каждый уже знал, чем конопатят глотку вождю.", 36, "faith", "cave");
+    { choice: "Позволить спутнику заглушить твой голос",
+      text: "Спрятали всё, кроме твоего голоса. «Хочешь потише? Открой рот». Ты охотно воспользовался советом дозорного. Когда смена вернулась к огню, каждый уже знал, чем конопатят глотку вождю." }, 36, "faith", "cave");
 
   // The planner still owns costs, refunds, repeat orders and stat-scaled yields.
   function nightPlan(id, group, stat, food, resources, yields, plainName, plainTip, name, tip, ...story) {
@@ -259337,62 +259426,74 @@ window.ChieftainBook = (() => {
     "Приём гостей", "Обучить хозяев приёму гостей. 3–6 товаров, помогает обаяние.",
     "Вождь на продажу", "Показать заезжим гостям, за сколько продаётся вождь. 3–6 товаров, помогает обаяние.",
     "Первая шлюха клана", "Гости расплатились товарами.",
-    "Хозяйка борделя села считать выручку. Из всех, кто вышел на работу, дороже всех оказался ты. «За минет столько не дают, — пояснил купец. — Я доплатил, чтоб он при своих назвал себя моей шлюхой». И ты повторил. Уже бесплатно.", 30, "trade");
+    { choice: "Подсчитать с хозяйкой, сколько выручили за вождя",
+      text: "Хозяйка борделя села считать выручку. Из всех, кто вышел на работу, дороже всех оказался ты. «За минет столько не дают, — пояснил купец. — Я доплатил, чтоб он при своих назвал себя моей шлюхой». И ты повторил. Уже бесплатно." }, 30, "trade");
   nightPlan("honey_table", "survival", "stewardship", 0, 9, { food: [24, 38] },
     "Ужин с купцами", "Звать купцов на закрытые ужины в обмен на продукты (24–38 еды + хозяйственность).",
     "Отсос за жратву", "Обслужить купцов под столом в обмен на 24–38 еды. Помогает хозяйственность.",
     "Жратва за отсос", "Купцы оставили у кухни мешки еды.",
-    "Купчина с вонючей бородой вытер жирные пальцы о твой парадный пояс. «За ужин — мешок. За отсос — два». Ты нырнул под стол. Повариха молча подставила третий мешок и указала на его приятеля.", 8, "feast");
+    { choice: "Сторговаться с купцом о второй плате за ужин",
+      text: "Купчина с вонючей бородой вытер жирные пальцы о твой парадный пояс. «За ужин — мешок. За отсос — два». Ты нырнул под стол. Повариха молча подставила третий мешок и указала на его приятеля." }, 8, "feast");
   nightPlan("oil_press", "survival", "endurance", 9, 0, { resources: [14, 24], goods: [1, 2] },
     "Душистые масла", "Выжать ароматные масла и сохранить жмых для очагов. 14–24 материала и 1–2 товара, помогает выносливость.",
     "Жопа за масло", "Рассчитаться с маслоделами натурой. 14–24 материала и 1–2 товара, помогает выносливость.",
     "Смазка за работу", "Масло разлито, жмых и остатки сырья пошли в запас.",
-    "Ты предложил мастерам свою жопу в обмен на долю выжимки. Старший растёр между пальцами каплю масла, велел тебе раздвинуть ягодицы и при всех спросил, куда ставить клеймо мастерской. Ты ответил. Зря.", 4, "heat");
+    { choice: "Испытать масло на себе за долю выжимки",
+      text: "Ты предложил мастерам свою жопу в обмен на долю выжимки. Старший растёр между пальцами каплю масла, велел тебе раздвинуть ягодицы и при всех спросил, куда ставить клеймо мастерской. Ты ответил. Зря." }, 4, "heat");
   nightPlan("red_tent", "tribe", "charisma", 12, 0, { stability: [3, 5], zeal: [1, 3] },
     "Гостевой шатёр", "Открыть шатёр знакомств для взрослых. 3–5 порядка и 1–3 рвения, помогает обаяние.",
     "Бордель вождя", "Сдать свой шатёр под бордель и самому выйти на смену. 3–5 порядка и 1–3 рвения, помогает обаяние.",
     "Бордель у вождя", "В большом шатре до рассвета принимали гостей.",
-    "Хозяйки сами назначали цены, сами выбирали, с кем спать. А тебя, хозяина шатра, два наглых мужлана сняли вскладчину. С утра у входа висела дощечка: «За бабами к хозяйкам. Дешевле — к вождю».", 27, "bond");
+    { choice: "Выйти к клиентам своего шатра",
+      text: "Хозяйки сами назначали цены, сами выбирали, с кем спать. А тебя, хозяина шатра, два наглых мужлана сняли вскладчину. С утра у входа висела дощечка: «За бабами к хозяйкам. Дешевле — к вождю»." }, 27, "bond");
   nightPlan("hip_dance", "tribe", "leadership", 7, 5, { zeal: [5, 8] },
     "Вечер танцев", "Устроить ночной танец у огня. 5–8 рвения, помогает лидерство.",
     "Пляска шлюхи", "Сплясать голышом на потеху мужикам. 5–8 рвения, помогает лидерство.",
     "Пляска дешёвой шлюхи", "Ночной праздник поднял рвение в лагере.",
-    "«Какое тебе ещё почтение? Тряси жопой, за это уплачено!» Ты повернулся к первому ряду и стряхнул с бёдер последний поясок. Под смех гостей твой помощник ползал по траве, собирая брошенную вождю мелочь.", 5, "show");
+    { choice: "Станцевать для тех, кто заплатил за первый ряд",
+      text: "«Какое тебе ещё почтение? Тряси жопой, за это уплачено!» Ты повернулся к первому ряду и стряхнул с бёдер последний поясок. Под смех гостей твой помощник ползал по траве, собирая брошенную вождю мелочь." }, 5, "show");
   nightPlan("pillow_peace", "tribe", "wisdom", 9, 4, { stability: [5, 8] },
     "Примирение в бане", "Пригласить поссорившиеся семьи в купальню. 5–8 порядка, помогает мудрость.",
     "Чужие жёны в бане", "Свести желающих замужних женщин с мужиками из другого рода. 5–8 порядка, помогает мудрость.",
     "Мир в чужой постели", "Оба дома согласились прекратить ссору.",
-    "Ты свёл в бане двух замужних торговок с мужиками враждующего рода. Бабы охотно остались на ночь. Вернувшись, каждая принесла мужу по подарку от любовника. Тебе достался самый крепкий хуй в парной и прозвище «сводник всея долины».", 46, "peace");
+    { choice: "Познакомить жён торговцев с гостями другого рода",
+      text: "Ты свёл в бане двух замужних торговок с мужиками враждующего рода. Бабы охотно остались на ночь. Вернувшись, каждая принесла мужу по подарку от любовника. Тебе достался самый крепкий хуй в парной и прозвище «сводник всея долины»." }, 46, "peace");
   nightPlan("road_inn", "exploration", "charisma", 12, 0, { goods: [3, 5] },
     "Ночлег для купцов", "Открыть ночлег для торговцев. 3–5 товаров и слухи о ближних землях.",
     "Караванщики сверху", "Сдать купцам свою койку вместе с хозяином. 3–5 товаров и обзор соседних клеток на ход.",
     "Вождь на постоялом дворе", "Караван оставил товары и сведения о ближайших землях.",
-    "На ночлег легли шестеро. Платил старшой. Он забрал тебя на свою подстилку и всю ночь командовал, как тебе на нём скакать. Утром на просьбу назвать племя мужлан кивнул на твою задницу: «А у этого борделя есть название?»", 16, "trade", "river");
+    { choice: "Уступить старшему в караване половину постели",
+      text: "На ночлег легли шестеро. Платил старшой. Он забрал тебя на свою подстилку и всю ночь командовал, как тебе на нём скакать. Утром на просьбу назвать племя мужлан кивнул на твою задницу: «А у этого борделя есть название?»" }, 16, "trade", "river");
   nightPlan("flower_trail", "exploration", "wisdom", 8, 4, { resources: [12, 20] },
     "Тропа к реке", "Проложить тропу к тихому берегу. 12–20 материалов и обзор соседних клеток на два хода.",
     "Блядки у брода", "Проводить согласных на сделку жён к чужим лодочникам за глину. 12–20 материалов и обзор соседних клеток на два хода.",
     "Блядки у брода", "Новая тропа вывела к воде и залежам глины.",
-    "По твоей наводке жёны двух охотников пошли на блядки к чужим лодочникам. Домой принесли дорогую глину и куда более весёлые байки, чем их мужья с охоты. Мужья старательно месили глину, пока ты рассказывал совету, где ещё есть такая.", 7, "show", "river");
+    { choice: "Показать жёнам охотников тропу к лодочникам",
+      text: "По твоей наводке жёны двух охотников пошли на блядки к чужим лодочникам. Домой принесли дорогую глину и куда более весёлые байки, чем их мужья с охоты. Мужья старательно месили глину, пока ты рассказывал совету, где ещё есть такая." }, 7, "show", "river");
   nightPlan("singing_boat", "exploration", "leadership", 0, 16, { goods: [2, 4], food: [10, 16] },
     "Речная ярмарка", "Отправить артистов на ярмарки у воды. Они привезут 2–4 товара и 10–16 еды.",
     "Плавучий бордель", "Выйти на промысел вместе с речными шлюхами. 2–4 товара и 10–16 еды.",
     "Плавучий бордель", "С речной ярмарки привезли товары и еду.",
-    "Места у борта разобрали наши бабы, у каждой по своему клиенту. Тебе достался трюм с командой. Услышав, что вождь берёт за щёку за связку рыбы, капитан велел плыть медленнее. В порт вы пришли сытые и опозоренные.", 45, "fame", "river");
+    { choice: "Спуститься в трюм к команде",
+      text: "Места у борта разобрали наши бабы, у каждой по своему клиенту. Тебе достался трюм с командой. Услышав, что вождь берёт за щёку за связку рыбы, капитан велел плыть медленнее. В порт вы пришли сытые и опозоренные." }, 45, "fame", "river");
   nightPlan("warrior_rest", "security", "endurance", 14, 0, { stability: [4, 7], zeal: [1, 2] },
     "Отдых воинов", "Сменить уставших и устроить им отдых. 4–7 порядка и 1–2 рвения, помогает выносливость.",
     "Минет для дозора", "Расплатиться с дозорными своим ртом. 4–7 порядка и 1–2 рвения, помогает выносливость.",
     "Смена на коленях", "Отдохнувшие дозорные вернулись на посты.",
-    "Ты пообещал лучшей смене ночь в борделе. Денег хватило только на выпивку. «Тогда сам за шлюху пойдёшь?» — ухмыльнулся старший. Ты кивнул и встал на колени. За добавкой к тебе явились даже те, кто не пил.", 42, "heat");
+    { choice: "Взять на себя долги за лучшую смену",
+      text: "Ты пообещал лучшей смене ночь в борделе. Денег хватило только на выпивку. «Тогда сам за шлюху пойдёшь?» — ухмыльнулся старший. Ты кивнул и встал на колени. За добавкой к тебе явились даже те, кто не пил." }, 42, "heat");
   nightPlan("wrestling_ring", "security", "strength", 8, 7, { zeal: [3, 6], goods: [1, 2] },
     "Игры борцов", "Провести игры взрослых борцов. 3–6 рвения и 1–2 товара с гостей, помогает сила.",
     "Задница вождя в приз", "Предложить себя победителю состязания. 3–6 рвения и 1–2 товара, помогает сила.",
     "Главный приз между ног", "Борцы собрали зрителей со всей округи.",
-    "Победитель вытер об тебя пот и спросил, не передумал ли ты насчёт приза. Ты лёг на промасленные шкуры и подтянул колени к груди. «Эй, мужики! — заорал бугай. — За первое место дают в жопу самого вождя!» Никогда у наших игр не было столько желающих.", 17, "show");
+    { choice: "Вручить победителю обещанный приз",
+      text: "Победитель вытер об тебя пот и спросил, не передумал ли ты насчёт приза. Ты лёг на промасленные шкуры и подтянул колени к груди. «Эй, мужики! — заорал бугай. — За первое место дают в жопу самого вождя!» Никогда у наших игр не было столько желающих." }, 17, "show");
   nightPlan("whisper_watch", "security", "wisdom", 10, 0, { stability: [2, 4] },
     "Слухи с дорог", "Расспросить взрослых гостей о дорогах. 2–4 порядка и обзор ближних стоянок на три хода.",
     "Слухи через постель", "Разговорить клиентов после траха. 2–4 порядка и обзор соседних клеток на три хода.",
     "Стукач в постели", "Гости отметили на карте ближние стоянки.",
-    "Старый возчик после траха разболтал всё, что видел на дороге. А ты по глупости рассказал, за сколько продался. Наутро в двух лагерях спорили о цене твоей жопы, и, судя по слухам, ты изрядно продешевил.", 15, "fame", "cave");
+    { choice: "Выманить у возчика вести в постели",
+      text: "Старый возчик после траха разболтал всё, что видел на дороге. А ты по глупости рассказал, за сколько продался. Наутро в двух лагерях спорили о цене твоей жопы, и, судя по слухам, ты изрядно продешевил." }, 15, "fame", "cave");
 
   const visits = book.visits = {};
   function visit(room, key, ...story) {
@@ -259400,19 +259501,26 @@ window.ChieftainBook = (() => {
     add(key, ...story);
   }
   visit("SeasonPlan", "camp_plans", "Свободная строка", "У карты наметили дела на следующий сезон.",
-    "Счётчик вписал в перечень доходов аренду вождя. Ты было возмутился, но здоровяк хлопнул тебя по голой заднице: «Против цены или против формулировки?» Пришлось признаться, что против цены.", 4, "heat");
+    { choice: "Проверить, по какой цене тебя сдают внаём",
+      text: "Счётчик вписал в перечень доходов аренду вождя. Ты было возмутился, но здоровяк хлопнул тебя по голой заднице: «Против цены или против формулировки?» Пришлось признаться, что против цены." }, 4, "heat");
   visit("Interact", "camp_people", "После приёма", "Вождь выслушал просителей.",
-    "Последним зашёл кожевник. Не просить, а покупать. Ты повернулся задом, дал ему пощупать товар и сбросил цену. На выходе мерзавец придержал полог, чтобы очередь как следует тебя разглядела.", 1, "bond");
+    { choice: "Пригласить последнего просителя за полог",
+      text: "Последним зашёл кожевник. Не просить, а покупать. Ты повернулся задом, дал ему пощупать товар и сбросил цену. На выходе мерзавец придержал полог, чтобы очередь как следует тебя разглядела." }, 1, "bond");
   visit("OtherTribes", "camp_envoys", "Ошибка переводчика", "После переговоров переводчик уточнил условия.",
-    "За добрую весть ты взял в рот у переводчика. Он утверждает, что тебя хвалили за знание чужих обычаев. Дословно, как выяснилось позже, гости сказали: «Хорошая у клана сосалка».", 29, "fame");
+    { choice: "Отблагодарить переводчика без слов",
+      text: "За добрую весть ты взял в рот у переводчика. Он утверждает, что тебя хвалили за знание чужих обычаев. Дословно, как выяснилось позже, гости сказали: «Хорошая у клана сосалка»." }, 29, "fame");
   visit("Crafting", "camp_craft", "Покрой для вождя", "В мастерской закончили новый наряд.",
-    "Ты сам заказал мастеру подол покороче. Пройдя между лавками под свист мужиков, понял, что тот перестарался. А потом пересчитал, сколько клиентов записалось на вечер, и велел укоротить ещё.", 6, "trade");
+    { choice: "Примерить короткий подол на торгу",
+      text: "Ты сам заказал мастеру подол покороче. Пройдя между лавками под свист мужиков, понял, что тот перестарался. А потом пересчитал, сколько клиентов записалось на вечер, и велел укоротить ещё." }, 6, "trade");
   visit("Camp_Works", "camp_works", "Цена перегородки", "Умелец поставил новую перегородку.",
-    "«С обеих сторон обшить дороже будет». Ты прикинул цену, задрал рубаху и предложил рассчитаться натурой. Наутро вся артель хвалила твою жопу. За перегородкой ни хрена не видно, зато слышно отлично.", 18, "craft");
+    { choice: "Предложить мастеру другую плату за обшивку",
+      text: "«С обеих сторон обшить дороже будет». Ты прикинул цену, задрал рубаху и предложил рассчитаться натурой. Наутро вся артель хвалила твою жопу. За перегородкой ни хрена не видно, зато слышно отлично." }, 18, "craft");
   visit("Expedition", "camp_travel", "Плата за дорогу", "Экспедиция вышла в путь.",
-    "Проводник не берёт с тебя еды. Ему по душе, когда ты за каждый привал расплачиваешься ртом. Ты думал, это останется между вами. А потом кто-то в хвосте отряда поинтересовался, надолго ли ещё у вождя хватит слюны.", 32, "feast", "river");
+    { choice: "Договориться с проводником о цене привала",
+      text: "Проводник не берёт с тебя еды. Ему по душе, когда ты за каждый привал расплачиваешься ртом. Ты думал, это останется между вами. А потом кто-то в хвосте отряда поинтересовался, надолго ли ещё у вождя хватит слюны." }, 32, "feast", "river");
   visit("Ritual", "camp_ritual", "Вместо пепла", "Служители прибрали святилище.",
-    "Жрец шутки ради предложил тебе благословение спермой. Ты опустился на колени раньше, чем он успел засмеяться. Когда вышел к своим, старшая служительница молча сунула тебе мокрую тряпку.", 37, "faith", "stone");
+    { choice: "Принять благословение жреца на коленях",
+      text: "Жрец шутки ради предложил тебе благословение спермой. Ты опустился на колени раньше, чем он успел засмеяться. Когда вышел к своим, старшая служительница молча сунула тебе мокрую тряпку." }, 37, "faith", "stone");
 
   const { scene } = book;
   const conversations = book.conversations = {};
@@ -259530,119 +259638,176 @@ window.ChieftainBook = (() => {
   "use strict";
   const report = book.add;
   report("n_aspect_connection_grows", "Сродство крепнет", "Один из Обликов отвечает на твои поступки.",
-    "У алтаря ты слышишь знакомый смешок. Так ржал здоровяк, которому ты продал свою первую ночь у власти. «Выше жопу, ниже голову». Стоит повторить его слова, и знак на камне вспыхивает. Хорошего же бога выбрал себе клан.", 12, "faith", "stone");
+    { choice: "Узнать, кто смеётся за алтарём",
+      text: "У алтаря ты слышишь знакомый смешок. Так ржал здоровяк, которому ты продал свою первую ночь у власти. «Выше жопу, ниже голову». Стоит повторить его слова, и знак на камне вспыхивает. Хорошего же бога выбрал себе клан." }, 12, "faith", "stone");
   report("n_aspect_connection_weakens", "Сродство слабеет", "Связь с одним из Обликов слабеет.",
-    "Раньше стоило опуститься на колени, как ты слышал голос свыше. Теперь слышишь только голос мельника: «Сосать будешь или мне штаны застегнуть?» Ты взял с него двойную плату. Хоть какое-то подношение.", 23, "faith", "stone");
+    { choice: "Встать на колени там, где прежде отвечали духи",
+      text: "Раньше стоило опуститься на колени, как ты слышал голос свыше. Теперь слышишь только голос мельника: «Сосать будешь или мне штаны застегнуть?» Ты взял с него двойную плату. Хоть какое-то подношение." }, 23, "faith", "stone");
   report("n_starvation", "Голод", "Запасов не хватает, племя теряет людей. Нужно срочно найти еду.",
-    "Ты отнёс на торг всё, что осталось, вплоть до собственной задницы. Выменял на ночь с собой котёл похлёбки. Котла на всех не хватило. В очереди уже знали, как дёшево нынче стоит вождь.", 17, "feast");
+    { choice: "Продать ночь за еду для голодающих",
+      text: "Ты отнёс на торг всё, что осталось, вплоть до собственной задницы. Выменял на ночь с собой котёл похлёбки. Котла на всех не хватило. В очереди уже знали, как дёшево нынче стоит вождь." }, 17, "feast");
   report("n_federation_member_leaves", "Союзник уходит", "Одно из племён покидает союз. Его посол пришёл проститься.",
-    "«Из союза мы выходим. Из тебя — когда рассчитаемся». Ты сам вписал в прощальный счёт ночь с послом. Какая же сволочь зачитала эту строчку вслух перед обоими советами?", 19, "fame", "river");
+    { choice: "Попросить уходящего посла об одной услуге",
+      text: "«Из союза мы выходим. Из тебя — когда рассчитаемся». Ты сам вписал в прощальный счёт ночь с послом. Какая же сволочь зачитала эту строчку вслух перед обоими советами?" }, 19, "fame", "river");
   report("n_federation_disbanded", "Последний огонь союза", "В союзе больше не осталось других племён. Общая клятва утратила силу.",
-    "Последние двое послов поделили между собой и общий шатёр, и шлюху при нём. Шлюхой ты вызвался быть сам. Утром, лишившись сразу двух постоянных клиентов, ты наконец понял, как дорого клану обошёлся распад союза.", 10, "bond");
+    { choice: "Предложить послам поделить последний шатёр",
+      text: "Последние двое послов поделили между собой и общий шатёр, и шлюху при нём. Шлюхой ты вызвался быть сам. Утром, лишившись сразу двух постоянных клиентов, ты наконец понял, как дорого клану обошёлся распад союза." }, 10, "bond");
   report("n_full_bellies", "Сытые животы", "После сытного пира в шатрах долго горит свет.",
-    "Пока мужики спали у пустых котлов, жёны ушли развлекаться с гостями. Ты привёл им двух молодцов, рассчитывая на долю. «Тебе свою долю в рот или на задницу?» — спросили молодцы. За стол ты вернулся последним.", 46, "heat");
+    { choice: "Отвести жён к гостям, пока мужья спят",
+      text: "Пока мужики спали у пустых котлов, жёны ушли развлекаться с гостями. Ты привёл им двух молодцов, рассчитывая на долю. «Тебе свою долю в рот или на задницу?» — спросили молодцы. За стол ты вернулся последним." }, 46, "heat");
   report("n_machi_potion_heat", "Жар зелья", "Выпитое зелье оставило после себя упорную дрожь.",
-    "От зелья Мачи в паху пекло так, что ты скинул штаны прямо у котла. «Почём поглядеть?» — раздалось с лавки. Ты машинально назвал привычную цену. Вот так совет и узнал о твоём втором ремесле.", 3, "heat", "cave");
+    { choice: "Назначить цену любопытным у котла",
+      text: "От зелья Мачи в паху пекло так, что ты скинул штаны прямо у котла. «Почём поглядеть?» — раздалось с лавки. Ты машинально назвал привычную цену. Вот так совет и узнал о твоём втором ремесле." }, 3, "heat", "cave");
   report("n_wildling_bath_heat", "После купания", "Заботы окончены, тёплая вода осталась. Теперь тебе самому нужно отдохнуть.",
-    "Банщик настиг тебя с забытым поясом. Вы ещё с утра сговорились, чем ты заплатишь за горячую воду. Воду он спустил, едва закончил тебя трахать. «А помыться?» — «Второй раз в цену не входит, вождь».", 13, "heat", "river");
+    { choice: "Забрать у банщика забытый пояс",
+      text: "Банщик настиг тебя с забытым поясом. Вы ещё с утра сговорились, чем ты заплатишь за горячую воду. Воду он спустил, едва закончил тебя трахать. «А помыться?» — «Второй раз в цену не входит, вождь»." }, 13, "heat", "river");
   report("n_eyes_in_dark", "Взгляд из темноты", "За пределами света тебе снова мерещится чей-то взгляд.",
-    "Из темноты донеслось: «А с этой стороны дешевле?» Ты узнал голос купца, которому обещал поглядеть на товар. Повернулся, задрал рубаху. Рядом с купцом откашлялся твой старейшина.", 1, "peace", "cave");
+    { choice: "Ответить покупателю из темноты",
+      text: "Из темноты донеслось: «А с этой стороны дешевле?» Ты узнал голос купца, которому обещал поглядеть на товар. Повернулся, задрал рубаху. Рядом с купцом откашлялся твой старейшина." }, 1, "peace", "cave");
   report("n_short_on_materials", "Не хватает материалов", "Работа идёт медленно, нечем чинить инструменты.",
-    "Ты прошёл мимо возчиков в одной короткой накидке. К вечеру у шатра горкой лежали доски, а у каждого из возчиков был твой зарок на ночь. Плотники первым делом соорудили скамью. Для очереди.", 6, "craft");
+    { choice: "Надеть короткую накидку и выйти к возчикам",
+      text: "Ты прошёл мимо возчиков в одной короткой накидке. К вечеру у шатра горкой лежали доски, а у каждого из возчиков был твой зарок на ночь. Плотники первым делом соорудили скамью. Для очереди." }, 6, "craft");
   report("n_spoiled_provisions", "Испорченные запасы", "В тесных корзинах завелась плесень. Часть пищи пропала.",
-    "За две корзины взамен сгнивших хозяева кладовой взяли у тебя по минету. Оба, сукины дети, попросили расписку. Теперь у ваших запасов две меры: горсть и полный рот вождя.", 40, "stores");
+    { choice: "Сговориться с хозяевами кладовой о двух корзинах",
+      text: "За две корзины взамен сгнивших хозяева кладовой взяли у тебя по минету. Оба, сукины дети, попросили расписку. Теперь у ваших запасов две меры: горсть и полный рот вождя." }, 40, "stores");
   report("n_predator_dead_hunter", "Потеря на охоте", "Один из охотников не вернулся. Лагерь зажигает поминальный костёр.",
-    "Утром ты продал ночлег в своём шатре купцу и отдал плату семье погибшего. Купец проболтался, что входило в цену ночлега. Впервые за всё время над вождём никто не смеялся.", 15, "bond", "stone");
+    { choice: "Отдать семье охотника плату за твою ночь",
+      text: "Утром ты продал ночлег в своём шатре купцу и отдал плату семье погибшего. Купец проболтался, что входило в цену ночлега. Впервые за всё время над вождём никто не смеялся." }, 15, "bond", "stone");
   report("n_predator_injured_hunter", "Тяжёлое возвращение", "За ранеными присматривают целители. Мясо осталось в лесу.",
-    "Сходил за едой к соседям. Их старший согласился взять плату с тебя одного, на шкурах. «Хреново у вас охотятся, зато как дают в жопу!» Ты стерпел шутку, забрал еду и пошёл к лекарям.", 18, "stores", "river");
+    { choice: "Выменять у старшего соседей еду для раненых",
+      text: "Сходил за едой к соседям. Их старший согласился взять плату с тебя одного, на шкурах. «Хреново у вас охотятся, зато как дают в жопу!» Ты стерпел шутку, забрал еду и пошёл к лекарям." }, 18, "stores", "river");
   report("n_memory_dreamless_sleep", "Ночь без снов", "Все выспались, но к утру никто не может припомнить даже обрывка сна.",
-    "Ты точно помнишь, как перед сном отсосал здоровенному мужлану. Не можешь вспомнить только его рожу. Заглянув в пустой кошель, ты понял самое обидное: расплатился он с тобой во сне.", 24, "heat", "stone");
+    { choice: "Попытаться вспомнить имя ночного гостя",
+      text: "Ты точно помнишь, как перед сном отсосал здоровенному мужлану. Не можешь вспомнить только его рожу. Заглянув в пустой кошель, ты понял самое обидное: расплатился он с тобой во сне." }, 24, "heat", "stone");
   report("n_memory_deep_sleep", "Крепкий сон", "Люди спят так глубоко, что едва слышат рассветную песню.",
-    "Никто не слышал, как к тебе заходил торговец салом. Даже ты не расслышал, как он назвал цену. А вот чавканье, с которым вождь брал у него за щёку, поутру изобразило пол-лагеря.", 35, "bond");
+    { choice: "Разузнать, что делал здесь торговец салом",
+      text: "Никто не слышал, как к тебе заходил торговец салом. Даже ты не расслышал, как он назвал цену. А вот чавканье, с которым вождь брал у него за щёку, поутру изобразило пол-лагеря." }, 35, "bond");
   report("n_memory_deja_vu", "Уже было", "Какая-то мелочь заставила весь лагерь на мгновение вспомнить одно и то же.",
-    "На миг каждый будто увидел тебя верхом на том бородатом скоте, которому ты продался прошлой весной. Из разных концов стоянки одновременно крикнули: «Скачи, шлюха!» Ты едва не подпрыгнул.", 16, "faith", "stone");
+    { choice: "Спросить, что ещё припомнили у костра",
+      text: "На миг каждый будто увидел тебя верхом на том бородатом скоте, которому ты продался прошлой весной. Из разных концов стоянки одновременно крикнули: «Скачи, шлюха!» Ты едва не подпрыгнул." }, 16, "faith", "stone");
   report("minor_npc_death_aftermath", "Тихое прощание", "Близкие покойного ждут решения об обряде. Можно распорядиться лично или доверить его им.",
-    "У костра умолкают даже те, кто вчера торговался за ночь с тобой. Ты вынимаешь из кошеля всю выручку и кладёшь перед роднёй. Обычное дело вождя. Необычно только, что никто не спрашивает, где ты взял столько денег.", 19, "peace", "stone");
+    { choice: "Пожертвовать семье часть ночной выручки",
+      text: "У костра умолкают даже те, кто вчера торговался за ночь с тобой. Ты вынимаешь из кошеля всю выручку и кладёшь перед роднёй. Обычное дело вождя. Необычно только, что никто не спрашивает, где ты взял столько денег." }, 19, "peace", "stone");
   report("tile_game_dwindles", "Зверь уходит", "Местная дичь редеет. Пора искать другие угодья.",
-    "Старый следопыт показал, куда ушло стадо. За это ты улёгся с ним в траве. Задницу он оценил выше вашей охоты: «Вот бы у вас в лесу водилось столько же дичи, сколько в голове у вождя».", 17, "stores", "river");
+    { choice: "Отблагодарить следопыта за весть о стаде",
+      text: "Старый следопыт показал, куда ушло стадо. За это ты улёгся с ним в траве. Задницу он оценил выше вашей охоты: «Вот бы у вас в лесу водилось столько же дичи, сколько в голове у вождя»." }, 17, "stores", "river");
   report("tile_resources_thin", "Земля истощается", "Полезные материалы у стоянки всё труднее найти.",
-    "За две охапки лыка торговец снял тебя на час. На прощание подарил ещё горсть и велел заткнуть ею щели в плетне. А то, мол, мужики с дороги видят, как он тебя дерёт, и уже спрашивают, где платить.", 14, "craft", "cave");
+    { choice: "Предложить торговцу час за две охапки лыка",
+      text: "За две охапки лыка торговец снял тебя на час. На прощание подарил ещё горсть и велел заткнуть ею щели в плетне. А то, мол, мужики с дороги видят, как он тебя дерёт, и уже спрашивают, где платить." }, 14, "craft", "cave");
   report("n_herds_draw_near", "Стада у стоянки", "Охотники возвращаются с добычей раньше срока.",
-    "Сытые охотники спросили, что ты будешь делать со свободным вечером. Ты ухмыльнулся, положил перед ними чашку для платы и вытер рот. Первый кусок мяса упал туда ещё до того, как ты опустился на колени.", 32, "feast", "river");
+    { choice: "Выбрать, с кем из охотников провести вечер",
+      text: "Сытые охотники спросили, что ты будешь делать со свободным вечером. Ты ухмыльнулся, положил перед ними чашку для платы и вытер рот. Первый кусок мяса упал туда ещё до того, как ты опустился на колени." }, 32, "feast", "river");
   report("n_generous_season", "Щедрый сезон", "Коренья, ягоды и мелкая дичь сами просятся в руки.",
-    "«Столько сладкого вокруг, а ты за свой рот всё ещё берёшь втридорога?» — спросил ягодник. Ты дал ему попробовать. Пришлось вытряхнуть перед тобой обе корзины, зато он перестал торговаться.", 25, "heat", "river");
+    { choice: "Назвать сладкоежке особую цену",
+      text: "«Столько сладкого вокруг, а ты за свой рот всё ещё берёшь втридорога?» — спросил ягодник. Ты дал ему попробовать. Пришлось вытряхнуть перед тобой обе корзины, зато он перестал торговаться." }, 25, "heat", "river");
   report("n_well_kept_provisions", "Запасы в порядке", "Корзины сухие, мясо прокопчено. Ничего не пропало.",
-    "Страж амбара гордится, что ни одна тварь не испортила ему запасов. «Даже ты, вождь». Ты уже собрался обидеться, когда этот гад достал твою плату за ночь из отдельной, намертво запечатанной банки.", 12, "stores");
+    { choice: "Поспорить со стражем амбара",
+      text: "Страж амбара гордится, что ни одна тварь не испортила ему запасов. «Даже ты, вождь». Ты уже собрался обидеться, когда этот гад достал твою плату за ночь из отдельной, намертво запечатанной банки." }, 12, "stores");
   report("n_rich_gathering_grounds", "Богатые угодья", "В окрестностях нашли хороший камень и крепкое дерево.",
-    "Нашли целую россыпь кремня. За право брать его у воды ты обслужил ртом артель каменщиков. Один спросил, чья ты шлюха. Ответил честно: «Пока не выгребем весь кремень — ваша».", 44, "craft", "river");
+    { choice: "Купить у артели право собирать кремень",
+      text: "Нашли целую россыпь кремня. За право брать его у воды ты обслужил ртом артель каменщиков. Один спросил, чья ты шлюха. Ответил честно: «Пока не выгребем весь кремень — ваша»." }, 44, "craft", "river");
   report("n_many_hands_one_task", "Одно дело на всех", "Соседи бросили свои дела и вместе закончили общую работу.",
-    "Соседи скинулись работой, ты — собственной жопой. Вечером с двух сторон подступили здоровяки за расчётом. «А ты у нас, оказывается, тоже мастер на все руки». Руки как раз остались свободны.", 10, "bond");
+    { choice: "Предложить соседям свою часть работы",
+      text: "Соседи скинулись работой, ты — собственной жопой. Вечером с двух сторон подступили здоровяки за расчётом. «А ты у нас, оказывается, тоже мастер на все руки». Руки как раз остались свободны." }, 10, "bond");
   report("n_independent_ventures", "Свои предприятия", "Каждый дом взялся за то, что умеет лучше остальных.",
-    "У гончаров горшки, у ткачей полотно, у тебя койка у входа в шатёр. Пришлось нанять счётчика. С первого же вечера сукин сын стал брать с вождя плату натурой.", 31, "trade");
+    { choice: "Открыть собственную лавку с одной койкой",
+      text: "У гончаров горшки, у ткачей полотно, у тебя койка у входа в шатёр. Пришлось нанять счётчика. С первого же вечера сукин сын стал брать с вождя плату натурой." }, 31, "trade");
   report("n_fine_workmanship", "Тонкая работа", "Мастера показывают лучшие украшения сезона.",
-    "Умелец вырезал из кости застёжку такой тонкой работы, что ты сам вызвался её показать. Купцы решили, что продаётся жопа под застёжкой. Чего уж там, продал и то и другое.", 0, "show");
+    { choice: "Показать, на что крепится костяная застёжка",
+      text: "Умелец вырезал из кости застёжку такой тонкой работы, что ты сам вызвался её показать. Купцы решили, что продаётся жопа под застёжкой. Чего уж там, продал и то и другое." }, 0, "show");
   report("n_favorable_exchanges", "Удачный обмен", "На торгу за ваши изделия дают больше обычного.",
-    "Купец дал за ремни вдвое против обычного. «А теперь, как обещал, рот открой». Твой помощник хмуро пересчитал разницу. Ты столько раз сосал задаром, что ему было с чем сравнить.", 21, "trade");
+    { choice: "Выполнить второе условие купца",
+      text: "Купец дал за ремни вдвое против обычного. «А теперь, как обещал, рот открой». Твой помощник хмуро пересчитал разницу. Ты столько раз сосал задаром, что ему было с чем сравнить." }, 21, "trade");
   report("n_gifts_between_fires", "Подарки у костров", "Из рук в руки переходят гребни, шнурки и расписные сумки.",
-    "Тебе подарили гребень, чтобы после клиентов не ходил по совету растрёпанным. Ты отблагодарил дарителя прямо за пологом. Пришлось тут же распаковать подарок.", 36, "bond");
+    { choice: "Дать дарителю расчесать тебе волосы",
+      text: "Тебе подарили гребень, чтобы после клиентов не ходил по совету растрёпанным. Ты отблагодарил дарителя прямо за пологом. Пришлось тут же распаковать подарок." }, 36, "bond");
   report("n_shared_provisions", "Общий котёл", "От каждой корзины взяли понемногу и накормили всех.",
-    "Пустую чашу тебе наполнили два амбала из соседнего дома. Ты кивнул, подвинулся к ним на коленях. Увидев, как вы делите плату за ужин, староста вздохнул: «Голодным этот гад нас не оставит».", 42, "feast");
+    { choice: "Придвинуться с чашей к обоим соседям",
+      text: "Пустую чашу тебе наполнили два амбала из соседнего дома. Ты кивнул, подвинулся к ним на коленях. Увидев, как вы делите плату за ужин, староста вздохнул: «Голодным этот гад нас не оставит»." }, 42, "feast");
   report("n_independent_pursuits", "Каждый своей дорогой", "Дома сами выбрали угодья. Многие вернулись с запасами.",
-    "Ты тоже выбрал, куда податься. На постоялом дворе у брода за твою жопу платят копчёной рыбой. Поймал больше всех, не замочив даже пяток.", 13, "stores", "river");
+    { choice: "Наняться на постоялый двор у брода",
+      text: "Ты тоже выбрал, куда податься. На постоялом дворе у брода за твою жопу платят копчёной рыбой. Поймал больше всех, не замочив даже пяток." }, 13, "stores", "river");
   report("n_claims_settled", "Старые долги", "Споры о долгах и обязанностях наконец улажены.",
-    "«В счёт долга пойдёт?» — спросил ты, расстёгивая ростовщику пояс. После отсоса тот не только стёр твою метку, но и велел вернуть мужикам залог. Жаль, они стояли тут же и всё видели.", 33, "peace");
+    { choice: "Погасить долг на коленях",
+      text: "«В счёт долга пойдёт?» — спросил ты, расстёгивая ростовщику пояс. После отсоса тот не только стёр твою метку, но и велел вернуть мужикам залог. Жаль, они стояли тут же и всё видели." }, 33, "peace");
   report("n_season_of_offerings", "Время подношений", "Люди охотно участвуют в обрядах и несут дары к огню.",
-    "Верующие несут блестящие камни, хлеб, тёплые шкуры. Один пастух принёс полную ладонь кончи и нагло заявил, что вождь сам согласился принять этот дар. Вот ведь скотина. Даже возразить нечего.", 37, "faith", "stone");
+    { choice: "Посмотреть, что принёс пастух",
+      text: "Верующие несут блестящие камни, хлеб, тёплые шкуры. Один пастух принёс полную ладонь кончи и нагло заявил, что вождь сам согласился принять этот дар. Вот ведь скотина. Даже возразить нечего." }, 37, "faith", "stone");
   report("n_extraordinary_chieftain", "Легенды о вожде", "Рассказы о твоих подвигах уже опережают тебя в дороге.",
-    "В песне говорится, что ты одним махом покорил семерых чужаков. В припеве уточняется, какой частью тела ты махал. Уши у твоих людей горят с первой строчки.", 5, "fame");
+    { choice: "Сплясать под второй куплет песни о тебе",
+      text: "В песне говорится, что ты одним махом покорил семерых чужаков. В припеве уточняется, какой частью тела ты махал. Уши у твоих людей горят с первой строчки." }, 5, "fame");
   report("n_work_beyond_expectations", "Лучше, чем ждали", "Работы закончены раньше срока, удалось сберечь материалы.",
-    "Чтобы сберечь брёвна, бригадир предложил обойтись одной кроватью. Ты согласился. Брёвна целы, работа сделана, а о том, кто кого на этой кровати трахал, он не заткнётся уже третьи сутки.", 9, "bond");
+    { choice: "Позволить бригадиру сэкономить на второй кровати",
+      text: "Чтобы сберечь брёвна, бригадир предложил обойтись одной кроватью. Ты согласился. Брёвна целы, работа сделана, а о том, кто кого на этой кровати трахал, он не заткнётся уже третьи сутки." }, 9, "bond");
   report("n_game_grows_scarce", "Скудная охота", "Стада перекочевали, охотники бродят всё дальше.",
-    "На пустой тропе ты показал охотникам голую задницу. «Такую дичь и у костра снять можно, вождь». Разозлился, заломил цену. К ночи нашлись двое согласных.", 2, "heat", "river");
+    { choice: "Показать, какая дичь ещё осталась в лесу",
+      text: "На пустой тропе ты показал охотникам голую задницу. «Такую дичь и у костра снять можно, вождь». Разозлился, заломил цену. К ночи нашлись двое согласных." }, 2, "heat", "river");
   report("n_poor_gatherings", "Пустые корзины", "Собиратели нашли лишь половину привычной добычи.",
-    "Ты понёс пустую корзину к соседям. Возле шатра богатого пастуха оставил её снаружи и стянул с себя последнюю тряпку. К рассвету корзина была полна. На ободке кто-то нацарапал: «За шлюху».", 7, "stores");
+    { choice: "Постучаться к богатому пастуху с пустой корзиной",
+      text: "Ты понёс пустую корзину к соседям. Возле шатра богатого пастуха оставил её снаружи и стянул с себя последнюю тряпку. К рассвету корзина была полна. На ободке кто-то нацарапал: «За шлюху»." }, 7, "stores");
   report("n_stores_drawn_down", "Припасов всё меньше", "Еда исчезает быстрее, чем ожидалось.",
-    "Кладовщик отложил твою обычную долю. Ты прибавил к ней ночь с собой и выторговал ещё кусок. Остальные ели молча. Тяжело жевать, когда знаешь, чем твой вождь заработал ужин.", 8, "feast");
+    { choice: "Предложить кладовщику ночь за добавку",
+      text: "Кладовщик отложил твою обычную долю. Ты прибавил к ней ночь с собой и выторговал ещё кусок. Остальные ели молча. Тяжело жевать, когда знаешь, чем твой вождь заработал ужин." }, 8, "feast");
   report("n_worn_tools", "Износ", "Из-за изношенной утвари теряется часть добычи.",
-    "«Всё истёрлось, одна задница у тебя вечная». Шорник в сотый раз предложил тебе обменять свою услугу на его. Ты в сотый раз согласился, а за шутку содрал с него лишний ремешок.", 0, "craft");
+    { choice: "Выслушать старое предложение шорника",
+      text: "«Всё истёрлось, одна задница у тебя вечная». Шорник в сотый раз предложил тебе обменять свою услугу на его. Ты в сотый раз согласился, а за шутку содрал с него лишний ремешок." }, 0, "craft");
   report("n_poor_returns", "Мало отдачи", "Люди устают быстрее, а запасы пополняются медленно.",
-    "Ты решил поднять людям дух и за полцены отправился в шатёр к грузчикам. Бригадир утром подвёл итог: «Херово поработали. Один вождь за ночь вспотел».", 20, "peace");
+    { choice: "Объявить грузчикам цену вдвое ниже обычной",
+      text: "Ты решил поднять людям дух и за полцены отправился в шатёр к грузчикам. Бригадир утром подвёл итог: «Херово поработали. Один вождь за ночь вспотел»." }, 20, "peace");
   report("n_work_left_unfinished", "Недоделки", "Бригады так долго спорили о порядке работ, что оставили дела на полпути.",
-    "На лице у тебя остался отчёт о том, чем вы с обоими бригадирами занимались вместо дела. Стирая кончу рукавом, ты выслушал плотника. Оказывается, с такой сноровкой вы могли бы давно уже закончить крышу.", 38, "craft");
+    { choice: "Дать бригадирам объяснить, почему работа встала",
+      text: "На лице у тебя остался отчёт о том, чем вы с обоими бригадирами занимались вместо дела. Стирая кончу рукавом, ты выслушал плотника. Оказывается, с такой сноровкой вы могли бы давно уже закончить крышу." }, 38, "craft");
   report("n_wares_below_measure", "Плохая партия", "Среди изделий много брака, за них дают меньше обычного.",
-    "Плохую посуду удалось сбыть, лишь когда ты предложил в придачу себя. «Вот это манда!» — восхитился покупатель при виде вазы. «Дырка-то у неё пошире твоей?» Ты велел ему заплатить и проверить.", 3, "trade");
+    { choice: "Предложить себя в придачу к посуде",
+      text: "Плохую посуду удалось сбыть, лишь когда ты предложил в придачу себя. «Вот это манда!» — восхитился покупатель при виде вазы. «Дырка-то у неё пошире твоей?» Ты велел ему заплатить и проверить." }, 3, "trade");
   report("n_rough_season", "Непогода", "Ветер и дождь мешают работе, дорога раскисла.",
-    "Пока лило, вы с возчиком делили сухое место в телеге. Он заплатил за твою задницу, ты заплатил за проезд. Возчик ещё и остался в барыше. Поганая погода.", 17, "bond", "river");
+    { choice: "Переждать дождь в телеге у возчика",
+      text: "Пока лило, вы с возчиком делили сухое место в телеге. Он заплатил за твою задницу, ты заплатил за проезд. Возчик ещё и остался в барыше. Поганая погода." }, 17, "bond", "river");
   report("n_departing_kin", "Отъезд родичей", "Несколько семей покидают племя в поисках лучших мест.",
-    "Уходя, один из мужиков забрал пояс, которым расплачивался с тобой за минет. Ты выбежал за ним, пришлось спорить при всех. Так с родственниками ушёл за дальний хребет и слух о твоей цене.", 34, "fame", "river");
+    { choice: "Потребовать свою плату обратно",
+      text: "Уходя, один из мужиков забрал пояс, которым расплачивался с тобой за минет. Ты выбежал за ним, пришлось спорить при всех. Так с родственниками ушёл за дальний хребет и слух о твоей цене." }, 34, "fame", "river");
   report("n_unsettled_claims", "Спор о собственности", "Соседи не делятся добром, пока не решат, кто кому должен.",
-    "Два спорщика наконец согласились, что ночь с тобой стоит ровно одну шкуру. Ты поработал за двоих. Теперь эти скоты спорят, кто понесёт тебе шкуру и кому достанется сдача.", 10, "peace");
+    { choice: "Подтвердить при свидетелях цену одной ночи",
+      text: "Два спорщика наконец согласились, что ночь с тобой стоит ровно одну шкуру. Ты поработал за двоих. Теперь эти скоты спорят, кто понесёт тебе шкуру и кому достанется сдача." }, 10, "peace");
   report("n_too_many_obligations", "Слишком много обязанностей", "Работа и обычаи почти не оставляют людям времени на себя.",
-    "Ты совмещаешь приём жалоб с приёмом клиентов. Первые просят говорить погромче, вторые — работать языком помолча. К концу дня хочется послать к хуям и тех и других.", 46, "bond");
+    { choice: "Принять жалобщиков и покупателей разом",
+      text: "Ты совмещаешь приём жалоб с приёмом клиентов. Первые просят говорить погромче, вторые — работать языком помолча. К концу дня хочется послать к хуям и тех и других." }, 46, "bond");
   report("n_meals_kept_apart", "Раздельные трапезы", "Каждый дом готовит только для себя, лишнее пропадает.",
-    "В одном доме за ночёвку с тобой расплатились похлёбкой, в другом — мясом. Утром ты едва сидел. «Общий котёл дешевле обходился», — заметил повар и подложил тебе подушку.", 11, "stores");
+    { choice: "Сравнить, чем угощают в обоих домах",
+      text: "В одном доме за ночёвку с тобой расплатились похлёбкой, в другом — мясом. Утром ты едва сидел. «Общий котёл дешевле обходился», — заметил повар и подложил тебе подушку." }, 11, "stores");
   report("n_offerings_fall_short", "Скудные подношения", "На обрядах всё меньше людей, песни смолкают раньше обычного.",
-    "Ты скинул мантию и обошёл огонь, объявляя, что вождя можно снять за щедрое подношение. За всю ночь нашёлся один желающий. Положил полрепы. Ты до сих пор решаешь, на кого обижаться.", 1, "faith", "stone");
+    { choice: "Предложить ночь за лучшее подношение",
+      text: "Ты скинул мантию и обошёл огонь, объявляя, что вождя можно снять за щедрое подношение. За всю ночь нашёлся один желающий. Положил полрепы. Ты до сих пор решаешь, на кого обижаться." }, 1, "faith", "stone");
   report("n_friction_around_fires", "Ссоры у костров", "Даже дрова и спальные места стали предметом споров.",
-    "Ты лёг между двумя спорщиками, чтобы показать, что места хватит. «Сосать-то кому первому будешь?» Места действительно хватило. Теперь у этих придурков новый повод для ссоры.", 43, "peace");
+    { choice: "Показать спорщикам, что места хватит на троих",
+      text: "Ты лёг между двумя спорщиками, чтобы показать, что места хватит. «Сосать-то кому первому будешь?» Места действительно хватило. Теперь у этих придурков новый повод для ссоры." }, 43, "peace");
   report("n_illness_through_camp", "Болезнь в лагере", "Многие слегли. Их работу и заботу о них взяли на себя другие.",
-    "Пока лекарь работал, ты отправился к торговцу травами. Вернулся с полным мешком и чужим поясом на голой заднице. Лекарь не стал спрашивать, почём нынче травы. Спросил, почём у вас вождь.", 15, "bond");
+    { choice: "Выменять у торговца мешок трав",
+      text: "Пока лекарь работал, ты отправился к торговцу травами. Вернулся с полным мешком и чужим поясом на голой заднице. Лекарь не стал спрашивать, почём нынче травы. Спросил, почём у вас вождь." }, 15, "bond");
   report("roam_missing", "Не вернулись разведчики", "Нужно узнать, что случилось с людьми Каэла у реки.",
-    "Проводник видел на дороге чужой след, а к кому с этим идти, не знал. «Ищи самую дорогую шлюху в лагере», — посоветовали ему. В твоём шатре он даже не удивился. Ты записал его слова и отработал своё.", 22, "stores", "river");
+    { choice: "Вызвать проводника, видевшего чужой след",
+      text: "Проводник видел на дороге чужой след, а к кому с этим идти, не знал. «Ищи самую дорогую шлюху в лагере», — посоветовали ему. В твоём шатре он даже не удивился. Ты записал его слова и отработал своё." }, 22, "stores", "river");
   report("roam_wild", "По следам Нары", "Возвращение из леса приносит в лагерь новые вести.",
-    "На поляне ты сговорился с рослым следопытом. Пока ты скакал на его хуе, он всё пытался припомнить, в какую сторону ушла Нара. Пришлось слезть. Толку от него в одежде оказалось больше.", 16, "bond", "river");
+    { choice: "Взять в спутники рослого следопыта",
+      text: "На поляне ты сговорился с рослым следопытом. Пока ты скакал на его хуе, он всё пытался припомнить, в какую сторону ушла Нара. Пришлось слезть. Толку от него в одежде оказалось больше." }, 16, "bond", "river");
   report("roam_cave", "Дары пещер", "Из пещер пришли люди с подношениями.",
-    "Двое носильщиков Мачи привезли груз к самому шатру. За обратную дорогу ты рассчитался в постели. «Вождя у них встретить просто, — рассказывали они потом. — Сложнее дождаться своей очереди».", 9, "trade", "cave");
+    { choice: "Проводить носильщиков Мачи",
+      text: "Двое носильщиков Мачи привезли груз к самому шатру. За обратную дорогу ты рассчитался в постели. «Вождя у них встретить просто, — рассказывали они потом. — Сложнее дождаться своей очереди»." }, 9, "trade", "cave");
   report("roam_road", "Земля под ногами", "Кочевье меняет привычки и запасы лагеря.",
-    "Об очередном переходе люди спорили до хрипоты. А потом кто-то вспомнил, у скольких возчиков ты ходишь в шлюхах. «Скажи хоть, по какой дороге пойдём. Чтоб тебе на глаза мужики пореже попадались».", 14, "peace", "river");
+    { choice: "Уточнить, где на пути тебя помнят по имени",
+      text: "Об очередном переходе люди спорили до хрипоты. А потом кто-то вспомнил, у скольких возчиков ты ходишь в шлюхах. «Скажи хоть, по какой дороге пойдём. Чтоб тебе на глаза мужики пореже попадались»." }, 14, "peace", "river");
   report("roam_feast", "По окончании праздника", "Люди обсуждают, как вождь соблюдает прежние обычаи.",
-    "Скрипач согласился доиграть за отсос. Ты встал на колени, он вытянул ноту. Люди начали хлопать в такт. Сука, до чего же поганый у него был слух.", 32, "faith", "stone");
+    { choice: "Попросить скрипача сыграть ещё раз",
+      text: "Скрипач согласился доиграть за отсос. Ты встал на колени, он вытянул ноту. Люди начали хлопать в такт. Сука, до чего же поганый у него был слух." }, 32, "faith", "stone");
   report("roam_flight", "След у входа", "Не все, кого вчера видели в лагере, остались у костров.",
-    "Ночной сторож хвалился, что узнаёт каждого по походке. Ты напомнил, как легко отвлёк его в прошлый раз, предложив минет за глоток вина. Он умолк. Ты тоже. Взгляды совета перешли на тебя.", 23, "peace");
+    { choice: "Проверить, узнает ли тебя сторож по походке",
+      text: "Ночной сторож хвалился, что узнаёт каждого по походке. Ты напомнил, как легко отвлёк его в прошлый раз, предложив минет за глоток вина. Он умолк. Ты тоже. Взгляды совета перешли на тебя." }, 23, "peace");
   report("roam_new", "Находка в пути", "На карте появилась ещё одна примета местности.",
-    "За рассказ о находке ты предложил гонцу разок взглянуть на вождя без штанов. Он попросил лучше показать, как ты выпрашиваешь плату у клиентов. Смущённо протянуть ладонь оказалось труднее, чем раздеться.", 3, "craft", "river");
+    { choice: "Пообещать гонцу зрелище за подробности",
+      text: "За рассказ о находке ты предложил гонцу разок взглянуть на вождя без штанов. Он попросил лучше показать, как ты выпрашиваешь плату у клиентов. Смущённо протянуть ладонь оказалось труднее, чем раздеться." }, 3, "craft", "river");
   report("roam_news", "Вести у полога", "Рассказчик задержался после совета. Ты хочешь услышать и то, о чём он умолчал при всех.",
-    "Ты выслушал весть до конца, а рассказчик всё не уходил. «За языком, что ли, пришёл?» — «За задницей. За язык уже вчера платил». Тебе даже не пришлось объяснять совету, о чём речь.", 0, "fame");
+    { choice: "Узнать, зачем рассказчик остался у полога",
+      text: "Ты выслушал весть до конца, а рассказчик всё не уходил. «За языком, что ли, пришёл?» — «За задницей. За язык уже вчера платил». Тебе даже не пришлось объяснять совету, о чём речь." }, 0, "fame");
 
   // Use the public activity only; never reveal a hidden tribe or outcome.
   const regional = book.regional = { unknown: book.paths.roam_news };
@@ -259650,45 +259815,65 @@ window.ChieftainBook = (() => {
     regional[activity] = report("news_" + activity, title, "", ...story);
   }
   news("trade", "Цена пояса",
-    "О чужой торговле ты узнал на примерке. Купец велел нагнуться, приподнял пояс и присвистнул: «Там за такую жопу дают три шкуры». Ты запретил переводчику произносить вслух, сколько берёшь здесь.", 4, "trade");
+    { choice: "Расспросить купца на примерке пояса",
+      text: "О чужой торговле ты узнал на примерке. Купец велел нагнуться, приподнял пояс и присвистнул: «Там за такую жопу дают три шкуры». Ты запретил переводчику произносить вслух, сколько берёшь здесь." }, 4, "trade");
   news("trade_route", "На проезжей дороге",
-    "Куда идёт караван, рассказали два погонщика. Оба знали твоё имя ещё до встречи. Оказывается, вдоль торгового пути ночлеги считают так: плохой, с баней, с вождём-шлюхой.", 42, "show", "river");
+    { choice: "Узнать дорогу у двух погонщиков",
+      text: "Куда идёт караван, рассказали два погонщика. Оба знали твоё имя ещё до встречи. Оказывается, вдоль торгового пути ночлеги считают так: плохой, с баней, с вождём-шлюхой." }, 42, "show", "river");
   news("migrate", "Последняя повозка",
-    "Новость о кочевье ты услышал в телеге, пока возчик трахал тебя, не снимая сапог. «Прибьёшься к обозу? Шлюха с таким титулом нам ещё не попадалась».", 18, "stores", "river");
+    { choice: "Проехать с возчиком до поворота",
+      text: "Новость о кочевье ты услышал в телеге, пока возчик трахал тебя, не снимая сапог. «Прибьёшься к обозу? Шлюха с таким титулом нам ещё не попадалась»." }, 18, "stores", "river");
   news("hunt", "Охотничьи байки",
-    "Откуда столько охотников на дороге, тебе объяснил приятель. «А я уж думал, ты скидки объявил». Ты отвесил ему подзатыльник и велел не выбалтывать, по какой цене сам к нему ходишь.", 7, "feast", "river");
+    { choice: "Окликнуть знакомого среди охотников",
+      text: "Откуда столько охотников на дороге, тебе объяснил приятель. «А я уж думал, ты скидки объявил». Ты отвесил ему подзатыльник и велел не выбалтывать, по какой цене сам к нему ходишь." }, 7, "feast", "river");
   news("ritual", "Чужой припев",
-    "В припеве чужого обряда ты расслышал своё имя. Переводчик долго мялся. Оказывается, в песне просили удачи у того, кто первым выебал вождя за мешок проса.", 16, "faith", "stone");
+    { choice: "Попросить перевести припев про вождя",
+      text: "В припеве чужого обряда ты расслышал своё имя. Переводчик долго мялся. Оказывается, в песне просили удачи у того, кто первым выебал вождя за мешок проса." }, 16, "faith", "stone");
   news("send_envoys", "Язык посольства",
-    "Посыльный не знал вашего языка. Ты на пальцах показал цену за отсос, и он мигом понял. «Вот бы он с послами так же легко договаривался», — проворчал твой помощник.", 31, "bond");
+    { choice: "Показать посыльному свою цену на пальцах",
+      text: "Посыльный не знал вашего языка. Ты на пальцах показал цену за отсос, и он мигом понял. «Вот бы он с послами так же легко договаривался», — проворчал твой помощник." }, 31, "bond");
   news("demand_tribute", "Сборщик дани",
-    "Чьи запасы считают соседи, ты не разглядел. Зато сборщик наглядно показал, что обычно берут с дешёвых вождей. Ты утёр кончу с подбородка и предложил включить в опись тряпку.", 39, "fame");
+    { choice: "Узнать, чем расплачиваются со сборщиком",
+      text: "Чьи запасы считают соседи, ты не разглядел. Зато сборщик наглядно показал, что обычно берут с дешёвых вождей. Ты утёр кончу с подбородка и предложил включить в опись тряпку." }, 39, "fame");
   news("raid", "Плата за весть",
-    "Слух о набеге ты купил у лодочника. Он взял с тебя плату в постели, а поутру признался, что сам слышал всё с чужих слов. Один из вас двоих честно отработал свою долю. Угадай, кого теперь дразнят на пристани.", 9, "peace", "river");
+    { choice: "Купить у лодочника весть о набеге",
+      text: "Слух о набеге ты купил у лодочника. Он взял с тебя плату в постели, а поутру признался, что сам слышал всё с чужих слов. Один из вас двоих честно отработал свою долю. Угадай, кого теперь дразнят на пристани." }, 9, "peace", "river");
   news("federation_raid_attempt", "Две версии",
-    "Двое гонцов принесли разные вести о походе союза. Ты выслушал обоих на коленях. Когда мужики ушли, совет поинтересовался, который из них врёт. Чёрт, надо было сначала вынуть хуй изо рта и переспросить.", 45, "accord");
+    { choice: "Выслушать обоих гонцов за закрытым пологом",
+      text: "Двое гонцов принесли разные вести о походе союза. Ты выслушал обоих на коленях. Когда мужики ушли, совет поинтересовался, который из них врёт. Чёрт, надо было сначала вынуть хуй изо рта и переспросить." }, 45, "accord");
   news("fortify", "По обе стороны стены",
-    "Слухи о стройке принёс плотник. Ты велел закрыть полог и распустил завязки. «По ту сторону стены тебя тоже знают, вождь. Только называют попроще». Ты и сам знал, как именно.", 2, "craft", "river");
+    { choice: "Пригласить плотника в шатёр",
+      text: "Слухи о стройке принёс плотник. Ты велел закрыть полог и распустил завязки. «По ту сторону стены тебя тоже знают, вождь. Только называют попроще». Ты и сам знал, как именно." }, 2, "craft", "river");
   news("muster_warband", "Сбор у переправы",
-    "Судя по рассказам, у переправы собралась целая толпа мужиков. Ты прикинул доход за ночь и облизнулся. Помощник застыл с открытым ртом. Ему ещё только предстояло понять, как вождь добывает сведения.", 10, "heat");
+    { choice: "Сосчитать будущих клиентов на переправе",
+      text: "Судя по рассказам, у переправы собралась целая толпа мужиков. Ты прикинул доход за ночь и облизнулся. Помощник застыл с открытым ртом. Ему ещё только предстояло понять, как вождь добывает сведения." }, 10, "heat");
   news("strengthen_authority", "Право голоса",
-    "Вести о чужой власти вызвали громкий спор. «А нашего вождя я вчера нанимал жопой повилять». Ты узнал клиента по голосу и счёл за лучшее не встревать.", 1, "fame");
+    { choice: "Вмешаться в спор о власти вождя",
+      text: "Вести о чужой власти вызвали громкий спор. «А нашего вождя я вчера нанимал жопой повилять». Ты узнал клиента по голосу и счёл за лучшее не встревать." }, 1, "fame");
   news("shape_ways", "Чужой обычай",
-    "Путник рассказал, как у соседей принимают новые обычаи, и попросил показать ваши. Ты исполнил голую пляску. За ужином этот гад передразнил каждый взмах твоих бёдер. Старейшинам пришлось объяснять, что это сугубо твоё ремесло.", 5, "show");
+    { choice: "Посвятить путника в ваши обычаи",
+      text: "Путник рассказал, как у соседей принимают новые обычаи, и попросил показать ваши. Ты исполнил голую пляску. За ужином этот гад передразнил каждый взмах твоих бёдер. Старейшинам пришлось объяснять, что это сугубо твоё ремесло." }, 5, "show");
   news("chieftain_death", "След от печати",
-    "Весть о смерти вождя заставила тебя подумать, что останется после тебя. Печать? Пояс? Из соседней палатки донёсся пьяный голос твоего клиента. Нет, сука, останется та песня про шлюху.", 3, "bond", "stone");
+    { choice: "Выбрать, какую печать оставить после себя",
+      text: "Весть о смерти вождя заставила тебя подумать, что останется после тебя. Печать? Пояс? Из соседней палатки донёсся пьяный голос твоего клиента. Нет, сука, останется та песня про шлюху." }, 3, "bond", "stone");
   news("chieftain_overthrow", "Вождь на одну ночь",
-    "«Хочешь показать, как свергают вождей?» Ты отдал любовнику пояс, встал перед ним на четвереньки. Ближе к утру он уже раздавал указания по лагерю. Пришлось напомнить, когда у него кончается оплаченное время.", 17, "heat");
+    { choice: "Отдать пояс вождя любовнику на одну ночь",
+      text: "«Хочешь показать, как свергают вождей?» Ты отдал любовнику пояс, встал перед ним на четвереньки. Ближе к утру он уже раздавал указания по лагерю. Пришлось напомнить, когда у него кончается оплаченное время." }, 17, "heat");
   news("tribe_destruction", "Остывшие угли",
-    "От целого племени остался слух. От твоей ночи с вестником — застёжка на шкуре. Ты отнёс её хозяину. «Бери за работу, вождь». Раньше ты хоть торговался за свою задницу.", 11, "peace", "cave");
+    { choice: "Осмотреть застёжку, оставленную вестником",
+      text: "От целого племени остался слух. От твоей ночи с вестником — застёжка на шкуре. Ты отнёс её хозяину. «Бери за работу, вождь». Раньше ты хоть торговался за свою задницу." }, 11, "peace", "cave");
   news("mishan_subjugation", "Цена покорности",
-    "О порядках Мишан говорил озёрный торговец. Дойдя до податей, попросил тебя стать на колени. Ты согласился показать, как платишь сам. «Тебе бы в город, — хмыкнул он. — Там за это ещё и берут налог».", 32, "trade", "river");
+    { choice: "Попросить купца показать, как взимают подать",
+      text: "О порядках Мишан говорил озёрный торговец. Дойдя до податей, попросил тебя стать на колени. Ты согласился показать, как платишь сам. «Тебе бы в город, — хмыкнул он. — Там за это ещё и берут налог»." }, 32, "trade", "river");
   news("mishan_extraction_outpost", "С печатью Мишан",
-    "Мужлан с озера расплатился за твою жопу кусочком красной глины с клеймом. Ты сунул его мастеру. Тот узнал метку и долго расспрашивал, где ты взял глину. В другой раз, блядь, лучше заплатить ему за молчание.", 12, "craft", "cave");
+    { choice: "Выяснить, чьё клеймо на красной глине",
+      text: "Мужлан с озера расплатился за твою жопу кусочком красной глины с клеймом. Ты сунул его мастеру. Тот узнал метку и долго расспрашивал, где ты взял глину. В другой раз, блядь, лучше заплатить ему за молчание." }, 12, "craft", "cave");
   news("mishan", "Озёрные слухи",
-    "С пристани доносится говор Мишан. Пару слов ты уже знаешь: так тебя звал в постель местный гребец. Ты думал, это титул. Судя по тому, как обернулись уличные шлюхи, ты ошибался.", 20, "faith", "river");
+    { choice: "Прислушаться к знакомым словам на пристани",
+      text: "С пристани доносится говор Мишан. Пару слов ты уже знаешь: так тебя звал в постель местный гребец. Ты думал, это титул. Судя по тому, как обернулись уличные шлюхи, ты ошибался." }, 20, "faith", "river");
   news("ignore", "Тихий вечер",
-    "От гонца ни слова. Зато у тебя во рту побывал весь его запас красноречия. Думал взять за услугу вдвое, а он засмеялся: «За что? Я ж тебе плохих вестей не принёс».", 34, "bond");
+    { choice: "Расспросить молчаливого гонца наедине",
+      text: "От гонца ни слова. Зато у тебя во рту побывал весь его запас красноречия. Думал взять за услугу вдвое, а он засмеялся: «За что? Я ж тебе плохих вестей не принёс»." }, 34, "bond");
 })(window.ChieftainBook);
 </script>
 	<script data-fire="decisions.js">
@@ -260123,7 +260308,8 @@ window.ChieftainBook = (() => {
       "Гонец", "Прости. Тогда, помнишь, я нарочно медлил. Сегодня мне нельзя задерживаться.",
       "Ты ловишь его ладонь, помогаешь застегнуть пряжку. Он всё-таки успевает вложить в твою руку подарок. Ты отдёргиваешь полог: пусть остальные тоже услышат просьбу."), 22, "feast", "stone");
   event("n_federation_request_board_petition", "Посольство у костра", "На совете союза появились прошения. Их можно рассмотреть в разделе союза.",
-    "У входа в совет две очереди. В одной держат прошения, в другой — плату за голую задницу вождя. Всего один умник додумался встать сразу в обе.", 0, "fame");
+    { choice: "Принять посла, который встал в обе очереди",
+      text: "У входа в совет две очереди. В одной держат прошения, в другой — плату за голую задницу вождя. Всего один умник додумался встать сразу в обе." }, 0, "fame");
 
   // These encounters have generated IDs. Match the destination, never the title.
   const foreign = book.foreign = {};
@@ -260420,12 +260606,12 @@ window.ChieftainBook = (() => {
   chapter("SeasonPlan", "У карты", { belief: 6 }, [
     [3, "Место у карты", "На месте, где ты сидел, в сырой глине остался оттиск задницы. Мужики предложили считать его подписью вождя под сметой."],
     [23, "Счёт на слух", "Счётчик подбил итог, пока ты работал у него под столом. Всякий раз, когда он сбивался, мужики у двери громко хором называли последнее число."],
-    [17, "Ещё одна смена", "Когда от твоей доли отняли время на совет и на сон, у клана остался один способ свести концы с концами. Ты записал себя на вторую смену в бордель."]
+    [17, "Ещё одна смена", "Вторую черту против своего имени ты замечаешь лишь ночью. В дверях уже стоит второй клиент. «Первый ушёл, — объясняет он, развязывая пояс. — Я заплатил за следующую смену». Счётчик оказался прав. Концы с концами у клана сошлись."]
   ]);
   chapter("Interact", "Общение", { stability: 2 }, [
     [5, "Голос из толпы", "Вечером у огня кто-то изобразил твою походку после работы. Ты узнал ублюдка по тому, как он хлопнул себя по жопе. Постоянный клиент."],
     [35, "Разбитый горшок", "В очереди стоял ещё гончар с разбитым кувшином. Ты велел ему заплатить за молчание, а он заплатил за минет. Кувшин, оказывается, был просто предлогом."],
-    [8, "Новое прозвище", "По дороге к костру ты услышал, как за спиной крикнули «Дешёвка!». Стыднее всего было не само прозвище, а то, что ты сразу обернулся."]
+    [7, "Новое прозвище", "По дороге к костру ты услышал, как за спиной крикнули: «Дешёвка!» Стыднее всего было не прозвище, а то, что ты сразу обернулся. Покупатель уже оттягивал кошелёк от пояса. Ты поманил его за собой. «Для тебя с сегодняшнего дня вдвое дороже»."]
   ]);
   chapter("OtherTribes", "Другие племена", { goods: 2 }, [
     [7, "Пошив на заказ", "В подарок от чужого вождя тебе досталась юбка с разрезом сзади до самого пояса. Никогда ещё посольство так точно не угадывало твой размер."],
@@ -260438,22 +260624,22 @@ window.ChieftainBook = (() => {
     [36, "Работа языком", "Гончар нанял тебя показать, как лучше обточить горлышко. Обошлось без глины. За урок у тебя во рту он отдал лучшую чашку."]
   ]);
   chapter("Camp_Works", "Стройки", { resources: 12 }, [
-    [1, "Засов снаружи", "У двери появился крючок. На него вешают твой пояс, когда вождь занят. Строитель со смехом признался, что хотел повесить просто ценник."],
+    [1, "Засов снаружи", "У двери появился крючок. Мастер повесил на него твой пояс и отошёл полюбоваться. Ты подобрал подол. «А если зайдут?» Он ухмыльнулся. «Затем и крючок. Видят пояс — знают, что вождь занят»."],
     [9, "Ночная подпорка", "Вместо подпорки ты записал в смету ещё одну ночь с мастером. Проверяющий спросил, много ли выдержишь. «Смотря кто сверху»."],
     [42, "Две койки", "За перегородкой постелили две шкуры. Когда пришли двое платить, ты с удивлением узнал, что спать на обеих предстоит тебе."]
   ]);
   chapter("Expedition", "Экспедиция", { food: 18 }, [
     [6, "Дорожный сбор", "Мужики начали гадать, долго ли ты продержишься в дороге. Судили по тому, как широко ты расставляешь ноги после привала."],
     [22, "Короткий путь", "Ты рассчитывал сбить цену за короткую дорогу. «Ну, это как сосать будешь». С тех пор твои люди идут сзади и нарочно покашливают перед каждым поворотом."],
-    [13, "Указатель на тракте", "Проводник посоветовал тебе обзавестись дорожной вывеской. «Далеко ль до ночлега?» — «Пока наша шлюха ноги не раздвинет»."]
+    [13, "Указатель на тракте", "«Далеко ль до ночлега?» — окликнул вас кто-то сверху. Ты лежал под проводником в высокой траве. Снизу вас не было видно. С дороги, как оказалось, видно было прекрасно. Проводник даже головы не поднял. «Смотри, где у вождя ноги кончаются. Там и ночуем»."]
   ]);
   chapter("Ritual", "Обряды", { belief: 10 }, [
     [34, "Благословение ртом", "Жрец попросил, чтобы твою следующую молитву ему дали почувствовать, а не услышать. Ты вытянул ладонь: «Служба кончилась. Дальше за деньги»."],
     [16, "Высокое место", "Тебя позвали занять самое высокое место среди верующих. Ты сел на колени храмовому здоровяку, а тот, сука, как раз и держал для тебя место повыше."],
-    [45, "Общая чаша", "Наутро служители нашли в чаше для даров больше, чем за весь прошлый сезон. Кто-то заботливо подписал, чьим ртом это заработано."]
+    [45, "Общая чаша", "Ты поставил чашу для даров между коленями. Теперь, пока ты занят одним, остальные могут внести плату, не отвлекая тебя от службы. Наутро чаша полна. На дне среди медяков лежит твоя оторванная застёжка."]
   ]);
   chapter("gather_resources", "Сбор материалов", { resources: 15 }, [
-    [30, "За добавкой", "На другой день к тебе приволокли целое бревно. Ты устало объяснил, что за такой хуй отдельная доплата."],
+    [30, "За добавкой", "На другой день вчерашний покупатель приволок целое бревно. «Прежде чем ты полезешь на шкуры, вождь, глянь-ка, что я принёс». Ты опустился на колени. «Смотри, за такой хуй отдельная доплата». Он помолчал и вышел. Вернулся со вторым бревном."],
     [11, "Место под дрова", "Заготовители расчистили ещё угол под навесом. Ты предложил складывать туда дрова. Они уже постелили там шкуру для вождя."],
     [41, "За троих", "Ещё трое принесли по прутику и потребовали сложить их доли. Лишь бы посмотреть, как ты считаешь цену отсоса по весу хвороста."]
   ]);
@@ -260474,18 +260660,18 @@ window.ChieftainBook = (() => {
   ]);
   chapter("hold_council", "Созвать совет", { stability: 3 }, [
     [27, "Камушки для голосования", "К утру выяснилось, что никто не забрал камни для голосования. Ты унёс их в кошеле. До того надоело объяснять, за что тебе заплатили."],
-    [12, "Скамья вождя", "Твоё место на скамье занял самый крупный мужик в клане. Ты уже по привычке уселся к нему на колени. Писец отложил палочку и вышел проветриться."],
+    [16, "Скамья вождя", "Твоё место на скамье занял самый крупный мужик в клане. Ты уже хотел согнать его, когда он похлопал себя по колену. «Мы ведь оба заплатили за это место». К концу совета ты сидел на нём верхом, а он придерживал тебя за пояс, пока ты оглашал решение."],
     [38, "Принято единогласно", "Старейшины постановили, что в следующий раз тебе выдадут полотенце за общий счёт. Возражений со стороны вождя не поступило. С набитым ртом не спорят."]
   ]);
   chapter("interpret_omens", "Толковать знамения", { belief: 12 }, [
-    [26, "Вторая примета", "Ещё одной верной приметой оказался твой кашель по утрам. Если охрип, значит, в гости приезжали богатые мужики."],
+    [26, "Вторая примета", "Утром вместо обычного приветствия у тебя вырвался хрип. Знахарка поднесла тебе воды. «По звёздам всё гадаете, а я и так скажу, что за ночь к нам явился богатый гость». Снаружи отозвался купец: «Как она узнала? Он у меня ни слова сказать не мог!»"],
     [15, "Гадание на поясах", "У выхода предложили погадать ещё раз. По сбруе на полу ты безошибочно предсказал, кому жена устроит ад за ночь с вождём."],
     [46, "Глас народа", "Трое свидетелей засвидетельствовали: когда ты на коленях, боги слышат лучше. Ты поручил им самим проверить это на следующем празднике."]
   ]);
   chapter("breed", "Размножение", { zeal: 4 }, [
-    [14, "Чужие пояса", "На рассвете у порога лежала целая куча поясов. Ты потратил полутра, объясняя мужьям, почему их жёны требуют вернуть вещи гостям лично."],
+    [14, "Чужие пояса", "До рассвета в шатре было тесно. Когда ты лёг с последним гостем, под спиной оказалась целая груда поясов. Ты потратил половину утра, объясняя мужьям, почему их жёны требуют вернуть вещи гостям лично."],
     [31, "Чей обычай", "Староста спросил, чей это обычай — оставлять за вождём последнее слово. Ты дожевал завтрак и посоветовал хоть сегодня не шутить о твоём рте."],
-    [10, "Что посеяли", "«Чьи дети будут?» — ворчали мужики поутру. Твою долю в семейном споре обозначили коротко: ты был сводником и остался крайним."]
+    [10, "Что посеяли", "Замужние женщины увели гостей за полог. Перед ним остались мужья, двое крепких погонщиков и ты. «Всё нам женихов приводишь, сводник, — сказал один из мужей. — А себя кому предложишь?» Ты обнял обоих погонщиков. Кому теперь смотреть в глаза мужьям, выясняли до утра."]
   ]);
   chapter("organize_tribe", "Распределить работу", { stability: 3 }, [
     [0, "Рабочая одежда", "Из всей артели лишь тебе выдали пояс, который расстёгивается одним рывком. За смехом не сразу услышали, как ты потребовал второй, на подмену."],
@@ -260505,10 +260691,10 @@ window.ChieftainBook = (() => {
   chapter("seek_other_tribes", "Искать соседей", { belief: 8 }, [
     [21, "Речной говор", "Расторопный переводчик научил тебя, как на соседнем берегу говорят «здравствуйте». В том, что это же слово значит «сосу за медяк», он признался позже."],
     [18, "Старый знакомый", "Твой проводник посоветовал в следующий раз искать через бордель. «Сам посуди, кто лучше тебя знает, сколько вокруг племён и у кого вождь поздоровее?»"],
-    [45, "Гонцы по найму", "Трое возчиков обещали разнести по округе весть о вашем лагере. Ты с ужасом сообразил, что забыл уточнить, какой именно вестью им стоит делиться."]
+    [45, "Гонцы по найму", "Трое возчиков обещали разнести по округе весть о вашем лагере. Ты встал между ними на колени. Один уже подбирал слова для своего рассказа. Тут до тебя дошло, что стоило уточнить, какой именно вестью им позволено делиться."]
   ]);
   chapter("train_hunters", "Учения охотников", { zeal: 3 }, [
-    [5, "Пример наглядный", "За лучшую выправку обещали награду. Все как один указали на тебя. Чтоб они подавились, со своей выправкой и с этими дебильными шуточками про прогиб в пояснице."],
+    [5, "Пример наглядный", "Попросили показать, за какую выправку дают награду. Ты прошёлся перед первым рядом и на повороте нарочно вильнул задом. Наставник даже не улыбнулся. «Ноги пошире. Вон вождь с первого раза понял»."],
     [22, "Упражнение для шеи", "Наставник велел завтра повторить. Ты взял его за бороду и напомнил, чья сегодня очередь платить за урок."],
     [19, "Сдача", "Больше всех хвалил твою выносливость тот, кто сам сдулся первым. Ночью он явился на пересдачу, предусмотрительно прихватив кошель."]
   ]);
@@ -260519,12 +260705,12 @@ window.ChieftainBook = (() => {
   ]);
   chapter("conceal_camp", "Скрыть лагерь", { stability: 3 }, [
     [33, "Двойной пост", "К ночи вызвался и второй молчун. Ты выставил цену за обоих. Пусть хоть раз для разнообразия у мужиков челюсти сведёт, а не у тебя."],
-    [15, "Условный знак", "Теперь по двум лёгким ударам в полог ты узнаёшь, что пора открывать рот. Дёшево ты, однако, продал тишину."],
-    [46, "Ни звука", "Под утро отряд вернулся по одному, на цыпочках. Проходя мимо вождя, каждый аккуратно клал в чашу плату. Чтоб, не дай боги, не звякнуло."]
+    [23, "Условный знак", "Два лёгких удара по пологу. По этому знаку ты впускаешь дозорного и опускаешься перед ним на колени. Договорились, что, пока он у тебя, никто в лагере не услышит ни слова. Условие он выполнил. Не он разбудил половину стоянки."],
+    [46, "Ни звука", "Дозорные возвращались по одному, на цыпочках. К тому времени, как ты закончил с первым, за твоей спиной выстроилась целая очередь. Каждый аккуратно клал в чашу плату. Чтоб, не дай боги, не звякнуло."]
   ]);
   chapter("companion", "Спутники", null, [
     [35, "Твоя ставка", "{man} выкладывает перед тобой медяшку. Ты сам назначил эту смешную цену за право весь вечер командовать вождём. «Бери в рот, шлюха». От того, как буднично он это произносит, у тебя горят уши."],
-    [11, "Чужой плащ", "Ты набрасываешь на плечи гостю свой плащ и кланяешься. «Теперь ты главный». {man} откидывается на шкурах и ладонью показывает, как низко должен склониться перед ним вождь. Вскоре ты видишь только его сапоги."],
+    [11, "Чужой плащ", "Ты набрасываешь гостю на плечи свой плащ и кланяешься. «Теперь ты главный». {man} показывает ладонью: ниже. Ты упираешься в шкуры руками. Он устраивается сзади и прикрывает вас обоих плащом. Так и принимаете первого просителя — один говорит, второй отчаянно кивает."],
     [16, "Бубенцы", "{man} снимает с твоей ноги бубенцы. «Не хочу, чтобы ты опять по дешёвке достался кому попало». И считает деньги, пока ты верхом на нём выговариваешь себе цену за целую ночь. Слышишь звон? К утру все узнают, почём ты продался."]
   ]);
   chapter("treaty", "Договоры", null, [
@@ -260535,7 +260721,7 @@ window.ChieftainBook = (() => {
   chapter("envoy", "Дань", null, [
     [29, "Дань ртом", "Посол племени «{tribe}» считал вслух. Четыре раза ты набрал в рот его кончи, четыре хода не придут сборщики. При людях он вытер тебе губы краем знамени. «Вот это я называю служить своему народу»."],
     [9, "Шесть ночей позора", "Ты пустил здоровяка из племени «{tribe}» в свою постель. К утру он велел передать своим, что шесть ходов брать с вас нечего. А твоим — что задница их вождя оказалась богаче, чем весь ваш лагерь."],
-    [44, "Расчёт с посольством", "Ты проводил к послам племени «{tribe}» замужних торговок, которые сами вызвались на сделку. Двое гостей легли с ними. Третий сунул тебе медяк: «Давай, сводник, теперь твоя очередь сосать». Ты отработал и его долю. До следующей дани — три хода."]
+    [44, "Расчёт с посольством", "К послу и обоим его спутникам приходят замужние торговки. Сами назвали цену. Сами выбрали гостей. Ты становишься между двумя из них на колени. «Ну и сводник, — хохочет посол. — И чужих жён привёл, и сам остался». Когда ты возвращаешь шнур, на нём три новых узла. До следующей дани — три хода."]
   ]);
 })(window.ChieftainBook);
 </script>
@@ -261932,6 +262118,10 @@ window.ChieftainBook.ru = {
   "Wake up": "Проснуться",
   "Go about your day": "Заняться делами",
   "Study the Strange Remains": "Изучить странные останки",
+  "Study the Remains Again [Cost: 1 Action Point]": "Вновь осмотреть останки · 1 ОД",
+  "Reach Into What Remains [Cost: 15 Belief]": "Коснуться отголосков прошлого · 15 веры",
+  "Requires Lingering Echoes Power.": "Нужна сила «Отголоски».",
+  "Requires 15 Belief.": "Нужно 15 веры.",
   "Follow the memory...": "Последовать за воспоминанием…",
   "Find what the dead man left behind...": "Найти то, что оставил покойник…",
   "Mark the place for later...": "Отметить место на будущее…",
@@ -263055,6 +263245,49 @@ window.ChieftainBook.ru = {
   "Use Expedition from camp to investigate the hidden group watching the river search.": "Выбери «Экспедиция» в лагере. Узнай, кто следил за поисками на реке.",
   "An item": "Предмет",
   "A Cautious Exchange": "Осторожный обмен",
+  "They approach your fire": "Гости у твоего костра",
+  "You approach their fire": "У чужого костра",
+  "Review their terms, accept them directly, adjust the exchange, or decline.": "Прими условия гостей, предложи свои или откажись от обмена.",
+  "Build the exchange and review its strength before submitting.": "Выбери товары и оцени условия, прежде чем предлагать обмен.",
+  "Your Stock": "Твои запасы",
+  "Select goods for You Give.": "Что отдашь в обмен?",
+  "Select goods, items, or recipes for You Receive.": "Выбери товары, вещи или рецепты.",
+  "Proposed Deal": "Условия обмена",
+  "Live exchange": "Идёт торг",
+  "You Give": "Ты отдаёшь",
+  "You Receive": "Ты получаешь",
+  "Items": "Вещи",
+  "Recipes": "Рецепты",
+  "Add": "Добавить",
+  "Max": "Всё",
+  "Nothing laid down yet.": "Пока ничего.",
+  "Nothing laid aside for barter right now.": "Сейчас на обмен ничего нет.",
+  "Offer Reading": "Оценка сделки",
+  "Offer Strength": "Выгода",
+  "Acceptance Chance": "Шанс согласия",
+  "Patience": "Терпение",
+  "Patient": "Спокойны",
+  "Growing Impatient": "Сердятся",
+  "Ready to Walk Away": "Готовы уйти",
+  "They set the first bundle between the fires. You may accept it, send them away, or answer with your own terms.": "Гости кладут между кострами первый тюк. Теперь слово за тобой.",
+  "Accept Offer": "Принять",
+  "Submit Offer": "Предложить",
+  "Clear Deal": "Сбросить",
+  "Walk Away": "Уйти",
+  "Accept Their Terms": "Согласиться",
+  "Revise My Offer": "Изменить условия",
+  "Trade Result": "Итог торга",
+  "Trade Successful": "Сделка заключена",
+  "Trade Failed": "Не договорились",
+  "You decline their opening terms without insult. The exchange ends peacefully.": "Ты отклоняешь предложение. Гости уходят с миром.",
+  "A caravan has come to your fire": "Караван у твоего костра",
+  "Trade with Tomaso Vellari": "Торг с Томазо Веллари",
+  "Your People Offer": "Твои товары",
+  "Tomaso Can Offer": "Товары Томазо",
+  "Offer Food or Resources. Tomaso's wares are valued only for this visit.": "Предложи еду или материалы. Цены Томазо действуют только до отъезда каравана.",
+  "Select goods to place into the bargain.": "Что отдашь в обмен?",
+  "Select what Tomaso should place into the bargain.": "Что попросишь у Томазо?",
+  "Finish Trading": "Закончить торг",
   "Meet the traders while they remain near camp.": "Пока торговцы стоят у лагеря, ты можешь с ними встретиться.",
   "Traders from another tribe have arrived with goods to exchange.": "Торговцы из соседнего племени привезли товары для обмена.",
   "Meet Traders": "Встретиться с торговцами",
@@ -263507,6 +263740,16 @@ window.ChieftainBook.localize = function ({ setup, State }) {
     if (s === "of" && !el.closest(".vessel-creation")) return s;
     const exact = t(s);
     if (exact !== s) return exact;
+    if (el.closest(".trade-v2")) {
+      if (el.matches(".trade-v2-badge")) return s.replace(" - Relations ", " · Отношения ");
+      if (s.endsWith(" Stock")) return "Запасы: " + s.slice(0, -6);
+      if (s.startsWith("Trade with ")) return "Торг: " + s.slice(11);
+      if (s.includes("Available: ")) return s.replace("Available: ", "В наличии: ").replace(" - In deal: ", " · в сделке: ");
+      if (s.startsWith("Their current stock changes in ")) return s.replace(/^Their current stock changes in (\d+) turns?\.$/, "Запасы обновятся через $1 ход.");
+      if (s.startsWith("Sway ")) return s.replace("Sway Active", "Внушение включено").replace("Sway", "Внушение");
+      if (s.startsWith("You got ")) return s.replace(/^You got (.+) in return for (.+)\.$/, "Получено: $1. Отдано: $2.")
+        .replace(words, token => short[token] || t(token));
+    }
     if (/^(Spring|Summer|Autumn|Winter) /.test(s)) return season(s);
     if (/^(The tribe[' ]|The season |Season: |Upkeep |Stability fell |Total |\w+ took the sharpest hit)/.test(s)) {
       const line = reportLine(s);
@@ -263853,8 +264096,9 @@ window.ChieftainBook.installScenes = function (api, state) {
   function focus(root) {
     root.tabIndex = -1;
     root.focus({ preventScroll: true });
-    for (const node of [root, root.closest(".npc-interaction-narrative, .rr-narrative"), root.closest("#passages")]) {
-      if (node) node.scrollTop = 0;
+    for (let node = root; node; node = node.parentElement) {
+      if (node.scrollTop) node.scrollTop = 0;
+      if (node.id === "passages") break;
     }
   }
   function award(row, entry) {
@@ -263866,7 +264110,8 @@ window.ChieftainBook.installScenes = function (api, state) {
   // the game's normal completion routine, including federation requests.
   function resolve(row, entry, plain, destination) {
     if (!active(entry) || receipt(row, entry) || (!plain && !F.canOffer(entry))) return;
-    record(row, { entry, passage: State.passage, plain });
+    if (destination === "Event_Major_TribeTrade") award(row, entry);
+    else record(row, { entry, passage: State.passage, plain });
     vars().fireOutcome = { key: storedId(row), destination };
     Engine.play("Fire_Resolve");
   }
@@ -263902,8 +264147,9 @@ window.ChieftainBook.installScenes = function (api, state) {
     buttons.append(action("Продолжить", () => {
       if (!active(entry)) return;
       delete vars().fireOutcome;
-      if (outcome?.destination === "Raid_V1_Defense_Setup" || outcome?.destination === "Event_Major_Nostalgia_1") {
-        Engine.play(outcome.destination);
+      const next = outcome?.destination;
+      if (["Raid_V1_Defense_Setup", "Event_Major_Nostalgia_1", "Event_Major_TribeTrade"].includes(next)) {
+        Engine.play(next);
       } else events.finishCurrentMajor();
     }, "macro-button"));
   }
@@ -263921,6 +264167,11 @@ window.ChieftainBook.installScenes = function (api, state) {
     button.remove();
     box.replaceChildren();
     F.prose(box, row, effects(r));
+    // Follow-up terms may use Twine locals captured in the same passage.
+    // Reveal them only once the speaker has actually named those terms.
+    for (const next of buttons.querySelectorAll("[data-fire-followup]")) {
+      next.replaceWith(...next.childNodes);
+    }
     if (inside) box.append(buttons);
     if (box.isConnected) focus(box);
   }
@@ -263963,6 +264214,20 @@ window.ChieftainBook.installScenes = function (api, state) {
       changed();
     }));
   } });
+
+  // The Trade V2 board replaces the entire Twine passage on display and on
+  // every edit. Return to the same proposal, not an automatically accepted deal.
+  F.tradeOffer = function (root, deal) {
+    const entry = current(), row = paths.road_Event_Major_TribeTrade;
+    const actions = root.querySelector(".trade-v2-actions");
+    if (State.passage !== "Event_Major_TribeTrade" || !actions ||
+        !canChoose(row, entry) || receipt(row, entry)) return;
+    actions.prepend(choice(row.choice, row.key, () => {
+      if (!deal.open || deal.settled || !canChoose(row, entry)) return;
+      entry.tradeV2Deal = deal;
+      resolve(row, entry, false, "Event_Major_TribeTrade");
+    }));
+  };
 
   // A conversation is an action in the existing Talk or Personal menu.
   // Opening that menu, changing tabs or seeing a greeting is not consent.
@@ -264117,7 +264382,7 @@ window.ChieftainBook.install = function (api) {
   }
   F.finishSeason = function () {
     const V = vars(), flags = V.seasonPlanFlags || {};
-    // Only publish reports here. Opening one is what records its outcome.
+    // Publish reports here. The optional answer alone records its outcome.
     function publish(row, source) {
       const entry = events.queueNormalEvent({ id: row.key, title: row.title, text: row.premise });
       if (entry && available()) entry.duskId = H.pending(source);
@@ -264195,7 +264460,7 @@ window.ChieftainBook.install = function (api) {
       const c = season.getCost(a.id);
       const costs = [`${c.energy} ОД`, c.food && `${c.food} еды`, c.resources && `${c.resources} материалов`].filter(Boolean);
       body.append(el("p", "dusk-gain", costs.join(" · ")), el("p", "", row.dataset.spTip));
-      if (available() && plans[a.id]) body.append(el("p", "fl-hint", "Хроника лагеря → «" + paths[plans[a.id].eventId].title + "» → Подробнее"));
+      if (available() && plans[a.id]) body.append(el("p", "fl-hint", "Хроника лагеря → «" + paths[plans[a.id].eventId].title + "» → Подробнее → выбрать ответ"));
       body.append(action("Закрыть", closeSheet));
     }, "fl-info");
     info.setAttribute("aria-label", "Описание: " + F.planName(a.id));
@@ -264276,7 +264541,7 @@ window.ChieftainBook.install = function (api) {
       return group === "child" || group === "adolescent" || Number(value) < 18;
     });
   }
-  const participantField = /^(?:npc[12]?|.*Npc|.*Person|person|partner|spouse|relative|victim|killer|saboteur|attacker|defender|challenger|lover|guest|a|b)(?:Ids?)?$/;
+  const participantField = /^(?:npc[12]?|concubine[AB]|.*Npc|.*Person|person|partner|spouse|relative|victim|killer|saboteur|attacker|defender|challenger|lover|guest|a|b)(?:Ids?)?$/;
   function hasMinor(data) {
     if (!data || typeof data !== "object") return false;
     if (underage(data)) return true;
@@ -264320,6 +264585,7 @@ window.ChieftainBook.install = function (api) {
   F.decorateCard = function (entry, card) {
     const id = queueId(entry), hearing = caseById(id);
     card.dataset.flId = id;
+    if (entry.entryId) card.dataset.entryId = entry.entryId;
     if (hearing) {
       card.classList.add("fl-hearing");
       card.querySelector(".event-badge").textContent = hearing.theme;
@@ -264347,7 +264613,7 @@ window.ChieftainBook.install = function (api) {
     const local = F.localArt(src);
     return src === local ? url(src) : `${url(src)}, ${url(local)}`;
   };
-  F.reportArt = (entry, stock) => stock || covers[F.path(entry).cover];
+  F.reportArt = (entry, stock) => (entry.event?.nsfwImg ? null : stock) || covers[F.path(entry).cover];
   F.visit = function (source) {
     const key = book.visits[source];
     if (key && available()) ledger().visits[key] = turn();
@@ -264407,7 +264673,7 @@ window.ChieftainBook.install = function (api) {
     // A follow-up brings its own illustration, not a second player. The
     // receipt keeps this edition the same in the chronicle and the log.
     const extra = book.stories.get(r.duskId);
-    return extra ? { ...row, text: row.text + "\n\n" + extra.text, media: extra.media } : row;
+    return extra ? { ...row, lead: row.text, text: extra.text, media: extra.media } : row;
   }
   const effects = r => [r.detail, summary(r.gains)].filter(Boolean).join(r.detail?.endsWith(".") ? " " : " · ");
   // Use the game's own figure, dialogue and result markup. Optional originals
@@ -264467,72 +264733,85 @@ window.ChieftainBook.install = function (api) {
     return copy;
   }
 
-  // Native disclosure controls are the single source of visibility. Don't
-  // download a library of movies or apply bonuses when building hidden tabs.
-  const readers = new WeakMap();
-  function bindReader(body, row, entry, render) {
-    body.dataset.flReader = row.key;
-    let nodes = [];
-    readers.set(body, () => {
-      if (body.closest("[hidden]") || !canIllustrate(entry)) {
-        for (const node of nodes) {
-          node.querySelector("video")?.pause();
-          node.remove();
-        }
-        nodes = [];
-        return false;
-      }
-      if (nodes.length) return false;
-      if (entry && (!(vars().eventQueue || []).includes(entry) || !events.isEntryVisible(entry))) return false;
-      const prior = receipt(row, entry);
-      nodes = render(prior || record(row, { entry }));
-      return !prior;
-    });
-  }
-  F.refreshDetails = function (root) {
-    if (State.passage !== "Event_Screen" || !root?.isConnected) return;
-    const bodies = readers.has(root) ? [root] : root.querySelectorAll("[data-fl-reader]");
-    let changed = false;
-    for (const body of bodies) if (readers.get(body)?.()) changed = true;
-    if (changed) {
-      commit();
-      setup.ui.updateStats();
-      setup.ui.updateCivilization();
+  // Reading a stock notice and taking its optional action are different.
+  // Leave the native numbers, responses and dismiss button in place. Only
+  // the selected reply opens a story passage, consumes a gift or loads art.
+  function offerReading(body, row, entry, regional) {
+    const subject = entry || regional;
+    if (!row?.choice || State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
+    const paid = receipt(row, entry);
+    const label = paid ? "Вспомнить: «" + row.title + "»" : row.choice;
+    const button = action(label, () => {
+      if (!button.isConnected || button.closest("[hidden], .passage-out") ||
+          State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
+      const v = vars();
+      const index = (v.eventQueue || []).indexOf(entry);
+      if (entry && (index < 0 || !events.isEntryVisible(entry))) return;
+      if (!receipt(row, entry)) record(row, { entry });
+      // Occurrence IDs disambiguate simultaneous reports with the same
+      // title. Pre-lifecycle slots may still have only a queue position.
+      v.fireReading = {
+        key: row.key, turn: turn(), index, entryId: entry?.entryId,
+        region: !!regional, reportId: regional?.id, replay: !!paid
+      };
+      Engine.play("Fire_Chronicle");
+    }, "event-inline-action");
+    button.dataset.fireChoice = row.key;
+    if (paid) {
+      const delta = body.querySelector(".event-delta");
+      (delta || body).append(el("div", "fl-gains", "Дополнительно: " + effects(paid)));
     }
-  };
-  F.report = function (entry, details, body, original) {
-    const row = F.path(entry);
-    bindReader(details, row, entry, r => {
-      const story = reading(row, r);
-      // imgPool was drawn by the event engine. Do not roll another plate
-      // on expand, reopen or reload. Legacy art can be disabled separately.
-      const plate = F.plate(original ? { ...story, stock: original, legacy: !entry.event.nsfwImgNew } : story);
-      const text = el("div", "event-text fl-reading", story.text);
-      const delta = body.parentElement.querySelector(".event-delta");
-      const gain = el("div", "fl-gains", (delta ? "Дополнительно: " : "") + effects(r));
-      details.prepend(plate);
-      body.after(text);
-      // Keep native breakdowns (costs, losses and multipliers) intact. The
-      // receipt accounts only for gains that weren't in the season ledger.
-      if (delta) delta.append(gain);
-      else text.after(gain);
-      return [plate, text, gain];
-    });
+    body.append(button);
+  }
+  F.report = function (entry, body) {
+    // The returning caravan and visiting traders are optional notices with
+    // their own playable encounters. Do not bypass the native Meet action.
+    const destination = entry.event?.passage;
+    if (destination === "Event_Major_TribeTrade" || destination === "Event_Major_Tomaso") return;
+    offerReading(body, F.path(entry), entry);
   };
   F.region = function (report, body) {
-    if (State.passage !== "Event_Screen" || !canIllustrate(report)) return;
     const development = { subjugate_tribe: "mishan_subjugation", establish_extraction_outpost: "mishan_extraction_outpost" };
     const key = report.activityKey || development[report.developmentKey];
     const row = book.regional[key] || book.regional[report.family] || book.regional.unknown;
-    bindReader(body, row, null, r => {
-      const scene = illustration(row, r);
-      body.prepend(scene);
-      return [scene];
-    });
+    offerReading(body, row, null, report);
   };
-  $(document).on(":passagedisplay.firelight", ev => {
-    if (ev.passage.title === "Event_Screen") F.refreshDetails(ev.content);
-  });
+  Macro.add("fireReport", { handler() {
+    const v = vars(), mark = v.fireReading, row = paths[mark?.key];
+    const entry = mark?.entryId ? events.findEntryById(mark.entryId) : v.eventQueue?.[mark?.index];
+    const saved = row && mark.turn === turn() && (mark.region || (entry && F.path(entry) === row))
+      ? receipt(row, entry) : null;
+    const box = el("div", "hub-textbox"), buttons = el("div", "hub-buttons");
+    if (saved && canIllustrate(entry)) {
+      const story = reading(row, saved);
+      const stock = entry?._imgChosen || entry?.event?.img;
+      box.append(el("h2", "", row.title));
+      F.prose(box, {
+        ...story, lead: story.lead || row.premise,
+        // Use the original pool draw, not a new random pick upon replay.
+        stock: stock || story.stock, legacy: stock ? !entry.event.nsfwImgNew : story.legacy
+      }, effects(saved), mark.replay);
+    } else box.append(el("p", "", "Совет окончен. Пора вернуться к делам племени."));
+    buttons.append(action(mark?.region ? "К вестям из региона" : "К хронике лагеря", () => {
+      if (State.passage !== "Fire_Chronicle") return;
+      delete vars().fireReading;
+      vars().reportScreenTab = mark?.region ? "rumors" : "events";
+      if (mark?.reportId) (setup.councilFireUI.foreignDisclosure ??= Object.create(null))[mark.reportId] = true;
+      Engine.play("Event_Screen");
+      // A long feed should resume at the same notice, not at its first card.
+      requestAnimationFrame(() => {
+        const root = document.querySelector('#passages > [data-passage="Event_Screen"]:not(.passage-out)');
+        const cards = root?.querySelectorAll(mark?.region ? "[data-report-id]" : ".event-card");
+        const card = Array.from(cards || []).find(node => mark?.region
+          ? node.dataset.reportId === String(mark.reportId)
+          : node.dataset.entryId === mark?.entryId);
+        const toggle = card?.querySelector(".event-disclosure-toggle, .foreign-disclosure-toggle");
+        toggle?.focus({ preventScroll: true });
+        toggle?.scrollIntoView({ block: "nearest" });
+      });
+    }, "macro-button"));
+    this.output.append(box, buttons);
+  } });
 
   $(document).on("click.firelight", "[data-fl-rep]", () => {
     if (!H.adult()) return;
