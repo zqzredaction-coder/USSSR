@@ -43,7 +43,13 @@ window.ChieftainBook.localize = function ({ setup, State }) {
       .replace(/^(\w+) took the sharpest hit, but no category demands emergency action\.$/, (_, stat) => `Самые большие потери: ${reportStat(stat)}. Срочных мер не требуется.`)
       .replace(/^Total (-?\d+)$/, "Всего: $1");
   }
-  const plurals = new Intl.PluralRules("ru");
+  // These counters are integers. Some embedded browsers lack Russian Intl data.
+  function plural(n) {
+    const last = Math.abs(n) % 100;
+    if (last >= 11 && last <= 14) return "many";
+    const digit = last % 10;
+    return digit === 1 ? "one" : digit >= 2 && digit <= 4 ? "few" : "many";
+  }
   const counts = {
     Decisions: { one: "Решение", few: "Решения", many: "Решений" },
     Opportunities: { one: "Возможность", few: "Возможности", many: "Возможностей" }
@@ -51,7 +57,7 @@ window.ChieftainBook.localize = function ({ setup, State }) {
   const describe = (s, el) => {
     if (Object.hasOwn(counts, s) && el.matches(".event-summary-label")) {
       const n = Number(el.parentNode.querySelector(".event-summary-value")?.textContent);
-      if (Number.isInteger(n)) return counts[s][plurals.select(n)];
+      if (Number.isInteger(n)) return counts[s][plural(n)];
     }
     if (s === "Game" && el.closest(".system-settings-shell,[data-system-category],.system-shell")) return "Игра";
     if (s === "Start" && el.closest(".season-ledger-total-line")) return "В начале";

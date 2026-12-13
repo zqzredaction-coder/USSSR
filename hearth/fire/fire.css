@@ -14,6 +14,48 @@
   font-display: swap;
 }
 
+/* Non-blocking recovery messages, outside the changing passage. */
+#fl-startup-note {
+  position: fixed;
+  z-index: 100000;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  box-sizing: border-box;
+  width: min(390px, 100% - 24px);
+  max-height: 42vh;
+  overflow: auto;
+  padding: 13px 46px 13px 16px;
+  background: #211c13f7;
+  color: #f9e7c8;
+  border: 1px solid #bb9053;
+  border-radius: 5px;
+  box-shadow: 0 4px 20px #0006;
+  font: 400 14px/1.55 Merriweather, Georgia, serif;
+}
+#fl-startup-note p { margin: 0; white-space: normal; overflow-wrap: anywhere; }
+#fl-startup-note p + p { margin-top: 8px; }
+#fl-startup-note button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font: 26px/1 Georgia, serif;
+  color: #edc583;
+  background: transparent;
+  border: none;
+}
+#fl-startup-note button:is(:hover,:focus-visible) { color: white; }
+
+/* On small screens the taller Russian save header could squeeze the manual
+   slots down to zero height. Allow scrolling to both slots and export. */
+@media (max-width: 860px), (max-height: 740px) {
+  #system-saves { height: 100dvh; min-height: 0; overflow-y: auto; }
+  #system-saves .system-saves-body { grid-template-rows: max-content minmax(304px, 1fr) max-content; }
+  #system-saves .system-save-danger-zone { flex-wrap: wrap; }
+}
+
 /* The tent and field share a masthead. Allow the tools to move to their own
    row rather than reducing all of the text to fit a narrow phone. */
 body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head {
