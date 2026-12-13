@@ -4,7 +4,7 @@
 "use strict";
 window.ChieftainBook.installScenes = function (api, state) {
   const { setup, State, Engine, Macro, $, el, action } = api;
-  const { receipt, record, effects, giveSupport, commit, same, owner, storedId } = state;
+  const { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId } = state;
   const { paths, conversations, rites } = this;
   const F = setup.fire, H = setup.hearth, events = setup.eventEngine;
   const vars = () => State.variables;
@@ -249,29 +249,50 @@ window.ChieftainBook.installScenes = function (api, state) {
   } });
   F.inReply = id => here(vars().fireReply) && vars().fireReply.key === id && !!guest(id, State.passage === "Talk_1");
 
-  // A completed rite can have an epilogue. Never replay the rite, its cost,
-  // the weather selection or the side ledger to display that choice.
+  // The priest accepts service in place of half of a specific offering.
+  // Use the *same* price in the list, the confirmation and the debit. Neither
+  // the human cost nor a cooldown, aspect, terrain or category gate changes.
+  const RT = setup.rituals;
+  F.ritePrice = function (def) {
+    const row = rites[def.id];
+    if (!row || !H.enabled() || receipt(row)) return null;
+    const costs = { ...RT.getEffectiveCosts(def) };
+    const saved = Math.floor(Number(costs[row.offering] || 0) / 2);
+    if (!saved) return null;
+    costs[row.offering] -= saved;
+    return { row, costs, saved: summary({ [row.offering]: saved }) };
+  };
+  F.riteAccess = function (id) {
+    const normal = RT.getAvailability(id);
+    if (normal.ok || normal.state !== "Missing requirements") return normal;
+    const def = RT.getDef(id);
+    if (!def || !F.ritePrice(def)) return normal;
+    const alternate = RT.getAvailability(id, { service: true });
+    return alternate.ok ? { ...alternate, service: true } : normal;
+  };
+  F.riteStart = function (mount, def, back) {
+    const price = def && F.ritePrice(def);
+    if (!price || !RT.getAvailability(def.id, { service: true }).ok) return;
+    const button = choice(price.row.choice, price.row.key, () => {
+      if (F.ritePrice(def)) RT.begin(def.id, true);
+    });
+    button.append(el("small", "choice-note", "Останется в запасе: " + price.saved));
+    back.before(button);
+  };
+  F.sealRite = function (result, price) {
+    const row = price.row;
+    result.fireChoice = row.key;
+    // The amount was never debited. Do not give it back as a second bonus.
+    result.fireResult = record(row, { detail: "Сбережено: " + price.saved, gains: { allure: 2 } });
+  };
   F.ritual = function (root, result) {
-    const ready = () => H.enabled() && State.passage.startsWith("Ritual_Result") &&
-      result === vars().ritualResult && result?.passage === State.passage &&
-      result.turn === turn() && !result.pendingSubtypeChoice;
-    if (!ready()) return;
-    const body = root.querySelector("[data-rr-narrative]"), actions = root.querySelector(".ritual-result-actions");
-    if (!body || !actions) return;
+    if (!H.enabled() || !result?.fireChoice || !State.passage.startsWith("Ritual_Result") ||
+        result.passage !== State.passage || result.turn !== turn()) return;
     const row = rites[result.id] || paths.path_rite;
-    const show = r => changeNarrative(body, row, r);
-    const r = receipt(row);
-    if (r) {
-      if (result.fireChoice === row.key) show(r);
-      return;
-    }
-    actions.prepend(choice(row.choice, row.key, button => {
-      if (!ready() || receipt(row)) return;
-      result.fireChoice = row.key;
-      button.remove();
-      show(record(row));
-      changed();
-      focus(body);
-    }));
+    const r = result.fireResult || receipt(row);
+    const body = root.querySelector("[data-rr-narrative]");
+    if (!body || !r || r.key !== row.key) return;
+    body.replaceChildren();
+    F.prose(body, result.mediaSrc ? { ...row, stock: result.mediaSrc, legacy: true } : row, effects(r));
   };
 };

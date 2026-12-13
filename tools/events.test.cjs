@@ -341,30 +341,52 @@ test('regional stories return to the same disclosure and pay once per theme and 
   assert.deepEqual(await balance(page), paid);
 });
 
-test('the weather ritual waits for a choice, then restores the result rather than paying again', async t => {
+test('service is an alternative ritual price, not a free reward after an ordinary rite', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
-    const { State, Engine, setup } = SugarCube;
-    State.variables.ritualResult = {
-      id: 'bargainWithSky', passage: 'Ritual_Result', turn: State.variables.turn,
-      lines: [], pendingSubtypeChoice: true, subtypeChoiceState: setup.worldSeason.getNextSeasonChoiceState()
-    };
-    Engine.play('Ritual_Result');
+    const { State, Engine } = SugarCube;
+    Object.assign(State.variables, { food: 12, ritual: { sel: 'simpleOffering' } });
+    Engine.play('Ritual');
   });
-  await ready(page, 'Ritual_Result');
-  assert.equal(await page.locator('.fl-media').count(), 0);
-  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
-  await page.locator('[data-ritual-subtype-choice]').first().click();
-  await page.locator('.ritual-result-actions [data-fire-choice]').waitFor();
-  assert.equal(await page.locator('.fl-media').count(), 0);
-  assert.equal((await balance(page)).at(-1), 0);
-  await page.locator('.ritual-result-actions [data-fire-choice]').click();
-  await page.locator('[data-rr-narrative] .fl-media').waitFor();
+  await ready(page, 'Ritual');
+  await page.locator('[data-ritual-begin="simpleOffering"]').click();
+  await ready(page, 'Ritual_simpleOffering');
+  assert.ok(await page.locator('.ritual-result-actions button').first().isDisabled());
+  await answer(page, 'rite_simpleOffering', 'Ritual_Result_simpleOffering');
   const paid = await balance(page);
+  assert.deepEqual(paid.slice(2, 4), [2, 40]);
   assert.equal(paid.at(-1), 1);
   await page.reload();
+  await ready(page, 'Ritual_Result_simpleOffering');
+  assert.deepEqual(await balance(page), paid);
+  assert.equal(await page.locator('[data-rr-narrative] .fl-media').count(), 1);
+  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
+  assert.ok(await page.evaluate(() => {
+    const { State, setup } = SugarCube;
+    State.variables.food = 200;
+    return !setup.fire.riteAccess('simpleOffering').ok;
+  }));
+});
+
+test('a negotiated weather ritual still requires the native season decision and pays only once', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    const { setup } = SugarCube;
+    const aspects = setup.aspects.ensureState();
+    aspects.primary = 'elements';
+    aspects.points.elements = setup.aspects.getMaxPoints('elements');
+    setup.rituals.openStart('bargainWithSky');
+  });
+  await ready(page, 'Ritual_bargainWithSky');
+  await answer(page, 'rite_bargainWithSky', 'Ritual_Result');
+  const paid = await balance(page);
+  assert.equal(paid[0], 180);
+  assert.equal(paid.at(-1), 1);
+  assert.ok(await page.locator('[data-ritual-result-return]').isDisabled());
+  await page.locator('[data-ritual-subtype-choice]').first().click();
+  await page.reload();
   await ready(page, 'Ritual_Result');
-  assert.equal(await page.locator('[data-ritual-subtype-choice]').count(), 0);
+  assert.equal(await page.locator('[data-ritual-subtype-choice], [data-fire-choice]').count(), 0);
   assert.equal(await page.locator('[data-rr-narrative] .fl-media').count(), 1);
   assert.deepEqual(await balance(page), paid);
 });
@@ -421,32 +443,64 @@ test('early replies select their own memories and do not give training twice on 
   assert.equal((await balance(page))[1], 13);
 });
 
-test('negotiating on an expedition costs one AP and still leaves the ordinary deal available after reload', async t => {
+test('the two prices of recruiting seven people are final decisions, not a bonus before the same roll', async t => {
+  const page = await camp(t);
+  for (const [key, food, response] of [
+    ['path_neighbors', 20, 'кто из вас теперь вождь'], ['river_hosts', 0, 'слушать теперь будем их']
+  ]) {
+    await page.evaluate(() => {
+      const { State, Engine } = SugarCube;
+      Object.assign(State.variables, { energy: 3, questFlags: {}, charisma: 0,
+        quests: [{ id: 'q_tutorial_migration_01', status: 'active', markerRevealed: true }] });
+      State.variables.turn++;
+      Engine.play('Quest_Tutorial');
+    });
+    await ready(page, 'Quest_Tutorial');
+    const before = await balance(page);
+    assert.equal(await page.locator('.fl-media').count(), 0);
+    assert.equal(await page.locator('[data-fire-choice]').count(), 5);
+    const settlement = () => page.evaluate(() => {
+      const v = SugarCube.State.variables;
+      return [v.tutorialOutcome, v.questLastCheck.ok, v.questLastCheck.agreement, v.questLastCheck.roll,
+        v.pops, v.energy, v.quests[0].status, v.quests[0].markerRevealed];
+    });
+    const pops = await page.evaluate(() => SugarCube.State.variables.pops);
+    await answer(page, key, 'Quest_Tutorial_Resolve');
+    const paid = await balance(page);
+    const result = ['absorb', true, true, 0, pops + 7, 2, 'complete', false];
+    assert.deepEqual(await settlement(), result);
+    assert.equal(paid[2], before[2] + food);
+    assert.equal(await page.locator('.fl-media').count(), 1);
+    assert.equal(await page.locator('[data-fire-choice]').count(), 0);
+    await redraw(page, 'Quest_Tutorial_Resolve');
+    await page.reload();
+    await ready(page, 'Quest_Tutorial_Resolve');
+    assert.deepEqual(await settlement(), result);
+    assert.deepEqual(await balance(page), paid);
+    await page.locator('.hub-buttons a').click();
+    await ready(page, 'Quest_Tutorial_End');
+    assert.ok((await page.locator('.hub-textbox').innerText()).includes(response));
+  }
+});
+
+test('ordinary recruitment keeps the same native die, signs and outcome on redraw with content off', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
-    SugarCube.State.variables.energy = 3;
+    SugarCube.settings.nsfwEnabled = false;
     SugarCube.Engine.play('Quest_Tutorial');
   });
   await ready(page, 'Quest_Tutorial');
-  const ap = () => page.evaluate(() => SugarCube.State.variables.energy);
-  const before = await balance(page);
-  assert.equal(await ap(), 2);
-  await answer(page, 'path_neighbors');
-  const paid = await balance(page);
-  assert.equal(paid[2], before[2] + 14);
-  assert.equal(await ap(), 2);
-  await page.reload();
-  await ready(page, 'Quest_Tutorial');
-  await expectScene(page, 'path_neighbors');
-  assert.equal(await ap(), 2);
-  assert.deepEqual(await balance(page), paid);
-  await page.getByRole('button', { name: 'Принять его условия' }).click();
+  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
+  await page.getByRole('button', { name: 'Убедить их присоединиться к племени' }).click();
   await ready(page, 'Quest_Tutorial_Resolve');
-  assert.equal(await page.evaluate(() => SugarCube.State.variables.tutorialOutcome), 'deal');
-  assert.equal(await page.locator('.fl-media').count(), 0);
-  assert.equal(await ap(), 2);
-  assert.deepEqual((await balance(page)).slice(0, 5), [paid[0] + 10, paid[1], paid[2], paid[3] + 3, paid[4]]);
+  const state = () => page.evaluate(() => {
+    const v = SugarCube.State.variables;
+    return [v.questLastCheck, v.pops, v.aspects.points];
+  });
+  const first = await state();
+  assert.ok(first[0].roll >= 1 && !first[0].agreement);
   await redraw(page, 'Quest_Tutorial_Resolve');
+  assert.deepEqual(await state(), first);
 });
 
 test('each expedition bargain unlocks its terms in conversation, then resolves the original quest once', async t => {

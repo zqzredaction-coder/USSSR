@@ -797,6 +797,40 @@ body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-trait-cat { max-width
     text-align: center;
   }
 }
+
+/* Price and action are two lines of the same choice, also on narrow parchment. */
+#ui-root #content-wrapper #passages button[data-fire-choice]:has(.choice-note),
+#ui-root #content-wrapper #passages button[data-fire-way]:has(.choice-note) {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center;
+  align-items: center;
+  gap: .35em;
+  padding: .62em .85em !important;
+  white-space: normal !important;
+  max-width: 100%;
+}
+#ui-root #content-wrapper #passages button:is([data-fire-choice],[data-fire-way]) :is(.choice-note,.choice-text) {
+  display: block !important;
+  width: 100% !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-wrap: pretty;
+  word-break: normal;
+  margin: 0;
+}
+#ui-root #content-wrapper #passages button:is([data-fire-choice],[data-fire-way]) .choice-note {
+  color: #f4d398 !important;
+  font-size: .82em !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+#ui-root #passages .ritual-result-actions:has([data-fire-choice]) { flex-wrap: wrap; height: auto; }
+#ui-root #passages .ritual-result-actions [data-fire-choice] { flex: 1 1 17rem; }
+@media (max-width: 650px) {
+  #ui-root #passages .ritual-result-actions:has([data-fire-choice]) button { flex: 1 0 100%; }
+}
 </style>
 </head>
 <body>
@@ -157852,7 +157886,7 @@ setup.rituals.getStartPassage = function (idOrDef) {
 setup.rituals.openStart = function (id) {
   const def = setup.rituals.getDef(id);
   if (!def) return false;
-  const availability = setup.rituals.getAvailability(id);
+  const availability = setup.fire.riteAccess(id);
   if (!availability.ok) return false;
   State.variables.ritual ??= {};
   State.variables.ritual.sel = String(id);
@@ -157959,11 +157993,11 @@ setup.rituals.listIdsFiltered = function (filter) {
   });
 };
 
-setup.rituals.getRequirementRows = function (idOrDef) {
+setup.rituals.getRequirementRows = function (idOrDef, service) {
   const def = typeof idOrDef === "string" ? setup.rituals.getDef(idOrDef) : idOrDef;
   if (!def) return [];
   const rows = [];
-  const costs = setup.rituals.getEffectiveCosts(def);
+  const costs = (service && setup.fire.ritePrice(def)?.costs) || setup.rituals.getEffectiveCosts(def);
   Object.keys(costs).forEach(function (key) {
     const res = setup.rituals.resourceDefs[key];
     if (!res) return;
@@ -158092,7 +158126,7 @@ setup.rituals.getAvailability = function (id, options) {
     }
   }
 
-  const rows = setup.rituals.getRequirementRows(def);
+  const rows = setup.rituals.getRequirementRows(def, opts.service);
   const missing = rows.filter(function (row) { return !row.ok; });
   if (missing.length) {
     return { ok: false, state: "Missing requirements", reason: "The tribe lacks what this ritual asks for.", rows: rows };
@@ -158290,11 +158324,13 @@ setup.rituals.getEffectRows = function (idOrDef) {
   return rows;
 };
 
-setup.rituals.begin = function (id) {
+setup.rituals.begin = function (id, service = false) {
   const R = setup.rituals.ensureState();
   const def = setup.rituals.getDef(id);
   if (!def) return false;
-  const availability = setup.rituals.getAvailability(id);
+  const price = service && setup.fire.ritePrice(def);
+  if (service && !price) return false;
+  const availability = setup.rituals.getAvailability(id, { service });
   if (!availability.ok) return false;
   const ritualName = def.name;
 
@@ -158308,7 +158344,7 @@ setup.rituals.begin = function (id) {
   }
 
   const resultLines = [];
-  const costs = setup.rituals.getEffectiveCosts(def);
+  const costs = price ? price.costs : setup.rituals.getEffectiveCosts(def);
   Object.keys(costs || {}).forEach(function (key) {
     const amount = Math.max(0, Number(costs[key] || 0));
     if (!amount) return;
@@ -158441,6 +158477,7 @@ setup.rituals.begin = function (id) {
     turn: Number(State.variables.turn ?? 0),
     passage: setup.rituals.getResultPassage(def)
   };
+  if (price) setup.fire.sealRite(State.variables.ritualResult, price);
   try { setup.aRiteRequested?.noteRitualPerformed?.(id); } catch (e) { console.error(e); }
   Engine.play(State.variables.ritualResult.passage || "Ritual_Result");
   return true;
@@ -158462,7 +158499,7 @@ setup.rituals.renderPanel = function (mount, opts) {
   const ids = setup.rituals.listIdsFiltered(filter);
   if ((!V.ritual.sel || ids.indexOf(String(V.ritual.sel)) < 0) && ids.length) V.ritual.sel = ids[0];
   const selected = ids.indexOf(String(V.ritual.sel || "")) >= 0 ? setup.rituals.getDef(V.ritual.sel) : setup.rituals.getDef(ids[0]);
-  const availability = selected ? setup.rituals.getAvailability(selected.id) : null;
+  const availability = selected ? setup.fire.riteAccess(selected.id) : null;
   const categoryHtml = setup.rituals.categories.map(function (cat) {
     const label = cat;
     // Disable categories the player has no known rituals in yet ("All" stays on).
@@ -158473,7 +158510,7 @@ setup.rituals.renderPanel = function (mount, opts) {
 
   const listHtml = ids.length ? ids.map(function (id) {
     const def = setup.rituals.getDef(id);
-    const av = setup.rituals.getAvailability(id);
+    const av = setup.fire.riteAccess(id);
     return [
       '<button type="button" class="ritual-select-btn ' + (selected && selected.id === id ? "active" : "") + '" data-ritual-id="' + esc(id) + '">',
         '<span class="ritual-row-name">' + esc(def.name) + '</span>',
@@ -158514,7 +158551,7 @@ setup.rituals.renderPanel = function (mount, opts) {
               '<div class="ritual-box ritual-effects"><span class="ritual-section-title">Expected Result</span>' + effectsHtml + '</div>',
               '<div class="ritual-box ritual-action-box' + (availability.ok ? '' : ' is-blocked') + '"' + (availability.ok ? '' : ' data-ritual-tip="' + esc(availability.reason) + '" tabindex="0"') + '>',
                 (setup.lifeRituals?.renderModeBar ? setup.lifeRituals.renderModeBar(selected) : ""),
-                '<button type="button" class="ritual-begin-btn" data-ritual-begin="' + esc(selected.id) + '" ' + (!availability.ok ? "disabled" : "") + '>Begin Ritual</button>',
+                '<button type="button" class="ritual-begin-btn" data-ritual-begin="' + esc(selected.id) + '" ' + (!availability.ok ? "disabled" : "") + '>' + (availability.service ? "Предложить услугу" : "Begin Ritual") + '</button>',
               '</div>',
             '</div>'
           ].join("") : '<div class="ritual-empty-detail">Select a ritual on the left.</div>',
@@ -158628,6 +158665,7 @@ setup.rituals.renderStartActions = function (mount, id, label) {
   });
 
   mount.append(begin, back);
+  setup.fire.riteStart(mount, def, back);
   if (!availability.ok) {
     const note = document.createElement("span");
     note.className = "ritual-blocked-note";
@@ -211477,7 +211515,7 @@ setup.traditions.syncSessionState = function () {
         '</div>',
       '</div>'
     ].join("");
-    if (opts.wiki != null) {
+    if (opts.wiki != null && !(result?.fireResult && setup.hearth.enabled())) {
       // Passage markup (prose, <<if>>, media macros); line breaks are layout only.
       jQuery(mount.querySelector("[data-rr-narrative]")).wiki(String(opts.wiki).replace(/\r?\n/g, " "));
     }
@@ -231634,7 +231672,8 @@ Still, such a feast cannot be held on hopes alone. If your people are to gather 
   &lt;/div&gt;
   &lt;&lt;eventList&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="221" name="Event_SmallTracks_Investigate" tags="woods tribal hideUIscroll storyScroll" position="2600,950" size="100,100">&lt;&lt;silently&gt;&gt;
-&lt;&lt;set _roll = random(1,20)&gt;&gt;
+&lt;&lt;run setup.fire.firstSettlement()&gt;&gt;
+&lt;&lt;set _roll = setup.fire.settlementRoll()&gt;&gt;
 &lt;&lt;set _dc = 8&gt;&gt;
 &lt;&lt;set _stat = setup.player.getStatForCheck(&quot;wisdom&quot;)&gt;&gt;
 &lt;&lt;set _label = &quot;Wisdom&quot;&gt;&gt;
@@ -231654,7 +231693,7 @@ You crouch down, your fingers tracing the edge of a print. The earth is cool and
   &lt;&lt;if _success&gt;&gt;
 Your hunter&#39;s eyes, honed by seasons of tracking, follow the faint impressions. The tracks are light, many, and hurried.
 
-They lead you away from the main paths, through a thicket of thorns, and down to a hidden hollow where a small fire flickers. Huddled around it are a handful of women.
+They lead you away from the main paths, through a thicket of thorns, and down to a hidden hollow where a small fire flickers. Five adult women sit around it.
 
 There is a stark, fragile beauty to them. Fine cheekbones and wide eyes that seem too large for their gaunt faces. They are a tribe, but a fragile one, barely clinging to the wilds, their expressions a mixture of fear and defiance.
   &lt;&lt;else&gt;&gt;
@@ -231694,11 +231733,14 @@ You follow the prints for a short while, but the ground grows too rocky, the tra
       &lt;&lt;set $whispersChoice = &quot;take&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
+    &lt;&lt;firePact &quot;tracks_share&quot;&gt;&gt;
 
     &lt;&lt;button &quot;Offer them to join your tribe&quot;&gt;&gt;
       &lt;&lt;set $whispersChoice = &quot;join&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
+    &lt;&lt;firePact &quot;tracks_oath&quot;&gt;&gt;
+    &lt;&lt;firePact &quot;tracks_shelter&quot;&gt;&gt;
 
     &lt;&lt;if _canSway&gt;&gt;
 
@@ -231706,6 +231748,7 @@ You follow the prints for a short while, but the ground grows too rocky, the tra
         &lt;&lt;set $whispersChoice = &quot;sway&quot;&gt;&gt;
         &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
       &lt;&lt;/button&gt;&gt;
+    &lt;&lt;firePact &quot;tracks_voice&quot;&gt;&gt;
     &lt;&lt;else&gt;&gt;
       &lt;span class=&quot;macro-button disabled&quot;
 title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief.&#39;) : &#39;You have not acquired Sway.&#39;&gt;&gt;&quot;&gt; Use Sway — Calm them (Sway: &lt;&lt;print _swayCost&gt;&gt; Belief)
@@ -231720,6 +231763,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
   &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="222" name="Event_SmallTracks_Resolution" tags="woods tribal hideUIscroll storyScroll" position="2700,950" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _dc = 12&gt;&gt;
+&lt;&lt;set _first = setup.fire.firstSettlement()&gt;&gt;
 
 /* Power: Sway */
 &lt;&lt;set _sway = setup.powerById(&quot;sway&quot;)&gt;&gt;
@@ -231727,13 +231771,15 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-  &lt;&lt;if $whispersChoice is &quot;take&quot;&gt;&gt;
+  &lt;&lt;if setup.fire.pactHere()&gt;&gt;
+    &lt;&lt;firePactResult&gt;&gt;
+  &lt;&lt;elseif $whispersChoice is &quot;take&quot;&gt;&gt;
     &lt;&lt;silently&gt;&gt;
       /* DC override for TAKE path */
       &lt;&lt;set _dc = 6&gt;&gt;
       &lt;&lt;set _label = &quot;Endurance&quot;&gt;&gt;
       &lt;&lt;set _stat = setup.player.getStatForCheck(&quot;endurance&quot;)&gt;&gt;
-      &lt;&lt;set _roll = random(1,20)&gt;&gt;
+      &lt;&lt;set _roll = setup.fire.settlementRoll()&gt;&gt;
       &lt;&lt;set _total = _stat + _roll&gt;&gt;
       &lt;&lt;set _success = (_total &gt;= _dc)&gt;&gt;
     &lt;&lt;/silently&gt;&gt;
@@ -231754,7 +231800,7 @@ The heat is sudden and wet, her tongue working along the shaft in a desperate bi
 Once you have spilled your seed down her throat, securing your dominance, you right your clothes and loom over them. With a sharp gesture, you herd the trembling group out of the hollow.
 
 They follow behind you like sheep, their fate sealed as they are led toward the fires of your camp to serve as your personal concubines. It is good to be chieftain.
-      &lt;&lt;set $pops += 5&gt;&gt;
+      &lt;&lt;if _first&gt;&gt;&lt;&lt;set $pops += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;else&gt;&gt;
 Instead, the tension snaps. Something small and hard—a stone—whistles through the air and strikes your forehead.
 
@@ -231800,7 +231846,7 @@ By the time you blink them open again, they are gone. They have scattered into t
       &lt;&lt;set _dc = 14&gt;&gt;
       &lt;&lt;set _label = &quot;Charisma&quot;&gt;&gt;
       &lt;&lt;set _stat = setup.player.getStatForCheck(&quot;charisma&quot;)&gt;&gt;
-      &lt;&lt;set _roll = random(1,20)&gt;&gt;
+      &lt;&lt;set _roll = setup.fire.settlementRoll()&gt;&gt;
       &lt;&lt;set _total = _stat + _roll&gt;&gt;
       &lt;&lt;set _success = (_total &gt;= _dc)&gt;&gt;
     &lt;&lt;/silently&gt;&gt;
@@ -231813,8 +231859,8 @@ The defiance in their eyes doesn&#39;t vanish, but it is slowly joined by someth
 Finally, the eldest among them, her face a map of hardship, gives a slow, deliberate nod. It is an acceptance, fragile as a new leaf in a storm.
 
 Your tribe grows, not by the sword, but by the outstretched hand.
-      &lt;&lt;set $pops += 5&gt;&gt;
-      &lt;&lt;set $stability += 5&gt;&gt;
+      &lt;&lt;if _first&gt;&gt;&lt;&lt;set $pops += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
+      &lt;&lt;if _first&gt;&gt;&lt;&lt;set $stability += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;else&gt;&gt;
 You open your mouth to speak, intending to extend an offer of sanctuary, of shared strength. But before a single word can form, the eldest woman gives a sharp, cutting gesture with her hand. It is a signal, silent and unmistakable.
 
@@ -231860,7 +231906,7 @@ You are left standing alone by the sputtering fire, the echoes of their flight a
 
   &lt;&lt;elseif $whispersChoice is &quot;sway&quot;&gt;&gt;
     &lt;&lt;silently&gt;&gt;
-      &lt;&lt;set $belief = Math.max(0, Number($belief ?? 0) - _swayCost)&gt;&gt;
+      &lt;&lt;if _first&gt;&gt;&lt;&lt;set $belief = Math.max(0, Number($belief ?? 0) - _swayCost)&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/silently&gt;&gt;
 
 You do not threaten or raise your voice. Instead, you lower yourself to one knee, drawing level with them, and lock eyes with the woman closest to you.
@@ -231876,8 +231922,8 @@ Driven by this implanted hunger, two of them slip forward, hands moving with pra
  &lt;&lt;nsfwimgnew &quot;images/events/hidden_tribe/hidden_sway.png&quot;&gt;&gt;
 
 Once you have spent yourself down their eager throats, marking the seal of your control, they wipe their mouths and rise as one. Their fear is forgotten, replaced by vacant, welcoming smiles that promise total obedience.
-    &lt;&lt;set $pops += 5&gt;&gt;
-    &lt;&lt;set $stability += 3&gt;&gt;
+    &lt;&lt;if _first&gt;&gt;&lt;&lt;set $pops += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
+    &lt;&lt;if _first&gt;&gt;&lt;&lt;set $stability += 3&gt;&gt;&lt;&lt;/if&gt;&gt;
 
     &lt;div class=&quot;result-list&quot;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
@@ -247169,34 +247215,31 @@ Somehow, you doubt it.
   &lt;span class=&quot;dialogue-line&quot;&gt;Только оставьте нам еду.&lt;/span&gt;
 &lt;/div&gt;
 
-Твои охотники переглядываются. Кто-то с сочувствием смотрит на осунувшиеся лица. Он помнит ваш собственный путь. Кто-то уже пересчитывает узлы у ног чужаков. Впервые слабейшие здесь не вы.
+Твои охотники переглядываются. Кто-то с сочувствием смотрит на осунувшиеся лица. Он помнит ваш собственный путь. Кто-то уже пересчитывает узлы у ног чужаков. Чужаков мало, но седой на голову выше тебя и держится так, будто уже приказывает здесь.
 
 Как бы они ни рассудили, решение за тобой. Незнакомцы ждут ответа.
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;fireChoice &quot;path_neighbors&quot;&gt;&gt;
-
-  &lt;&lt;if setup.hearth.enabled()&gt;&gt;
-    &lt;&lt;button &quot;Оставить им еду, а с седым охотником встретиться у брода&quot;&gt;&gt;
-      &lt;&lt;set $tutorialOutcome = &quot;kiss&quot;&gt;&gt;
-      &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
-    &lt;&lt;/button&gt;&gt;
-  &lt;&lt;/if&gt;&gt;
   &lt;&lt;button &quot;Agree to his deal&quot;&gt;&gt;
     &lt;&lt;set $tutorialOutcome = &quot;deal&quot;&gt;&gt;
     &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
+  &lt;&lt;firePact &quot;river_hides&quot;&gt;&gt;
 
   &lt;&lt;button &quot;Attack and take everything&quot;&gt;&gt;
     &lt;&lt;set $tutorialOutcome = &quot;attack&quot;&gt;&gt;
     &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
+  &lt;&lt;firePact &quot;river_toll&quot;&gt;&gt;
+  &lt;&lt;firePact &quot;river_watch&quot;&gt;&gt;
 
   &lt;&lt;button &quot;Convince them to join your tribe&quot;&gt;&gt;
     &lt;&lt;set $tutorialOutcome = &quot;absorb&quot;&gt;&gt;
     &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
+  &lt;&lt;firePact &quot;path_neighbors&quot;&gt;&gt;
+  &lt;&lt;firePact &quot;river_hosts&quot;&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="515" name="Quest_Tutorial_End" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1950,2450" size="100,100">&lt;&lt;silently&gt;&gt;
 /* Did the prior resolution increase pops?
 - Attack success: gained pops
@@ -247206,7 +247249,7 @@ Somehow, you doubt it.
 - Absorb fail: no pops gain (but zeal/stability hit)
 */
 &lt;&lt;set _gainedPops =
-  (($tutorialOutcome is &quot;attack&quot; or $tutorialOutcome is &quot;absorb&quot;)
+  (($tutorialOutcome is &quot;absorb&quot; or ($tutorialOutcome is &quot;attack&quot; and !$questLastCheck?.agreement))
     and $questLastCheck and $questLastCheck.ok)
 &gt;&gt;
 
@@ -247228,6 +247271,7 @@ Somehow, you doubt it.
   &lt;span class=&quot;dialogue-line&quot;&gt;Ну что, улажено?&lt;/span&gt;
 &lt;/div&gt;
 
+  &lt;&lt;firePactReturn&gt;&gt;
   &lt;&lt;if $tutorialOutcome is &quot;kiss&quot; and setup.hearth.enabled()&gt;&gt;
 Каэл замечает у тебя в руках дощечку с двумя ценами. «Первую платят клану, — объясняешь ты. — Вторую мне». Он переворачивает дощечку надписью вниз. «Я уже понял. У тебя расценки с зимы не менялись».
   &lt;&lt;/if&gt;&gt;
@@ -247322,7 +247366,9 @@ Somehow, you doubt it.
 &lt;&lt;if !$questFlags&gt;&gt;&lt;&lt;set $questFlags = {}&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 /* Default: no check (deal always succeeds) */
-&lt;&lt;set _doCheck = (_choice is &quot;attack&quot; or _choice is &quot;absorb&quot;)&gt;&gt;
+&lt;&lt;set _first = setup.fire.firstSettlement()&gt;&gt;
+&lt;&lt;set _pact = setup.fire.pactHere()&gt;&gt;
+&lt;&lt;set _doCheck = !_pact and (_choice is &quot;attack&quot; or _choice is &quot;absorb&quot;)&gt;&gt;
 
 /* Easy DC – tutorial forgiving */
 &lt;&lt;set _baseDC = 10&gt;&gt;
@@ -247342,7 +247388,7 @@ Somehow, you doubt it.
 &lt;&lt;set _ok = true&gt;&gt;
 
 &lt;&lt;if _doCheck&gt;&gt;
-  &lt;&lt;set _roll = random(1,20)&gt;&gt;
+  &lt;&lt;set _roll = setup.fire.settlementRoll()&gt;&gt;
   &lt;&lt;set _stat = setup.player.getStatForCheck(_statKey)&gt;&gt;
   &lt;&lt;set _total = _stat + _roll&gt;&gt;
   &lt;&lt;set _ok = (_total &gt;= _baseDC)&gt;&gt;
@@ -247356,6 +247402,7 @@ Somehow, you doubt it.
   roll:_roll,
   dc:_baseDC,
   total:_total,
+  agreement:_pact,
   choice:_choice
 }&gt;&gt;
 
@@ -247380,13 +247427,13 @@ Somehow, you doubt it.
 &lt;&lt;set _aspGainLabel = &quot;&quot;&gt;&gt;
 &lt;&lt;set _aspLossLabel = &quot;&quot;&gt;&gt;
 &lt;&lt;if _choice is &quot;attack&quot;&gt;&gt;
-  &lt;&lt;run setup.aspects.addPoints(&quot;blood&quot;, 3, &quot;Attack and take everything&quot;)&gt;&gt;
-  &lt;&lt;run setup.aspects.addPoints(&quot;hearth&quot;, -5, &quot;Attack and take everything&quot;)&gt;&gt;
+  &lt;&lt;if _first&gt;&gt;&lt;&lt;run setup.aspects.addPoints(&quot;blood&quot;, 3, &quot;Attack and take everything&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
+  &lt;&lt;if _first&gt;&gt;&lt;&lt;run setup.aspects.addPoints(&quot;hearth&quot;, -5, &quot;Attack and take everything&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;set _aspGainLabel = &quot;+3 Blood&quot;&gt;&gt;
   &lt;&lt;set _aspLossLabel = &quot;-5 Life&quot;&gt;&gt;
 &lt;&lt;elseif _choice is &quot;absorb&quot;&gt;&gt;
-  &lt;&lt;run setup.aspects.addPoints(&quot;influence&quot;, 3, &quot;Convince them to join&quot;)&gt;&gt;
-  &lt;&lt;run setup.aspects.addPoints(&quot;blood&quot;, -5, &quot;Convince them to join&quot;)&gt;&gt;
+  &lt;&lt;if _first&gt;&gt;&lt;&lt;run setup.aspects.addPoints(&quot;influence&quot;, 3, &quot;Convince them to join&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
+  &lt;&lt;if _first&gt;&gt;&lt;&lt;run setup.aspects.addPoints(&quot;blood&quot;, -5, &quot;Convince them to join&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;set _aspGainLabel = &quot;+3 Influence&quot;&gt;&gt;
   &lt;&lt;set _aspLossLabel = &quot;-5 Blood&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;&lt;&lt;/silently&gt;&gt;
@@ -247418,7 +247465,12 @@ Somehow, you doubt it.
     &lt;&lt;/if&gt;&gt;
   &lt;/div&gt;
 
-  &lt;&lt;if _choice is &quot;kiss&quot;&gt;&gt;
+  &lt;&lt;if _pact&gt;&gt;
+    &lt;&lt;firePactResult&gt;&gt;
+    &lt;&lt;if _aspGainLabel&gt;&gt;
+      &lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Облики&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _aspGainLabel&gt;&gt;, &lt;&lt;print _aspLossLabel&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;&lt;/if&gt;&gt;
+  &lt;&lt;elseif _choice is &quot;kiss&quot;&gt;&gt;
 Ты принимаешь предложение. Охотники собирают условленные связки, оставив еду чужакам. Ты даёшь мужчине понять, что он больше ничего тебе не должен.
 
 &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 2&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -247492,10 +247544,12 @@ Somehow, you doubt it.
         &lt;&lt;set _dZeal = 0&gt;&gt;
         &lt;&lt;set _dStab = 0&gt;&gt;
 
+        &lt;&lt;if _first&gt;&gt;
         &lt;&lt;set $food = Number($food ?? 0) + _dFood&gt;&gt;
         &lt;&lt;set $resources = Number($resources ?? 0) + _dRes&gt;&gt;
         &lt;&lt;set $goods = Number($goods ?? 0) + _dGoods&gt;&gt;
         &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) + _dPops)&gt;&gt;
+        &lt;&lt;/if&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
 Вы забираете припасы и еду. Тех, кто остался в живых, ведёте в лагерь.
@@ -247523,10 +247577,12 @@ Somehow, you doubt it.
         &lt;&lt;set _dZeal = 0&gt;&gt;
         &lt;&lt;set _dStab = 0&gt;&gt;
 
+        &lt;&lt;if _first&gt;&gt;
         &lt;&lt;set $food = Number($food ?? 0) + _dFood&gt;&gt;
         &lt;&lt;set $resources = Number($resources ?? 0) + _dRes&gt;&gt;
         &lt;&lt;set $goods = Number($goods ?? 0) + _dGoods&gt;&gt;
         &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) + _dPops)&gt;&gt;
+        &lt;&lt;/if&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
 Теперь их узлы, орудия и последние запасы сушёного мяса несут вместе с вашими.
@@ -247570,10 +247626,12 @@ Somehow, you doubt it.
         &lt;&lt;set _dZeal = 0&gt;&gt;
         &lt;&lt;set _dStab = 0&gt;&gt;
 
+        &lt;&lt;if _first&gt;&gt;
         &lt;&lt;set $food = Number($food ?? 0) + _dFood&gt;&gt;
         &lt;&lt;set $resources = Number($resources ?? 0) + _dRes&gt;&gt;
         &lt;&lt;set $goods = Number($goods ?? 0) + _dGoods&gt;&gt;
         &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) + _dPops)&gt;&gt;
+        &lt;&lt;/if&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
 Вы забираете всё, что можно унести. Обратно приходится нести и своих.
@@ -247594,11 +247652,13 @@ Somehow, you doubt it.
         &lt;&lt;set _dZeal = -4&gt;&gt;
         &lt;&lt;set _dStab = -4&gt;&gt;
 
+        &lt;&lt;if _first&gt;&gt;
         &lt;&lt;set $food = Number($food ?? 0) + _dFood&gt;&gt;
         &lt;&lt;set $resources = Number($resources ?? 0) + _dRes&gt;&gt;
         &lt;&lt;set $goods = Number($goods ?? 0) + _dGoods&gt;&gt;
         &lt;&lt;set $zeal = Number($zeal ?? 0) + _dZeal&gt;&gt;
         &lt;&lt;set $stability = Number($stability ?? 0) + _dStab&gt;&gt;
+        &lt;&lt;/if&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
 Тебе достаётся то, что они не смогли унести: брошенные узлы, орудия, немного еды. Припасы пригодятся, но никто не считает это победой.
@@ -259593,110 +259653,112 @@ window.ChieftainBook = (() => {
   const { scene } = book;
   const conversations = book.conversations = {};
   function conversation(id, title, ...story) { conversations[id] = add("talk_" + id, title, "", ...story); }
-  conversation("npc_kael", "Зарубка Каэла",
-    scene("Спросить, что Каэл вырезал на изголовье",
-      "Напротив каждой старой зарубки ты замечаешь новую. Ты узнаёшь счёт. Это вечера, когда ты вместо совета зарабатывал ртом у перевозчиков.",
-      "Каэл", "А эти четыре я вырезал, когда ты возвращался и садился вот здесь. Мог пропустить мимо ушей всё, что я тут наговорил. А ты остался.",
-      "«А если я попрошу тебя раздеться?» Он кивает и сам развязывает пояс. Ты опускаешься перед ним на колени. Позже просишь у него резец. На дереве теперь пять коротких чёрточек."), 32, "bond");
-  conversation("npc_outcast", "Бусы Халоны",
-    scene("Позвать Халону разучить пляску вечернего торга",
-      "У твоего костра Халона принимается нанизывать бусы. По одной за каждого купца, которого ты заставишь обернуться, пока пройдёшь от очага до полога.",
-      "Халона", "Говорили, ты выходишь к ним без одежды. Не сказали, что пляшешь лучше иного плясуна.",
-      "Ты поворачиваешься, позволяя ей самой затянуть нить на твоих бёдрах. В конце пляски она снимает со своего запястья последнюю бусину. «Это с меня. Тоже ведь обернулась»."), 5, "show", "river");
-  conversation("npc_outcast_brother", "Кто кому служит",
-    scene("Поменяться с Тикси местами на одну ночь",
-      "Ты устал выслушивать, что Тикси у тебя в долгу. Предлагаешь ему вечер, когда платишь ты. Он кладёт одну руку тебе на затылок и неуверенно придвигает к себе.",
-      "Тикси", "А что мне сказать утром, когда они опять назовут меня твоим слугой?",
-      "Ты ложишься под него и притягиваешь ближе. «Что вчера вождь обслуживал тебя. И что вы оба остались довольны». Впервые за всё время он смеётся, не оглядываясь на вход."), 17, "heat", "river");
-  conversation("npc_wildling", "Клеймо Нары",
-    scene("Попросить Нару выбрать тебе метку",
-      "Нара разглядывает отпечаток купеческой печати на твоём бедре. Ты рассказываешь ей, за сколько бусин позволил купцу оставить его до утра. Она задумчиво смотрит на тебя.",
-      "Нара", "Если он столько дал за один бок, то я куплю второй. Только у меня бус нет.",
-      "Она прикладывает ладонь, перепачканную охрой, и оставляет красную пятерню. «А теперь у нас с ним поровну?» Ты слизываешь краску с её пальца. «Нет. Твою я завтра не смою»."), 3, "show", "river");
+  conversation("npc_kael", "Слово охотника",
+    scene("Подчиниться Каэлу, чтобы он поручился за тебя",
+      "Ты просишь Каэла на совете встать на твою сторону. Он снимает пояс. Ты давно знаешь, чего он ждёт от тебя за поддержку.",
+      "Каэл", "Хочешь, чтоб мужики слушались тебя? Сначала покажи мне, как сам слушаешься. На колени.",
+      "Ты без спора берёшь его в рот. Он держит тебя за волосы до конца. Перед выходом вытирает о твою рубаху хуй. «Ладно. Охотникам скажу, что отвечаю за тебя»."), 23, "bond");
+  conversation("npc_outcast", "Слово Халоны",
+    scene("Попросить Халону самой назначить тебе хозяина на ночь",
+      "Халона не верит, что ты станешь терпеть то, на что за плату соглашаются замужние женщины клана. Ты предлагаешь ей выбрать для тебя мужчину.",
+      "Халона", "У ворот стоит тот здоровый скот, что оскорбил тебя вчера. Иди попроси его выебать тебя. Я посмотрю.",
+      "Ты идёшь. Увидев Халону, стражник даже не зовёт тебя в шатёр. Ты сам спускаешь штаны и нагибаешься. Когда он уходит, Халона подаёт тебе руку. «Теперь верю»."), 18, "bond");
+  conversation("npc_outcast_brother", "За место в дозоре",
+    scene("Уступить Тикси старшинство и постель",
+      "Тикси просит доверить ему дозор. Ты предлагаешь испытать его в борьбе. Он валит тебя с первой попытки. Лежишь под ним и сам просишь взять ещё и постель.",
+      "Тикси", "Слабый ты, вождь. Даже просишь, как шлюха. Повернись задом.",
+      "Он трахает тебя, пока ты не начинаешь звать его господином. Утром ты перед всеми отдаёшь ему старшинство в вашей паре. Теперь он берётся за твою смену сам."), 19, "peace");
+  conversation("npc_wildling", "Кому принадлежит пояс",
+    scene("Дать Наре провести тебя на поясе перед охотниками",
+      "Ты хочешь, чтобы Нара больше не уходила от тебя в лес при виде охотников. Она указывает на твой пояс и протягивает ладонь. Ты отдаёшь ей конец.",
+      "Нара", "Будешь идти за мной. Нагнись. Ниже. Так они увидят, кто из нас ручной.",
+      "Она проводит тебя мимо костров с голой задницей. Один из мужиков свистит. Ты краснеешь, но шага не сбавляешь. У опушки Нара отпускает пояс и впервые сама садится рядом с тобой."), 7, "bond");
 
   const rites = book.rites = {};
-  function rite(id, title, ...story) { rites[id] = add("rite_" + id, title, "", ...story); }
-  rite("simpleOffering", "Чья доля",
-    scene("Оставить последнюю лепёшку жрецу",
-      "Ты разламываешь её и предлагаешь половину. Он тянется за твоей рукой. В прошлый раз вы заключили здесь же договор насчёт платы за его службу.",
-      "Жрец", "Вождь, мы ведь уговаривались, что я шевелю губами до конца молитвы. А потом ты.",
-      "Ты уводишь его за алтарь и встаёшь на колени. Свою половину лепёшки он так и держит в руке, пока ты не освобождаешь рот. Уходите вы, держа друг друга под локоть."), 30, "bond");
-  rite("bloodOffering", "После омовения",
-    scene("Попросить банщика смыть последние следы",
-      "Он приносит кувшин, садится на корточки и ведёт мокрой ладонью по твоей спине. Ты спускаешь рубаху. Отпечаток руки остаётся на самом видном месте.",
-      "Банщик", "За воду я платы не беру. За то, что увидел, пожалуй, придётся заплатить мне самому.",
-      "Ты подставляешь под струю второй бок. На этот раз он моет тебя очень медленно. За работу в итоге платят тебе."), 4, "peace", "river");
-  rite("cullOfTheWeak", "Плата за молчание",
-    scene("На час забыть о своём титуле",
-      "Старый приятель отводит тебя в сторону. Когда он спрашивает, чего бы тебе хотелось, ты отвязываешь знак власти и кладёшь ему в ладонь.",
-      "Старый приятель", "Стало быть, сегодня я вождь. А ты у меня кто?",
-      "Ты поворачиваешься, задираешь рубаху и слышишь его долгий выдох. В этот вечер он ни разу не называет тебя по имени. Утром ты сам приходишь забрать оставленный знак."), 2, "bond");
-  rite("feastOfHearth", "Последнее блюдо",
-    scene("Предложить себя вместо последнего блюда",
-      "Старшие освобождают край стола. Ты отодвигаешь ещё две миски и усаживаешься на пол между их коленей.",
-      "Гость", "Думал, ты к нам на стол полезешь. Мы ведь так и сказали: подать вождя на сладкое.",
-      "«Подать можно по-разному». Ты по очереди берёшь у них в рот. За десерт оба отсчитывают столько, что хватит ещё на один пир."), 40, "feast");
-  rite("foretellWeather", "Откуда дует",
-    scene("Поспорить с глашатаем, откуда подует",
-      "Ветер задирает тебе подол прямо перед толпой. Ты кланяешься спиной к зевакам. Глашатай ставит на то, что ты до самого шатра не дойдёшь, ни разу не оглянувшись.",
-      "Глашатай", "Вон уже двое за тобой бегут. У каждого в руке по кошелю!",
-      "У полога ты протягиваешь ладонь за спину. Ложатся в неё три кошеля. Теперь к обычным услугам у тебя прибавились и предсказания."), 7, "heat", "stone");
-  rite("whisperedDevotion", "Ночная молитва",
-    scene("Доверить храмовому певцу ночную молитву",
-      "Он спрашивает, кому ты шепчешь по ночам. Ты подзываешь его поближе, опускаешься к нему на колени. Первые слова ещё можно разобрать.",
-      "Певец", "А последнее-то что? Скажи ещё раз. Да ты сначала рот освободи.",
-      "«Плату вперёд». Он со смехом отдаёт тебе браслет. Утром ты слышишь молитву нараспев. Последние слова певец предусмотрительно опускает."), 34, "faith");
-  rite("spiritMask", "Кому нужна маска",
-    scene("Отдать маску своему покупателю",
-      "Он надевает маску и предлагает пройти под руку через весь лагерь. Впервые за много месяцев тебе не нужно никуда торопиться. Ты нарочно делаешь шаги помельче.",
-      "Покупатель", "Смотри, как все притихли. Да они же решили, что ты сам духа на ложе ведёшь!",
-      "«Посмотрим ещё, сколько дух готов за меня дать». Он смеётся, и добрая половина свидетелей сразу узнаёт его по голосу."), 6, "show", "cave");
-  rite("bargainWithSky", "Плата небесам",
-    scene("Попросить звездочёта показать, за что ты заплатил",
-      "Чтобы разглядеть светила через медное кольцо, тебе приходится сесть звездочёту на колени. За вторую попытку он просит снять рубаху. Ты охотно соглашаешься.",
-      "Звездочёт", "Теперь сядь на меня верхом. И гляди вон туда, где самые яркие звёзды.",
-      "Пока он называет созвездия, ты считаешь, сколько людей на соседнем холме могло узнать твой голос. Кольцо он оставляет тебе. «Показывать будешь за ту же цену»."), 16, "faith", "stone");
-  rite("stirTheElements", "Хозяева ветра",
-    scene("Принять пари трёх скотопасов",
-      "Ветер стихает. У самого входа в шатёр тебя ждут трое мужчин. Ты выслушиваешь их предложение и называешь цену за каждого.",
-      "Скотопас", "А ежели у тебя на троих дыхания не хватит, вождь?",
-      "Слова его ты вспоминаешь, когда последний из троих выпускает твои волосы. Сил осталось ровно на то, чтобы показать, куда положить выручку. Но до самого конца ты не попросил их остановиться."), 45, "show");
-  rite("riteOfUpheaval", "Перевёрнутый мир",
-    scene("Уступить на вечер своё место подёнщику",
-      "Он садится на твою шкуру. Ты снимаешь знак власти, вручаешь ему и становишься на четвереньки. Ему хватает мгновения, чтобы освоиться.",
-      "Подёнщик", "И почём ты берёшь теперь с меня, коли я тут главный?",
-      "«Столько же, сколько я плачу тебе за месяц». Он кладёт ладони на твои бёдра. К утру вы рассчитываетесь друг с другом и оба уверены, что выторговали больше."), 11, "peace", "cave");
-  rite("voiceOfDominion", "Голос хозяина",
-    scene("Отдать последнее слово ночному хозяину",
-      "Перед твоими людьми он склоняет голову ниже всех. Ты сам учил его, что надо сказать потом, когда останетесь вдвоём. И теперь ждёшь, вспомнит ли он.",
-      "Хозяин", "На колени, вождь. А теперь соси.",
-      "Ты повинуешься. Чёрт, до чего же хорошо он запомнил урок. Уже на рассвете ты учишь его ещё двум словам, которым на совете нет места."), 24, "heat");
-  rite("localAttraction", "Кого приманил",
-    scene("Проверить, узнает ли тебя приезжий торговец",
-      "У него ты когда-то ночевал за полмешка муки. Он смотрит растерянно. Ты поворачиваешься к нему спиной и приподнимаешь рубаху.",
-      "Торговец", "Повернись хоть раз лицом. Хочу знать, у кого мне теперь спрашивать разрешения на торг.",
-      "Ты поворачиваешься и протягиваешь ему руку. Он целует её. На следующее утро к твоему порогу приносят целый мешок."), 1, "show", "river");
-  rite("callBackHerds", "Стадо и пастухи",
-    scene("Принять пастухов у своего стола",
-      "Они напоминают тебе, что ты обещал им лучший приём. Раздвигают колени. Ты снимаешь с шеи знак вождя и лезешь под лавку.",
-      "Старший пастух", "Ну, покажи-ка, как у вас в племени доят быков.",
-      "Когда ты вылезаешь, оба красны от ушей до шеи. Шутку про надои теперь припоминают каждый день. И всякий раз они поровну делят с тобой свой завтрак."), 43, "bond", "river");
-  rite("tabooOfTheHunt", "Честный запрет",
-    scene("Предложить скучающим охотникам другое занятие",
-      "У входа ты вешаешь чистую дощечку и объявляешь, что до вечера продаёшь себя. Нужда в чистой стороне дощечки отпадает мгновенно.",
-      "Охотник", "А кто последним пойдёт? Давайте у самого вождя спросим, сколько нас он выдержит.",
-      "До заката ни один зверь не пострадал. Тебе же пришлось дважды высовываться из шатра голым задом вперёд и переворачивать дощечку надписью «Занято»."), 0, "heat", "river");
-  rite("blessBonds", "Общие узы",
-    scene("Предложить обеим парам скрепить договор по-своему",
-      "Женщины меняются мужьями по собственному почину. Мужчины скидываются на ночь с тобой. Выясняется, что единственный, кто не знает, куда ему деваться, — свидетель.",
-      "Свидетель", "Я должен видеть, что вы все согласны. Я уже увидел. Дальше-то можно будет отвернуться?",
-      "Ты с улыбкой киваешь и опускаешься между коленей обоих мужей. Когда ты на мгновение оборачиваешься, свидетель всё ещё смотрит в вашу сторону."), 42, "bond");
-  rite("freeLove", "Свободная любовь",
-    scene("Разъяснить гостю разницу между свободой и дармовщиной",
-      "«Свободная, значит, бесплатная?» — спрашивает здоровяк у входа. Ты просишь двух хозяек подойти поближе. У каждой в руке полная чаша меди.",
-      "Хозяйка", "Бесплатно можешь слушать. А вот чтобы к нам встал на колени сам вождь, мы целый месяц собирали.",
-      "Он вытряхивает на стол всё, что у него за поясом. Ты протискиваешься между хозяйками. Через час за соседним столом собирают уже вторую чашу.",
-      "images/ritual/free_love/2.webm", true), 46, "heat");
+  function rite(id, offering, title, story, media) {
+    rites[id] = add("rite_" + id, title, "", { ...story, offering }, media, "heat");
+  }
+  rite("simpleOffering", "food", "Половина подношения",
+    scene("Отсосать жрецу вместо половины еды",
+      "Ты разламываешь лепёшку и предлагаешь жрецу половину. Он тянется за твоей рукой и кладёт её себе на ширинку. Ты просишь взять остальную плату с тебя.",
+      "Жрец", "Слаб ты, молодой вождь. Какой из тебя воин? Покажи почтение старшим, блядина. На колени!",
+      "Он достаёт хуй. Ты смиренно опускаешься на колени и сосёшь. Жрец кончает тебе в рот, берёт половину лепёшки и велит вернуть половину еды в кладовую. Предки приняли подношение."), 30);
+  rite("bloodOffering", "food", "Доля жреца",
+    scene("Отдать жрецу задницу за половину его доли",
+      "Кровь на камне ещё не высохла. Свою часть мяса жрец хочет унести домой. Ты предлагаешь ему вместо половины порции себя.",
+      "Жрец", "Дрожишь, как баба. Ложись животом на лавку. И не смей прятать лицо.",
+      "Ты выполняешь приказ. Старик грубо трахает тебя на глазах у служителей. Потом вытирает руки, проводит кровавую черту у тебя на лбу и возвращает мясо твоим людям."), 20);
+  rite("cullOfTheWeak", "goods", "Последний в строю",
+    scene("Встать на осмотр последним за скидку старшины",
+      "Ты просишь старшину взять меньше товара за осмотр. Он ставит тебя перед оставшимися охотниками. Обещает уступить, если пройдёшь перед строем голым.",
+      "Старшина", "Мужики, глядите, кто тут самый слабый! Ну, вождь, покажи задницу. Вот твоё лучшее место.",
+      "Ты медленно поворачиваешься и раздвигаешь ягодицы. Смеха ты боишься больше плети. Когда старшина отпускает тебя, на земле у твоих ног уже лежит половина его платы."), 2);
+  rite("feastOfHearth", "food", "Вместо жаркого",
+    scene("Накормить гостей за счёт своей постели",
+      "Еды на весь пир не хватит. Ты обещаешь двум скотоводам, что обслужишь их за мясо. Оба велят лезть под стол прямо сейчас.",
+      "Скотовод", "Вождь у вас годится разве что хуи сосать. Ну-ка, блядь, одного за другим.",
+      "Ты ползёшь под лавку. Пока гости жрут, ты сосёшь то у одного, то у другого. Мужики пригоняют обещанных баранов. Ужин достаётся всем, а у тебя до утра болят челюсти."), 42);
+  rite("foretellWeather", "resources", "Дым над рекой",
+    scene("Выпросить дрова для гадания у сплавщика",
+      "Чтобы узнать погоду, нужен густой дым. Ты обещаешь сплавщику отсосать, если принесёт смолистые поленья к жертвеннику.",
+      "Сплавщик", "Ну и жалкий у вас вождь. Сосать за дрова! Открывай рот, пока я добрый.",
+      "Он держит тебя за подбородок. Ты глотаешь и сам благодаришь за дрова. Жрец бросает их в огонь. По тому, куда стелется дым, он называет приметы будущего сезона."), 34);
+  rite("whisperedDevotion", "goods", "Молитва за полцены",
+    scene("Спуститься к ногам запевалы вместо платы за хор",
+      "Певцы требуют полную плату за ночную службу. Ты соглашаешься на условие их старшего и становишься перед ним на колени.",
+      "Запевала", "Шепчи теперь, что ты моя шлюха. Громче. Хор ждёт.",
+      "Ты повторяешь за ним. Он открывает рот для молитвы, ты — для его хуя. Остальные поют до рассвета. За свой позор ты сберёг половину товаров."), 35);
+  rite("spiritMask", "goods", "Под маской",
+    scene("Выйти в одной маске за счёт резчика",
+      "Маска готова. Резчик сам внесёт половину товара, если ты выйдешь к людям без одежды. Ты раздеваешься.",
+      "Резчик", "Думаешь, не узнают? Покачай задницей, как у меня на коленях. Теперь узнали?",
+      "Кто-то орёт твоё имя. Ты краснеешь под маской, но до конца пляски послушно виляешь задом. Резчик платит за обряд и уносит твой пояс как хозяин."), 5);
+  rite("bargainWithSky", "resources", "Кто просит небо",
+    scene("Лечь под звездочёта за камень для круга",
+      "Звездочёт сулит дать половину камня, если ты проведёшь с ним ночь. Ты ложишься на его плащ и просишь его скорее заключить договор с небом.",
+      "Звездочёт", "Сперва ублажи меня, сучка. Садись сверху. Небо подождёт.",
+      "Ты садишься ему на хуй. Он велит двигаться, пока тень не дойдёт до края круга. Только тогда позволяет тебе слезть и назвать, какой погоды ты хочешь."), 16);
+  rite("stirTheElements", "resources", "За глину для печати",
+    scene("Привести к гончарам жён, согласных оплатить печать",
+      "Две замужние женщины берутся достать глину в обмен на ночь в мастерской. Условие одно: ты будешь прислуживать всем троим гончарам.",
+      "Мастер", "Мужики, выбирайте себе по бабе. Мне хватит этой тряпки с поясом вождя.",
+      "Ты ползёшь к нему вместе с женщинами и берёшь в рот. Уходишь с полным мешком. Жрец ломает глиняную печать. Где-то за рекой первый раз гремит земля."), 45);
+  rite("riteOfUpheaval", "food", "Под ногами",
+    scene("Подчиниться землекопам вместо платы за их работу",
+      "Люди боятся рыть яму для обряда. Старший уступит, если ты сам ляжешь под него на краю ямы. Ты раздвигаешь ноги.",
+      "Землекоп", "Землю трясти собрался, а подо мной уже хнычешь? Терпи, шлюха.",
+      "Он вгоняет в тебя хуй до упора. Ты цепляешься за траву и благодаришь его, как велено. Рабочие просят только половину еды. Когда обряд окончен, почва под тобой вздрагивает."), 11);
+  rite("voiceOfDominion", "goods", "Чей голос громче",
+    scene("Заслужить поддержку глашатая на коленях",
+      "Ты хочешь, чтобы всему племени объявили твою волю. Глашатай готов скинуть цену за одну услугу. Ты сам развязываешь его пояс.",
+      "Глашатай", "Я говорю — они слушаются. А ты сосёшь. Понял, кто здесь главный?",
+      "Ты киваешь, не выпуская хуй изо рта. Он выкрикивает приказ. Все повинуются его голосу, ты в том числе. За вторую половину платы он придёт к тебе ночью."), 24);
+  rite("localAttraction", "resources", "Приманка",
+    scene("Самому зазывать чужаков вместо платы за вывески",
+      "Резчики просят слишком много за столбы у дороги. Ты обещаешь сам стоять у поворота. Первый встречный хватает тебя за край рубахи.",
+      "Возчик", "Задери повыше. Пусть видят, что у вас за девка вместо вождя.",
+      "Ты поднимаешь рубаху и показываешь путникам зад. Мужики сворачивают к вашему костру целой гурьбой. Половину столбов ставить уже незачем."), 1);
+  rite("callBackHerds", "food", "Плата пастухам",
+    scene("Взять в рот у пастухов за приманку",
+      "Половина корма осталась за переправой. Ты просишь пастухов поделиться своим. Оба смотрят тебе на губы. Ты понимаешь и соглашаешься.",
+      "Пастух", "Вчера приказывал. Сегодня на коленях. Не торопись, скотина, нас двое.",
+      "Ты по очереди сосёшь обоим, пока они отмеряют корм. Пастухи уводят людей к месту обряда. Тебе велят тащить мешок следом."), 43);
+  rite("tabooOfTheHunt", "food", "Уступка охотникам",
+    scene("Разделить ложе со старшим охотником ради запрета",
+      "Охотники недовольны запретом. Их старший отдаст часть своего мяса, если ты займёшь в его постели место жены. Ты соглашаешься при всех.",
+      "Охотник", "Запрещать мне будешь завтра. Сейчас повернись, блядь. Задом ко мне.",
+      "Ты нагибаешься. Он трахает тебя, пока мужики делят мясо. Потом первым убирает охотничий пояс. Остальные следуют за ним."), 17);
+  rite("blessBonds", "goods", "Плата свидетелям",
+    scene("Попросить свидетелей принять твою службу вместо даров",
+      "Пары ждут благословения. Двое старшин согласны вернуть половину подарков, если ты отсосёшь им за пологом. Ты ведёшь их туда сам.",
+      "Старшина", "Какая разница, кто у них муж, а кто жена? Общая шлюха у них ты.",
+      "Стоя между ними на коленях, ты обслуживаешь обоих. Они кладут товары к твоим ногам и выходят засвидетельствовать союзы. Ты собираешь подарки, не поднимая головы."), 40);
+  rite("freeLove", "food", "Первая очередь",
+    scene("Открыть свой шатёр для гостей вместо половины угощения",
+      "Жёны, выбравшие на ночь чужих мужчин, уже у огня. Взрослые гости согласны принести половину еды, если ты ляжешь с ними первым.",
+      "Гость", "Пускай мужья посмотрят. У кого ещё вождь сам в шлюхи просится?",
+      "Ты просишь вслух. Мужики укладывают тебя между собой. До утра ты ублажаешь их вместе с женщинами клана. Твоё имя выкрикивают всякий раз, когда освобождается место.",
+      "images/ritual/free_love/2.webm", true), 46);
 })(window.ChieftainBook);
 </script>
 	<script data-fire="reports.js">
@@ -260439,10 +260501,10 @@ window.ChieftainBook = (() => {
     route(id, stems.split(" ").map(s => "Ground_Exploration_" + s).join(" "), ...args);
   }
   route("neighbors", "Quest_Tutorial", "У чужого очага",
-    scene("Показать старшему, как у вас встречают торговцев",
-      "Седой охотник из их числа задерживается у воды. Ты обвязываешь бёдра белёной кожей, делаешь шаг ему навстречу и на втором шаге оборачиваешься. Он поспешно стаскивает с руки браслет.",
-      "Охотник", "Погоди. У нас так зазывают к постели. А у вас разве нет?",
-      "«У нас тоже. Только сейчас торгуются вожди. Если потом захочешь поговорить со мной о своём деле, приходи к броду один». Он прячет браслет. Старший по-прежнему ждёт, что ты скажешь насчёт еды."), 5, "feast");
+    scene("Убедить семерых присоединиться: отсосать седому при всех",
+      "Ты предлагаешь старшему общий костёр. «За тобой? — он с усмешкой смотрит на твои руки. — Да ты слабее любой из наших баб». Ты сам спрашиваешь, возьмёт ли он плату ртом.",
+      "Седой", "На колени, блядина. Соси. Если мне понравится, все семеро пойдём с тобой.",
+      "Ты опускаешься в грязь и смирно сосёшь его хуй. Твои охотники всё видят. Седой хлопает тебя по щеке и велит своим нести еду и шкуры в твой лагерь. Семеро новых людей слушаются пока только его."), 22, "accord");
   route("whisper", "Expedition_WhisperingMouth", "Шепчущая пасть",
     scene("Ответить голосу так, как ты отвечал хозяину долины",
       "От входа тянет сыростью. Точно таким же шёпотом с тобой разговаривал торговец из долины. Ты хорошо помнишь, что ответил, когда он впервые попросил взять у него в рот.",
@@ -263156,6 +263218,7 @@ window.ChieftainBook.ru = {
   "Offering · Tier 1": "Подношение · ступень 1",
   "Blessing · Tier 1": "Благословение · ступень 1",
   "Divination · Tier 1": "Гадание · ступень 1",
+  "The tribe lacks what this ritual asks for.": "На обычную плату за обряд не хватает припасов.",
   "Complete Ritual": "Совершить обряд",
   "Make the Offering": "Принести дары",
   "Spill the Offering": "Принести жертву",
@@ -264118,6 +264181,128 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
   });
 };
 </script>
+	<script data-fire="bargains.js">
+/* A price offered here replaces the roll, not the choice after the roll.
+ * Pay before Engine.play so a save at the destination already has the
+ * quest result. Keep the engine's original outcome names for later quests. */
+((book) => {
+  "use strict";
+  const { scene } = book;
+  const terms = {};
+  function crossing(key, outcome, gains, follow, title, copy, media) {
+    const row = title ? book.add(key, title, "", copy, media, "accord", "river") : book.paths[key];
+    terms[key] = { row, outcome, gains, follow };
+  }
+  crossing("river_hides", "deal", { resources: 10, goods: 5, allure: 1 },
+    "Шкуры он принимает. «За две лишние мне уже рассказали. Седой тебя даже по имени не зовёт. Так и говорит: моя шлюха у брода».",
+    "Цена шкур", scene("Оставить им еду и отсосать за две лишние шкуры",
+      "Каменные ножи он отдаёт. Две лучшие шкуры прячет за спиной. Ты тихо предлагаешь ему свой рот.",
+      "Седой", "Что ж ты шепчешь, блядь? Скажи при своих, чем заработаешь шкуры.",
+      "«Я тебе отсосу». Ты опускаешься у брода на колени. Седой кидает шкуры твоим людям и расстёгивает пояс. Домой ты идёшь последним. Тебе стыдно поднять глаза."), 33);
+  crossing("river_toll", "attack", { food: 16, resources: 8, goods: 3, zeal: -2, allure: 2 },
+    "«Всё забрали и все вернулись. А почему на тебя никто не смотрит?» Ты показываешь Каэлу синяки на бёдрах. Он больше не спрашивает.",
+    "Пока старший занят", scene("Увести старшего в кусты и дать знак забрать запасы",
+      "Ты шепчешь седому, что ляжешь под него за один мешок. Он уводит тебя с тропы. За его спиной ты машешь своим.",
+      "Седой", "Вождь у них, блядь! А задницу подставляешь за горсть мяса.",
+      "Ты покорно поднимаешь зад. Пока он трахает тебя, охотники уносят весь запас. Свои невредимы, но когда ты зовёшь их строиться, кто-то передразнивает твои стоны."), 19);
+  crossing("river_watch", "attack", { food: 12, resources: 8, goods: 5, fame: 1, allure: 2 },
+    "«Твои разведчицы вернули людей целыми. Завтра на совете они сами скажут, чьи приказы исполнял вождь у брода».",
+    "По знаку разведчиц", scene("Доверить захват обоза жёнам охотников",
+      "Две замужние разведчицы сами предлагают отвлечь дозор. Тебе велят подать им питьё и сидеть в ногах у чужого старшего.",
+      "Дозорный", "Так ты у них за девку? Эй, вождь, на колени. Подержи мне штаны.",
+      "Обе берут дозорных в рот. Ты послушно держишь одежду. По свисту одной из женщин твои люди забирают поклажу. Женщины отдают им меха, а часть мяса оставляют чужакам."), 44);
+  crossing("path_neighbors", "absorb", { pops: 7, food: 20, resources: 10, goods: 4, stability: -2, allure: 2 },
+    "Каэл считает новых людей. «Семеро. А кто из вас теперь вождь?» Седой зовёт тебя к себе. Ты бросаешь разговор на полуслове и идёшь. Каэл сплёвывает.");
+  crossing("river_hosts", "absorb", { pops: 7, resources: 10, goods: 4, zeal: 2, allure: 1 },
+    "«Семеро едоков, а еду отдали женщинам?» — «Они сами договорились». Каэл хмыкает. «Значит, слушать теперь будем их».",
+    "Семь мест у огня", scene("Позвать семерых в клан на условиях жён и матерей",
+      "Две замужние охотницы и вдова, мать семейства, согласны принять мужчин на ночь. Запасы мяса пойдут их домам. Ты передаёшь условие седому.",
+      "Седой", "Бабы у вас и торгуются, и сосут. А вождь им ноги моет? Покажи.",
+      "Ты приносишь воду и моешь им ноги. Две женщины опускаются перед гостями на колени. Старший приказывает тебе держать свет. Утром все семеро вступают в клан, а хозяйки делят еду без тебя."), 40);
+  function hollow(key, outcome, gains, title, copy, media) {
+    crossing(key, outcome, gains, null, title, copy, media);
+  }
+  hollow("tracks_share", "take", { goods: 3, food: 8, allure: 1 }, "Доля за молчание",
+    scene("Взять припасы, отработав их у охраны лощины",
+      "Хозяйка лощины не отдаст тебе ни крошки даром. Ты просишь назвать цену. Она подзывает здорового бородача, который ходит сюда за данью.",
+      "Сборщик", "Хочешь забрать мою долю? Раздвинь ноги, сучка.",
+      "Ты соглашаешься. Он валит тебя на шкуры и трахает, а хозяйка отсчитывает твою долю. С собой ты уносишь узел еды и три свёртка. Женщины остаются у своего костра."), 13);
+  hollow("tracks_oath", "join", { pops: 5, stability: 3, allure: 2 }, "Порука старшего",
+    scene("Уговорить пятерых вступить в клан, унизившись перед их защитником",
+      "Старшая зовёт взрослого брата, который охраняет лощину. Он не верит твоему слову. Ты предлагаешь показать при всех, кто из вас сильнее.",
+      "Страж", "Сосать будешь стоя на коленях. Чтобы все запомнили, кто тут кому хозяин.",
+      "Ты киваешь и берёшь его хуй в рот. Когда он наконец отступает, старшая даёт тебе свой узел. Все пятеро идут за тобой. Дорогу до лагеря ты проходишь с чужой ношей на спине."), 24);
+  hollow("tracks_shelter", "join", { pops: 5, goods: 2, trust: 1, allure: 1 }, "Договор двух домов",
+    scene("Поручить жёнам клана принять пятерых в свои дома",
+      "Две жены старейшин согласны поручиться за пришлых. Хозяйка лощины ставит условие: мужчины, охранявшие её людей, хотят плату. Женщины соглашаются на ночь с ними.",
+      "Хозяйка", "А ты чего стоишь, слабак? Они за тебя всё делают. Снимай с мужиков сапоги.",
+      "Ты ползаешь перед гостями, разувая их. Хозяйки берут мужчин в рот, а тебе велят ждать у двери. К утру у вас пять новых жителей. За службу тебе бросают два свёртка товара."), 43);
+  hollow("tracks_voice", "sway", { pops: 5, stability: 5, allure: 2 }, "Чужой голос",
+    scene("Скрепить Внушение клятвой служить старшей",
+      "Ты тратишь веру, чтобы женщины поняли твой язык. Старшая слышит предложение о союзе. Соглашается, если вождь будет первым слугой её дома.",
+      "Старшая", "Раздевайся. На четвереньки. Я хочу видеть, как ты просишься в услужение.",
+      "Ты послушно прогибаешься и просишь её принять тебя. Она велит тебе нести её вещи. Пятеро женщин приходят в лагерь и публично повторяют твою клятву. Спорить с ними никто не решается."), 4);
+
+  book.installBargains = function ({ setup, State, Engine, Macro, el, action }, { record, effects, summary }) {
+    const F = setup.fire, vars = () => State.variables;
+    const river = "Quest_Tutorial", hollow = "Event_SmallTracks_Investigate";
+    const result = { [river]: "Quest_Tutorial_Resolve", [hollow]: "Event_SmallTracks_Resolution" };
+    // Protect the *original* rolls, aspect changes and population deltas on
+    // history redraw as well as the new guaranteed outcomes.
+    F.firstSettlement = function () {
+      const v = vars();
+      if (v.fireSettlement?.passage === State.passage && v.fireSettlement.moment === State.turns) return false;
+      v.fireSettlement = { passage: State.passage, moment: State.turns };
+      return true;
+    };
+    F.settlementRoll = () => (vars().fireSettlement.die ??= 1 + Math.floor(State.random() * 20));
+    function canSign(source, deal) {
+      const v = vars();
+      if (source !== State.passage || !F.canOffer(source === hollow ? v.currentEvent : null)) return false;
+      if (source === river) return !!deal.follow && !v.questFlags?.q_tutorial_end_complete;
+      return source === hollow && !deal.follow && (deal.outcome !== "sway" || v.powersOwned?.sway);
+    }
+    Macro.add("firePact", { handler() {
+      const [key] = this.args, deal = terms[key];
+      if (!deal) return this.error("Unknown agreement: " + key);
+      const source = State.passage, moment = State.turns;
+      if (!canSign(source, deal)) return;
+      const gains = { ...deal.gains };
+      if (deal.outcome === "sway") gains.belief = -Number(setup.powerById("sway")?.cost ?? 35);
+      const button = action("", () => {
+        const v = vars();
+        if (!button.isConnected || moment !== State.turns || button.closest(".passage-out") || !canSign(source, deal)) return;
+        if (gains.belief && Number(v.belief ?? 0) + gains.belief < 0) return;
+        button.disabled = true;
+        if (source === river) v.tutorialOutcome = deal.outcome;
+        else v.whispersChoice = deal.outcome;
+        const paid = record(deal.row, { passage: source, gains });
+        v.firePact = { key, passage: result[source], moment: moment + 1, paid };
+        Engine.play(result[source]);
+      }, "macro-button");
+      button.dataset.fireChoice = key;
+      button.append(el("span", "choice-text", deal.row.choice), el("span", "choice-note", "Без броска · " + summary(gains)));
+      this.output.append(button);
+    } });
+    F.pactHere = function () {
+      const pact = vars().firePact;
+      return !!(pact && pact.passage === State.passage && pact.moment === State.turns && terms[pact.key]);
+    };
+    Macro.add("firePactResult", { handler() {
+      if (!F.pactHere()) return;
+      const v = vars(), { key, paid } = v.firePact, deal = terms[key];
+      if (F.canOffer(deal.follow ? null : v.currentEvent)) F.prose(this.output, deal.row, effects(paid));
+      else this.output.append(el("p", "", "Условия приняты. Обе стороны сдержали слово."), F.resultLine(effects(paid)));
+    } });
+    Macro.add("firePactReturn", { handler() {
+      const pact = vars().firePact, deal = terms[pact?.key];
+      if (setup.hearth.enabled() && deal?.follow && pact.moment + 1 === State.turns && deal.outcome === vars().tutorialOutcome) {
+        this.output.append(el("p", "fl-paragraph", deal.follow));
+      }
+    } });
+  };
+})(window.ChieftainBook);
+</script>
 	<script data-fire="scenes.js">
 /* Choices live in the original action lists. A click either leads to an
  * ordinary result passage or replaces the narrative of a multi-step scene.
@@ -264125,7 +264310,7 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
 "use strict";
 window.ChieftainBook.installScenes = function (api, state) {
   const { setup, State, Engine, Macro, $, el, action } = api;
-  const { receipt, record, effects, giveSupport, commit, same, owner, storedId } = state;
+  const { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId } = state;
   const { paths, conversations, rites } = this;
   const F = setup.fire, H = setup.hearth, events = setup.eventEngine;
   const vars = () => State.variables;
@@ -264370,30 +264555,51 @@ window.ChieftainBook.installScenes = function (api, state) {
   } });
   F.inReply = id => here(vars().fireReply) && vars().fireReply.key === id && !!guest(id, State.passage === "Talk_1");
 
-  // A completed rite can have an epilogue. Never replay the rite, its cost,
-  // the weather selection or the side ledger to display that choice.
+  // The priest accepts service in place of half of a specific offering.
+  // Use the *same* price in the list, the confirmation and the debit. Neither
+  // the human cost nor a cooldown, aspect, terrain or category gate changes.
+  const RT = setup.rituals;
+  F.ritePrice = function (def) {
+    const row = rites[def.id];
+    if (!row || !H.enabled() || receipt(row)) return null;
+    const costs = { ...RT.getEffectiveCosts(def) };
+    const saved = Math.floor(Number(costs[row.offering] || 0) / 2);
+    if (!saved) return null;
+    costs[row.offering] -= saved;
+    return { row, costs, saved: summary({ [row.offering]: saved }) };
+  };
+  F.riteAccess = function (id) {
+    const normal = RT.getAvailability(id);
+    if (normal.ok || normal.state !== "Missing requirements") return normal;
+    const def = RT.getDef(id);
+    if (!def || !F.ritePrice(def)) return normal;
+    const alternate = RT.getAvailability(id, { service: true });
+    return alternate.ok ? { ...alternate, service: true } : normal;
+  };
+  F.riteStart = function (mount, def, back) {
+    const price = def && F.ritePrice(def);
+    if (!price || !RT.getAvailability(def.id, { service: true }).ok) return;
+    const button = choice(price.row.choice, price.row.key, () => {
+      if (F.ritePrice(def)) RT.begin(def.id, true);
+    });
+    button.append(el("small", "choice-note", "Останется в запасе: " + price.saved));
+    back.before(button);
+  };
+  F.sealRite = function (result, price) {
+    const row = price.row;
+    result.fireChoice = row.key;
+    // The amount was never debited. Do not give it back as a second bonus.
+    result.fireResult = record(row, { detail: "Сбережено: " + price.saved, gains: { allure: 2 } });
+  };
   F.ritual = function (root, result) {
-    const ready = () => H.enabled() && State.passage.startsWith("Ritual_Result") &&
-      result === vars().ritualResult && result?.passage === State.passage &&
-      result.turn === turn() && !result.pendingSubtypeChoice;
-    if (!ready()) return;
-    const body = root.querySelector("[data-rr-narrative]"), actions = root.querySelector(".ritual-result-actions");
-    if (!body || !actions) return;
+    if (!H.enabled() || !result?.fireChoice || !State.passage.startsWith("Ritual_Result") ||
+        result.passage !== State.passage || result.turn !== turn()) return;
     const row = rites[result.id] || paths.path_rite;
-    const show = r => changeNarrative(body, row, r);
-    const r = receipt(row);
-    if (r) {
-      if (result.fireChoice === row.key) show(r);
-      return;
-    }
-    actions.prepend(choice(row.choice, row.key, button => {
-      if (!ready() || receipt(row)) return;
-      result.fireChoice = row.key;
-      button.remove();
-      show(record(row));
-      changed();
-      focus(body);
-    }));
+    const r = result.fireResult || receipt(row);
+    const body = root.querySelector("[data-rr-narrative]");
+    if (!body || !r || r.key !== row.key) return;
+    body.replaceChildren();
+    F.prose(body, result.mediaSrc ? { ...row, stock: result.mediaSrc, legacy: true } : row, effects(r));
   };
 };
 </script>
@@ -264411,7 +264617,7 @@ window.ChieftainBook.install = function (api) {
   const turn = () => Number(vars().turn || 0);
   const available = H.enabled;
   const commit = () => setup.traditions.commitStateToHistory();
-  const stats = { food: "Еда", resources: "Материалы", goods: "Товары", stability: "Порядок", zeal: "Рвение", belief: "Вера" };
+  const stats = { pops: "Жители", food: "Еда", resources: "Материалы", goods: "Товары", stability: "Порядок", zeal: "Рвение", belief: "Вера" };
   const axes = {
     trust: ["Доверие", "Опора племени", "Порядок +1 за мирные исходы"],
     fame: ["Слава", "На всех языках", "Товары +1 за обмен и выступления"],
@@ -264713,11 +264919,11 @@ window.ChieftainBook.install = function (api) {
     const previous = vars().firelight?.scenes?.[row.key];
     return previous?.turn === turn() ? previous : null;
   }
-  function record(row, { entry, passage, detail = "", plain = false } = {}) {
+  function record(row, { entry, passage, detail = "", plain = false, gains: settlement } = {}) {
     const prior = receipt(row, entry);
     if (prior) return prior;
     const V = vars(), h = ledger();
-    const gains = awardFor(plain ? row.regular : row, !plain);
+    const gains = settlement ? { ...settlement } : awardFor(plain ? row.regular : row, !plain);
     // Keep the historical side keys for saves and the read-only journal.
     const r = { turn: turn(), key: storedId(row), side: plain ? "regular" : "intimate", gains, detail };
     if (passage) r.passage = passage;
@@ -264733,7 +264939,8 @@ window.ChieftainBook.install = function (api) {
       if (axes[key]) h[key] += delta;
       else {
         const before = Number(V[key] || 0);
-        const amount = key === "stability" || key === "zeal" ? Math.min(Math.max(0, 50 - before), delta) : delta;
+        const amount = delta < 0 ? Math.max(-Math.max(0, before), delta)
+          : key === "stability" || key === "zeal" ? Math.min(Math.max(0, 50 - before), delta) : delta;
         V[key] = before + amount;
         gains[key] = amount;
       }
@@ -264992,7 +265199,8 @@ window.ChieftainBook.install = function (api) {
   };
 
   book.installEncounters(api);
-  book.installScenes(api, { receipt, record, effects, giveSupport, commit, same, owner, storedId });
+  book.installBargains(api, { record, effects, summary });
+  book.installScenes(api, { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId });
   book.localize({ $, setup, State });
 };
 </script>

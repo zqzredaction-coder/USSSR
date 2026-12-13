@@ -9,7 +9,7 @@ HTML = ROOT / "public.html"
 FIRE = ROOT / "hearth" / "fire"
 SOURCES = ("fire.css", "book.js", "chronicle.js", "reports.js", "decisions.js",
            "journeys.js", "tales.js", "text.js", "russian.js", "encounters.js",
-           "scenes.js", "council.js", "startup.js")
+           "bargains.js", "scenes.js", "council.js", "startup.js")
 BLOCK = re.compile(r'<(style|script) data-fire="([a-z]+\.(?:css|js))">.*?</\1>', re.S)
 
 

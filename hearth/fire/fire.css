@@ -689,3 +689,37 @@ body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-trait-cat { max-width
     text-align: center;
   }
 }
+
+/* Price and action are two lines of the same choice, also on narrow parchment. */
+#ui-root #content-wrapper #passages button[data-fire-choice]:has(.choice-note),
+#ui-root #content-wrapper #passages button[data-fire-way]:has(.choice-note) {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center;
+  align-items: center;
+  gap: .35em;
+  padding: .62em .85em !important;
+  white-space: normal !important;
+  max-width: 100%;
+}
+#ui-root #content-wrapper #passages button:is([data-fire-choice],[data-fire-way]) :is(.choice-note,.choice-text) {
+  display: block !important;
+  width: 100% !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-wrap: pretty;
+  word-break: normal;
+  margin: 0;
+}
+#ui-root #content-wrapper #passages button:is([data-fire-choice],[data-fire-way]) .choice-note {
+  color: #f4d398 !important;
+  font-size: .82em !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+#ui-root #passages .ritual-result-actions:has([data-fire-choice]) { flex-wrap: wrap; height: auto; }
+#ui-root #passages .ritual-result-actions [data-fire-choice] { flex: 1 1 17rem; }
+@media (max-width: 650px) {
+  #ui-root #passages .ritual-result-actions:has([data-fire-choice]) button { flex: 1 0 100%; }
+}

@@ -2360,6 +2360,7 @@ window.ChieftainBook.ru = {
   "Offering · Tier 1": "Подношение · ступень 1",
   "Blessing · Tier 1": "Благословение · ступень 1",
   "Divination · Tier 1": "Гадание · ступень 1",
+  "The tribe lacks what this ritual asks for.": "На обычную плату за обряд не хватает припасов.",
   "Complete Ritual": "Совершить обряд",
   "Make the Offering": "Принести дары",
   "Spill the Offering": "Принести жертву",

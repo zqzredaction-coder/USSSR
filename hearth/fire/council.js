@@ -11,7 +11,7 @@ window.ChieftainBook.install = function (api) {
   const turn = () => Number(vars().turn || 0);
   const available = H.enabled;
   const commit = () => setup.traditions.commitStateToHistory();
-  const stats = { food: "Еда", resources: "Материалы", goods: "Товары", stability: "Порядок", zeal: "Рвение", belief: "Вера" };
+  const stats = { pops: "Жители", food: "Еда", resources: "Материалы", goods: "Товары", stability: "Порядок", zeal: "Рвение", belief: "Вера" };
   const axes = {
     trust: ["Доверие", "Опора племени", "Порядок +1 за мирные исходы"],
     fame: ["Слава", "На всех языках", "Товары +1 за обмен и выступления"],
@@ -313,11 +313,11 @@ window.ChieftainBook.install = function (api) {
     const previous = vars().firelight?.scenes?.[row.key];
     return previous?.turn === turn() ? previous : null;
   }
-  function record(row, { entry, passage, detail = "", plain = false } = {}) {
+  function record(row, { entry, passage, detail = "", plain = false, gains: settlement } = {}) {
     const prior = receipt(row, entry);
     if (prior) return prior;
     const V = vars(), h = ledger();
-    const gains = awardFor(plain ? row.regular : row, !plain);
+    const gains = settlement ? { ...settlement } : awardFor(plain ? row.regular : row, !plain);
     // Keep the historical side keys for saves and the read-only journal.
     const r = { turn: turn(), key: storedId(row), side: plain ? "regular" : "intimate", gains, detail };
     if (passage) r.passage = passage;
@@ -333,7 +333,8 @@ window.ChieftainBook.install = function (api) {
       if (axes[key]) h[key] += delta;
       else {
         const before = Number(V[key] || 0);
-        const amount = key === "stability" || key === "zeal" ? Math.min(Math.max(0, 50 - before), delta) : delta;
+        const amount = delta < 0 ? Math.max(-Math.max(0, before), delta)
+          : key === "stability" || key === "zeal" ? Math.min(Math.max(0, 50 - before), delta) : delta;
         V[key] = before + amount;
         gains[key] = amount;
       }
@@ -592,6 +593,7 @@ window.ChieftainBook.install = function (api) {
   };
 
   book.installEncounters(api);
-  book.installScenes(api, { receipt, record, effects, giveSupport, commit, same, owner, storedId });
+  book.installBargains(api, { record, effects, summary });
+  book.installScenes(api, { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId });
   book.localize({ $, setup, State });
 };
