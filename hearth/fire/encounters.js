@@ -45,10 +45,10 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
     return chapters[source].gift;
   };
 
-  function tale(story, guest, result) {
+  function tale(root, story, guest, result, preview = false) {
     const text = story.text.replace(/\{man\}/g, () => guest || "Твой гость")
       .replace(/\{tribe\}/g, () => guest || "Речной клан");
-    return F.illustration(story, text, result, story.title);
+    F.prose(root, { ...story, text }, result, preview);
   }
   Macro.add("hearthStory", {
     handler() {
@@ -56,8 +56,9 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
       const [source, index, guest] = this.args;
       const story = chapters[source]?.stories[index];
       if (!story) return this.error("Unknown story: " + source);
-      if (!/^(?:Gallery|Replay)/.test(State.passage)) ledger().seen[story.id] = true;
-      this.output.append(tale(story, guest));
+      const preview = /^(?:Gallery|Replay)/.test(State.passage);
+      if (!preview) ledger().seen[story.id] = true;
+      tale(this.output, story, guest, null, preview);
     }
   });
 
@@ -82,7 +83,10 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
           if (!H.enabled()) return;
           const back = action("К списку", () => { showIndex(); list.children[index].focus(); });
           const index = Array.from(list.children).indexOf(card);
-          body.replaceChildren(tale(story), back);
+          const reading = el("article", "fl-prose");
+          reading.append(el("h3", "fl-title", story.title));
+          tale(reading, story, null, null, true);
+          body.replaceChildren(reading, back);
           back.focus({ preventScroll: true });
           body.scrollTop = 0;
         }, "dusk-card");
@@ -95,43 +99,40 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
     showIndex();
   });
 
-  // The Personal tab is already a player action. Use its response area and
-  // the actual identity meter instead of opening another prompt over it.
+  // Personal invitations rotate by companion, but share one visit per season.
   H.companion = function (id) {
     const pair = F.partner(id);
     if (!pair || !setup.campNpcs.isGenerated(pair.npc)) return null;
     return pair.npc.gender === "male" && pair.person.gender === "male" ? pair : null;
   };
-  H.follower = function (root) {
-    const V = vars();
-    if (V.randomNpcInteractTab !== "personal" || V.randomNpcEnlightenMenu) return;
-    const id = V.activePersonId ?? V.personInfoId ?? V.selectedPersonId ?? V.personSelectedId;
-    const guest = H.companion(id), body = root.querySelector(".campfollow-response-text");
-    if (!guest || !body) return;
-    const h = ledger(), { npc, person } = guest;
-    if (h.lastVisit !== turn()) {
-      const count = h.visits[id] || 0;
-      const story = chapters.companion.stories[count % chapters.companion.stories.length];
-      const before = Number(person.trust ?? npc.trust ?? 0);
-      const after = setup.npcInteractions.applyBondDelta(id, npc, person, "trust", 5);
-      h.lastVisit = turn();
-      h.lastGuest = { id, story: story.id, gain: after - before };
-      h.visits[id] = count + 1;
-      h.seen[story.id] = true;
-      F.showBond(root, after);
+  const invites = ["Назвать свою цену за вечер", "Уступить гостю плащ вождя", "Позволить ему снять с тебя бубенцы"];
+  H.invitation = function (id) {
+    const h = ledger();
+    return h.lastVisit !== turn() && invites[(h.visits[id] || 0) % invites.length];
+  };
+  H.invite = function (id, { npc, person }) {
+    const h = ledger(), count = h.visits[id] || 0;
+    const story = chapters.companion.stories[count % chapters.companion.stories.length];
+    const before = Number(person.trust ?? npc.trust ?? 0);
+    const after = setup.npcInteractions.applyBondDelta(id, npc, person, "trust", 5);
+    h.lastVisit = turn();
+    h.lastGuest = { id, story: story.id, gain: after - before };
+    h.visits[id] = count + 1;
+    h.seen[story.id] = true;
+  };
+  H.reply = function (body, id, name) {
+    const h = ledger(), r = h.lastGuest;
+    if (h.lastVisit === turn() && r?.id === id && stories.has(r.story)) {
+      tale(body, stories.get(r.story), name, "Доверие +" + r.gain);
     }
-    if (h.lastGuest?.id !== id || !stories.has(h.lastGuest.story)) return;
-    const scene = tale(stories.get(h.lastGuest.story), npc.name, "Доверие +" + h.lastGuest.gain);
-    if (V.randomNpcInteractOutput?.[id]) body.append(scene);
-    else body.prepend(scene);
   };
 
   // These are distinct contracts with different economic consequences, not a
   // choice of how to view an event. They live with the other diplomatic actions.
   const terms = [
-    { label: "Сторговаться за выпас", reward: "Товары +5", apply() { vars().goods = Number(vars().goods || 0) + 5; } },
-    { label: "Купить перемирие", reward: "Мир на 5 ходов", apply(id) { setup.tribes.setPeaceOath(id, 5); } },
-    { label: "Подкупить стражу", reward: "Проникновение +3", apply(id) { setup.raidV1.setTribeOffenseInfiltration(id, 3); } }
+    { label: "Заплатить за выпас лаской", reward: "Товары +5", apply() { vars().goods = Number(vars().goods || 0) + 5; } },
+    { label: "Поклясться в мире на одном ложе", reward: "Мир на 5 ходов", apply(id) { setup.tribes.setPeaceOath(id, 5); } },
+    { label: "Принять стражников в гостевом шатре", reward: "Проникновение +3", apply(id) { setup.raidV1.setTribeOffenseInfiltration(id, 3); } }
   ];
   H.tributeTerms = i => [{ relief: 4, relations: 4 }, { relief: 6, relations: 6 }, { relief: 3, relations: 8 }][i] || { relief: 4, relations: 4 };
   function negotiable(id) {
@@ -155,17 +156,8 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
           const { before, after } = setup.tribes.applyRelationDelta(tribe, 3);
           setup.tribes.upsert(id, tribe);
           (h.contracts ??= {})[id] = { index, gain: after - before };
-          setup.traditions.commitStateToHistory();
-          Engine.show();
-          // The native tribe sheet is taller than the phone viewport. Keep
-          // the reader at the new answer instead of jumping to its header.
-          requestAnimationFrame(() => {
-            const result = document.querySelector(`#passages .passage:not(.passage-out) [data-fl-scene="${story.id}"]`);
-            if (!result) return;
-            result.tabIndex = -1;
-            result.focus({ preventScroll: true });
-            result.scrollIntoView({ block: "center" });
-          });
+          h.treaty = { id, turn: turn() };
+          Engine.play("Hearth_Treaty");
         }, "macro-button");
         button.dataset.flTerm = index;
         button.title = "Один договор с племенем за ход. " + term.reward + ", отношения +3 до поправок.";
@@ -175,13 +167,18 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
   });
   Macro.add("hearthTreaty", {
     handler() {
-      const id = this.args[0];
-      if (!negotiable(id)) return;
-      const h = ledger(), contract = h.contracts?.[id];
-      if (h.diplomacy[id] !== turn() || !contract) return;
-      const story = chapters.treaty.stories[contract.index];
-      const result = terms[contract.index].reward + " · Отношения +" + contract.gain;
-      this.output.append(tale(story, setup.tribes.getById(id)?.name, result));
+      const h = ledger(), id = h.treaty?.id, contract = h.contracts?.[id];
+      const box = el("div", "hub-textbox"), buttons = el("div", "hub-buttons");
+      if (H.enabled() && h.treaty?.turn === turn() && contract && terms[contract.index]) {
+        const story = chapters.treaty.stories[contract.index];
+        const result = terms[contract.index].reward + " · Отношения +" + contract.gain;
+        tale(box, story, setup.tribes.getById(id)?.name, result);
+      } else box.append(el("p", "", "Переговоры окончены."));
+      buttons.append(action("Вернуться к переговорам", () => {
+        delete ledger().treaty;
+        Engine.play("Tribe_Info");
+      }, "macro-button"));
+      this.output.append(box, buttons);
     }
   });
 };

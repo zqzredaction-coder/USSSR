@@ -66,6 +66,16 @@ window.ChieftainBook.localize = function ({ setup, State }) {
     if (s === "of" && !el.closest(".vessel-creation")) return s;
     const exact = t(s);
     if (exact !== s) return exact;
+    if (el.closest(".trade-v2")) {
+      if (el.matches(".trade-v2-badge")) return s.replace(" - Relations ", " · Отношения ");
+      if (s.endsWith(" Stock")) return "Запасы: " + s.slice(0, -6);
+      if (s.startsWith("Trade with ")) return "Торг: " + s.slice(11);
+      if (s.includes("Available: ")) return s.replace("Available: ", "В наличии: ").replace(" - In deal: ", " · в сделке: ");
+      if (s.startsWith("Their current stock changes in ")) return s.replace(/^Their current stock changes in (\d+) turns?\.$/, "Запасы обновятся через $1 ход.");
+      if (s.startsWith("Sway ")) return s.replace("Sway Active", "Внушение включено").replace("Sway", "Внушение");
+      if (s.startsWith("You got ")) return s.replace(/^You got (.+) in return for (.+)\.$/, "Получено: $1. Отдано: $2.")
+        .replace(words, token => short[token] || t(token));
+    }
     if (/^(Spring|Summer|Autumn|Winter) /.test(s)) return season(s);
     if (/^(The tribe[' ]|The season |Season: |Upkeep |Stability fell |Total |\w+ took the sharpest hit)/.test(s)) {
       const line = reportLine(s);

@@ -3,6 +3,7 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
@@ -18,14 +19,14 @@ async function ready(page, name) {
   assert.deepEqual(await page.locator('#passages .error-view, #passages span.error[title], dialog[open]').allTextContents(), []);
 }
 
-async function camp(t) {
+async function camp(t, directory = root) {
   const page = await browser.newPage({ offline: true, locale: 'ru-RU', viewport: { width: 390, height: 844 } });
   const errors = [];
   page.setDefaultTimeout(12000);
   page.on('dialog', d => { errors.push(d.message()); return d.dismiss(); });
   page.on('pageerror', err => errors.push(err.message));
   t.after(async () => { await page.close(); assert.deepEqual(errors, []); });
-  await page.goto(pathToFileURL(path.join(root, 'public.html')).href);
+  await page.goto(pathToFileURL(path.join(directory, 'public.html')).href);
   await ready(page, 'Main_Menu');
   await page.evaluate(() => {
     const { State, settings, setup } = SugarCube;
@@ -46,7 +47,30 @@ const balance = page => page.evaluate(() => {
   return [v.resources, v.zeal, v.food, v.goods, v.belief, v.stability, v.firelight?.personal || 0];
 });
 
-test('native details lazily show the scene, keep the plan breakdown and pay once per occurrence', async t => {
+async function answer(page, key, destination) {
+  await page.locator(`[data-fire-choice="${key}"]`).click();
+  if (destination) await ready(page, destination);
+}
+
+async function proceed(page, destination = 'Event_Screen') {
+  await page.locator('.hub-buttons button').click();
+  await ready(page, destination);
+}
+
+async function redraw(page, passage) {
+  const before = await balance(page);
+  await page.evaluate(() => SugarCube.Engine.show());
+  await ready(page, passage);
+  assert.deepEqual(await balance(page), before);
+}
+
+async function expectScene(page, key) {
+  assert.equal(await page.locator('#passages .fl-media').count(), 1);
+  assert.equal(await page.locator(`[data-fl-scene="${key}"] figure.story-media .fl-media`).count(), 1);
+  assert.equal(await page.locator('#passages .fl-award').count(), 1);
+}
+
+test('opening or closing details does not spend the gift; the separate reply keeps the plan breakdown', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
     const { State, setup, Engine } = SugarCube;
@@ -57,35 +81,48 @@ test('native details lazily show the scene, keep the plan breakdown and pay once
   await ready(page, 'Event_Screen');
   const before = await balance(page);
   assert.equal(before.at(-1), 0);
-  assert.equal(await page.locator('.fl-media, .fl-route, .fl-option').count(), 0);
   const first = card(page, 'sp_gather');
-  await openEvent(page, 'sp_gather');
-  await first.locator('.event-card-body .fl-media').waitFor();
-  assert.equal(await first.locator('.event-delta--breakdown .fl-gains').count(), 1);
-  const checkReading = index => first.evaluate((el, index) => {
-    const extra = ChieftainBook.stories.get(`gather_resources:${index}`);
-    const copy = el.querySelector('.fl-reading').textContent;
-    return copy.includes(ChieftainBook.paths.sp_gather.text) && copy.includes(extra.text) &&
-      el.querySelector('.fl-media').getAttribute('src') === extra.media;
-  }, index);
-  assert.ok(await checkReading(0));
+  for (let i = 0; i < 3; i++) await openEvent(page, 'sp_gather');
+  assert.equal(await first.locator('.event-delta--breakdown').count(), 1);
+  assert.equal(await page.locator('.fl-gains, .fl-media, .fl-reading').count(), 0);
+  assert.deepEqual(await balance(page), before);
+  assert.equal(await page.evaluate(() => !!SugarCube.State.variables.hearth.seen['gather_resources:0']), false);
+  const checkReading = async index => {
+    await answer(page, 'sp_gather', 'Fire_Chronicle');
+    await expectScene(page, 'sp_gather');
+    assert.ok(await page.locator('[data-fl-scene="sp_gather"]').evaluate((el, index) => {
+      const extra = ChieftainBook.stories.get(`gather_resources:${index}`);
+      return el.textContent.includes(ChieftainBook.paths.sp_gather.text) && el.textContent.includes(extra.text) &&
+        el.querySelector('.fl-media').getAttribute('src') === extra.media;
+    }, index));
+  };
+  await checkReading(0);
   const paid = await balance(page);
   assert.ok(paid[0] > before[0]);
   assert.equal(paid.at(-1), 1);
   assert.equal(await page.evaluate(() => SugarCube.State.variables.hearth.seen['gather_resources:0']), true);
-  await openEvent(page, 'sp_gather');
-  assert.equal(await first.locator('.fl-media').count(), 0);
-  await openEvent(page, 'sp_gather');
-  await first.locator('.fl-media').waitFor();
+  await page.reload();
+  await ready(page, 'Fire_Chronicle');
+  await expectScene(page, 'sp_gather');
   assert.deepEqual(await balance(page), paid);
-  // Committing the first disclosure must not detach the remaining queue entries.
+  await proceed(page);
+  assert.equal(await first.locator('.event-delta--breakdown .fl-gains').count(), 1);
+  assert.equal(await first.locator('.fl-media').count(), 0);
+  await checkReading(0);
+  assert.deepEqual(await balance(page), paid);
+  await proceed(page);
+  // Restoring the first report must not detach the remaining queue entries.
   await openEvent(page, 'sp_breed');
+  assert.deepEqual(await balance(page), paid);
+  await answer(page, 'sp_breed', 'Fire_Chronicle');
+  await expectScene(page, 'sp_breed');
   const both = await balance(page);
   assert.equal(both.at(-1), 2);
+  await proceed(page);
   await page.reload();
   await ready(page, 'Event_Screen');
-  assert.equal(await page.locator('.event-card-body .fl-media').count(), 2);
-  assert.ok(await checkReading(0));
+  assert.equal(await page.locator('.event-card-body .fl-media').count(), 0);
+  assert.equal(await page.locator('.event-card-body .fl-gains').count(), 2);
   assert.deepEqual(await balance(page), both);
   await page.evaluate(() => {
     const { State, setup, Engine } = SugarCube;
@@ -97,11 +134,56 @@ test('native details lazily show the scene, keep the plan breakdown and pay once
   });
   await ready(page, 'Event_Screen');
   await openEvent(page, 'sp_gather');
-  assert.ok(await checkReading(1));
+  await checkReading(1);
   assert.equal((await balance(page)).at(-1), 3);
 });
 
-test('story scenes do not choose a branch; a hearing has one result and a working return', async t => {
+test('a direct story reply leaves the original Twine action intact; a hearing has two exclusive outcomes', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    const { setup, Engine } = SugarCube;
+    setup.eventEngine.queueMajorEventById('tutorial_0');
+    setup.eventEngine.queueMajorEventById('fire_salt');
+    Engine.play('Event_Screen');
+  });
+  await ready(page, 'Event_Screen');
+  await openEvent(page, 'tutorial_0');
+  await ready(page, 'Event_Tutorial_0');
+  const bonus = () => page.evaluate(() => SugarCube.setup.fire.checkBonus('charisma'));
+  assert.equal(await bonus(), 0);
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  const original = await page.locator('.hub-buttons button:not([data-fire-choice])').elementHandle();
+  await answer(page, 'tutorial_0');
+  await expectScene(page, 'tutorial_0');
+  assert.ok(await original.evaluate(el => el.isConnected));
+  assert.equal(await bonus(), 2);
+  const paid = await balance(page);
+  assert.equal(paid.at(-1), 1);
+  await page.reload();
+  await ready(page, 'Event_Tutorial_0');
+  await expectScene(page, 'tutorial_0');
+  assert.deepEqual(await balance(page), paid);
+  await proceed(page, 'Event_Tutorial_1');
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  assert.match(await page.locator('.hub-textbox').innerText(), /За свои сапоги/);
+  await proceed(page);
+  assert.equal(await bonus(), 0);
+  assert.equal((await balance(page)).at(-1), paid.at(-1));
+  await openEvent(page, 'fire_salt');
+  await ready(page, 'Fire_Hearing');
+  assert.equal(await page.locator('.fl-media, .fl-award').count(), 0);
+  assert.equal(await page.locator('.hub-buttons [data-fire-choice]').count(), 2);
+  const food = (await balance(page))[2];
+  await answer(page, 'fire_salt', 'Fire_Resolve');
+  await expectScene(page, 'fire_salt');
+  assert.equal((await balance(page))[2], food + 14);
+  await redraw(page, 'Fire_Resolve');
+  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
+  await proceed(page);
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.eventQueue.some(e => SugarCube.setup.eventEngine.blocksTurn(e))), false);
+});
+
+test('skipping a reply keeps the original route, and the regular hearing outcome has its own effect', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
     const { setup, Engine } = SugarCube;
@@ -111,25 +193,19 @@ test('story scenes do not choose a branch; a hearing has one result and a workin
   });
   await openEvent(page, 'tutorial_0');
   await ready(page, 'Event_Tutorial_0');
-  assert.equal(await page.locator('[data-fl-scene="tutorial_0"] .fl-media').count(), 1);
-  assert.equal(await page.evaluate(() => SugarCube.setup.fire.checkBonus('charisma')), 2);
-  const paid = await balance(page);
-  await page.locator('.hub-buttons button').click();
+  await page.locator('.hub-buttons button:not([data-fire-choice])').click();
   await ready(page, 'Event_Tutorial_1');
-  assert.equal(await page.locator('.fl-media').count(), 0);
-  await page.locator('.hub-buttons button').click();
-  await ready(page, 'Event_Screen');
-  assert.equal((await balance(page)).at(-1), paid.at(-1));
+  assert.doesNotMatch(await page.locator('.hub-textbox').innerText(), /За свои сапоги/);
+  await proceed(page);
   await openEvent(page, 'fire_salt');
   await ready(page, 'Fire_Hearing');
-  assert.equal(await page.locator('.fl-case .fl-media').count(), 1);
-  const result = await balance(page);
-  await page.evaluate(() => SugarCube.Engine.show());
-  await ready(page, 'Fire_Hearing');
-  assert.deepEqual(await balance(page), result);
-  await page.locator('.fl-case button').click();
-  await ready(page, 'Event_Screen');
-  assert.equal(await page.evaluate(() => SugarCube.State.variables.eventQueue.some(e => SugarCube.setup.eventEngine.blocksTurn(e))), false);
+  const food = (await balance(page))[2];
+  await answer(page, 'fire_salt:regular', 'Fire_Resolve');
+  assert.equal((await balance(page))[2], food + 10);
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.firelight.completed.salt), 'regular');
+  await proceed(page);
+  assert.equal((await balance(page)).at(-1), 0);
 });
 
 test('Nara’s return is an event opening, not a quest exit; both rewards are applied once', async t => {
@@ -148,17 +224,22 @@ test('Nara’s return is an event opening, not a quest exit; both rewards are ap
   const before = await balance(page);
   await openEvent(page, 'major_wildling_final_return');
   await ready(page, 'Event_Major_WildlingFinal_Return');
-  assert.equal(await page.locator('[data-fl-scene="major_wildling_final_return"] .fl-media').count(), 1);
+  const original = await balance(page);
+  assert.equal(original[0], before[0] + 65);
+  assert.equal(original.at(-1), 0);
+  await redraw(page, 'Event_Major_WildlingFinal_Return');
+  await answer(page, 'major_wildling_final_return', 'Fire_Resolve');
+  await expectScene(page, 'major_wildling_final_return');
   const paid = await balance(page);
   assert.equal(paid.at(-1), 1);
   const extra = await page.evaluate(() => SugarCube.State.variables.currentEvent.fireResult.gains.resources || 0);
   assert.equal(paid[0], before[0] + 65 + extra);
-  await page.evaluate(() => SugarCube.Engine.show());
-  await ready(page, 'Event_Major_WildlingFinal_Return');
+  await redraw(page, 'Fire_Resolve');
+  await proceed(page);
   assert.deepEqual(await balance(page), paid);
 });
 
-test('a native response redraws the report without removing the scene or paying twice', async t => {
+test('the report and its native response are independent; neither reopens a resolved action', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
     const { setup, Engine } = SugarCube;
@@ -166,17 +247,25 @@ test('a native response redraws the report without removing the scene or paying 
     Engine.play('Event_Screen');
   });
   await ready(page, 'Event_Screen');
-  const report = card(page, 'minor_npc_death_aftermath');
-  await openEvent(page, 'minor_npc_death_aftermath');
+  const id = 'minor_npc_death_aftermath';
+  const report = card(page, id);
+  await openEvent(page, id);
+  assert.equal((await balance(page)).at(-1), 0);
+  await answer(page, id, 'Fire_Chronicle');
+  await expectScene(page, id);
   const paid = await balance(page);
   assert.equal(paid.at(-1), 1);
+  await proceed(page);
   await report.locator('[data-action-id="npc_death_family_handles"]').click();
   assert.equal(await report.locator('.event-inline-actions').count(), 0);
-  assert.equal(await report.locator('.fl-reading').count(), 1);
-  await openEvent(page, 'minor_npc_death_aftermath');
-  await openEvent(page, 'minor_npc_death_aftermath');
-  assert.equal(await report.locator('.fl-media').count(), 1);
+  assert.equal(await report.locator('.fl-gains').count(), 1);
+  await openEvent(page, id);
+  await openEvent(page, id);
+  await answer(page, id, 'Fire_Chronicle');
+  await expectScene(page, id);
   assert.equal((await balance(page)).at(-1), 1);
+  await proceed(page);
+  assert.equal(await report.locator('[data-action-id="npc_death_family_handles"]:enabled').count(), 0);
 });
 
 test('age notices, legacy age fields and the content switch cannot reveal a scene or block an old case', async t => {
@@ -189,7 +278,9 @@ test('age notices, legacy age fields and the content switch cannot reveal a scen
     const flags = [ { id: 'minor_npc_age_development' }, { data: { age: 17 } },
       { event: { data: { npc: { ageCategory: 'teen' } } } }, { data: { ageGroup: 'child' } },
       { data: { incidentId: 'recent' } }, { event: { data: { incidentId: 'past' } } },
-      { pairingState: { data: { partner: { age: 16 } } } } ];
+      { pairingState: { data: { partner: { age: 16 } } } },
+      { someState: { result: { concubineB: { age: 17 } } } },
+      { pairingState: { result: { data: { npc1: { ageGroup: 'child' } } } } } ];
     const illustrated = entry => !!setup.fire.present(entry, { title: 'News' }).illustrated;
     const visible = flags.map(illustrated);
     State.variables.hearthAge = 17;
@@ -203,37 +294,48 @@ test('age notices, legacy age fields and the content switch cannot reveal a scen
   });
   assert.ok(flags.every(flag => !flag));
   await openEvent(page, 'sp_silk_house');
-  assert.equal(await page.locator('.fl-media, .fl-reading').count(), 0);
+  assert.equal(await page.locator('.fl-media, [data-fire-choice]').count(), 0);
   assert.ok(await card(page, 'sp_silk_house').evaluate(el => el.innerText.includes(ChieftainBook.plans.silk_house.plainName)));
   await openEvent(page, 'fire_salt');
   await ready(page, 'Fire_Hearing');
   assert.equal(await page.locator('.fl-media').count(), 0);
-  await page.locator('.fl-case button').click();
-  await ready(page, 'Event_Screen');
+  assert.equal(await page.locator('[data-fire-choice]').count(), 1);
+  await answer(page, 'fire_salt:regular', 'Fire_Resolve');
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  await proceed(page);
   assert.equal((await balance(page)).at(-1), 0);
 });
 
-test('regional stories are displayed per report but paid per theme and turn', async t => {
+test('regional stories return to the same disclosure and pay once per theme and turn', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
-    const { setup, Engine } = SugarCube;
+    const { State, Engine } = SugarCube;
+    State.variables.lastTribeWorldTick = {
+      turn: State.variables.turn,
+      allItems: ['one', 'two'].map(tribeId => ({ key: 'trade', tribeId, forceActorKnown: true, tribeName: tribeId }))
+    };
     Engine.play('Event_Screen');
-    const panel = document.querySelector('.event-tab-panel--rumors');
-    for (const id of ['one', 'two']) {
-      panel.append(setup.foreignReports.renderRow({
-        id, title: 'Торговля', activityKey: 'trade', family: 'trade', effects: []
-      }));
-    }
   });
+  await ready(page, 'Event_Screen');
   await page.locator('.event-tab').last().click();
-  const first = page.locator('[data-report-id="one"]');
-  const second = page.locator('[data-report-id="two"]');
-  await first.locator('.foreign-disclosure-toggle').click();
-  await first.locator('.foreign-report-detail .fl-media').waitFor();
-  const paid = await balance(page);
-  assert.equal(paid.at(-1), 1);
-  await second.locator('.foreign-disclosure-toggle').click();
-  await second.locator('.fl-media').waitFor();
+  const cards = page.locator('.foreign-family--trade[data-report-id]');
+  assert.equal(await cards.count(), 2);
+  let paid;
+  for (let i = 0; i < 2; i++) {
+    const toggle = cards.nth(i).locator('.foreign-disclosure-toggle');
+    await toggle.click();
+    assert.equal(await page.locator('.fl-media').count(), 0);
+    assert.equal((await balance(page)).at(-1), i);
+    await cards.nth(i).locator('[data-fire-choice="news_trade"]').click();
+    await ready(page, 'Fire_Chronicle');
+    await expectScene(page, 'news_trade');
+    if (!paid) paid = await balance(page);
+    assert.equal(paid.at(-1), 1);
+    await proceed(page);
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await toggle.isVisible(), true);
+    assert.deepEqual(await balance(page), paid);
+  }
   await page.locator('.event-tab').first().click();
   assert.equal(await page.locator('.foreign-report-detail .fl-media').count(), 0);
   assert.deepEqual(await balance(page), paid);
@@ -251,7 +353,12 @@ test('the weather ritual waits for a choice, then restores the result rather tha
   });
   await ready(page, 'Ritual_Result');
   assert.equal(await page.locator('.fl-media').count(), 0);
+  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
   await page.locator('[data-ritual-subtype-choice]').first().click();
+  await page.locator('.ritual-result-actions [data-fire-choice]').waitFor();
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  assert.equal((await balance(page)).at(-1), 0);
+  await page.locator('.ritual-result-actions [data-fire-choice]').click();
   await page.locator('[data-rr-narrative] .fl-media').waitFor();
   const paid = await balance(page);
   assert.equal(paid.at(-1), 1);
@@ -267,10 +374,268 @@ test('all authored events and archive entries resolve to packaged files', async 
   const files = await page.evaluate(() => {
     const { paths, cases, art, stories } = ChieftainBook;
     const rows = [...Object.values(paths), ...Object.values(cases)];
-    if (rows.some(r => !r.text || !art[r.media] || !r.reward)) throw Error('Incomplete event');
+    if (rows.some(r => !r.choice || !r.text || !art[r.media] || !r.reward)) throw Error('Incomplete event');
+    if (Object.values(cases).some(r => !r.regular?.choice || !r.regular.text || !r.regular.reward)) throw Error('Missing route');
+    if (Object.keys(cases).length !== 60 || stories.size !== 75) throw Error('Missing chapter');
     if (Array.from(stories.values()).some(s => !s.text || !art.includes(s.media))) throw Error('Incomplete reading');
     return Array.from(new Set(rows.map(r => art[r.media])));
   });
   assert.equal(files.length, 47);
   for (const file of files) assert.ok(fs.statSync(path.join(root, file)).size > 0, file);
+});
+
+test('early replies select their own memories and do not give training twice on redraw', async t => {
+  const page = await camp(t);
+  const stats = () => page.evaluate(() => {
+    const v = SugarCube.State.variables;
+    return [v.strength, v.charisma, v.wisdom, v.endurance, v.leadership, v.stewardship, v.pops];
+  });
+  const [strength] = await stats();
+  await page.evaluate(() => {
+    SugarCube.State.variables.height = 221;
+    SugarCube.Engine.play('Your journey begins');
+  });
+  await ready(page, 'Your journey begins');
+  const initial = await stats();
+  assert.equal(initial[0], strength + 2);
+  await redraw(page, 'Your journey begins');
+  assert.deepEqual(await stats(), initial);
+  await page.evaluate(() => { SugarCube.Engine.play('Intro_FirstYears'); });
+  await ready(page, 'Intro_FirstYears');
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  for (const [passage, story] of [
+    ['TheEarlyYears', 0], ['TheLateYears', 1], ['generations'],
+    ['Migration_Pressure'], ['Migration_West'], ['Migration_West_Feeling']
+  ]) {
+    await page.locator('.hub-buttons button').first().click();
+    await ready(page, passage);
+    if (story != null) {
+      const expected = await page.evaluate(index => ChieftainBook.chapters.beginnings.stories[index].media, story);
+      assert.equal(await page.locator('.fl-media').getAttribute('src'), expected);
+    }
+    const before = await stats();
+    await redraw(page, passage);
+    assert.deepEqual(await stats(), before);
+  }
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.hearthPledge), true);
+  assert.equal((await balance(page))[1], 13);
+});
+
+test('negotiating on an expedition costs one AP and still leaves the ordinary deal available after reload', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    SugarCube.State.variables.energy = 3;
+    SugarCube.Engine.play('Quest_Tutorial');
+  });
+  await ready(page, 'Quest_Tutorial');
+  const ap = () => page.evaluate(() => SugarCube.State.variables.energy);
+  const before = await balance(page);
+  assert.equal(await ap(), 2);
+  await answer(page, 'path_neighbors');
+  const paid = await balance(page);
+  assert.equal(paid[2], before[2] + 14);
+  assert.equal(await ap(), 2);
+  await page.reload();
+  await ready(page, 'Quest_Tutorial');
+  await expectScene(page, 'path_neighbors');
+  assert.equal(await ap(), 2);
+  assert.deepEqual(await balance(page), paid);
+  await page.getByRole('button', { name: 'Принять его условия' }).click();
+  await ready(page, 'Quest_Tutorial_Resolve');
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.tutorialOutcome), 'deal');
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  assert.equal(await ap(), 2);
+  assert.deepEqual((await balance(page)).slice(0, 5), [paid[0] + 10, paid[1], paid[2], paid[3] + 3, paid[4]]);
+  await redraw(page, 'Quest_Tutorial_Resolve');
+});
+
+test('each expedition bargain unlocks its terms in conversation, then resolves the original quest once', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => { SugarCube.setup.hearth.shapeWorld(); });
+  for (const [id, passage, key, destination] of [
+    ['q_kael_cave_tribe_01', 'Quest_q_kael_cave_tribe_01', 'path_machi', 'Quest_q_kael_cave_tribe_bargain'],
+    ['q_test_small', 'Quest_Dynamic_SmallTribe', 'path_small', 'Quest_Dynamic_SmallTribe_Bargain']
+  ]) {
+    const pops = await page.evaluate(([id, passage]) => {
+      const { State, setup, Engine } = SugarCube, v = State.variables;
+      const q = { id, status: 'active', targetX: v.campX, targetY: v.campY, markerRevealed: true, expeditionPassage: passage };
+      if (id === 'q_test_small') Object.assign(q, { dynamicQuestType: 'small_tribe', shareKnowledge: true });
+      v.quests = [q];
+      setup.quests.setExpeditionContext(q, v.campX, v.campY);
+      Engine.play(passage);
+      return v.pops;
+    }, [id, passage]);
+    await ready(page, passage);
+    assert.equal(await page.locator('[data-fire-followup] button:visible').count(), 0);
+    const original = await page.locator('.hub-buttons button:visible:not([data-fire-choice])').allTextContents();
+    await answer(page, key);
+    await redraw(page, passage);
+    await expectScene(page, key);
+    const options = page.locator('.hub-buttons button:visible');
+    assert.deepEqual((await options.allTextContents()).slice(1), original);
+    assert.equal(await page.evaluate(() => SugarCube.State.variables.quests[0].status), 'active');
+    await options.first().click();
+    await ready(page, destination);
+    assert.equal(await page.locator('figure.fl-plate .fl-media').count(), 1);
+    const result = () => page.evaluate(() => {
+      const v = SugarCube.State.variables;
+      return [v.quests[0].status, v.quests[0].markerRevealed, v.pops];
+    });
+    const expected = ['complete', false, pops + (key === 'path_machi' ? 2 : 0)];
+    assert.deepEqual(await result(), expected);
+    await redraw(page, destination);
+    assert.deepEqual(await result(), expected);
+    await proceed(page, 'Hub_1');
+  }
+});
+
+test('the retry still consumes the pilgrimage notice and both native starting points remain available', async t => {
+  const page = await camp(t);
+  const id = 'major_unfinished_pilgrimage_retry';
+  await page.evaluate(() => {
+    SugarCube.setup.unfinishedPilgrimage.enableRetryEvent();
+    SugarCube.Engine.play('Event_Screen');
+  });
+  await ready(page, 'Event_Screen');
+  await openEvent(page, id);
+  await ready(page, 'Event_Major_UnfinishedPilgrimage_Retry');
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.currentEvent), null);
+  assert.equal(await page.evaluate(key => SugarCube.State.variables.eventQueue.some(e => e.id === key), id), false);
+  await answer(page, id);
+  await redraw(page, 'Event_Major_UnfinishedPilgrimage_Retry');
+  await expectScene(page, id);
+  assert.equal(await page.locator('.hub-buttons button').count(), 2);
+  await page.locator('.hub-buttons button').first().click();
+  await ready(page, 'Event_Major_UnfinishedPilgrimage');
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  assert.equal((await balance(page)).at(-1), 1);
+});
+
+test('a named companion answers in the talk panel, with one bond change and no extra visit on reload', async t => {
+  const page = await camp(t);
+  const before = await page.evaluate(() => {
+    const { State, setup, Engine } = SugarCube;
+    setup.campNpcs.addKael();
+    setup.people.syncCampNpcsToPeople();
+    State.variables.activePersonId = 'npc_kael';
+    State.variables.npcTalkMenu = { npc_kael: 'category:talk' };
+    const trust = setup.people.getById('npc_kael').trust;
+    Engine.play('Talk_1');
+    return trust;
+  });
+  await ready(page, 'Talk_1');
+  const trust = () => page.evaluate(() => SugarCube.setup.people.getById('npc_kael').trust);
+  assert.equal(await trust(), before);
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  await page.locator('.talk-action-grid [data-fire-choice]').click();
+  assert.equal(await trust(), before + 4);
+  const paid = await balance(page);
+  await page.reload();
+  await ready(page, 'Talk_1');
+  assert.equal(await page.locator('.talk-response-content .fl-media').count(), 1);
+  assert.equal(await page.locator('.talk-action-grid [data-fire-choice]').count(), 0);
+  assert.deepEqual(await balance(page), paid);
+  assert.equal(await trust(), before + 4);
+  await page.locator('.talk-action-grid button').first().click();
+  await ready(page, 'Talk_1');
+  assert.equal(await page.locator('.fl-media, [data-fire-choice]').count(), 0);
+});
+
+test('the optional trader notice opens its native board, not a shortcut that accepts the offer', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    const { State, setup, Engine } = SugarCube;
+    setup.hearth.shapeWorld();
+    const tribe = State.variables.tribes[0];
+    setup.eventEngine.queueNormalEvent({
+      id: 'trade_' + tribe.id, sourceTribeId: tribe.id, passage: 'Event_Major_TribeTrade', title: 'Trade',
+      type: 'normal', significance: 'minor', responsePolicy: 'optional', lifetime: 'currentTurn',
+      presentation: 'interactiveInline', actionIds: ['optional_tribe_trade_meet'],
+      expirationActionId: 'optional_tribe_trade_expire', allowDismiss: false
+    });
+    Engine.play('Event_Screen');
+  });
+  await ready(page, 'Event_Screen');
+  await page.locator('button.event-action').click();
+  assert.equal(await page.locator('.event-card [data-fire-choice]').count(), 0);
+  await page.locator('[data-action-id="optional_tribe_trade_meet"]').click();
+  await ready(page, 'Event_Major_TribeTrade');
+  const deal = () => page.evaluate(() => {
+    const d = SugarCube.State.variables.tradeDeal;
+    return [d.open, d.selectedTribeId, d.playerGives, d.playerReceives];
+  });
+  await page.locator('.trade-v2-actions [data-fire-choice]').waitFor();
+  await page.setViewportSize({ width: 390, height: 670 });
+  const shell = page.locator('.trade-v2-shell');
+  assert.ok(await shell.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  const add = page.locator('[data-trade-action="add"][data-side="give"][data-key="resources"][data-delta="1"]');
+  await add.evaluate(el => el.scrollIntoView({ block: 'center' }));
+  await shell.evaluate(el => { el.scrollTop = 75; });
+  const offset = await shell.evaluate(el => el.scrollTop);
+  assert.ok(offset > 0);
+  const initial = await deal();
+  await add.click();
+  const offered = await deal();
+  assert.ok(offered[0]);
+  assert.equal(offered[2].resources, (initial[2].resources || 0) + 1);
+  assert.equal(await shell.evaluate(el => el.scrollTop), offset);
+  await answer(page, 'road_Event_Major_TribeTrade', 'Fire_Resolve');
+  await expectScene(page, 'road_Event_Major_TribeTrade');
+  await proceed(page, 'Event_Major_TribeTrade');
+  await page.locator('[data-trade-action="decline"]').waitFor();
+  assert.deepEqual(await deal(), offered);
+  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
+  await page.locator('[data-trade-action="decline"]').click();
+  await page.locator('[data-trade-action="finish"]').click();
+  await ready(page, 'Event_Screen');
+  assert.equal((await balance(page)).at(-1), 1);
+});
+
+test('the original scene paths are literal and the loader only unlocks artwork it actually showed', async t => {
+  const stock = fs.readFileSync(path.join(root, 'Оригинальный файл.html'), 'utf8');
+  const game = fs.readFileSync(path.join(root, 'public.html'), 'utf8');
+  const originals = new Set(stock.match(/images\/(?:events|expeditions|infiltration|ritual)\/[\w./-]+\.(?:png|jpg|gif|webp|webm|mp4)/g));
+  assert.ok(originals.size >= 139);
+  for (const src of originals) assert.ok(game.includes(src), src);
+
+  // A separate, deliberately incomplete images/ tree. Use ordinary packaged
+  // artwork as stand-ins. No fixture can overwrite a player's own originals.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hearth-media-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  function copy(destination, source = destination) {
+    fs.mkdirSync(path.dirname(path.join(dir, destination)), { recursive: true });
+    fs.copyFileSync(path.join(root, source), path.join(dir, destination));
+  }
+  copy('public.html');
+  copy('action ass/i (43).webp');
+  const look = 'images/events/bath/look.png';
+  const variant = 'images/events/bath/png/look.png';
+  const alternate = 'images/events/old_bones/old_bones.jpg';
+  copy(look, 'hearth/river.webp');
+  copy(variant, 'hearth/cave.webp');
+  copy(alternate, 'hearth/stone.webp');
+  const page = await camp(t, dir);
+  const show = async (key, expected, preview = false) => {
+    const first = await page.evaluate(([key, preview]) => {
+      const figure = SugarCube.setup.fire.plate(ChieftainBook.paths[key], preview);
+      document.querySelector('#passages .passage').replaceChildren(figure);
+      const image = figure.querySelector('img');
+      image.loading = 'eager';
+      return image.getAttribute('src');
+    }, [key, preview]);
+    assert.ok(originals.has(first), first);
+    await page.waitForFunction(src => {
+      const media = document.querySelector('#passages .fl-media');
+      return media?.getAttribute('src') === src && media.naturalWidth > 0;
+    }, expected);
+    assert.equal(await page.locator('figure.fl-plate .fl-media').count(), 1);
+  };
+  const earned = id => page.evaluate(id => SugarCube.setup.gallery.isImageEarned(id), id);
+  await show('major_wildling_bath', look, true);
+  assert.equal(await earned('wildling_bath_look'), false);
+  await show('major_wildling_bath', look);
+  assert.equal(await earned('wildling_bath_look'), true);
+  await show('path_bones', alternate);
+  await show('major_heart_to_heart', 'action ass/i (43).webp');
+  assert.equal(await earned('halona_heart_stars'), false);
 });
