@@ -70,72 +70,200 @@ async function expectScene(page, key) {
   assert.equal(await page.locator('#passages .fl-award').count(), 1);
 }
 
-test('opening or closing details does not spend the gift; the separate reply keeps the plan breakdown', async t => {
+test('a commission is chosen and refunded in the planner, not bought from a finished report', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
     const { State, setup, Engine } = SugarCube;
-    State.variables.seasonPlanFlags = { gather_resources: true, breed: true };
+    setup.hearth.shapeWorld();
+    Object.assign(State.variables, { energy: 1, energyMax: 1, tutorialOnboardingActive: false });
+    Engine.play('SeasonPlan');
+  });
+  await ready(page, 'SeasonPlan');
+  assert.equal(await page.locator('[data-fire-order]').count(), 26);
+  const snapshot = () => page.evaluate(() => {
+    const { State, setup } = SugarCube, v = State.variables;
+    return [v.energy, v.food, setup.seasonPlan.isSelected('gather_resources'), setup.fire.hasOrder('gather_resources'),
+      v.firelight?.personal || 0, !!v.hearth.seen['gather_resources:0']];
+  });
+  const before = await snapshot();
+  const cost = await page.evaluate(() => SugarCube.setup.seasonPlan.getCost('gather_resources').food);
+  const ordinary = '.seasonplan-action[data-season-plan-id="gather_resources"]';
+  const personal = '[data-fire-order="gather_resources"]';
+  const choose = async selector => {
+    await page.locator(selector).click();
+    await ready(page, 'SeasonPlan');
+    return snapshot();
+  };
+  const selected = [0, before[1] - cost, true, true, 0, false];
+  const terms = await page.evaluate(() => ChieftainBook.stories.get('gather_resources:0').choice);
+  assert.ok((await page.locator(personal).textContent()).includes(terms));
+  assert.match(await page.locator(personal).textContent(), /Материалы \+23/);
+  assert.deepEqual(await choose(personal), selected);
+  assert.equal(await page.locator(personal).getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('[data-fire-order="breed"]').isDisabled(), true);
+  assert.deepEqual(await choose(ordinary), [0, before[1] - cost, true, false, 0, false]);
+  assert.deepEqual(await choose(personal), selected);
+  assert.deepEqual(await choose(personal), before);
+  await choose(personal);
+  await page.reload();
+  await ready(page, 'SeasonPlan');
+  assert.deepEqual(await snapshot(), selected);
+  await page.evaluate(() => {
+    const { State, setup, Engine } = SugarCube;
+    State.variables.turn++;
+    State.variables.seasonPlanFlags.breed = true;
     setup.seasonPlan.applySelectedPlans();
     Engine.play('Event_Screen');
   });
   await ready(page, 'Event_Screen');
-  const before = await balance(page);
-  assert.equal(before.at(-1), 0);
-  const first = card(page, 'sp_gather');
-  for (let i = 0; i < 3; i++) await openEvent(page, 'sp_gather');
-  assert.equal(await first.locator('.event-delta--breakdown').count(), 1);
-  assert.equal(await page.locator('.fl-gains, .fl-media, .fl-reading').count(), 0);
-  assert.deepEqual(await balance(page), before);
-  assert.equal(await page.evaluate(() => !!SugarCube.State.variables.hearth.seen['gather_resources:0']), false);
-  const checkReading = async index => {
-    await answer(page, 'sp_gather', 'Fire_Chronicle');
-    await expectScene(page, 'sp_gather');
-    assert.ok(await page.locator('[data-fl-scene="sp_gather"]').evaluate((el, index) => {
-      const extra = ChieftainBook.stories.get(`gather_resources:${index}`);
-      return el.textContent.includes(ChieftainBook.paths.sp_gather.text) && el.textContent.includes(extra.text) &&
-        el.querySelector('.fl-media').getAttribute('src') === extra.media;
-    }, index));
-  };
-  await checkReading(0);
   const paid = await balance(page);
-  assert.ok(paid[0] > before[0]);
   assert.equal(paid.at(-1), 1);
-  assert.equal(await page.evaluate(() => SugarCube.State.variables.hearth.seen['gather_resources:0']), true);
-  await page.reload();
-  await ready(page, 'Fire_Chronicle');
-  await expectScene(page, 'sp_gather');
-  assert.deepEqual(await balance(page), paid);
-  await proceed(page);
-  assert.equal(await first.locator('.event-delta--breakdown .fl-gains').count(), 1);
-  assert.equal(await first.locator('.fl-media').count(), 0);
-  await checkReading(0);
-  assert.deepEqual(await balance(page), paid);
-  await proceed(page);
-  // Restoring the first report must not detach the remaining queue entries.
+  assert.deepEqual(await page.evaluate(() => {
+    const v = SugarCube.State.variables, e = v.eventQueue.find(e => e.id === 'sp_gather');
+    return [e.fireResult.duskId, e.fireResult.gains.resources, e.fireResult.gains.stability, v.hearth.seen['gather_resources:0']];
+  }), ['gather_resources:0', 23, -1, true]);
+  const first = card(page, 'sp_gather');
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  for (let i = 0; i < 2; i++) {
+    await openEvent(page, 'sp_gather');
+    assert.equal(await first.locator('.event-delta--breakdown').count(), 1);
+    await expectScene(page, 'sp_gather');
+    assert.ok(await first.evaluate(el => {
+      const contract = ChieftainBook.stories.get('gather_resources:0');
+      const base = ChieftainBook.paths.sp_gather;
+      return !el.textContent.includes(base.text) && el.textContent.split(base.premise).length === 2 &&
+        el.textContent.includes(contract.line) && el.textContent.includes(contract.text) &&
+        el.querySelector('.fl-media').getAttribute('src') === contract.media;
+    }));
+    await openEvent(page, 'sp_gather');
+    assert.equal(await first.locator('.fl-media').count(), 0);
+  }
   await openEvent(page, 'sp_breed');
-  assert.deepEqual(await balance(page), paid);
-  await answer(page, 'sp_breed', 'Fire_Chronicle');
-  await expectScene(page, 'sp_breed');
-  const both = await balance(page);
-  assert.equal(both.at(-1), 2);
-  await proceed(page);
+  assert.equal(await page.locator('[data-fire-choice], .fl-media').count(), 0);
   await page.reload();
   await ready(page, 'Event_Screen');
-  assert.equal(await page.locator('.event-card-body .fl-media').count(), 0);
-  assert.equal(await page.locator('.event-card-body .fl-gains').count(), 2);
-  assert.deepEqual(await balance(page), both);
+  assert.deepEqual(await balance(page), paid);
+  assert.ok(await page.evaluate(() => {
+    const { setup, State } = SugarCube, v = State.variables;
+    v.autoSeasonPlanSet = ['gather_resources'];
+    v.autoSeasonPlanEnabled = true;
+    setup.seasonPlan.resetForNewTurn();
+    return setup.seasonPlan.isSelected('gather_resources') && !setup.fire.hasOrder('gather_resources');
+  }));
+});
+
+test('all 26 commissions share the original plan flags; relocation and both contact reports settle once', async t => {
+  const page = await camp(t);
+  const report = await page.evaluate(() => {
+    const { State, setup, settings } = SugarCube, v = State.variables;
+    setup.hearth.shapeWorld();
+    const ids = Object.keys(ChieftainBook.plans);
+    const apply = (list, enabled) => {
+      v.turn++;
+      settings.nsfwEnabled = enabled;
+      v.eventQueue = [];
+      v.seasonPlanFlags = Object.fromEntries(list.map(id => [id, true]));
+      v.fireOrders = { ...v.seasonPlanFlags };
+      setup.seasonPlan.applySelectedPlans();
+      setup.fire.finishSeason();
+      return v.eventQueue.filter(e => e.firePlan);
+    };
+    setup.seasonPlan.tryMeetOtherTribe = () => ({ status: 'fail' });
+    const first = apply(ids, true);
+    for (const entry of first) setup.fire.settlePlan(ChieftainBook.plans.gather_resources.id, entry);
+    const credited = v.firelight.personal;
+    setup.seasonPlan.tryMeetOtherTribe = () => ({ status: 'success', tribeName: 'Первый берег' });
+    const [contact] = apply(['seek_other_tribes'], true);
+    const [off] = apply(['gather_resources'], false);
+    return [first.length, first.every(e => e.fireResult?.key === e.id), credited,
+      first.some(e => e.id === 'sp_relocate'), first.some(e => e.id === 'sp_seek_fail'),
+      contact.fireResult.key, contact.fireResult.duskId, off.firePlan, v.firelight.personal];
+  });
+  assert.deepEqual(report, [26, true, 26, true, true, 'sp_meet_tribe', 'seek_other_tribes:1', 'regular', 27]);
+});
+
+test('the seasonal cases are drawn from real work, once per season and once per cycle', async t => {
+  const page = await camp(t);
+  const result = await page.evaluate(() => {
+    const { State, setup } = SugarCube, v = State.variables;
+    setup.hearth.shapeWorld();
+    Object.assign(v, { questFlags: { q_tutorial_end_complete: true }, prologueStage: 'complete' });
+    const sources = Object.keys(ChieftainBook.plans), drawn = new Set();
+    let direct = 0;
+    for (let i = 0; i < 60; i++) {
+      v.turn++;
+      v.eventQueue = [];
+      const source = sources[i % sources.length];
+      v.seasonPlanFlags = { [source]: true };
+      setup.fire.finishSeason();
+      setup.fire.finishSeason();
+      const queue = v.eventQueue.filter(e => e.id.startsWith('fire_'));
+      if (queue.length !== 1) throw Error(`Expected a single case, got ${queue.length}`);
+      const [entry] = queue;
+      drawn.add(entry.id);
+      if (i < sources.length && entry.fireSource === source && setup.fire.path(entry).source === source &&
+          setup.fire.present(entry, {}).text.includes(setup.fire.planName(source))) direct++;
+    }
+    return [direct, drawn.size];
+  });
+  assert.deepEqual(result, [26, 60]);
+});
+
+test('a new contract replaces the last one; earlier reports and the journal keep the price that was paid', async t => {
+  const page = await camp(t);
+  const editions = await page.evaluate(() => {
+    const { State, setup, Engine } = SugarCube, v = State.variables;
+    setup.hearth.shapeWorld();
+    const id = 'gather_resources', results = [];
+    for (let i = 0; i < 4; i++) {
+      const quote = setup.hearth.nextStory(id);
+      v.turn++;
+      v.eventQueue = [];
+      v.fireOrders = { [id]: true };
+      v.seasonPlanFlags = { [id]: true };
+      setup.seasonPlan.applySelectedPlans();
+      const paid = v.eventQueue.find(e => e.id === 'sp_gather').fireResult;
+      results.push([quote?.id || null, paid.duskId || null, paid.gains.resources]);
+    }
+    Engine.play('Hub_1');
+    return results;
+  });
+  await ready(page, 'Hub_1');
+  assert.deepEqual(editions, [0, 1, 2, 3].map(i => {
+    const id = i < 3 ? `gather_resources:${i}` : null;
+    return [id, id, id ? 23 : 8];
+  }));
+  const paid = await balance(page);
+  await page.locator('[data-fl-rep]').click();
+  const first = page.locator('.fl-log details').last();
+  await first.locator('summary').click();
+  await first.locator('.fl-media').waitFor();
+  assert.ok(await first.evaluate(el => {
+    const first = ChieftainBook.stories.get('gather_resources:0');
+    return el.textContent.includes(first.text) && el.querySelector('.fl-media').getAttribute('src') === first.media &&
+      el.textContent.includes('Материалы +23') && !el.textContent.includes(ChieftainBook.paths.sp_gather.text);
+  }));
+  assert.deepEqual(await balance(page), paid);
+});
+
+test('an unclaimed old invitation still pays once and never replaces a new ordinary plan', async t => {
+  const page = await camp(t);
   await page.evaluate(() => {
-    const { State, setup, Engine } = SugarCube;
-    State.variables.turn++;
-    State.variables.eventQueue = [];
-    State.variables.seasonPlanFlags = { gather_resources: true };
-    setup.seasonPlan.applySelectedPlans();
+    const { setup, Engine } = SugarCube;
+    const entry = setup.eventEngine.queueNormalEvent({ id: 'sp_gather', title: 'Old report' });
+    entry.duskId = setup.hearth.offer('gather_resources');
     Engine.play('Event_Screen');
   });
   await ready(page, 'Event_Screen');
   await openEvent(page, 'sp_gather');
-  await checkReading(1);
-  assert.equal((await balance(page)).at(-1), 3);
+  const before = await balance(page);
+  await answer(page, 'sp_gather', 'Fire_Chronicle');
+  await expectScene(page, 'sp_gather');
+  const paid = await balance(page);
+  assert.equal(paid[0], before[0] + 23);
+  await proceed(page);
+  await answer(page, 'sp_gather', 'Fire_Chronicle');
+  assert.deepEqual(await balance(page), paid);
 });
 
 test('a reply starts the relocation quest immediately, with one result and no bonus to unrelated checks', async t => {
@@ -242,7 +370,7 @@ test('Nara’s return is an event opening, not a quest exit; both rewards are ap
   assert.deepEqual(await balance(page), paid);
 });
 
-test('the report and its native response are independent; neither reopens a resolved action', async t => {
+test('a delegated burial settles the real incident; no second answer or new award on replay', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
     const { setup, Engine } = SugarCube;
@@ -254,21 +382,77 @@ test('the report and its native response are independent; neither reopens a reso
   const report = card(page, id);
   await openEvent(page, id);
   assert.equal((await balance(page)).at(-1), 0);
+  assert.equal(await report.locator('.event-inline-action-controls [data-fire-choice]').count(), 2);
   await answer(page, id, 'Fire_Chronicle');
   await expectScene(page, id);
   const paid = await balance(page);
   assert.equal(paid.at(-1), 1);
   await proceed(page);
-  await report.locator('[data-action-id="npc_death_family_handles"]').click();
   assert.equal(await report.locator('.event-inline-actions').count(), 0);
   assert.equal(await report.locator('.fl-gains').count(), 1);
-  await openEvent(page, id);
-  await openEvent(page, id);
+  assert.ok(await page.evaluate(id => {
+    const { State, setup } = SugarCube, e = State.variables.eventQueue.find(e => e.id === id);
+    return setup.eventEngine.normalizeEntry(e).closed && e.actionStates.npc_death_family_handles.state === 'completed';
+  }, id));
   await answer(page, id, 'Fire_Chronicle');
   await expectScene(page, id);
-  assert.equal((await balance(page)).at(-1), 1);
+  assert.deepEqual(await balance(page), paid);
+});
+
+test('taking responsibility opens the existing hearing, not another family response', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    const { setup, Engine } = SugarCube;
+    setup.npcDeathDebug.forceDeath('old_age');
+    Engine.play('Event_Screen');
+  });
+  await ready(page, 'Event_Screen');
+  await openEvent(page, 'minor_npc_death_aftermath');
+  await answer(page, 'death_council', 'Event_Major_NpcDeathIntervention');
+  await expectScene(page, 'death_council');
+  assert.ok(await page.locator('[data-fire-way="major_npc_death_intervention"]').count());
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.currentEvent.id), 'major_npc_death_intervention');
+  await redraw(page, 'Event_Major_NpcDeathIntervention');
+});
+
+test('the envoys notice opens the chosen council petition and preserves both answers there', async t => {
+  const page = await camp(t);
+  const requestId = await page.evaluate(() => {
+    const { setup, State, Engine } = SugarCube, v = State.variables;
+    setup.hearth.shapeWorld();
+    v.federation = { active: true, name: 'Союз', cohesion: 61, members: v.tribes.slice(0, 2).map(t => t.id) };
+    setup.federation.ensureState();
+    const request = setup.federation.generateCouncilRequest({ type: 'dispute' });
+    Engine.play('Event_Screen');
+    return request.id;
+  });
+  await ready(page, 'Event_Screen');
+  const id = 'n_federation_request_board_petition';
+  await openEvent(page, id);
+  await answer(page, id, 'Event_Federation_Dispute');
+  await expectScene(page, id);
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.currentEvent.councilRequestId), requestId);
+  assert.ok(await page.locator('[data-fire-way="major_federation_dispute"]').count() >= 2);
+  await redraw(page, 'Event_Federation_Dispute');
+});
+
+test('a normal answer to a camp dispute rules out the alternative without consuming its next encounter', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    const { setup, Engine } = SugarCube;
+    setup.hearth.offer('Camp_Works');
+    setup.fire.finishSeason();
+    Engine.play('Event_Screen');
+  });
+  await ready(page, 'Event_Screen');
+  await openEvent(page, 'camp_works');
+  assert.match(await page.locator('[data-fire-choice=camp_works]').textContent(), /Материалы \+20/);
+  await answer(page, 'camp_works:regular', 'Fire_Chronicle');
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  assert.equal((await balance(page)).at(-1), 0);
   await proceed(page);
-  assert.equal(await report.locator('[data-action-id="npc_death_family_handles"]:enabled').count(), 0);
+  assert.equal(await page.locator('[data-fire-choice="camp_works"]').count(), 0);
+  assert.equal(await page.evaluate(() => SugarCube.setup.hearth.pending('Camp_Works')), 'Camp_Works:0');
 });
 
 test('age notices, legacy age fields and the content switch cannot reveal a scene or block an old case', async t => {
@@ -298,7 +482,7 @@ test('age notices, legacy age fields and the content switch cannot reveal a scen
   assert.ok(flags.every(flag => !flag));
   await openEvent(page, 'sp_silk_house');
   assert.equal(await page.locator('.fl-media, [data-fire-choice]').count(), 0);
-  assert.ok(await card(page, 'sp_silk_house').evaluate(el => el.innerText.includes(ChieftainBook.plans.silk_house.plainName)));
+  assert.match(await card(page, 'sp_silk_house').innerText(), /Приём гостей/);
   await openEvent(page, 'fire_salt');
   await ready(page, 'Fire_Hearing');
   assert.equal(await page.locator('.fl-media').count(), 0);
@@ -397,9 +581,14 @@ test('a negotiated weather ritual still requires the native season decision and 
 test('all authored events and archive entries resolve to packaged files', async t => {
   const page = await camp(t);
   const files = await page.evaluate(() => {
-    const { paths, cases, art, stories } = ChieftainBook;
+    const { paths, cases, art, stories, plans, chapters } = ChieftainBook;
     const rows = [...Object.values(paths), ...Object.values(cases)];
-    if (rows.some(r => !r.choice || !r.text || !art[r.media] || !r.reward)) throw Error('Incomplete event');
+    if (rows.some(r => !r.choice || !r.lead || !r.text || !art[r.media] || !r.reward)) throw Error('Incomplete event');
+    if (Object.values(cases).some(r => !plans[r.source])) throw Error('Unlinked case');
+    if (Object.values(paths).some(r => r.fork && !paths[r.fork])) throw Error('Orphaned choice');
+    if (Object.values(paths).some(r => r.ordinary && (!r.question || !r.ordinary.text || !r.ordinary.reward || !r.ordinary.choice))) throw Error('Incomplete dispute');
+    const variants = Array.from(stories.values()).filter(s => chapters[s.source].gift);
+    if (variants.length !== 63 || variants.some(s => !s.choice || !s.lead || !s.line)) throw Error('Missing terms');
     if (Object.values(cases).some(r => !r.regular?.choice || !r.regular.text || !r.regular.reward)) throw Error('Missing route');
     if (Object.keys(cases).length !== 60 || stories.size !== 75) throw Error('Missing chapter');
     if (Array.from(stories.values()).some(s => !s.text || !art.includes(s.media))) throw Error('Incomplete reading');
@@ -732,8 +921,11 @@ test('watching is its own step: both the intervention and withdrawal still work 
   await ready(page, 'Quest_Wildling');
   const key = 'way_Quest_Wildling';
   await answer(page, key + '_watch');
-  await page.waitForFunction(() => SugarCube.State.variables.questFlags.q_wildling_01_watched);
+  // The native button sets the flag immediately, then <<goto>> revisits the
+  // same passage asynchronously. Wait for that next moment, not the flag.
+  await page.waitForFunction(key => SugarCube.State.variables.fireDecision?.key === key, key + '_watch');
   await ready(page, 'Quest_Wildling');
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.questFlags.q_wildling_01_watched), true);
   await expectScene(page, key + '_watch');
   const observed = await balance(page);
   await page.reload();

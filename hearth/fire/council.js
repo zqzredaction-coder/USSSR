@@ -4,7 +4,7 @@
 window.ChieftainBook.install = function (api) {
   const { setup, State, Engine, Macro, $, el, action, sheet, closeSheet, storyMedia } = api;
   const book = this;
-  const { plans, cases, paths, art, covers } = book;
+  const { cases, paths, art, covers } = book;
   const F = setup.fire = {};
   const H = setup.hearth, events = setup.eventEngine, season = setup.seasonPlan;
   const vars = () => State.variables;
@@ -47,6 +47,7 @@ window.ChieftainBook.install = function (api) {
   const caseById = id => id?.startsWith("fire_") ? cases[id.slice(5)] : null;
   const item = key => paths[key] || caseById(key);
   const queueId = entry => String(entry?.id || entry?.event?.id || "");
+  const ordinary = row => row.regular || row.ordinary;
   const storedId = row => row.regular ? "fire_" + row.key : row.key;
   const occurrence = entry => entry?.entryId || entry?.councilRequestId;
   const inQueue = entry => entry?.entryId ? events.findEntryById(entry.entryId) : null;
@@ -63,12 +64,15 @@ window.ChieftainBook.install = function (api) {
   }
   F.finishSeason = function () {
     const V = vars(), flags = V.seasonPlanFlags || {};
-    // Publish reports here. The optional answer alone records its outcome.
+    // Visits pose a question. A relocation already has its orders from the map.
     function publish(row, source) {
       const entry = events.queueNormalEvent({ id: row.key, title: row.title, text: row.premise });
       if (entry && available()) entry.duskId = H.pending(source);
+      return entry;
     }
-    if (V.pendingRelocation && flags.relocate_camp) publish(paths.sp_relocate, "relocate_camp");
+    if (V.pendingRelocation && flags.relocate_camp) {
+      F.settlePlan("relocate_camp", publish(paths.sp_relocate, "relocate_camp"));
+    }
     if (!available() || !(V.pops > 0)) return;
     const h = ledger();
     // Visits happen before the turn counter advances. Do not duplicate an
@@ -84,109 +88,25 @@ window.ChieftainBook.install = function (api) {
     if (h.cycle.length >= hearings.length) h.cycle = [];
     const groups = new Set(season.actions.filter(a => flags[a.id]).map(a => a.group));
     const pool = hearings.filter(r => !h.cycle.includes(r.key));
-    const matching = pool.filter(r => groups.has(r.group));
-    const draw = matching.length && Math.random() < 0.65 ? matching : pool;
-    const row = draw[Math.floor(Math.random() * draw.length)];
-    if (row && events.queueMajorEventById(storedId(row))) {
-      h.lastHearing = turn();
-      h.cycle.push(row.key);
-    }
+    // Prefer a dispute caused by the actual work over a generic draw. Once
+    // those cases run out, exhaust the group and then the rest of the book.
+    const direct = pool.filter(r => flags[r.source]);
+    const related = pool.filter(r => groups.has(r.group));
+    const draw = direct.length ? direct : related.length ? related : pool;
+    const row = draw[Math.floor(State.random() * draw.length)];
+    const entry = row && events.queueMajorEventById(storedId(row));
+    if (!entry) return;
+    if (flags[row.source]) entry.fireSource = row.source;
+    h.lastHearing = turn();
+    h.cycle.push(row.key);
   };
-  const planByReport = {};
-  for (const plan of Object.values(plans)) {
-    planByReport[plan.eventId] = plan;
-    if (plan.group) {
-      const { id, plainName, plainTip, group, cost, eventId, stat, yields } = plan;
-      season.actions.push({ id, label: plainName, group, cost });
-      season.eventMap[id] = { id: eventId, stat, yields, title: plainName, text: plainTip };
-    }
+  const planByReport = book.installOrders(api, { record, summary, awardFor, addGift });
+  const visitByReport = Object.fromEntries(Object.entries(book.visits).map(([source, key]) => [key, source]));
+  const sourceOf = entry => planByReport[queueId(entry)]?.id || visitByReport[queueId(entry)];
+  function addGift(gains, gift) {
+    for (const [key, amount] of Object.entries(gift || {})) gains[key] = (gains[key] || 0) + amount;
+    return gains;
   }
-  planByReport.sp_seek_fail = plans.seek_other_tribes;
-  const originalTip = season.getTooltip;
-  season.getTooltip = function (id) {
-    const plan = plans[id];
-    if (!plan) return originalTip.apply(this, arguments);
-    // Keep the live estimates in the vanilla tooltips. They depend on the
-    // current camp, followers and traditions, not just the plan definition.
-    if (id === "hunt_great_game") {
-      const { basePct, strengthPct } = setup.turnEconomy.calculateHuntFood(vars().pops);
-      return `Еда сверх обычной добычи: +${Math.round(basePct * 100)} % и ещё +${Math.round(strengthPct * 100)} % за силу вождя. Местная дичь убывает быстрее.`;
-    }
-    if (id === "gather_resources") {
-      const { passive, total } = setup.turnEconomy.calculateGatherResources(vars().pops);
-      return `${plan.tip} Обычный сбор: +${passive}. По плану ещё +${total} до поправок.`;
-    }
-    if (id === "preserve_food") {
-      const p = setup.foodStores.getPreservePlan();
-      const estimate = p.processed ? `Из ${p.processed} ед. свежей еды получится ${p.gained}, потеря — ${p.lost}.` : "Сейчас нечего заготавливать.";
-      return `Заготовки не портятся. При сушке и копчении сохранится ${Math.round(100 * p.efficiency)} %. ${estimate}`;
-    }
-    if (id === "breed" && setup.effects.has("unboundRevelry")) return plan.tip.replace("два хода", "четыре хода благодаря обряду");
-    if (id === "organize_tribe" && Number(vars().organizeEffectUntilTurn ?? -1) >= turn()) return plan.tip + " Уже действует.";
-    return available() || !plan.plainTip ? plan.tip : plan.plainTip;
-  };
-  F.planName = id => (!available() && plans[id]?.plainName) || plans[id]?.name || id;
-  F.planRow = function (row, btn, a) {
-    row.dataset.seasonPlanId = btn.dataset.seasonPlanId = a.id;
-    row.dataset.spTip = row.dataset.spTip.replace("Locked: ", "Недоступно: ")
-      .replace("Not enough ", "не хватает: ").replace("resources", "материалы").replace("food", "еда").replace("energy", "ОД")
-      .replace(" AP reserved for Influence Views", " ОД отложено на влияние")
-      .replace("Camp is already fortified for your next defensive raid.", "К следующему набегу лагерь уже укреплён.");
-    if (plans[a.id]?.group) row.classList.add("fl-new-plan");
-    btn.setAttribute("aria-pressed", String(season.isSelected(a.id)));
-    btn.setAttribute("aria-description", row.dataset.spTip);
-    // Touch users cannot hover. Open a description without committing AP.
-    const info = action("i", () => {
-      const body = sheet(F.planName(a.id), "План на сезон · " + (season.isSelected(a.id) ? "выбрано" : "не выбрано"));
-      const c = season.getCost(a.id);
-      const costs = [`${c.energy} ОД`, c.food && `${c.food} еды`, c.resources && `${c.resources} материалов`].filter(Boolean);
-      body.append(el("p", "dusk-gain", costs.join(" · ")), el("p", "", row.dataset.spTip));
-      if (available() && plans[a.id]) body.append(el("p", "fl-hint", "Хроника лагеря → «" + paths[plans[a.id].eventId].title + "» → Подробнее → выбрать ответ"));
-      body.append(action("Закрыть", closeSheet));
-    }, "fl-info");
-    info.setAttribute("aria-label", "Описание: " + F.planName(a.id));
-    row.append(info);
-  };
-  // SugarCube rebuilds the whole planner after every purchase or refund.
-  // Carry only the scroll offset across that redraw, not a stale DOM node.
-  let planScroll;
-  F.planNav = function (root, grid, groups) {
-    const nav = el("nav", "fl-plan-nav");
-    nav.setAttribute("aria-label", "Разделы плана");
-    groups.forEach(({ id, title }, index) => {
-      const box = grid.children[index];
-      const jump = action(book.ru[title], () => {
-        grid.scrollTop += box.getBoundingClientRect().top - grid.getBoundingClientRect().top;
-        box.focus({ preventScroll: true });
-      }, "fl-jump");
-      box.tabIndex = -1;
-      jump.dataset.flGroup = id;
-      jump.classList.toggle("has-order", !!box.querySelector(".on"));
-      nav.append(jump);
-    });
-    root.prepend(nav);
-    root.addEventListener("click", e => {
-      if (e.target.closest(".seasonplan-action,.seasonplan-auto-btn")) planScroll = grid.scrollTop;
-    }, true);
-  };
-  $(document).on(":passagedisplay.firelight", ev => {
-    const position = planScroll;
-    planScroll = null;
-    if (ev.passage.title !== "SeasonPlan") return;
-    const grid = document.querySelector(".seasonplan-grid");
-    if (!grid) return;
-    if (vars().prologueStage === "relocation_required") {
-      const move = grid.querySelector('[data-season-plan-id="relocate_camp"]');
-      if (!move) return;
-      grid.scrollTop += move.getBoundingClientRect().top - grid.getBoundingClientRect().top - 65;
-    } else grid.scrollTop = position || 0;
-  });
-  F.planEffect = function (id, entry) {
-    const reveal = { road_inn: [1, 1], flower_trail: [1, 2], whisper_watch: [1, 3] }[id];
-    if (!reveal) return;
-    setup.map.applyScoutReveal(...reveal);
-    (entry.effectBreakdowns ??= []).push({ kind: "result", text: "Обзор вокруг лагеря: " + reveal[1] + (reveal[1] === 1 ? " ход." : " хода.") });
-  };
 
   // Runtime events (trade, tribute, scouting, quest timers) carry suffixes and
   // payloads; use their passage or a type prefix, not their rendered title.
@@ -256,14 +176,21 @@ window.ChieftainBook.install = function (api) {
     ));
   }
   F.canOffer = canIllustrate;
+  F.hearingPrompt = (row, entry) => entry.fireSource && row.source === entry.fireSource
+    ? "К тебе по делу «" + F.planName(row.source) + "». " + row.premise
+    : row.premise;
   F.present = function (entry, original) {
     const id = queueId(entry), row = F.path(entry), plan = planByReport[id];
     const illustrated = canIllustrate(entry);
-    if (row.regular) return { title: row.title, text: row.premise };
+    if (row.regular) return { title: row.title, text: F.hearingPrompt(row, entry) };
     // Preserve real names, quantities and generated notices (including deaths).
     const custom = id !== row.key || id === "minor_npc_death_aftermath";
     let title = custom ? (original.title || row.title) : row.title;
-    if (plan && !illustrated && id !== "sp_seek_fail") title = F.planName(plan.id);
+    if (plan && (!illustrated || entry.firePlan === "regular") && id !== "sp_seek_fail") title = F.planName(plan.id);
+    if (plan && illustrated && entry.firePlan === "personal") {
+      const edition = book.stories.get(entry.fireResult?.duskId);
+      title = (edition && id !== "sp_seek_fail" ? edition.title : title) + " · " + F.planName(plan.id);
+    }
     if (id === "sp_meet_tribe" && original.title) title += " · " + original.title.replace(/^Contact Made: /, "");
     return { title, text: custom && original.text ? original.text : row.premise, illustrated };
   };
@@ -271,6 +198,9 @@ window.ChieftainBook.install = function (api) {
     const id = queueId(entry), hearing = caseById(id);
     card.dataset.flId = id;
     if (entry.entryId) card.dataset.entryId = entry.entryId;
+    if (entry.firePlan === "personal" && entry.fireResult && canIllustrate(entry)) {
+      card.querySelector(".event-card-preview")?.append(el("div", "fl-price", "Уговор: " + summary(entry.fireResult.gains)));
+    }
     if (hearing) {
       card.classList.add("fl-hearing");
       card.querySelector(".event-badge").textContent = hearing.theme;
@@ -317,16 +247,15 @@ window.ChieftainBook.install = function (api) {
     const prior = receipt(row, entry);
     if (prior) return prior;
     const V = vars(), h = ledger();
-    const gains = settlement ? { ...settlement } : awardFor(plain ? row.regular : row, !plain);
+    const gains = settlement ? { ...settlement } : awardFor(plain ? ordinary(row) : row, !plain);
     // Keep the historical side keys for saves and the read-only journal.
     const r = { turn: turn(), key: storedId(row), side: plain ? "regular" : "intimate", gains, detail };
     if (passage) r.passage = passage;
     if (!plain && entry?.duskId) {
-      const source = planByReport[queueId(entry)]?.id || Object.keys(book.visits).find(k => book.visits[k] === row.key);
-      const gift = H.takeGift(entry.duskId, source);
+      const gift = H.takeGift(entry.duskId, sourceOf(entry));
       if (gift) {
         r.duskId = entry.duskId;
-        for (const [key, amount] of Object.entries(gift)) gains[key] = (gains[key] || 0) + amount;
+        addGift(gains, gift);
       }
     }
     for (const [key, delta] of Object.entries(gains)) {
@@ -356,10 +285,13 @@ window.ChieftainBook.install = function (api) {
   // Render the same text, media and actual (capped) gains in the story and
   // the history. Neither creating a media node nor replaying it grants anything.
   function reading(row, r) {
-    // A follow-up brings its own illustration, not a second player. The
-    // receipt keeps this edition the same in the chronicle and the log.
-    const extra = book.stories.get(r.duskId);
-    if (extra) return { ...row, lead: row.text, text: extra.text, media: extra.media };
+    // Use precisely the service agreed upon, including its own illustration.
+    // Preserve the base ledger key, even when the chapter advances later.
+    const contract = book.stories.get(r.duskId);
+    if (contract) {
+      const { title, choice, lead, speaker, line, text, media } = contract;
+      return { ...row, title, choice, lead, speaker, line, text, media };
+    }
     return r.local ? { ...row, stock: null } : row;
   }
   const effects = r => [r.detail, summary(r.gains)].filter(Boolean).join(r.detail?.endsWith(".") ? " " : " · ");
@@ -406,7 +338,7 @@ window.ChieftainBook.install = function (api) {
   F.resultLine = function (gain) {
     const list = el("div", "result-list fl-award");
     const line = el("div", "result-line good");
-    line.append(el("span", "label", "Получено"), el("span", "value", gain));
+    line.append(el("span", "label", "Итог"), el("span", "value", gain));
     list.append(line);
     return list;
   };
@@ -428,42 +360,132 @@ window.ChieftainBook.install = function (api) {
     return copy;
   }
 
-  // Reading a stock notice and taking its optional action are different.
-  // Leave the native numbers, responses and dismiss button in place. Only
-  // the selected reply opens a story passage, consumes a gift or loads art.
+  // Normal notices describe events that already happened. The chief can
+  // settle the resulting dispute only once. Do not infer a choice from a
+  // disclosure, a passage redraw, a dismissal or a visit to the archive.
+  function openReading(row, entry, regional, replay) {
+    const v = vars();
+    v.fireReading = {
+      key: row.key, turn: turn(), index: (v.eventQueue || []).indexOf(entry), entryId: entry?.entryId,
+      region: !!regional, reportId: regional?.id, replay
+    };
+    Engine.play("Fire_Chronicle");
+  }
+  function responseButton(label, key, subject, select) {
+    const button = action(label, () => {
+      if (button.disabled || !button.isConnected || button.closest("[hidden], .passage-out") ||
+          State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
+      select();
+    }, "event-inline-action");
+    button.dataset.fireChoice = key;
+    return button;
+  }
+  F.terms = (row, plain, entry) => {
+    const gift = !plain && entry && H.quoteGift(entry.duskId, sourceOf(entry));
+    return summary(addGift(awardFor(plain ? ordinary(row) : row, !plain), gift));
+  };
   function offerReading(body, row, entry, regional) {
     const subject = entry || regional;
     if (!row?.choice || State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
     const paid = receipt(row, entry);
-    const label = paid ? "Вспомнить: «" + row.title + "»" : row.choice;
-    const button = action(label, () => {
-      if (!button.isConnected || button.closest("[hidden], .passage-out") ||
-          State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
-      const v = vars();
-      const index = (v.eventQueue || []).indexOf(entry);
-      if (entry && (index < 0 || !events.isEntryVisible(entry))) return;
-      if (!receipt(row, entry)) record(row, { entry });
-      // Occurrence IDs disambiguate simultaneous reports with the same
-      // title. Pre-lifecycle slots may still have only a queue position.
-      v.fireReading = {
-        key: row.key, turn: turn(), index, entryId: entry?.entryId,
-        region: !!regional, reportId: regional?.id, replay: !!paid
-      };
-      Engine.play("Fire_Chronicle");
-    }, "event-inline-action");
-    button.dataset.fireChoice = row.key;
+    const answer = plain => {
+      const method = plain ? ordinary(row) : reading(row, paid || { duskId: entry?.duskId });
+      const key = row.key + (plain ? ":regular" : "");
+      const label = paid ? "Вспомнить: «" + (method.title || row.title) + "»" : method.choice;
+      const button = responseButton(label, key, subject, () => {
+        if (entry && (!(vars().eventQueue || []).includes(entry) || !events.isEntryVisible(entry))) return;
+        if (!paid && receipt(row, entry)) return;
+        if (!paid) record(row, { entry, plain });
+        openReading(row, entry, regional, !!paid);
+      });
+      if (!paid) button.append(el("small", "choice-note", F.terms(row, plain, entry)));
+      body.append(button);
+    };
     if (paid) {
       const delta = body.querySelector(".event-delta");
-      (delta || body).append(el("div", "fl-gains", "Дополнительно: " + effects(paid)));
+      (delta || body).append(el("div", "fl-gains", "Итог решения: " + effects(paid)));
+      answer(paid.side === "regular");
+    } else {
+      if (row.question) body.append(el("p", "fl-question", row.question));
+      if (row.ordinary) answer(true);
+      answer(false);
     }
-    body.append(button);
   }
+
+  // No after-the-fact payment for a closed incident. These alternatives
+  // invoke the same handlers as the ordinary burial and council board.
+  function aftermath(body, entry, row) {
+    const group = body.querySelector(".event-inline-action-controls");
+    if (!group || events.normalizeEntry(entry).closed) return;
+    for (const [actionId, reply] of [["npc_death_family_handles", row], ["npc_death_handle_personally", paths.death_council]]) {
+      if (!events.getActionAvailability(entry, actionId).ok) continue;
+      const button = responseButton(reply.choice, reply.key, entry, () => {
+        if (receipt(row, entry) || events.normalizeEntry(entry).closed) return;
+        const result = events.executeAction(entry.entryId, actionId);
+        if (!result.ok) return;
+        const major = result.outcome?.majorEntryId && events.findEntryById(result.outcome.majorEntryId);
+        if (major && result.outcome.navigatePassage) {
+          vars().currentEvent = major;
+          F.openHearing(reply, entry, () => Engine.play(result.outcome.navigatePassage));
+        } else {
+          record(reply, { entry });
+          openReading(reply, entry, null, false);
+        }
+      });
+      button.append(el("small", "choice-note", F.terms(reply)));
+      group.append(button);
+    }
+  }
+  function petitions(body, entry, row) {
+    const federation = setup.federation;
+    for (const id of entry.federationRequestIds || []) {
+      const request = federation.getCouncilRequest(id);
+      if (!request || request.state === "ongoing" || !canIllustrate(request)) continue;
+      const view = federation.getCouncilRequestView(request);
+      const hear = () => federation.beginCouncilRequest(id);
+      body.append(el("p", "fl-question", view.title + " · " + view.participants),
+        action("Выслушать просьбу", hear, "event-inline-action"));
+      if (!receipt(row, entry)) {
+        const button = responseButton(row.choice, row.key, entry, () => F.openHearing(row, entry, hear));
+        button.append(el("small", "choice-note", F.terms(row)));
+        body.append(button);
+      }
+    }
+  }
+  function reportStory(entry, row, saved) {
+    const story = reading(row, saved);
+    // Use the original pool draw, not a new random pick upon replay.
+    const stock = entry?._imgChosen || entry?.event?.img;
+    return { ...story,
+      stock: stock || story.stock, legacy: stock ? !entry.event.nsfwImgNew : story.legacy };
+  }
+  F.showPlan = function (entry, body) {
+    // The feed builds even hidden cards. Only load the media on expansion.
+    const previous = body.querySelector(".fl-order-story");
+    previous?.querySelector("video")?.pause();
+    previous?.remove();
+    if (entry.firePlan !== "personal" || !entry.expanded || !canIllustrate(entry)) return;
+    const row = F.path(entry), r = receipt(row, entry);
+    if (!r || r.key !== row.key) return;
+    const copy = el("div", "fl-order-story fl-prose");
+    F.prose(copy, reportStory(entry, row, r), effects(r));
+    body.append(copy);
+  };
   F.report = function (entry, body) {
+    // A regular plan cannot be sold a second time in the report. Pre-order
+    // saves with an unclaimed invitation still have their original action.
+    if (entry.firePlan) { F.showPlan(entry, body); return; }
     // The returning caravan and visiting traders are optional notices with
     // their own playable encounters. Do not bypass the native Meet action.
     const destination = entry.event?.passage;
     if (destination === "Event_Major_TribeTrade" || destination === "Event_Major_Tomaso") return;
-    offerReading(body, F.path(entry), entry);
+    const row = F.path(entry), paid = receipt(row, entry);
+    if (row.key === setup.federation.COUNCIL_REQUEST_NOTICE_ID) {
+      petitions(body, entry, row);
+      if (!paid) return;
+    }
+    if (!paid && row.key === setup.npcDeath.aftermathEventId) return aftermath(body, entry, row);
+    offerReading(body, paths[paid?.key] || row, entry);
   };
   F.region = function (report, body) {
     const development = { subjugate_tribe: "mishan_subjugation", establish_extraction_outpost: "mishan_extraction_outpost" };
@@ -474,18 +496,14 @@ window.ChieftainBook.install = function (api) {
   Macro.add("fireReport", { handler() {
     const v = vars(), mark = v.fireReading, row = paths[mark?.key];
     const entry = mark?.entryId ? events.findEntryById(mark.entryId) : v.eventQueue?.[mark?.index];
-    const saved = row && mark.turn === turn() && (mark.region || (entry && F.path(entry) === row))
+    const saved = row && mark.turn === turn() && (mark.region || (entry && (F.path(entry) === row || entry.fireResult?.key === row.key)))
       ? receipt(row, entry) : null;
     const box = el("div", "hub-textbox"), buttons = el("div", "hub-buttons");
     if (saved && canIllustrate(entry)) {
-      const story = reading(row, saved);
-      const stock = entry?._imgChosen || entry?.event?.img;
-      box.append(el("h2", "", row.title));
-      F.prose(box, {
-        ...story, lead: story.lead || row.premise,
-        // Use the original pool draw, not a new random pick upon replay.
-        stock: stock || story.stock, legacy: stock ? !entry.event.nsfwImgNew : story.legacy
-      }, effects(saved), mark.replay);
+      box.append(el("h2", "", book.stories.get(saved.duskId)?.title || row.title));
+      if (saved.side === "regular") {
+        box.append(el("p", "fl-paragraph", ordinary(row).text), F.resultLine(effects(saved)));
+      } else F.prose(box, reportStory(entry, row, saved), effects(saved), mark.replay);
     } else box.append(el("p", "", "Совет окончен. Пора вернуться к делам племени."));
     buttons.append(action(mark?.region ? "К вестям из региона" : "К хронике лагеря", () => {
       if (State.passage !== "Fire_Chronicle") return;
@@ -537,13 +555,13 @@ window.ChieftainBook.install = function (api) {
     for (const r of log) {
       const row = item(r.key);
       const block = el("details"), head = el("summary", "fl-row");
-      head.append(el("span", "", "Ход " + r.turn), el("strong", "", row.title));
+      head.append(el("span", "", "Ход " + r.turn), el("strong", "", book.stories.get(r.duskId)?.title || row.title));
       block.append(head);
       block.addEventListener("toggle", () => {
         block.querySelector("video")?.pause();
         block.replaceChildren(head);
         if (!block.open) return;
-        if (r.side === "regular") block.append(el("p", "", row.regular.text), el("small", "fl-gains", effects(r)));
+        if (r.side === "regular") block.append(el("p", "", ordinary(row).text), el("small", "fl-gains", effects(r)));
         else if (available()) block.append(illustration(row, r, true));
       });
       list.append(block);

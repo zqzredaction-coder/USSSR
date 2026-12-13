@@ -723,3 +723,57 @@ body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-trait-cat { max-width
 @media (max-width: 650px) {
   #ui-root #passages .ritual-result-actions:has([data-fire-choice]) button { flex: 1 0 100%; }
 }
+
+/* A personal commission spends the same action as its parent. Keep the
+   native cost column, check mark and touch-accessible description visible. */
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row:has(.fl-order) {
+  height: auto !important;
+  max-height: none !important;
+  grid-template-rows: auto auto !important;
+  row-gap: 2px !important;
+  padding-bottom: 5px !important;
+}
+#ui-root #content-wrapper #passages button.fl-order {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid !important;
+  gap: 3px;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 7px 10px 7px 25px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 42px !important;
+  max-height: none !important;
+  font: 400 13px/1.32 var(--h-type) !important;
+  background: #92664118 !important;
+  color: #f1d9bc !important;
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  text-align: left !important;
+  text-transform: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  letter-spacing: 0 !important;
+}
+#passages .fl-order small { color: #d3b88e; font: 600 11px/1.4 var(--h-type); }
+#ui-root #passages button.fl-order::before {
+  content: "↳" !important;
+  position: absolute; inset: 6px auto auto 7px;
+  background: none !important; color: #dba569;
+}
+#ui-root #content-wrapper #passages button.fl-order:is([aria-pressed="true"], :enabled:hover, :focus-visible) {
+  background: #643920 !important;
+  color: #fff3d6 !important;
+  border-color: #e4b57e !important;
+}
+#ui-root #passages button.fl-order[aria-pressed="true"]::before { content: "✓" !important; }
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contracted .seasonplan-action {
+  background: #ffffff09 !important;
+  border-color: #85663b59 !important;
+}
+#ui-root #passages .fl-order-story { margin-top: .8em; padding-top: .75em; border-top: 1px solid #bf9a6640; }
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contracted .seasonplan-mark { visibility: hidden; }
+#ui-root #passages .fl-price { margin-top: .25rem; color: #d8bc8f; font-size: .93em; line-height: 1.5; }
+#ui-root #passages .fl-question { margin: .8rem 0 .5rem; color: #f3d7ad; line-height: 1.55; }

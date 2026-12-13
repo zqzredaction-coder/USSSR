@@ -96,9 +96,15 @@ window.ChieftainBook.installScenes = function (api, state) {
     const outcome = result && vars().fireOutcome?.key === key ? vars().fireOutcome : null;
     box.append(el("h2", "", row.title));
     if (!r && !result && (row.regular || (row.choice && F.canOffer(entry)))) {
-      box.append(el("p", "fl-paragraph", row.premise));
-      if (row.regular) buttons.append(choice(row.regular.choice, key + ":regular", () => resolve(row, entry, true)));
-      if (row.choice && F.canOffer(entry)) buttons.append(choice(row.choice, key, () => resolve(row, entry, false)));
+      box.append(el("p", "fl-paragraph", F.hearingPrompt(row, entry)));
+      function answer(plain) {
+        const label = plain ? row.regular.choice : row.choice;
+        const button = choice(label, key + (plain ? ":regular" : ""), () => resolve(row, entry, plain));
+        button.append(el("small", "choice-note", F.terms(row, plain)));
+        buttons.append(button);
+      }
+      if (row.regular) answer(true);
+      if (row.choice && F.canOffer(entry)) answer(false);
       return;
     }
     // Older slots may already have a receipt on Fire_Hearing. Re-open the
@@ -201,6 +207,13 @@ window.ChieftainBook.installScenes = function (api, state) {
   // recording anything. :passageinit still owns the outgoing SugarCube
   // moment and runs before State.create makes the destination snapshot.
   let pending;
+  // The native council opener performs its own eligibility checks and may
+  // refuse the request. It plays the hearing synchronously on success.
+  F.openHearing = function (row, entry, begin) {
+    if (pending || receipt(row, entry) || !F.canOffer(entry)) return;
+    const order = pending = { ...moment(row.key), entry };
+    try { begin(); } finally { if (pending === order) pending = null; }
+  };
   F.approachBonus = key => pending?.skill === key && here(pending) ? 3 : 0;
   $(document).on(":passageinit.fireWay", event => {
     const order = pending;
