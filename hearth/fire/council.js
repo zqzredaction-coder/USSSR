@@ -222,31 +222,36 @@ window.ChieftainBook.install = function (api) {
       return group === "child" || group === "adolescent" || Number(value) < 18;
     });
   }
-  const participantField = /^(?:npc[12]?|.*Npc|person|partner|victim|killer|saboteur|attacker|defender|a|b)(Id)?$/;
+  const participantField = /^(?:npc[12]?|.*Npc|.*Person|person|partner|spouse|relative|victim|killer|saboteur|attacker|defender|challenger|lover|guest|a|b)(?:Ids?)?$/;
   function hasMinor(data) {
-    if (!data) return false;
+    if (!data || typeof data !== "object") return false;
     if (underage(data)) return true;
     for (const [field, value] of Object.entries(data)) {
       if (!value || !participantField.test(field)) continue;
-      if (underage(value)) return true;
-      const id = typeof value === "object" ? value.id : value;
-      if (id && (underage(setup.people.getById(id)) || underage(setup.campNpcs.getById(id)))) return true;
+      for (const who of Array.isArray(value) ? value : [value]) {
+        if (underage(who)) return true;
+        const id = who?.id ?? who?.npcId ?? who?.personId ?? who;
+        if (typeof id !== "string" && typeof id !== "number") continue;
+        if (underage(setup.people.getById(id)) || underage(setup.campNpcs.getById(id))) return true;
+      }
     }
     return false;
   }
   function involvesMinor(data) {
     if (hasMinor(data)) return true;
-    // The victim's snapshot survives in the archive, while the other
-    // participant may only be identifiable by the ID in the cause record.
     const incident = data?.incidentId && setup.npcDeath.getIncident(data.incidentId);
-    return hasMinor(incident) || hasMinor(incident?.cause);
+    return hasMinor(incident) || hasMinor(incident?.cause) || hasMinor(incident?.aftermath?.narrative?.funeral);
   }
   function canIllustrate(entry) {
     if (!available() || queueId(entry) === "minor_npc_age_development") return false;
     if (!entry) return true;
-    if (hasMinor(entry) || hasMinor(entry.event) || involvesMinor(entry.data) || involvesMinor(entry.event?.data)) return false;
-    return !Object.entries(entry).some(([key, state]) => key.endsWith("State") && involvesMinor(state?.data));
+    return ![entry, entry.event].some(source => source && (
+      involvesMinor(source) || involvesMinor(source.data) || involvesMinor(source.result) ||
+      Object.entries(source).some(([key, state]) => key.endsWith("State") &&
+        (involvesMinor(state) || involvesMinor(state?.data) || involvesMinor(state?.result)))
+    ));
   }
+  F.canOffer = canIllustrate;
   F.present = function (entry, original) {
     const id = queueId(entry), row = F.path(entry), plan = planByReport[id];
     const illustrated = canIllustrate(entry);
@@ -266,10 +271,12 @@ window.ChieftainBook.install = function (api) {
       card.querySelector(".event-badge").textContent = hearing.theme;
     }
   };
-  // The portable edition has no stock images/ tree. Use the local plates for
-  // missing art, never a private file or an unlock in the vanilla gallery.
+  // Fallback only. The native media loader tries the supplied path and any
+  // PNG/JPG variant first, including when just part of images/ is installed.
   F.localArt = function (src) {
-    if (!String(src).startsWith("images/") || book.stockArt) return src;
+    if (!String(src).startsWith("images/")) return src;
+    if (src.includes("/whisperquest/caveenterance")) return covers.cave;
+    if (src.includes("/whisperquest/stoneartifact")) return covers.stone;
     if (src.startsWith("images/items/")) {
       if (src.includes("/relics/")) return covers.stone;
       return /wood|bark|branch/.test(src) ? "hearth/wood.svg" : "hearth/wares.svg";
@@ -281,9 +288,12 @@ window.ChieftainBook.install = function (api) {
     if (/nomad|raid|travel|migrate|lake|trade|wild|river|expeditions|forest/.test(src)) return covers.river;
     return covers.tent;
   };
-  F.reportArt = function (entry, stock) {
-    return !stock || (!book.stockArt && String(stock).startsWith("images/")) ? covers[F.path(entry).cover] : stock;
+  F.backgroundArt = function (src) {
+    const url = path => `url("${String(path).replace(/["\\\r\n]/g, "")}")`;
+    const local = F.localArt(src);
+    return src === local ? url(src) : `${url(src)}, ${url(local)}`;
   };
+  F.reportArt = (entry, stock) => stock || covers[F.path(entry).cover];
   F.visit = function (source) {
     const key = book.visits[source];
     if (key && available()) ledger().visits[key] = turn();
@@ -303,7 +313,7 @@ window.ChieftainBook.install = function (api) {
     if (prior) return prior;
     const V = vars(), h = ledger();
     const gains = awardFor(plain ? row.regular : row, !plain);
-    // Keep the historical side keys for saves. They no longer route the UI.
+    // Keep the historical side keys for saves and the read-only journal.
     const r = { turn: turn(), key: storedId(row), side: plain ? "regular" : "intimate", gains, detail };
     if (passage) r.passage = passage;
     if (!plain && entry?.duskId) {
@@ -346,24 +356,61 @@ window.ChieftainBook.install = function (api) {
     return extra ? { ...row, text: row.text + "\n\n" + extra.text, media: extra.media } : row;
   }
   const effects = r => [r.detail, summary(r.gains)].filter(Boolean).join(r.detail?.endsWith(".") ? " " : " · ");
-  function picture(story) {
-    const media = storyMedia({ title: story.title, media: typeof story.media === "number" ? art[story.media] : story.media });
-    media.classList.add("fl-media");
-    return media;
-  }
-  F.illustration = function (story, text, gain, title = "") {
-    const figure = el("figure", "fl-inline");
-    figure.dataset.flScene = story.id || storedId(story);
-    const copy = el("figcaption", "fl-prose");
-    if (title) copy.append(el("strong", "fl-title", title));
-    for (const paragraph of text.split("\n\n")) copy.append(el("p", "", paragraph));
-    if (gain) copy.append(el("small", "fl-gains", gain));
-    figure.append(picture(story), copy);
+  // Use the game's own figure, dialogue and result markup. Optional originals
+  // may be absent; replace just the failed asset, not the passage or its links.
+  const alternatives = new WeakMap();
+  F.substitute = function (node) {
+    const fallback = alternatives.get(node);
+    if (!fallback) return false;
+    alternatives.delete(node);
+    node.replaceWith(fallback());
+    return true;
+  };
+  F.plate = function (story, preview = false) {
+    const local = () => {
+      const media = storyMedia({ title: story.title, media: typeof story.media === "number" ? art[story.media] : story.media });
+      media.classList.add("fl-media", "story-media__img");
+      return media;
+    };
+    let figure;
+    if (story.stock) {
+      figure = setup.media.createImageFigure(story.stock, story.title, {
+        nsfw: true, revised: !story.legacy, galleryPreview: preview
+      });
+    }
+    if (figure) {
+      const media = figure.querySelector("img,video");
+      media.classList.add("fl-media");
+      alternatives.set(media, local);
+    } else {
+      figure = setup.media.wrapImage(local(), { kind: "motion", nsfw: true });
+    }
+    figure.classList.add("fl-plate");
     return figure;
   };
-  function illustration(row, r) {
-    const story = reading(row, r);
-    return F.illustration(story, story.text, effects(r));
+  F.resultLine = function (gain) {
+    const list = el("div", "result-list fl-award");
+    const line = el("div", "result-line good");
+    line.append(el("span", "label", "Получено"), el("span", "value", gain));
+    list.append(line);
+    return list;
+  };
+  F.prose = function (root, story, gain, preview = false) {
+    if (root.dataset) root.dataset.flScene = story.id || storedId(story);
+    if (story.lead) root.append(el("p", "fl-paragraph", story.lead));
+    if (story.line) {
+      const dialogue = el("div", "dialogue-inset");
+      dialogue.append(el("span", "dialogue-speaker", story.speaker), el("span", "dialogue-line", story.line));
+      root.append(dialogue);
+    }
+    if (story.media != null) root.append(F.plate(story, preview));
+    for (const text of story.text.split("\n\n")) root.append(el("p", "fl-paragraph", text));
+    if (gain) root.append(F.resultLine(gain));
+  };
+  function illustration(row, r, preview = false) {
+    const copy = el("div", "fl-prose");
+    F.prose(copy, reading(row, r), effects(r), preview);
+    return copy;
   }
 
   // Native disclosure controls are the single source of visibility. Don't
@@ -399,12 +446,13 @@ window.ChieftainBook.install = function (api) {
       setup.ui.updateCivilization();
     }
   };
-  F.report = function (entry, details, body) {
+  F.report = function (entry, details, body, original) {
     const row = F.path(entry);
     bindReader(details, row, entry, r => {
       const story = reading(row, r);
-      const plate = el("figure", "story-media story-media--motion fl-plate");
-      plate.append(picture(story));
+      // imgPool was drawn by the event engine. Do not roll another plate
+      // on expand, reopen or reload. Legacy art can be disabled separately.
+      const plate = F.plate(original ? { ...story, stock: original, legacy: !entry.event.nsfwImgNew } : story);
       const text = el("div", "event-text fl-reading", story.text);
       const delta = body.parentElement.querySelector(".event-delta");
       const gain = el("div", "fl-gains", (delta ? "Дополнительно: " : "") + effects(r));
@@ -418,7 +466,7 @@ window.ChieftainBook.install = function (api) {
     });
   };
   F.region = function (report, body) {
-    if (State.passage !== "Event_Screen" || !available()) return;
+    if (State.passage !== "Event_Screen" || !canIllustrate(report)) return;
     const development = { subjugate_tribe: "mishan_subjugation", establish_extraction_outpost: "mishan_extraction_outpost" };
     const key = report.activityKey || development[report.developmentKey];
     const row = book.regional[key] || book.regional[report.family] || book.regional.unknown;
@@ -468,41 +516,13 @@ window.ChieftainBook.install = function (api) {
         block.replaceChildren(head);
         if (!block.open) return;
         if (r.side === "regular") block.append(el("p", "", row.regular.text), el("small", "fl-gains", effects(r)));
-        else if (available()) block.append(illustration(row, r));
+        else if (available()) block.append(illustration(row, r, true));
       });
       list.append(block);
     }
     body.append(list);
   });
 
-  // New hearings and missing stock destinations have a single resolution
-  // inside their own passage. A neutral save can always finish an old case.
-  Macro.add("fireHearing", { handler() {
-    const V = vars(), entry = V.currentEvent;
-    const section = el("section", "fl-case");
-    if (!entry || events.normalizeEntry(entry).closed) {
-      section.append(action("К списку дел", () => { V.currentEvent = null; Engine.play("Event_Screen"); }, "fl-back"));
-      this.output.append(section);
-      return;
-    }
-    const row = F.path(entry);
-    const plain = !canIllustrate(entry) || receipt(row, entry)?.side === "regular";
-    const r = !plain || row.regular ? record(row, { entry, plain }) : null;
-    const copy = el("div", "fl-case-text");
-    copy.append(el("span", "dusk-kicker", row.theme || "У костра"), el("h2", "", row.title), el("p", "", row.premise));
-    if (r) {
-      copy.append(el("p", "", (plain ? row.regular : row).text));
-      if (!plain || r.side === "regular") copy.append(el("small", "fl-gains", effects(r)));
-    }
-    const media = plain ? el("img") : picture(row);
-    if (plain) { media.src = covers[row.cover]; media.alt = ""; }
-    section.dataset.flScene = storedId(row);
-    copy.append(action("Продолжить", () => {
-      if (State.passage === "Fire_Hearing" && same(vars().currentEvent, entry)) events.finishCurrentMajor();
-    }, "fl-back"));
-    section.append(media, copy);
-    this.output.append(section);
-  } });
   // Named and generated followers have two synchronized records. Neither
   // one can override a restriction recorded in the other one.
   F.partner = function (id) {
@@ -517,13 +537,6 @@ window.ChieftainBook.install = function (api) {
     if (Number(person[key]) < 0 || Number(npc[key]) < 0 || setup.relationships.getNpcRelationships(id, "partner").length) return null;
     return { npc, person, key };
   };
-  function currentGuest() {
-    const V = vars();
-    return V.activePersonId ?? V.selectedPersonId ?? V.personSelectedId ?? V.personInfoId;
-  }
-  function completedRite(result) {
-    return result?.passage === State.passage && result.turn === turn() && !result.pendingSubtypeChoice;
-  }
   function giveSupport(row, entry) {
     const h = ledger();
     h.support = { turn: turn(), key: row.key, id: occurrence(entry) || queueId(entry) };
@@ -551,81 +564,7 @@ window.ChieftainBook.install = function (api) {
     return passageRow(State.passage)?.key === boost.key ? 2 : 0;
   };
 
-  // Reuse the position of a missing stock illustration when the original
-  // passage supplied one. Leave genuine CGs and ordinary story art alone.
-  function replacePlate(root, scene) {
-    const placeholder = root.querySelector(".story-media.is-nsfw > img[data-hearth-missing]");
-    if (!placeholder) return false;
-    placeholder.parentElement.replaceWith(scene);
-    return true;
-  }
-
-  // A ritual becomes eligible only after its weather choice, if any. Redrawing
-  // the result doesn't pay again or modify the cost or cooldown of the rite.
-  F.ritual = function (root, result) {
-    if (!available() || !State.passage.startsWith("Ritual_Result") || !completedRite(result)) return;
-    const row = book.rites[result.id] || paths.path_rite;
-    const text = root.querySelector("[data-rr-narrative]");
-    if (!text || text.querySelector("[data-fl-scene]")) return;
-    const scene = illustration(row, record(row));
-    if (!replacePlate(text, scene)) text.append(scene);
-  };
-  F.showBond = function (root, value) {
-    const meter = root.querySelector(".npc-interaction-relation-value strong");
-    if (meter) meter.textContent = value;
-  };
-  function conversation(root) {
-    const guest = currentGuest(), row = book.conversations[guest];
-    if (!row || vars().npcTalkMenu?.[guest] !== "category:talk") return;
-    const partner = F.partner(guest), body = root.querySelector(".talk-response-content");
-    if (!partner || !body) return;
-    let r = receipt(row);
-    if (!r) {
-      const { npc, person, key } = partner;
-      const before = Number(person[key] ?? npc[key] ?? 0);
-      const after = setup.npcInteractions.applyBondDelta(guest, npc, person, key, 4);
-      const detail = (key === "love" ? "Привязанность " : "Доверие спутника ") + signed(after - before);
-      r = record(row, { detail });
-      F.showBond(root, after);
-    }
-    // Show the scene on arrival, but never bury a new answer under it.
-    const scene = illustration(row, r);
-    if (vars().npcTalkOutput) body.append(scene);
-    else body.prepend(scene);
-  }
-
-  // Preserve Twine's own navigation and all mandatory decisions. A passage
-  // can be rerendered (settings, save, talk) without selecting a branch for
-  // the player. Never render or grant a scene in the Gallery/replay DOM.
-  F.story = function (root, name) {
-    if (!available() || !root || name !== State.passage || /^(?:Fire_Hearing|Event_Screen|Ritual_|Gallery|Replay)/.test(name)) return;
-    if (name === "Talk_1") return conversation(root);
-    if (name === "Random_NPC_Interact") return H.follower(root);
-    if (root.querySelector("[data-fl-scene]")) return;
-    const current = vars().currentEvent;
-    const mainPage = current && (name === current.event?.passage || byPassage[name]?.key === queueId(current)
-      || (current.event?.passage === "Event_Major_TribeRaid" && name === "Raid_V1_Defense_Setup"));
-    const continuation = current && !byPassage[name] && /^(?:Event_(?:Major_|Tutorial_|Outcast|meeting)|ItsATrap_|meeting_morning$)/.test(name);
-    const entry = mainPage || continuation ? current : null;
-    const row = entry ? F.path(entry) : passageRow(name);
-    if (!row || row.regular || !canIllustrate(entry) || (entry && events.normalizeEntry(entry).closed)) return;
-    // A registered opening can itself be named “Return” (Nara). Only
-    // filter suffixes when matching a multi-page quest by its prefix.
-    if (!mainPage && !byPassage[name] && !book.canStartJourney(name, setup, vars())) return;
-    const prior = receipt(row, entry);
-    if (prior && (prior.side === "regular" || (prior.passage && prior.passage !== name) || (!prior.passage && continuation))) return;
-    const box = root.querySelector(".hub-textbox, .story-textbox, .ground-exploration-event, .ground-story, .nostalgia-opening-fade");
-    const buttons = (box || root).querySelector(".hub-buttons, .story-scroll-actions-inline");
-    if (!box && !buttons && !root.querySelector(".macro-button, .macro-link")) return;
-    const r = prior || record(row, { entry, passage: name,
-      detail: giveSupport(row, entry) + "В этой истории до конца хода: +2 к проверкам обаяния, мудрости и лидерства." });
-    const scene = illustration(row, r);
-    if (replacePlate(box || root, scene)) return;
-    if (buttons) buttons.before(scene);
-    else if (box) box.append(scene);
-    else root.prepend(scene);
-  };
   book.installEncounters(api);
-  $(document).on(":passagerender.firelight", ev => F.story(ev.content, ev.passage.title));
+  book.installScenes(api, { ledger, receipt, record, effects, giveSupport, commit, same, owner, storedId });
   book.localize({ $, setup, State });
 };
