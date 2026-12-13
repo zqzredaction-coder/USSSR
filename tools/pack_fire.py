@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "public.html"
 FIRE = ROOT / "hearth" / "fire"
 SOURCES = ("fire.css", "book.js", "chronicle.js", "reports.js", "decisions.js",
-           "journeys.js", "text.js", "russian.js", "council.js", "startup.js")
+           "journeys.js", "tales.js", "text.js", "russian.js", "encounters.js",
+           "council.js", "startup.js")
 BLOCK = re.compile(r'<(style|script) data-fire="([a-z]+\.(?:css|js))">.*?</\1>', re.S)
 
 

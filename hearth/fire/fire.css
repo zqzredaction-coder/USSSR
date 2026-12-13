@@ -73,15 +73,9 @@ body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head {
   margin: 0;
   gap: 6px;
 }
-.fl-hub-tools b[data-fl-count] { line-height: 21px; }
 #ui-root #content-wrapper #passages .fl-hub-tools .fl-reputation {
   background: linear-gradient(#754522,#4b2519) !important;
 }
-#ui-root .fl-scene-original { color: #624529; font-size: .9em; }
-#ui-root summary { cursor: pointer; }
-#ui-root .fl-scene-original summary { font: 600 12px/1.6 var(--h-type); }
-#ui-root .fl-original-copy { padding-top: .4em; }
-#ui-root .fl-hub-visit { margin: .85em 0 .3em; }
 
 /* Use one scroll surface for the four groups. The resource tally and cancel
    button must never move below the fold. */
@@ -143,7 +137,6 @@ body[data-ui-passage="Event_Screen"] #ui-root .event-screen-title { font: 600 cl
 body[data-ui-passage="Event_Screen"] #ui-root .event-section-heading strong { font: 600 15px/1.35 var(--h-type); letter-spacing: .045em; }
 body[data-ui-passage="Event_Screen"] #ui-root .event-card-title { font: 600 15px/1.38 var(--h-type); color: var(--h-paper); }
 body[data-ui-passage="Event_Screen"] #ui-root .event-card-preview { font: 400 13px/1.52 var(--h-type); color: #e8d4af; }
-body[data-ui-passage="Event_Screen"] #ui-root .event-card .dusk-note { grid-column: 1/-1; letter-spacing: .03em; margin: 0; }
 body[data-ui-passage="Event_Screen"] #ui-root .event-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: end; }
 body[data-ui-passage="Event_Screen"] #ui-root .event-card-head { min-height: 49px; gap: 12px; padding-block: 9px; }
 body[data-ui-passage="Event_Screen"] #ui-root .event-card-copy { gap: 4px 13px; }
@@ -152,7 +145,6 @@ body[data-ui-passage="Event_Screen"] #ui-root .event-card.fl-hearing::before { b
 body[data-ui-passage="Event_Screen"] #ui-root .event-card.fl-hearing .event-card-title { color: #ffcf82; }
 body[data-ui-passage="Event_Screen"] #ui-root .event-card-body .story-media__img { max-height: 176px; object-fit: cover; }
 body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-card .event-action,
-#ui-root #content-wrapper #passages button.fl-route,
 #ui-root #content-wrapper #passages button.fl-back {
   display: inline-flex !important;
   align-items: center;
@@ -174,12 +166,6 @@ body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-
   min-height: 36px !important;
   height: auto !important;
 }
-#ui-root #content-wrapper #passages .event-actions button.fl-route,
-#ui-root #content-wrapper #passages .fl-story button.fl-route {
-  background: linear-gradient(160deg,#6a392b,#41221a) !important;
-  border-color: #ffba9a60 !important;
-}
-#ui-root #content-wrapper #passages button.fl-route.fl-read { color: #e2d69c !important; background: #39331d !important; }
 body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-disclosure-label {
   display: inline !important;
   position: static !important;
@@ -192,7 +178,117 @@ body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-
 }
 body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-disclosure-toggle { gap: 4px; }
 
-/* Illustrated choice pages and the inset on existing parchment scenes. */
+/* Figures sit in the owning narrative, with no extra action or overlay.
+   Fit their column rather than the viewport (talk and ritual panes can be narrow). */
+#ui-root #content-wrapper #passages .fl-inline,
+.dusk-body .fl-inline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: clamp(12px, 2vw, 25px);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 950px;
+  margin: 1.25em auto;
+  padding: 1em 0;
+  border: 0;
+  border-block: 1px solid #ad834962;
+  text-align: left;
+  white-space: normal;
+  background: transparent;
+}
+#ui-root #content-wrapper #passages .fl-media,
+.dusk-body .fl-media {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: min(48vh, 440px) !important;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 !important;
+  margin: auto !important;
+  border: 1px solid #c59a5459;
+  border-radius: 5px;
+  object-fit: contain !important;
+  background: #100d09;
+}
+#ui-root #content-wrapper #passages .fl-prose,
+.dusk-body .fl-prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  line-height: 1.5;
+  color: inherit;
+}
+#ui-root #content-wrapper #passages .fl-prose p,
+.dusk-body .fl-prose p {
+  margin: 0 !important;
+  padding: 0;
+  font: 400 clamp(14px, 1.12vw, 17px)/1.68 var(--h-type) !important;
+  color: inherit !important;
+  white-space: normal !important;
+  letter-spacing: normal;
+  text-align: left;
+}
+.fl-prose .fl-title { display: block; margin: 0 0 .7em; font: 700 1.12em/1.32 var(--h-type); }
+#ui-root #passages .fl-gains, .dusk-body .fl-gains {
+  display: block;
+  color: inherit;
+  margin: .75em 0 0;
+  font: 600 13px/1.57 var(--h-type);
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-illustrated { align-items: start; }
+body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-plate {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .fl-media { max-height: min(37vh, 312px) !important; }
+body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-reading {
+  margin-top: .6em;
+  color: #faeccf;
+  white-space: pre-line;
+  font: 400 clamp(13px,1.04vw,16px)/1.64 var(--h-type);
+}
+body[data-ui-passage="Event_Screen"] #ui-root #passages .event-body-copy { min-width: 0; overflow-wrap: anywhere; }
+body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-illustrated .event-delta {
+  box-sizing: border-box;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+body[data-ui-passage="Event_Screen"] #ui-root #passages .event-delta .fl-gains {
+  margin-top: 2px;
+  width: 100%;
+}
+#ui-root #content-wrapper #passages .campfollow-response-text .fl-inline:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+body[data-ui-passage="Event_Screen"] #ui-root #passages .fl-gains,
+#ui-root #passages .fl-case .fl-gains, .dusk-body .fl-gains { color: var(--h-gold); }
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .foreign-report-detail .fl-inline {
+  margin: 0 0 .85em;
+  border: 0;
+  padding: .55em 0;
+  color: var(--h-paper);
+}
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .foreign-report-detail .fl-prose p { font-size: 14px !important; }
+#ui-root #passages .fl-inline .dusk-missing { color: inherit; }
+#ui-root #passages .fl-inline .dusk-missing a { color: inherit; text-decoration: underline; }
+
+/* Required hearings are ordinary passages, including on narrow screens. */
 body[data-ui-passage="Fire_Hearing"] #ui-root #content-wrapper {
   background: radial-gradient(ellipse at 55% 15%, #48311c, #100f0b 82%) !important;
 }
@@ -215,97 +311,46 @@ body[data-ui-passage="Fire_Hearing"] #ui-root #content-wrapper #passages > .pass
   box-shadow: 0 22px 80px #0007, inset 0 0 0 5px #140e096e;
   text-align: left;
 }
-#ui-root #passages .fl-case > img { width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: cover; object-position: 70% 50%; }
+#ui-root #passages .fl-case > img:not(.fl-media) { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+#ui-root #content-wrapper #passages .fl-case > .fl-media { max-height: 60vh !important; padding: 12px !important; border: none; background: none; }
 .fl-case-text { padding: clamp(19px,3vw,44px); }
 .fl-case-text h2 { font: 600 clamp(24px,2.6vw,37px)/1.25 var(--h-type); margin: 9px 0 15px; color: #ffe6b3; }
 #ui-root #passages .fl-case-text p { font: 400 clamp(15px,1.3vw,18px)/1.7 var(--h-type); margin: 1em 0 1.45em; white-space: normal; }
-#ui-root #content-wrapper #passages .fl-case button.fl-option,
-.dusk-sheet .dusk-body button.fl-option {
-  display: grid !important;
-  text-align: left !important;
-  gap: 5px !important;
-  justify-items: start;
-  border-radius: 6px !important;
-  padding: 13px 17px !important;
-  background: #4a321e78 !important;
-  border: 1px solid var(--h-edge) !important;
-  white-space: normal !important;
-  width: 100% !important;
-  margin: 0 0 11px !important;
-  height: auto !important;
-  min-height: 0 !important;
-  cursor: pointer;
-  text-transform: none !important;
+#ui-root #content-wrapper #passages .fl-case button.fl-back { margin: 1.3em 0 0 !important; padding: 11px 20px !important; }
+#ui-root #content-wrapper #passages button:is(.fl-info,.fl-back):is(:hover,:focus-visible),
+body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-card .event-action:is(:hover,:focus-visible) {
+  border-color: #f6cc88 !important; filter: brightness(1.17);
 }
-#ui-root #content-wrapper #passages .fl-case button[data-fl-side="intimate"],
-.dusk-sheet .dusk-body button[data-fl-side="intimate"] { background: #602f2380 !important; border-color: #e497676b !important; }
-.fl-option[data-fl-side="intimate"] strong::before { content: "18+"; display: inline-block; font: 700 12px/1.2 var(--h-type); color: #ffb899; margin-right: .65em; vertical-align: .1em; }
-#ui-root #passages .fl-case .fl-option strong, .dusk-sheet button.fl-option strong { font: 600 16px/1.5 var(--h-type); }
-#ui-root #passages .fl-case .fl-option small, .dusk-sheet button.fl-option small { font-size: 13px; letter-spacing: 0; color: #dac49b; }
-#ui-root #content-wrapper #passages .fl-case button.fl-back { background: none !important; border-color: transparent !important; color: #d4bb92 !important; padding-left: 2px !important; }
-#ui-root #content-wrapper #passages .fl-story {
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 18px;
-  background: linear-gradient(128deg,#1e1610,#3f2a1b);
-  box-shadow: 0 2px 12px #23130430;
-  color: var(--h-paper);
-  border-radius: 7px;
-  margin: 0 0 1em;
-  text-align: left;
-  padding: 15px;
-  white-space: normal;
-}
-#ui-root #content-wrapper #passages .fl-story img {
-  width: clamp(100px, 16vw, 190px) !important;
-  min-height: 105px;
-  max-height: 164px;
-  align-self: stretch;
-  border-radius: 4px;
-  object-fit: cover;
-  object-position: 69% center;
-}
-#ui-root #content-wrapper #passages .fl-story strong { color: var(--h-gold); font: 600 18px/1.4 var(--h-type); }
-#ui-root #content-wrapper #passages .fl-story p { font: 400 14px/1.6 var(--h-type) !important; color: #ffedd0 !important; margin: 5px 0 9px !important; text-align: left; }
-#ui-root #content-wrapper #passages button:is(.fl-route,.fl-info,.fl-back,.fl-option):is(:hover,:focus-visible),
-body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-card .event-action:is(:hover,:focus-visible),
-.dusk-sheet .dusk-body button.fl-option:is(:hover,:focus-visible) { border-color: #f6cc88 !important; filter: brightness(1.17); }
 
 /* Shared, keyboard-accessible native <dialog> used by the dusk library. */
 .dusk-sheet .fl-scores { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
 .fl-score { display: grid; grid-template-rows: auto auto auto 1fr; gap: 7px; padding: 16px; border: 1px solid var(--h-edge); border-radius: 7px; background: #f9b95008; }
 .fl-score strong { font: 600 16px/1.45 var(--h-type); }
 .fl-score small, .dusk-sheet .fl-hint { color: var(--h-quiet); font: 400 13px/1.65 var(--h-type); }
-.dusk-sheet .fl-tale .fl-hint { color: #e1c18a !important; font-size: 13px !important; }
 .fl-score progress { width: 100%; height: 6px; border: 0; border-radius: 9px; background: #fff1; overflow: hidden; accent-color: var(--h-gold); }
 .fl-score progress::-webkit-progress-bar { background: #fff1; }
 .fl-score progress::-webkit-progress-value { background: var(--h-gold); }
 .fl-score progress::-moz-progress-bar { background: var(--h-gold); }
 .fl-heading { font: 600 18px/1.4 var(--h-type); margin: 22px 0 11px; color: var(--h-gold); }
 .fl-log { display: grid; gap: 5px; }
-.dusk-sheet .fl-log button.fl-row {
-  width: 100% !important;
+.dusk-sheet .fl-log summary.fl-row {
+  list-style: none;
   display: grid;
-  grid-template-columns: minmax(88px, .67fr) minmax(0,3.8fr) auto;
-  gap: 8px;
+  grid-template-columns: minmax(62px, .6fr) minmax(0, 3.8fr) auto;
   align-items: center;
-  color: var(--h-paper) !important;
-  font: 400 14px/1.4 var(--h-type) !important;
-  letter-spacing: 0 !important;
-  border: 1px solid #d6b38540 !important;
-  text-align: left;
-  text-transform: none !important;
-  background: #eec58e09 !important;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d6b38540;
+  border-radius: 4px;
+  background: #eec58e09;
+  font: 400 14px/1.5 var(--h-type);
+  cursor: pointer;
 }
-.dusk-sheet .fl-log button.fl-row:disabled { opacity: .59; cursor: default; }
-.dusk-sheet .fl-log .fl-row :is(small,span) { font-size: 12px; color: var(--h-gold); }
-.fl-intro { display: grid; grid-template-columns: minmax(0, .69fr) minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 20px; }
-.fl-intro p:first-child { margin: 0 0 10px; }
-.fl-intro p:last-child { margin-bottom: 0; }
-.fl-intro img { width: 100%; height: 100%; max-height: 225px; object-fit: cover; object-position: 70% 40%; border-radius: 5px; }
-.dusk-sheet .fl-intro + .fl-option + .dusk-bar { margin-top: 1em; }
-.dusk-sheet .fl-intro + .fl-option + .dusk-bar small { margin-right: auto; }
+.dusk-sheet .fl-row::-webkit-details-marker { display: none; }
+.dusk-sheet .fl-row::after { content: "▸"; color: var(--h-gold); }
+.dusk-sheet details[open] .fl-row::after { content: "▾"; }
+.dusk-sheet .fl-row span { color: var(--h-gold); font-size: 12px; }
+.dusk-sheet .fl-log summary:hover, .dusk-sheet details[open] summary { background: #eec58e14; border-color: var(--h-gold); }
 
 @media (max-width: 1180px) {
   body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head .hub-scene-switch { flex-shrink: 0; }
@@ -318,17 +363,13 @@ body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-
 }
 @media (max-width: 780px) {
   #ui-root #passages .fl-case { grid-template-columns: minmax(0,1fr); margin-top: 0; }
-  #ui-root #passages .fl-case > img { height: clamp(110px,25vh,210px); object-position: 65% 37%; }
+  #ui-root #passages .fl-case > img:not(.fl-media) { height: clamp(110px,25vh,210px); object-position: 65% 37%; }
   .fl-case-text { padding: 17px; }
-  .fl-intro { grid-template-columns: minmax(0,1fr); gap: 12px; }
-  .fl-intro img { height: min(21vh,150px); }
   .dusk-sheet .fl-scores { grid-template-columns: minmax(0,1fr); gap: 7px; }
   .fl-score { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 11px; }
   .fl-score strong { font-size: 13px; }
   .fl-score progress { order: 1; }
   .fl-score small { order: 2; }
-  .dusk-sheet .fl-log button.fl-row { padding: 10px 9px !important; grid-template-columns: auto minmax(0,1fr) auto; font-size: 13px !important; }
-  .dusk-sheet .fl-log .fl-row :is(small,span) { font-size: 11px; }
   body[data-ui-passage="Event_Screen"] #ui-root .event-card-head { grid-template-columns: minmax(0,1fr); gap: 8px; }
   body[data-ui-passage="Event_Screen"] #ui-root .event-actions { justify-content: start; }
   body[data-ui-passage="Event_Screen"] #ui-root .event-card .event-actions button { flex: 1 1 auto; }
@@ -341,14 +382,9 @@ body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-
   body[data-ui-passage="Hub_1"] #ui-root #passages .hub-scene-head .hub-scene-switch button { flex: 0 0 auto; padding-inline: 8px; }
   body[data-ui-passage="Hub_1"] #ui-root #content-wrapper #passages .fl-hub-tools { gap: 4px; }
   body[data-ui-passage="Hub_1"] #ui-root #content-wrapper #passages .fl-hub-tools button.dusk-badge { flex: 1 0 auto; margin: 0; font-size: 12px !important; padding: 6px !important; gap: 4px; }
-  .fl-hub-tools button.dusk-badge > span { display: none; }
-  body[data-ui-passage="Hub_1"] #ui-root #content-wrapper #passages .fl-hub-tools button.dusk-badge > b { min-width: 18px; line-height: 18px; font-size: 11px; }
   body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row { grid-template-columns: minmax(0,1fr) 14px 29px !important; gap: 4px !important; }
   body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row .seasonplan-mark { width: 14px !important; height: 14px !important; }
   body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row .seasonplan-costicons { gap: 5px !important; }
-  #ui-root #content-wrapper #passages .fl-story { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
-  #ui-root #content-wrapper #passages .fl-story img { height: 95px !important; min-height: 0; width: 100% !important; object-position: 66% 32%; }
-  #ui-root #content-wrapper #passages .fl-story button { width: 100% !important; }
 }
 
 /* The event feed uses a hideUIbordered passage, so the original compact
@@ -475,15 +511,6 @@ body[data-ui-passage="Event_Screen"] #ui-root #passages .event-tab-label { font:
 @media (hover: none) {
   .seasonplan-row[data-sp-tip]::after, .seasonplan-row[data-sp-tip]::before { display: none !important; }
 }
-#ui-root #content-wrapper #passages :is(.talk-response-content, .ritual-result-text) button.fl-route {
-  width: auto !important;
-  white-space: normal !important;
-  margin: 0 0 12px !important;
-  min-height: 38px !important;
-  max-width: 100% !important;
-  text-align: left !important;
-}
-
 /* Keep enough of the conversation in view above the action dock. */
 @media (max-width: 680px) {
   body[data-ui-passage="Talk_1"] #ui-root #passages .talk-wrap {
@@ -521,24 +548,13 @@ body[data-ui-passage="Event_Screen"] #ui-root #passages .event-tab-label { font:
   }
 }
 
-body[data-ui-passage="Event_Screen"] #ui-root #content-wrapper #passages .event-tab-panel--rumors button.fl-news {
-  width: fit-content !important;
-  justify-self: start;
-  min-height: 31px !important;
-  margin: 6px 0 0 !important;
-  padding: 5px 11px !important;
-  font-size: 13px !important;
-  text-transform: none !important;
-  background: linear-gradient(#5b3526,#3c241c) !important;
-}
 body[data-ui-passage="Event_Screen"] #ui-root #passages .foreign-report-row-summary {
   white-space: normal;
   line-height: 1.4;
   text-overflow: clip;
 }
 
-/* The audience is an extra header action. Keep the tribe's name on its own
-   line on phones instead of letting the column shrink to one character. */
+/* Keep the tribe name and the actions readable side by side. */
 body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-head-actions {
   display: flex;
   flex-wrap: wrap;

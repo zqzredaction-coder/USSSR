@@ -92,9 +92,6 @@ window.ChieftainBook.localize = function ({ setup, State }) {
     if (s.endsWith(" — Completed")) return t(s.slice(0, -12)) + " — выполнено";
     if (/^Pop\. \d+ · /.test(s)) return s.replace("Pop.", "Жителей:");
     if (s.startsWith("— ") && Object.hasOwn(ru, s.slice(2))) return "— " + t(s.slice(2));
-    if (s.startsWith("☾ After Dusk · ")) return "☾ После заката · " + t(s.slice("☾ After Dusk · ".length));
-    if (s.startsWith("☾ ") && el.hasAttribute("data-dusk-tribe")) return "☾ " + t(s.slice(2));
-    if (s.endsWith(" · Diplomacy")) return s.replace(/ · Diplomacy$/, " · Дипломатия");
     if (s.startsWith("Long March extends the reachable ring by")) return `Дальний переход увеличит дальность на ${s.match(/\d+/)?.[0]}. Остальные ограничения останутся в силе.`;
     if (s.startsWith("Long March locked: keep")) return s.replace(/.*?([0-9]+) Food and ([0-9]+) Resources ready./, "Для дальнего перехода нужно $1 еды и $2 материалов.");
     if (s.startsWith("Reach extends by +")) return "Дальность: +" + s.match(/\d+/)?.[0] + ". Здесь нельзя селиться в запретных или занятых землях.";
@@ -127,10 +124,7 @@ window.ChieftainBook.localize = function ({ setup, State }) {
     if (/^Site \d+ — Empty/.test(s)) return s.replace("Site", "Место").replace("Empty", "Свободно");
     if (/^\d+ to -?\d+$|^-\d+ to -?\d+$/.test(s)) return s.replace(" to ", " … ");
     if (/^\d+ cm$/.test(s)) return s.replace("cm", "см");
-    if (/^(Slot |Invitations · |Memories · )\d+$/.test(s)) return s.replace("Slot", "Ячейка").replace("Invitations", "Приглашения").replace("Memories", "Воспоминания");
-    if (s.endsWith(" · Invitation")) return t(s.slice(0, -13)) + " · Приглашение";
-    if (s.endsWith(" · A private word")) return s.replace("A private word", "С глазу на глаз");
-    if (s.endsWith(" · Private audience")) return s.replace("Private audience", "Личная аудиенция");
+    if (/^Slot \d+$/.test(s)) return s.replace("Slot", "Ячейка");
     if (s.startsWith("Original artwork not installed")) return s.replace("Original artwork not installed", "Штатной иллюстрации нет в архиве");
     if (s.length < 210 && /[\d+−]/.test(s) && !/[а-яё]/i.test(s)) {
       return s.replace(words, token => short[token] || t(token)).replace(/^Long March:/, "Дальний переход:").replace(/^Requires:/, "Требуется:");
@@ -184,13 +178,4 @@ window.ChieftainBook.localize = function ({ setup, State }) {
   document.documentElement.lang = "ru";
   const shell = document.getElementById("ui-root");
   if (shell) render(shell);
-  // The adult library fills names before displaying a line. Translate its
-  // templates first, not variable values like a player or a guest's name.
-  for (const chapter of Object.values(setup.hearth.chapters)) {
-    chapter.label = t(chapter.label);
-    for (const story of chapter.stories) {
-      story.title = t(story.title);
-      story.prompt = t(story.prompt);
-    }
-  }
 };
