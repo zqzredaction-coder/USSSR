@@ -222,7 +222,7 @@ window.ChieftainBook.install = function (api) {
       return group === "child" || group === "adolescent" || Number(value) < 18;
     });
   }
-  const participantField = /^(?:npc[12]?|concubine[AB]|.*Npc|.*Person|person|partner|spouse|relative|victim|killer|saboteur|attacker|defender|challenger|lover|guest|a|b)(?:Ids?)?$/;
+  const participantField = /^(?:npc[12]?|concubine[AB]?|.*Npc|.*Person|person|partner|spouse|relative|victim|killer|saboteur|attacker|defender|challenger|lover|guest|a|b)(?:Ids?)?$/;
   function hasMinor(data) {
     if (!data || typeof data !== "object") return false;
     if (underage(data)) return true;
@@ -592,8 +592,11 @@ window.ChieftainBook.install = function (api) {
     return details.join(" · ");
   }
   F.checkBonus = function (key) {
+    if (!available()) return 0;
+    const activeBonus = F.approachBonus(key);
+    if (activeBonus) return activeBonus;
     const boost = vars().firelight?.support;
-    if (!available() || !boost || boost.turn !== turn()) return 0;
+    if (!boost || boost.turn !== turn()) return 0;
     if (boost.skill) {
       if (boost.skill !== key) return 0;
       const activate = boost.moment === State.turns && boost.passage === State.passage;

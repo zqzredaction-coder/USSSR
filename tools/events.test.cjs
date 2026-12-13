@@ -718,3 +718,73 @@ test('the original scene paths are literal and the loader only unlocks artwork i
   await show('major_heart_to_heart', 'action ass/i (43).webp');
   assert.equal(await earned('halona_heart_stars'), false);
 });
+
+test('watching is its own step: both the intervention and withdrawal still work after a reload', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    const { State, setup, Engine } = SugarCube;
+    setup.hearth.shapeWorld();
+    setup.campNpcs.addWildling();
+    State.variables.questFlags = {};
+    State.variables.quests = [{ id: 'q_wildling_01', status: 'active', markerRevealed: true }];
+    Engine.play('Quest_Wildling');
+  });
+  await ready(page, 'Quest_Wildling');
+  const key = 'way_Quest_Wildling';
+  await answer(page, key + '_watch');
+  await page.waitForFunction(() => SugarCube.State.variables.questFlags.q_wildling_01_watched);
+  await ready(page, 'Quest_Wildling');
+  await expectScene(page, key + '_watch');
+  const observed = await balance(page);
+  await page.reload();
+  await ready(page, 'Quest_Wildling');
+  await expectScene(page, key + '_watch');
+  assert.deepEqual(await balance(page), observed);
+  assert.deepEqual(await page.locator('[data-fire-way]').evaluateAll(nodes => nodes.map(n => n.dataset.fireChoice)), [key, key + '_go']);
+  assert.equal(await page.evaluate(() => SugarCube.State.variables.quests[0].status), 'active');
+  await answer(page, key, 'Quest_Wildling_01_Resolve');
+  await expectScene(page, key);
+  await redraw(page, 'Quest_Wildling_01_Resolve');
+  assert.deepEqual(await page.evaluate(() => {
+    const v = SugarCube.State.variables;
+    return [v.quests[0].status, v.q_wildling_01_resolvedChoice, v.firelight.personal];
+  }), ['complete', 'intervene', 2]);
+});
+
+test('an appointment is recorded only when the native counteroffer actually assigns the position', async t => {
+  const page = await camp(t);
+  await page.evaluate(() => {
+    const { State, setup, Engine } = SugarCube;
+    setup.hearth.shapeWorld();
+    setup.campNpcs.addGeneratedNpc({ gender: 'female', age: 'adult' });
+    setup.people.syncCampNpcsToPeople();
+    const v = State.variables;
+    const npcId = v.campNpcs.at(-1).id;
+    setup.eventEngine.queueMajorEventById('major_a_place_in_camp');
+    const entry = v.currentEvent = v.eventQueue.find(e => e.id === 'major_a_place_in_camp');
+    entry.aPlaceInCampState = {
+      data: { npcId, positionId: 'gathering_chief' }, propositionAttempted: true,
+      propositionOutcome: 'counteroffer', counterofferPositionId: 'missing_position'
+    };
+    Engine.play('Event_Major_APlaceInCamp_Proposition');
+  });
+  await ready(page, 'Event_Major_APlaceInCamp_Proposition');
+  const key = 'way_Event_Major_APlaceInCamp_Proposition';
+  const before = await balance(page);
+  await answer(page, key);
+  await page.locator(`[data-fire-choice="${key}"]:enabled`).waitFor();
+  assert.deepEqual(await balance(page), before);
+  assert.equal(await page.locator('.fl-media').count(), 0);
+  await page.evaluate(() => { SugarCube.setup.aPlaceInCamp.getState().counterofferPositionId = 'storekeeper'; });
+  await answer(page, key, 'Event_Major_APlaceInCamp_Arrangement');
+  await expectScene(page, key);
+  const paid = await balance(page);
+  assert.equal(paid.at(-1), 1);
+  await page.reload();
+  await ready(page, 'Event_Major_APlaceInCamp_Arrangement');
+  assert.deepEqual(await balance(page), paid);
+  assert.ok(await page.evaluate(() => {
+    const { setup } = SugarCube, s = setup.aPlaceInCamp.getState();
+    return s.assignmentApplied && setup.campPositions.getPositionHolderIds('storekeeper').includes(s.data.npcId);
+  }));
+});

@@ -145,8 +145,8 @@ window.ChieftainBook.installScenes = function (api, state) {
     return perTurn(row) || (active(entry) && F.path(entry) === row);
   }
   function frame(from) {
-    const buttons = from.closest(".hub-buttons, .raidv1-setupactions");
-    const box = buttons?.closest(".raidv1-prepshell") || buttons?.closest(".hub-textbox, .intro-grounded, .intro-creation") ||
+    const buttons = from.closest(".hub-buttons, .raidv1-setupactions, .mishan-action-tip, .mishan-federation-footer");
+    const box = buttons?.closest(".raidv1-prepshell, .mishan-federation-shell") || buttons?.closest(".hub-textbox, .intro-grounded, .intro-creation") ||
       from.closest(".passage")?.querySelector(".hub-textbox, .intro-grounded, .intro-creation");
     return { box, buttons };
   }
@@ -179,7 +179,7 @@ window.ChieftainBook.installScenes = function (api, state) {
       control.removeAttribute("aria-label");
       control.removeAttribute("title");
     } else from.remove();
-    if (box.matches(".raidv1-prepshell")) {
+    if (box.matches(".raidv1-prepshell, .mishan-federation-shell")) {
       const story = el("div", "hub-textbox");
       buttons.className = "hub-buttons";
       box.className = "fl-defense";
@@ -192,12 +192,36 @@ window.ChieftainBook.installScenes = function (api, state) {
   $(document).on(":passagerender.fireDecision", e => {
     const mark = vars().fireDecision;
     if (!here(mark) || !mark.arrived) return;
-    const box = e.content.querySelector(".hub-textbox, .intro-grounded, .intro-creation");
+    const box = e.content.querySelector(".hub-textbox, .intro-grounded, .intro-creation, .mishan-federation-result-copy");
     const row = paths[mark.key];
     if (box && row && !box.dataset.flScene) playScene(box, row, mark.paid, false);
   });
+  // <<goto>> may be delayed or conditional (a job assignment can fail,
+  // for example). Let the original handler authorize the transition before
+  // recording anything. :passageinit still owns the outgoing SugarCube
+  // moment and runs before State.create makes the destination snapshot.
+  let pending;
+  F.approachBonus = key => pending?.skill === key && here(pending) ? 3 : 0;
+  $(document).on(":passageinit.fireWay", event => {
+    const order = pending;
+    pending = null;
+    if (!order || !here(order)) return;
+    const { key, skill, entry, local } = order;
+    const destination = event.passage.name;
+    // A camp can move, a lead may have no valid tile, or the proposed price
+    // can change. Diplomacy also opens a result page for a blocked request.
+    // A failed *roll* is a real outcome; a deal that never ran is not.
+    if (State.passage === "Tribe_KnowledgeShare" && !vars().dynamicQuestShareResult?.ok) return;
+    if (State.passage.startsWith("Tribe_Friendly_InstigateRaid")) {
+      const offer = setup.instigateRaid.readOffer(setup.diplomacy.activeTribeId());
+      if (!offer || (destination.endsWith("_Resolve") && !["accepted", "declined"].includes(offer.stage))) return;
+    } else if (State.passage.startsWith("Tribe_") && destination.endsWith("_Resolve") && vars().diplomacyResult?.blocked) return;
+    const paid = award(paths[key], entry, skill, destination);
+    if (local) paid.local = true;
+    vars().fireDecision = { key, paid, passage: destination, moment: State.turns + 1, arrived: true };
+  });
   function offer(macro, attached) {
-    const [key, target, skill] = macro.args, row = paths[key];
+    const [key, target, skill, context] = macro.args, row = paths[key];
     if (!row?.choice) return macro.error("Unknown story choice: " + key);
     if (/^(?:Gallery|Replay)/.test(State.passage)) return;
     const base = group(row), entry = perTurn(base) ? null : current();
@@ -216,25 +240,29 @@ window.ChieftainBook.installScenes = function (api, state) {
     }
     if (!canChoose(base, entry)) return;
     const btn = choice(row.choice, key, button => {
-      if (!canChoose(base, entry) || receipt(base, entry)) return;
+      if (pending || !canChoose(base, entry) || receipt(base, entry)) return;
       if (!attached && target) return resolve(row, entry, false, target);
       const control = attached && original(button);
       if (attached && (!control || !frame(button).box || control.closest("[hidden]"))) return;
-      const r = award(row, entry, skill, target);
-      if (row.stock && frame(button).box?.querySelector(`[data-render-image="${row.stock}"], [src="${row.stock}"]`)) r.local = true;
-      const mark = v.fireDecision = { ...moment(key), paid: r };
+      const local = !!(row.stock && frame(button).box?.querySelector(`[data-render-image="${row.stock}"], [src="${row.stock}"]`));
       if (attached && target) {
-        // Execute the original link now, including its quest flags, resource
-        // cost, native check and any failure route. No second choice of ends.
-        mark.arrived = true;
-        mark.passage = target;
-        mark.moment++;
+        const order = pending = { ...moment(key), skill, entry, local };
         button.disabled = true;
         control.click();
-      } else {
-        bindEnding(button, row, r, control);
-        changed();
+        // No passage means the native action was refused. Don't leave a
+        // credit, a skill bonus or an armed handler for a different choice.
+        setTimeout(() => {
+          if (pending !== order) return;
+          pending = null;
+          button.disabled = false;
+        }, 400);
+        return;
       }
+      const paid = award(row, entry, skill, target);
+      if (local) paid.local = true;
+      v.fireDecision = { ...moment(key), paid };
+      bindEnding(button, row, paid, control);
+      changed();
     });
     if (attached) {
       btn.dataset.fireWay = base.key;
@@ -243,7 +271,8 @@ window.ChieftainBook.installScenes = function (api, state) {
         const native = original(btn);
         if (!native || !frame(btn).box) { btn.remove(); return; }
         const note = native.querySelector(".choice-note")?.textContent.trim();
-        const condition = [note, skill && F.skillLabel(skill) + " +3"].filter(Boolean).join(" · ");
+        const detail = context === "price" ? native.textContent.match(/\([^()]+\)/)?.[0] : context;
+        const condition = [detail, note, skill && F.skillLabel(skill) + " +3"].filter(Boolean).join(" · ");
         if (condition) btn.append(el("small", "choice-note", condition));
       });
     }
