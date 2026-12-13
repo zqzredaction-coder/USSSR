@@ -87163,7 +87163,7 @@ trade.getTradeStewardshipInsultModifier = function () {
   if (!root) return null;
   const captureScroll = selector => Array.from(root.querySelectorAll(selector)).map(node => ({ top: node.scrollTop, left: node.scrollLeft }));
   const active = document.activeElement;
-  const focusAttrs = ["data-trade-action", "data-market-trade-action", "data-tomaso-action", "data-side", "data-key", "data-item-id", "data-recipe-id", "data-offer-key", "data-detail-type", "data-detail-id", "data-detail-kind", "data-quantity-kind"];
+  const focusAttrs = ["data-trade-action", "data-delta", "data-market-trade-action", "data-tomaso-action", "data-side", "data-key", "data-item-id", "data-recipe-id", "data-offer-key", "data-detail-type", "data-detail-id", "data-detail-kind", "data-quantity-kind"];
   const focus = active && root.contains(active) && active.tagName !== "INPUT" && active.tagName !== "TEXTAREA" ? {
    tag: active.tagName,
    attrs: focusAttrs.reduce((result, name) => {
@@ -87179,6 +87179,7 @@ trade.getTradeStewardshipInsultModifier = function () {
    root: { top: root.scrollTop, left: root.scrollLeft },
    passage: passage ? { top: passage.scrollTop, left: passage.scrollLeft } : null,
    passages: passages ? { top: passages.scrollTop, left: passages.scrollLeft } : null,
+   shells: captureScroll(".trade-v2-shell"),
    panels: captureScroll(".trade-v2-panel"),
    sides: captureScroll(".trade-v2-side"),
    boards: captureScroll(".trade-v2-board"),
@@ -87201,6 +87202,7 @@ trade.getTradeStewardshipInsultModifier = function () {
    const passages = document.querySelector("#passages");
    if (passage && state.passage) { passage.scrollTop = state.passage.top; passage.scrollLeft = state.passage.left; }
    if (passages && state.passages) { passages.scrollTop = state.passages.top; passages.scrollLeft = state.passages.left; }
+   restoreList(".trade-v2-shell", state.shells);
    restoreList(".trade-v2-panel", state.panels);
    restoreList(".trade-v2-side", state.sides);
    restoreList(".trade-v2-board", state.boards);
@@ -137557,7 +137559,7 @@ setup.gallery = setup.gallery || {};
 
   gallery.isImageDisplayAllowed = function (image) {
     if (!image) return false;
-    if (image.nsfw && settings.nsfwEnabled === false) return false;
+    if (image.nsfw && !setup.hearth.enabled()) return false;
     if (image.nsfw && !image.revised && settings.legacyArtEnabled === false) return false;
     return true;
   };
@@ -139389,6 +139391,8 @@ setup.media.createImageFigure = function (src, alt, opts = {}) {
   img.alt = alt || "";
   img.loading = "lazy";
   img.decoding = "async";
+  // Remember the literal path through PNG/JPG retries and local fallback.
+  img.dataset.renderImage = src;
   setup.media.loadRenderImage(img, src);
   const figure = setup.media.wrapImage(img, opts);
   if (!opts.galleryPreview && !/^(?:Gallery|Replay)/.test(State.passage)) {
@@ -242045,7 +242049,9 @@ try {
 &lt;&lt;set $uiUnlocks.inventory = false&gt;&gt;
 &lt;&lt;set $uiUnlocks.relationships = false&gt;&gt;
 &lt;&lt;/silently&gt;&gt;</tw-passagedata><tw-passagedata pid="424" name="Migration_Pressure" tags="autumntwood tribal hideUIscroll storyScroll" position="1225,1450" size="100,100">&lt;&lt;silently&gt;&gt;
-  &lt;&lt;set $stability = Math.max(0, Number($stability ?? 0) - 3)&gt;&gt;
+  &lt;&lt;if setup.fire.firstPrologueView()&gt;&gt;
+    &lt;&lt;set $stability = Math.max(0, Number($stability ?? 0) - 3)&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell intro-dying no-click-sfx&quot;&gt;
 &lt;&lt;if $hearthPledge and setup.hearth.enabled()&gt;&gt;
@@ -242081,8 +242087,10 @@ try {
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="425" name="Migration_West" tags="autumntwood tribal hideUIscroll storyScroll" position="1125,1400" size="100,100">&lt;&lt;silently&gt;&gt;
-  &lt;&lt;set _popLoss = random(1,3)&gt;&gt;
-  &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) - _popLoss)&gt;&gt;
+  &lt;&lt;if setup.fire.firstPrologueView()&gt;&gt;
+    &lt;&lt;set _popLoss = random(1,3)&gt;&gt;
+    &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) - _popLoss)&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell intro-dying no-click-sfx&quot;&gt;
 Ты выбираешь запад.
@@ -242121,7 +242129,9 @@ try {
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="426" name="Migration_West_Feeling" tags="tribal hideUIscroll lushforest storyScroll" position="1025,1400" size="100,100">&lt;&lt;silently&gt;&gt;
-  &lt;&lt;set $stability = Number($stability ?? 0) + 2&gt;&gt;
+  &lt;&lt;if setup.fire.firstPrologueView()&gt;&gt;
+    &lt;&lt;set $stability = Number($stability ?? 0) + 2&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell no-click-sfx&quot;&gt;
 Под ногами мягкая земля.
@@ -245258,12 +245268,14 @@ Now you have a fight.
   &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
     &lt;&lt;fireChoice &quot;path_small&quot;&gt;&gt;
     &lt;&lt;if setup.hearth.enabled()&gt;&gt;
-      &lt;&lt;button &quot;Обменяться знаниями и разойтись мирно&quot;&gt;&gt;
-        &lt;&lt;if setup.hearth.enabled() and setup.dynamicQuests.isQuestAtCamp(_q)&gt;&gt;
-          &lt;&lt;run setup.dynamicQuests.finishShareKnowledgeQuest(_q, &quot;complete&quot;)&gt;&gt;
-          &lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;
-        &lt;&lt;/if&gt;&gt;
-      &lt;&lt;/button&gt;&gt;
+      &lt;span hidden data-fire-followup&gt;
+        &lt;&lt;button &quot;Скрепить сделку и обменяться сведениями о тропах&quot;&gt;&gt;
+          &lt;&lt;if setup.hearth.enabled() and setup.dynamicQuests.isQuestAtCamp(_q)&gt;&gt;
+            &lt;&lt;run setup.dynamicQuests.finishShareKnowledgeQuest(_q, &quot;complete&quot;)&gt;&gt;
+            &lt;&lt;goto &quot;Quest_Dynamic_SmallTribe_Bargain&quot;&gt;&gt;
+          &lt;&lt;/if&gt;&gt;
+        &lt;&lt;/button&gt;&gt;
+      &lt;/span&gt;
     &lt;&lt;/if&gt;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Attack Them&lt;/span&gt;&lt;span class=&#39;choice-note&#39;&gt;Leadership check, then combat&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_Dynamic_SmallTribe_Attack&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Approach With Open Arms&lt;/span&gt;&lt;span class=&#39;choice-note&#39;&gt;Charisma check&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_Dynamic_SmallTribe_Approach&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -248920,13 +248932,15 @@ You will need to try again.
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;if not $questFlags?.q_kael_cave_tribe_resolutionApplied&gt;&gt;&lt;&lt;fireChoice &quot;path_machi&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;if setup.hearth.enabled() and not $questFlags?.q_kael_cave_tribe_resolutionApplied&gt;&gt;
-    &lt;&lt;button &quot;Договориться о возвращении разведчиков без дани&quot;&gt;&gt;
-      &lt;&lt;if setup.hearth.enabled() and not $questFlags?.q_kael_cave_tribe_resolutionApplied&gt;&gt;
-        &lt;&lt;set $kaelCaveTribeApproach = &quot;peace&quot;&gt;&gt;
-        &lt;&lt;run setup.tribes.resolveMachiCaveOutcome({ mode: &quot;take_men&quot;, popGain: 2, sapQty: 1, unlockTribe: true, relations: 18 })&gt;&gt;
-        &lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;
-      &lt;&lt;/if&gt;&gt;
-    &lt;&lt;/button&gt;&gt;
+    &lt;span hidden data-fire-followup&gt;
+      &lt;&lt;button &quot;Дать слово Мачи: две ночи за обоих разведчиков&quot;&gt;&gt;
+        &lt;&lt;if setup.hearth.enabled() and not $questFlags?.q_kael_cave_tribe_resolutionApplied&gt;&gt;
+          &lt;&lt;set $kaelCaveTribeApproach = &quot;peace&quot;&gt;&gt;
+          &lt;&lt;run setup.tribes.resolveMachiCaveOutcome({ mode: &quot;take_men&quot;, popGain: 2, sapQty: 1, unlockTribe: true, relations: 18 })&gt;&gt;
+          &lt;&lt;goto &quot;Quest_q_kael_cave_tribe_bargain&quot;&gt;&gt;
+        &lt;&lt;/if&gt;&gt;
+      &lt;&lt;/button&gt;&gt;
+    &lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
   &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Lead an attack with your hunters&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set $kaelCaveTribeApproach = &quot;attack&quot;&gt;&gt;
@@ -254395,10 +254409,12 @@ setTimeout(function () {
 }, 0);
 &lt;&lt;/script&gt;&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="614" name="Talk_1" tags="tent tribal hideUIbordered" position="2200,1050" size="100,100">&lt;&lt;npcTalkUnified&gt;&gt;</tw-passagedata><tw-passagedata pid="615" name="TheEarlyYears" tags="woods tribal hideUIscroll storyScroll" position="1225,1200" size="100,100">&lt;&lt;silently&gt;&gt;
-  &lt;&lt;set $strength += 1&gt;&gt;
-  &lt;&lt;set $charisma += 1&gt;&gt;
-  &lt;&lt;set $wisdom += 1&gt;&gt;
-  &lt;&lt;set $endurance += 1&gt;&gt;
+  &lt;&lt;if setup.fire.firstPrologueView()&gt;&gt;
+    &lt;&lt;set $strength += 1&gt;&gt;
+    &lt;&lt;set $charisma += 1&gt;&gt;
+    &lt;&lt;set $wisdom += 1&gt;&gt;
+    &lt;&lt;set $endurance += 1&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell no-click-sfx&quot;&gt;
 &lt;&lt;if $introEarlyChoice is &quot;tongue&quot;&gt;&gt;
@@ -254467,8 +254483,10 @@ setTimeout(function () {
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="616" name="TheLateYears" tags="woods tribal hideUIscroll storyScroll" position="1225,1300" size="100,100">&lt;&lt;silently&gt;&gt;
-  &lt;&lt;set $leadership += 1&gt;&gt;
-  &lt;&lt;set $stewardship += 1&gt;&gt;
+  &lt;&lt;if setup.fire.firstPrologueView()&gt;&gt;
+    &lt;&lt;set $leadership += 1&gt;&gt;
+    &lt;&lt;set $stewardship += 1&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell no-click-sfx&quot;&gt;
 &lt;&lt;if $introLateChoice is &quot;red_thread&quot;&gt;&gt;
@@ -256191,9 +256209,16 @@ Other tribes exist on the map as camps. The goal is to &lt;b&gt;find them&lt;/b&
   &lt;&lt;goto &quot;though you have never seen it before.&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="651" name="Your journey begins" tags="woods tribal hideUIscroll storyScroll" position="1225,1100" size="100,100">&lt;&lt;silently&gt;&gt;
-  &lt;&lt;set $introEarlyChoice = &quot;&quot;&gt;&gt;
-  &lt;&lt;set $introLateChoice = &quot;&quot;&gt;&gt;
-  &lt;&lt;set $pops = random(20, 25) + ((setup.traits &amp;&amp; setup.traits.has &amp;&amp; setup.traits.has(&quot;favored_beginning&quot;)) ? 10 : 0)&gt;&gt;
+  &lt;&lt;if setup.fire.firstPrologueView()&gt;&gt;
+    &lt;&lt;set $introEarlyChoice = &quot;&quot;&gt;&gt;
+    &lt;&lt;set $introLateChoice = &quot;&quot;&gt;&gt;
+    &lt;&lt;set $pops = random(20, 25) + ((setup.traits &amp;&amp; setup.traits.has &amp;&amp; setup.traits.has(&quot;favored_beginning&quot;)) ? 10 : 0)&gt;&gt;
+    &lt;&lt;if $height &gt; 220&gt;&gt;
+      &lt;&lt;set $strength += 2&gt;&gt;
+    &lt;&lt;elseif $height &gt; 190&gt;&gt;
+      &lt;&lt;set $strength += 1&gt;&gt;
+    &lt;&lt;/if&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &lt;&lt;run setup.playNamedTrackFadeIn ? setup.playNamedTrackFadeIn(&quot;stars&quot;, {
   durationMs: 2400,
@@ -256226,10 +256251,8 @@ Other tribes exist on the map as camps. The goal is to &lt;b&gt;find them&lt;/b&
 Волосы зацепились за сучок. Дрожащими пальцами ты высвобождаешь прядь и убираешь её за янтарную серьгу. Одна из женщин повторяет твой жест. От этой пустяковой, смешной мелочи чуть легче. Они тоже люди.
 
 &lt;&lt;if $height &gt; 220&gt;&gt;
-  &lt;&lt;set $strength += 2&gt;&gt;
 Теперь они видят, какой ты огромный. Кто-то спотыкается, кто-то роняет свою ношу. Матери прячут детей за спины. Рядом остаются лишь самые храбрые охотники.
 &lt;&lt;elseif $height &gt; 190&gt;&gt;
-  &lt;&lt;set $strength += 1&gt;&gt;
 Никто не бежит. На тебя смотрят, задрав головы, и медленно опускают копья. Кто-то делает знак, отгоняющий злых духов.
 &lt;&lt;elseif $height &lt; 160&gt;&gt;
 Они крупнее тебя. Одни смотрят с жалостью, другие с подозрением. Твой невысокий рост делает тебя на вид и безобидным, и хрупким.
@@ -257154,7 +257177,7 @@ Other tribes exist on the map as camps. The goal is to &lt;b&gt;find them&lt;/b&
     bondValue: _bond,
     obedience: _obed
   }&gt;&gt;
-  &lt;&lt;set _talkIsGreeting = !$npcTalkOutput and !_isQuestOfferMenu&gt;&gt;
+  &lt;&lt;set _talkIsGreeting = !$npcTalkOutput and !_isQuestOfferMenu and !setup.fire.inReply(_id)&gt;&gt;
   &lt;&lt;set _talkIsCompactResult = !!$npcTalkOutput and String($npcTalkMenu[_id]).indexOf(&quot;category:&quot;) is 0&gt;&gt;
   &lt;&lt;/silently&gt;&gt;
 
@@ -258837,7 +258860,52 @@ TRIBE STUFF
     &lt;/main&gt;
   &lt;/div&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="658" name="Faith" tags="Hub_EarlyTribal tribal" position="1325,400" size="100,100">&lt;&lt;hearthFaith&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Fire_Hearing" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1450,400" size="100,100">&lt;&lt;fireHearing&gt;&gt;</tw-passagedata><tw-passagedata pid="660" name="Fire_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1575,400" size="100,100">&lt;&lt;fireResult&gt;&gt;</tw-passagedata><tw-passagedata pid="661" name="Hearth_Treaty" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1700,400" size="100,100">&lt;&lt;hearthTreaty&gt;&gt;</tw-passagedata><tw-passagedata pid="662" name="Fire_Chronicle" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1825,400" size="100,100">&lt;&lt;fireReport&gt;&gt;</tw-passagedata></tw-storydata>
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="658" name="Faith" tags="Hub_EarlyTribal tribal" position="1325,400" size="100,100">&lt;&lt;hearthFaith&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Fire_Hearing" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1450,400" size="100,100">&lt;&lt;fireHearing&gt;&gt;</tw-passagedata><tw-passagedata pid="660" name="Fire_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1575,400" size="100,100">&lt;&lt;fireResult&gt;&gt;</tw-passagedata><tw-passagedata pid="661" name="Hearth_Treaty" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1700,400" size="100,100">&lt;&lt;hearthTreaty&gt;&gt;</tw-passagedata><tw-passagedata pid="662" name="Fire_Chronicle" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1825,400" size="100,100">&lt;&lt;fireReport&gt;&gt;</tw-passagedata><tw-passagedata pid="663" name="Quest_q_kael_cave_tribe_bargain" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1950,400" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;
+У входа в пещеру тебя обгоняет первый разведчик. Второй останавливается. Глядит на свёрнутый у тебя под мышкой плащ.
+
+&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Разведчик&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;А ты с нами разве не идёшь?&lt;/span&gt;&lt;/div&gt;
+
+&lt;&lt;if setup.hearth.enabled()&gt;&gt;«Через две ночи. Скажи нашим, чтобы не ждали меня к ужину».
+
+Внутри уже бьют в барабаны. Женщины Мачи впускают тебя в круг. На втором повороте одна из них сдёргивает с тебя плащ, и ты наконец замечаешь, где сидит твой покупатель.
+
+&lt;&lt;firePlate &quot;images/expeditions/missingscouts/dance.png&quot; 5 &quot;Пляска у огня Мачи&quot;&gt;&gt;
+
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Посредник&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Первый вечер я купил для себя. А за второй мне тут уже столько наобещали, что впору вернуть тебе сдачу.&lt;/span&gt;&lt;/div&gt;
+
+На рассвете третьего дня ты выходишь на тропу. Ноги гудят. В свёрнутом плаще прощупывается фляжка. Вот, значит, чем они дают сдачу.
+&lt;&lt;else&gt;&gt;Ты остаёшься у Мачи на два дня. На прощание посредник вручает тебе фляжку.&lt;&lt;/if&gt;&gt;
+
+&lt;div class=&quot;result-list&quot;&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Разведчики вернулись&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Жители +2&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Сок Мачи&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;+1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Племя Мачи&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Связь установлена&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;hub-buttons&quot;&gt;
+  &lt;&lt;button &quot;Вернуться в лагерь&quot; &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="664" name="Quest_Dynamic_SmallTribe_Bargain" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="2075,400" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;
+Две тропы сходятся у брода. Ты чертишь их в золе, объясняя старшему, где вода доходит до пояса, а где и по весне можно перебраться посуху. Он долго смотрит на твой рисунок. Потом проводит третью черту.
+
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Старший&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Так короче. Только не говори моим, что узнал дорогу от меня.&lt;/span&gt;&lt;/div&gt;
+
+&lt;&lt;if setup.hearth.enabled()&gt;&gt;«Дорогу? Да я и про остальное обещал молчать». Ты киваешь торговкам. Обе опускаются перед ним на колени. Одной он уже заплатил, а вторая не даёт ему развязать пояс, пока он не отсчитает и её долю.
+
+&lt;&lt;firePlate &quot;images/events/hidden_tribe/hidden_sway.png&quot; 40 &quot;У второго костра&quot;&gt;&gt;
+
+У повозки вас ждут мужья. Один из них пересчитывает мешочки и хмурится. «А ты, сводник, что принёс?»
+
+Ты рисуешь на борту повозки третью тропу. По ней вы добираетесь домой до темноты.
+&lt;&lt;else&gt;&gt;Утром вы расходитесь мирно. По новой тропе твои люди добираются домой до темноты.&lt;&lt;/if&gt;&gt;
+
+&lt;div class=&quot;result-list&quot;&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Маленькое племя&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Обменялись сведениями&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Задание&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Выполнено&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;hub-buttons&quot;&gt;
+  &lt;&lt;button &quot;Вернуться в лагерь&quot; &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;/div&gt;</tw-passagedata></tw-storydata>
 	<script data-fire="book.js">
 /* The Chieftain’s Tale. Classic scripts work from file:// without fetch or a server.
  * Stable keys are stored in saves; text, images and functions stay in this book.
@@ -259628,7 +259696,7 @@ window.ChieftainBook = (() => {
       "«Свободная, значит, бесплатная?» — спрашивает здоровяк у входа. Ты просишь двух хозяек подойти поближе. У каждой в руке полная чаша меди.",
       "Хозяйка", "Бесплатно можешь слушать. А вот чтобы к нам встал на колени сам вождь, мы целый месяц собирали.",
       "Он вытряхивает на стол всё, что у него за поясом. Ты протискиваешься между хозяйками. Через час за соседним столом собирают уже вторую чашу.",
-      "images/ritual/free_love/2.webm"), 46, "heat");
+      "images/ritual/free_love/2.webm", true), 46, "heat");
 })(window.ChieftainBook);
 </script>
 	<script data-fire="reports.js">
@@ -264057,7 +264125,7 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
 "use strict";
 window.ChieftainBook.installScenes = function (api, state) {
   const { setup, State, Engine, Macro, $, el, action } = api;
-  const { ledger, receipt, record, effects, giveSupport, commit, same, owner, storedId } = state;
+  const { receipt, record, effects, giveSupport, commit, same, owner, storedId } = state;
   const { paths, conversations, rites } = this;
   const F = setup.fire, H = setup.hearth, events = setup.eventEngine;
   const vars = () => State.variables;
@@ -264067,6 +264135,13 @@ window.ChieftainBook.installScenes = function (api, state) {
     !events.normalizeEntry(owner(entry)).closed && !events.normalizeEntry(entry).closed;
   const moment = key => ({ key, passage: State.passage, moment: State.turns });
   const here = mark => mark?.passage === State.passage && mark.moment === State.turns;
+
+  // A redraw isn't another year of training or another stage of migration.
+  F.firstPrologueView = function () {
+    if (here(vars().firePrologue)) return false;
+    vars().firePrologue = moment("prologue");
+    return true;
+  };
 
   // Reloads, the settings page and system saves may all redraw the same
   // moment. Going on another expedition, even this season, is a fresh cost.
@@ -264156,6 +264231,16 @@ window.ChieftainBook.installScenes = function (api, state) {
   Macro.add("fireHearing", { handler() { hearing(this.output, false); } });
   Macro.add("fireResult", { handler() { hearing(this.output, true); } });
 
+  // A few original passages already showed this plate (the cave mouth,
+  // the stag, etc.). In those cases illustrate the reply with the companion
+  // file instead of repeating the same picture in two consecutive beats.
+  function changeNarrative(box, row, r) {
+    if (row.stock && Array.from(box.querySelectorAll("img,video")).some(node =>
+      (node.dataset.renderImage || node.getAttribute("src")) === row.stock)) r.local = true;
+    box.replaceChildren();
+    F.prose(box, r.local ? { ...row, stock: null } : row, effects(r));
+  }
+
   // Keep the actual, already-bound Twine actions. These hold captured locals,
   // costs, disabled states and the original destinations. Nothing is cloned.
   function showBranch(button, row, r) {
@@ -264165,8 +264250,7 @@ window.ChieftainBook.installScenes = function (api, state) {
     if (!buttons || !box) return;
     const inside = box.contains(buttons);
     button.remove();
-    box.replaceChildren();
-    F.prose(box, row, effects(r));
+    changeNarrative(box, row, r);
     // Follow-up terms may use Twine locals captured in the same passage.
     // Reveal them only once the speaker has actually named those terms.
     for (const next of buttons.querySelectorAll("[data-fire-followup]")) {
@@ -264296,10 +264380,7 @@ window.ChieftainBook.installScenes = function (api, state) {
     const body = root.querySelector("[data-rr-narrative]"), actions = root.querySelector(".ritual-result-actions");
     if (!body || !actions) return;
     const row = rites[result.id] || paths.path_rite;
-    const show = r => {
-      body.replaceChildren();
-      F.prose(body, row, effects(r));
-    };
+    const show = r => changeNarrative(body, row, r);
     const r = receipt(row);
     if (r) {
       if (result.fireChoice === row.key) show(r);
@@ -264561,13 +264642,17 @@ window.ChieftainBook.install = function (api) {
     const incident = data?.incidentId && setup.npcDeath.getIncident(data.incidentId);
     return hasMinor(incident) || hasMinor(incident?.cause) || hasMinor(incident?.aftermath?.narrative?.funeral);
   }
+  function restrictedParticipants(state) {
+    // Resolved events may move the cached participants from .data to .result.data.
+    return state && (involvesMinor(state) || involvesMinor(state.data) ||
+      involvesMinor(state.result) || involvesMinor(state.result?.data));
+  }
   function canIllustrate(entry) {
     if (!available() || queueId(entry) === "minor_npc_age_development") return false;
     if (!entry) return true;
     return ![entry, entry.event].some(source => source && (
-      involvesMinor(source) || involvesMinor(source.data) || involvesMinor(source.result) ||
-      Object.entries(source).some(([key, state]) => key.endsWith("State") &&
-        (involvesMinor(state) || involvesMinor(state?.data) || involvesMinor(state?.result)))
+      restrictedParticipants(source) || Object.entries(source).some(([key, state]) =>
+        key.endsWith("State") && restrictedParticipants(state))
     ));
   }
   F.canOffer = canIllustrate;
@@ -264673,7 +264758,8 @@ window.ChieftainBook.install = function (api) {
     // A follow-up brings its own illustration, not a second player. The
     // receipt keeps this edition the same in the chronicle and the log.
     const extra = book.stories.get(r.duskId);
-    return extra ? { ...row, lead: row.text, text: extra.text, media: extra.media } : row;
+    if (extra) return { ...row, lead: row.text, text: extra.text, media: extra.media };
+    return r.local ? { ...row, stock: null } : row;
   }
   const effects = r => [r.detail, summary(r.gains)].filter(Boolean).join(r.detail?.endsWith(".") ? " " : " · ");
   // Use the game's own figure, dialogue and result markup. Optional originals
@@ -264708,6 +264794,14 @@ window.ChieftainBook.install = function (api) {
     figure.classList.add("fl-plate");
     return figure;
   };
+  // Native quest endings handle the actual transaction in their Twine
+  // buttons. This macro only places the illustration between the lines.
+  Macro.add("firePlate", { handler() {
+    if (!available()) return;
+    const [stock, media, title] = this.args;
+    if (!art[media] || !stock || !title) return this.error("Incomplete story illustration");
+    this.output.append(F.plate({ stock, media, title }));
+  } });
   F.resultLine = function (gain) {
     const list = el("div", "result-list fl-award");
     const line = el("div", "result-line good");
@@ -264898,7 +264992,7 @@ window.ChieftainBook.install = function (api) {
   };
 
   book.installEncounters(api);
-  book.installScenes(api, { ledger, receipt, record, effects, giveSupport, commit, same, owner, storedId });
+  book.installScenes(api, { receipt, record, effects, giveSupport, commit, same, owner, storedId });
   book.localize({ $, setup, State });
 };
 </script>

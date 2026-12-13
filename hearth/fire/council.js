@@ -242,13 +242,17 @@ window.ChieftainBook.install = function (api) {
     const incident = data?.incidentId && setup.npcDeath.getIncident(data.incidentId);
     return hasMinor(incident) || hasMinor(incident?.cause) || hasMinor(incident?.aftermath?.narrative?.funeral);
   }
+  function restrictedParticipants(state) {
+    // Resolved events may move the cached participants from .data to .result.data.
+    return state && (involvesMinor(state) || involvesMinor(state.data) ||
+      involvesMinor(state.result) || involvesMinor(state.result?.data));
+  }
   function canIllustrate(entry) {
     if (!available() || queueId(entry) === "minor_npc_age_development") return false;
     if (!entry) return true;
     return ![entry, entry.event].some(source => source && (
-      involvesMinor(source) || involvesMinor(source.data) || involvesMinor(source.result) ||
-      Object.entries(source).some(([key, state]) => key.endsWith("State") &&
-        (involvesMinor(state) || involvesMinor(state?.data) || involvesMinor(state?.result)))
+      restrictedParticipants(source) || Object.entries(source).some(([key, state]) =>
+        key.endsWith("State") && restrictedParticipants(state))
     ));
   }
   F.canOffer = canIllustrate;
@@ -354,7 +358,8 @@ window.ChieftainBook.install = function (api) {
     // A follow-up brings its own illustration, not a second player. The
     // receipt keeps this edition the same in the chronicle and the log.
     const extra = book.stories.get(r.duskId);
-    return extra ? { ...row, lead: row.text, text: extra.text, media: extra.media } : row;
+    if (extra) return { ...row, lead: row.text, text: extra.text, media: extra.media };
+    return r.local ? { ...row, stock: null } : row;
   }
   const effects = r => [r.detail, summary(r.gains)].filter(Boolean).join(r.detail?.endsWith(".") ? " " : " · ");
   // Use the game's own figure, dialogue and result markup. Optional originals
@@ -389,6 +394,14 @@ window.ChieftainBook.install = function (api) {
     figure.classList.add("fl-plate");
     return figure;
   };
+  // Native quest endings handle the actual transaction in their Twine
+  // buttons. This macro only places the illustration between the lines.
+  Macro.add("firePlate", { handler() {
+    if (!available()) return;
+    const [stock, media, title] = this.args;
+    if (!art[media] || !stock || !title) return this.error("Incomplete story illustration");
+    this.output.append(F.plate({ stock, media, title }));
+  } });
   F.resultLine = function (gain) {
     const list = el("div", "result-list fl-award");
     const line = el("div", "result-line good");
@@ -579,6 +592,6 @@ window.ChieftainBook.install = function (api) {
   };
 
   book.installEncounters(api);
-  book.installScenes(api, { ledger, receipt, record, effects, giveSupport, commit, same, owner, storedId });
+  book.installScenes(api, { receipt, record, effects, giveSupport, commit, same, owner, storedId });
   book.localize({ $, setup, State });
 };

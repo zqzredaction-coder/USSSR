@@ -4,7 +4,7 @@
 "use strict";
 window.ChieftainBook.installScenes = function (api, state) {
   const { setup, State, Engine, Macro, $, el, action } = api;
-  const { ledger, receipt, record, effects, giveSupport, commit, same, owner, storedId } = state;
+  const { receipt, record, effects, giveSupport, commit, same, owner, storedId } = state;
   const { paths, conversations, rites } = this;
   const F = setup.fire, H = setup.hearth, events = setup.eventEngine;
   const vars = () => State.variables;
@@ -14,6 +14,13 @@ window.ChieftainBook.installScenes = function (api, state) {
     !events.normalizeEntry(owner(entry)).closed && !events.normalizeEntry(entry).closed;
   const moment = key => ({ key, passage: State.passage, moment: State.turns });
   const here = mark => mark?.passage === State.passage && mark.moment === State.turns;
+
+  // A redraw isn't another year of training or another stage of migration.
+  F.firstPrologueView = function () {
+    if (here(vars().firePrologue)) return false;
+    vars().firePrologue = moment("prologue");
+    return true;
+  };
 
   // Reloads, the settings page and system saves may all redraw the same
   // moment. Going on another expedition, even this season, is a fresh cost.
@@ -103,6 +110,16 @@ window.ChieftainBook.installScenes = function (api, state) {
   Macro.add("fireHearing", { handler() { hearing(this.output, false); } });
   Macro.add("fireResult", { handler() { hearing(this.output, true); } });
 
+  // A few original passages already showed this plate (the cave mouth,
+  // the stag, etc.). In those cases illustrate the reply with the companion
+  // file instead of repeating the same picture in two consecutive beats.
+  function changeNarrative(box, row, r) {
+    if (row.stock && Array.from(box.querySelectorAll("img,video")).some(node =>
+      (node.dataset.renderImage || node.getAttribute("src")) === row.stock)) r.local = true;
+    box.replaceChildren();
+    F.prose(box, r.local ? { ...row, stock: null } : row, effects(r));
+  }
+
   // Keep the actual, already-bound Twine actions. These hold captured locals,
   // costs, disabled states and the original destinations. Nothing is cloned.
   function showBranch(button, row, r) {
@@ -112,8 +129,7 @@ window.ChieftainBook.installScenes = function (api, state) {
     if (!buttons || !box) return;
     const inside = box.contains(buttons);
     button.remove();
-    box.replaceChildren();
-    F.prose(box, row, effects(r));
+    changeNarrative(box, row, r);
     // Follow-up terms may use Twine locals captured in the same passage.
     // Reveal them only once the speaker has actually named those terms.
     for (const next of buttons.querySelectorAll("[data-fire-followup]")) {
@@ -243,10 +259,7 @@ window.ChieftainBook.installScenes = function (api, state) {
     const body = root.querySelector("[data-rr-narrative]"), actions = root.querySelector(".ritual-result-actions");
     if (!body || !actions) return;
     const row = rites[result.id] || paths.path_rite;
-    const show = r => {
-      body.replaceChildren();
-      F.prose(body, row, effects(r));
-    };
+    const show = r => changeNarrative(body, row, r);
     const r = receipt(row);
     if (r) {
       if (result.fireChoice === row.key) show(r);
