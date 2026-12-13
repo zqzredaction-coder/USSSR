@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+  <title>Age I · the valley of the great lake</title>
+  <defs>
+    <radialGradient id="land"><stop stop-color="#d0ae70"/><stop offset=".76" stop-color="#af9158"/><stop offset="1" stop-color="#776243"/></radialGradient>
+    <path id="pine" d="m0 0 6-12-3 1 4-10 5 10-2-1 5 12h-6v5H6V0Z" stroke="#302d1d" stroke-width="1" fill="#38482e"/>
+    <g id="F"><use href="#pine" x="14" y="54"/><use href="#pine" x="36" y="38"/><use href="#pine" x="40" y="78"/><use href="#pine" x="64" y="65"/><use href="#pine" x="82" y="32"/><use href="#pine" x="98" y="52"/><use href="#pine" x="118" y="29"/><use href="#pine" x="120" y="74"/></g>
+    <g id="M" stroke="#524333" stroke-width="2.1" fill="#9a8057" stroke-linejoin="round">
+      <path d="m8 68 29-38 10 11 22-30 26 35 12-12 35 42-38-12-31 15-31-15Z"/>
+      <path d="M69 11 47 42 34 63 56 52 64 64ZM107 34 73 79 103 63Z" fill="#65553d"/>
+      <path d="M50 37 69 11 91 40 78 34 73 42 66 32 60 37Z" fill="#ead5a4" stroke="none"/>
+    </g>
+    <path id="G" d="m35 25 2 5 4-9m59 19 2 4 4-6m-41 22 3 6 3-11m40 17 3 3 2-7M17 71l2 8 3-9" stroke="#665236" stroke-width="2" fill="none"/>
+    <path id="D" d="M27 45q5 5 14 0t15 0m25 21q5 5 14 0t15 0m-9-45q5 5 14 0t15 0" stroke="#bcceb1" stroke-width="2" fill="none"/>
+    <path id="stream" d="M77-25C44 60 139 112 77 165Q125 212 241 222M920 129C839 190 752 103 681 153S746 266 543 305M284 456Q-28 574 140 551T373 591C444 643 278 758 627 801" stroke-linecap="round" fill="none"/>
+    <path id="lake" d="M104 337Q152 297 252 299T318 236Q367 177 430 232T519 314Q610 357 469 384T427 464Q354 505 319 429T219 375Q84 383 104 337Z"/>
+    <filter id="vellum"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#land)"/>
+  <g stroke="#4c4428" stroke-width="1.8" stroke-dasharray="7 6" opacity=".34" fill="none"><path d="M0 522C341 283 583 778 753 272T1171 388M452 0Q817 244 621 396T1041 738"/></g>
+  <use href="#stream" stroke="#f0d18f" stroke-width="24"/><use href="#stream" stroke="#4b7577" stroke-width="16"/>
+  <use href="#lake" stroke="#725731" stroke-width="15" fill="#446569"/><use href="#lake" stroke="#ebd198" stroke-width="11" fill="#42656b"/>
+  <use href="#lake" stroke="#94ae94" stroke-width="4" transform="translate(16 16) scale(.95)" fill="#3c616a"/>
+  <use href="#M" x="150" y="0"/>
+  <use href="#M" x="300" y="0"/>
+  <use href="#M" x="450" y="0"/>
+  <use href="#M" x="600" y="0"/>
+  <use href="#M" x="750" y="0"/>
+  <use href="#M" x="900" y="0"/>
+  <use href="#M" x="1050" y="0"/>
+  <use href="#M" x="450" y="100"/>
+  <use href="#M" x="900" y="100"/>
+  <use href="#M" x="1050" y="100"/>
+  <use href="#D" x="300" y="200"/>
+  <use href="#F" x="750" y="200"/>
+  <use href="#M" x="900" y="200"/>
+  <use href="#M" x="1050" y="200"/>
+  <use href="#D" x="150" y="300"/>
+  <use href="#D" x="300" y="300"/>
+  <use href="#D" x="450" y="300"/>
+  <use href="#G" x="750" y="300"/>
+  <use href="#F" x="900" y="300"/>
+  <use href="#M" x="1050" y="300"/>
+  <use href="#D" x="300" y="400"/>
+  <use href="#G" x="750" y="400"/>
+  <use href="#G" x="900" y="400"/>
+  <use href="#F" x="1050" y="400"/>
+  <use href="#F" x="0" y="500"/>
+  <use href="#F" x="450" y="500"/>
+  <use href="#G" x="600" y="500"/>
+  <use href="#F" x="750" y="500"/>
+  <use href="#G" x="900" y="500"/>
+  <use href="#G" x="1050" y="500"/>
+  <use href="#F" x="0" y="600"/>
+  <use href="#F" x="150" y="600"/>
+  <use href="#F" x="450" y="600"/>
+  <use href="#G" x="600" y="600"/>
+  <use href="#F" x="750" y="600"/>
+  <use href="#G" x="900" y="600"/>
+  <use href="#G" x="1050" y="600"/>
+  <use href="#F" x="0" y="700"/>
+  <use href="#F" x="150" y="700"/>
+  <use href="#F" x="600" y="700"/>
+  <use href="#G" x="750" y="700"/>
+  <use href="#G" x="900" y="700"/>
+  <use href="#G" x="1050" y="700"/>
+  <rect width="100%" height="100%" filter="url(#vellum)" opacity=".14"/>
+</svg>
