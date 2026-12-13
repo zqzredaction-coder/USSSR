@@ -55,8 +55,8 @@ window.ChieftainBook.installScenes = function (api, state) {
       if (node.id === "passages") break;
     }
   }
-  function award(row, entry) {
-    const detail = giveSupport(row, entry);
+  function award(row, entry, skill, target) {
+    const detail = giveSupport(row, entry, skill, target);
     return record(row, { entry, passage: State.passage, detail });
   }
 
@@ -64,14 +64,26 @@ window.ChieftainBook.installScenes = function (api, state) {
   // the game's normal completion routine, including federation requests.
   function resolve(row, entry, plain, destination) {
     if (!active(entry) || receipt(row, entry) || (!plain && !F.canOffer(entry))) return;
-    if (destination === "Event_Major_TribeTrade") award(row, entry);
-    else record(row, { entry, passage: State.passage, plain });
+    record(row, { entry, passage: State.passage, plain });
     vars().fireOutcome = { key: storedId(row), destination };
     Engine.play("Fire_Resolve");
   }
   function hearing(output, result) {
     const entry = current(), box = el("div", "hub-textbox"), buttons = el("div", "hub-buttons");
     output.append(box, buttons);
+    const sale = result && vars().fireOutcome?.sale;
+    if (sale) {
+      const row = paths[sale.key];
+      if (F.canOffer(entry)) F.prose(box, row, effects(sale));
+      else box.append(el("p", "", "Обмен состоялся."));
+      buttons.append(action("К итогам обмена", () => {
+        if (vars().fireOutcome?.sale !== sale) return;
+        const { destination } = vars().fireOutcome;
+        delete vars().fireOutcome;
+        Engine.play(destination);
+      }, "macro-button"));
+      return;
+    }
     if (!active(entry)) {
       box.append(el("p", "", "Совет уже разошёлся."));
       buttons.append(action("К списку дел", () => {
@@ -110,86 +122,194 @@ window.ChieftainBook.installScenes = function (api, state) {
   Macro.add("fireHearing", { handler() { hearing(this.output, false); } });
   Macro.add("fireResult", { handler() { hearing(this.output, true); } });
 
-  // A few original passages already showed this plate (the cave mouth,
-  // the stag, etc.). In those cases illustrate the reply with the companion
-  // file instead of repeating the same picture in two consecutive beats.
-  function changeNarrative(box, row, r) {
-    if (row.stock && Array.from(box.querySelectorAll("img,video")).some(node =>
-      (node.dataset.renderImage || node.getAttribute("src")) === row.stock)) r.local = true;
-    box.replaceChildren();
-    F.prose(box, r.local ? { ...row, stock: null } : row, effects(r));
-  }
+  // These native result passages roll while rendering. Store the completed
+  // roll (and its cost) in the same moment a reload will restore.
+  $(document).on(":passageend.fireRoll", () => {
+    const v = vars();
+    if (here(v.fireSettlement) || (here(v.fireDecision) && v.fireDecision.arrived)) commit();
+  });
 
-  // Keep the actual, already-bound Twine actions. These hold captured locals,
-  // costs, disabled states and the original destinations. Nothing is cloned.
-  function showBranch(button, row, r) {
-    const buttons = button.closest(".hub-buttons");
-    const passage = button.closest(".passage");
-    const box = buttons?.closest(".hub-textbox") || passage?.querySelector(".hub-textbox");
-    if (!buttons || !box) return;
-    const inside = box.contains(buttons);
-    button.remove();
-    changeNarrative(box, row, r);
-    // Follow-up terms may use Twine locals captured in the same passage.
-    // Reveal them only once the speaker has actually named those terms.
-    for (const next of buttons.querySelectorAll("[data-fire-followup]")) {
-      next.replaceWith(...next.childNodes);
-    }
-    if (inside) box.append(buttons);
-    if (box.isConnected) focus(box);
-  }
-  // The pilgrimage deliberately consumes its queue entry *before* asking
-  // where to resume the dream. Only that retry and independent journeys are
-  // keyed by season instead of a still-active major occurrence.
+  // When only the exit is unconditional, a redraw can still recover the
+  // paid departure if a map update changed the original entry condition.
+  F.continuing = key => here(vars().fireDecision) && vars().fireDecision.key === key;
+  // A way is bound to the native control *inside* the same Twine condition.
+  // Never infer the action from translated text, visible order, or a second
+  // copy of the quest logic. Disabled checks and captured locals stay native.
+  const group = row => paths[row.fork] || row;
+  const perTurn = row => /^(?:path_|way_)/.test(row.key) || row.key === setup.unfinishedPilgrimage.retryEventId;
   function canChoose(row, entry) {
-    if (!F.canOffer(entry)) return false;
+    if (!F.canOffer(entry || current())) return false;
     if (row.key === setup.unfinishedPilgrimage.retryEventId) {
       return !vars().questFlags?.unfinished_pilgrimage_resolved && !vars().unfinishedPilgrimageRetryResolved;
     }
-    if (row.key.startsWith("path_")) return true;
-    return active(entry) && F.path(entry) === row;
+    return perTurn(row) || (active(entry) && F.path(entry) === row);
   }
-  Macro.add("fireChoice", { handler() {
-    const [key, destination] = this.args, row = paths[key];
-    if (!row?.choice) return this.error("Unknown story choice: " + key);
+  function frame(from) {
+    const buttons = from.closest(".hub-buttons, .raidv1-setupactions");
+    const box = buttons?.closest(".raidv1-prepshell") || buttons?.closest(".hub-textbox, .intro-grounded, .intro-creation") ||
+      from.closest(".passage")?.querySelector(".hub-textbox, .intro-grounded, .intro-creation");
+    return { box, buttons };
+  }
+  function original(from) {
+    let node = from.previousElementSibling;
+    while (node?.tagName === "BR") node = node.previousElementSibling;
+    return node?.matches("button:not(:disabled), a.link-internal") ? node : null;
+  }
+  function playScene(box, row, paid, replace) {
+    // A preceding beat may already have used the same illustration.
+    if (row.stock && Array.from(box.querySelectorAll("img,video")).some(node =>
+      (node.dataset.renderImage || node.getAttribute("src")) === row.stock)) paid.local = true;
+    const lines = document.createDocumentFragment();
+    if (F.canOffer(current())) {
+      F.prose(lines, paid.local ? { ...row, stock: null } : row, effects(paid));
+      box.dataset.flScene = row.key;
+    } else lines.append(el("p", "", "Условия приняты."));
+    if (replace) box.replaceChildren(lines);
+    else box.prepend(lines);
+  }
+  function bindEnding(from, row, paid, control) {
+    const { buttons, box } = frame(from);
+    if (!buttons || !box) return;
+    const inside = box.contains(buttons);
+    // A terminal choice (or a script without a result passage) needs one
+    // beat of prose before it closes. Only the chosen continuation survives.
+    if (control) {
+      buttons.replaceChildren(control);
+      control.textContent = "Продолжить";
+      control.removeAttribute("aria-label");
+      control.removeAttribute("title");
+    } else from.remove();
+    if (box.matches(".raidv1-prepshell")) {
+      const story = el("div", "hub-textbox");
+      buttons.className = "hub-buttons";
+      box.className = "fl-defense";
+      box.replaceChildren(story);
+      playScene(story, row, paid, true);
+    } else playScene(box, row, paid, true);
+    if (inside) box.append(buttons);
+    if (box.isConnected) focus(box);
+  }
+  $(document).on(":passagerender.fireDecision", e => {
+    const mark = vars().fireDecision;
+    if (!here(mark) || !mark.arrived) return;
+    const box = e.content.querySelector(".hub-textbox, .intro-grounded, .intro-creation");
+    const row = paths[mark.key];
+    if (box && row && !box.dataset.flScene) playScene(box, row, mark.paid, false);
+  });
+  function offer(macro, attached) {
+    const [key, target, skill] = macro.args, row = paths[key];
+    if (!row?.choice) return macro.error("Unknown story choice: " + key);
     if (/^(?:Gallery|Replay)/.test(State.passage)) return;
-    const perTurn = key.startsWith("path_") || key === setup.unfinishedPilgrimage.retryEventId;
-    const entry = perTurn ? null : current();
-    if (!canChoose(row, entry)) return;
-    const prior = receipt(row, entry);
-    if (prior) {
-      const branch = vars().fireBranch;
-      if (prior.side !== "regular" && branch?.key === key && here(branch)) {
-        // The enclosing textbox does not exist until Wikifier has finished.
+    const base = group(row), entry = perTurn(base) ? null : current();
+    const v = vars(), mark = v.fireDecision || v.fireBranch;
+    const paid = receipt(base, entry);
+    if (paid) {
+      if (mark?.key === key && here(mark) && !mark.arrived && paid.side !== "regular") {
         const marker = el("span");
         marker.hidden = true;
-        this.output.append(marker);
-        $(document).one(":passagerender.fireBranch", () => showBranch(marker, row, prior));
+        macro.output.append(marker);
+        $(document).one(":passagerender.fireBranch", () => {
+          bindEnding(marker, row, paid, attached ? original(marker) : null);
+        });
       }
       return;
     }
-    this.output.append(choice(row.choice, key, button => {
-      if (!canChoose(row, entry) || receipt(row, entry)) return;
-      if (destination) return resolve(row, entry, false, destination);
-      const r = award(row, entry);
-      vars().fireBranch = moment(key);
-      showBranch(button, row, r);
-      changed();
-    }));
-  } });
+    if (!canChoose(base, entry)) return;
+    const btn = choice(row.choice, key, button => {
+      if (!canChoose(base, entry) || receipt(base, entry)) return;
+      if (!attached && target) return resolve(row, entry, false, target);
+      const control = attached && original(button);
+      if (attached && (!control || !frame(button).box || control.closest("[hidden]"))) return;
+      const r = award(row, entry, skill, target);
+      if (row.stock && frame(button).box?.querySelector(`[data-render-image="${row.stock}"], [src="${row.stock}"]`)) r.local = true;
+      const mark = v.fireDecision = { ...moment(key), paid: r };
+      if (attached && target) {
+        // Execute the original link now, including its quest flags, resource
+        // cost, native check and any failure route. No second choice of ends.
+        mark.arrived = true;
+        mark.passage = target;
+        mark.moment++;
+        button.disabled = true;
+        control.click();
+      } else {
+        bindEnding(button, row, r, control);
+        changed();
+      }
+    });
+    if (attached) {
+      btn.dataset.fireWay = base.key;
+      // The control is a sibling only after SugarCube has assembled the wiki.
+      $(document).one(":passagerender.fireWay", () => {
+        const native = original(btn);
+        if (!native || !frame(btn).box) { btn.remove(); return; }
+        const note = native.querySelector(".choice-note")?.textContent.trim();
+        const condition = [note, skill && F.skillLabel(skill) + " +3"].filter(Boolean).join(" · ");
+        if (condition) btn.append(el("small", "choice-note", condition));
+      });
+    }
+    macro.output.append(btn);
+  }
+  Macro.add("fireChoice", { handler() { offer(this, false); } });
+  Macro.add("fireWay", { handler() { offer(this, true); } });
 
-  // The Trade V2 board replaces the entire Twine passage on display and on
-  // every edit. Return to the same proposal, not an automatically accepted deal.
+  // Payment in service guarantees an actual exchange of this proposal. It
+  // cannot make a free demand, move people or bypass stock and item limits.
+  F.canTradeService = function (deal, evaluation) {
+    return H.enabled() && deal?.open && !deal.settled && deal.phase !== "counteroffer" &&
+      !deal.swayAnimating && !evaluation.swayActive && evaluation.requestValue > 0 &&
+      evaluation.offerValue >= evaluation.requestValue * 0.65 && !deal.playerGives?.tribesmen &&
+      !deal.playerReceives?.tribesmen && setup.trade.canApplyDeal(deal).ok;
+  };
+  function finishSale(row, entry, destination) {
+    // The selected goods have already changed hands. Never add a second
+    // bundle (or charge the price again) on the way to the receipt.
+    const sale = record(row, { entry, passage: State.passage, gains: { allure: 2 }, detail: "Обмен состоялся" });
+    vars().fireOutcome = { sale, destination };
+    Engine.play("Fire_Resolve");
+  }
   F.tradeOffer = function (root, deal) {
-    const entry = current(), row = paths.road_Event_Major_TribeTrade;
+    const entry = deal.fromEvent ? current() : null;
+    const row = paths.road_Event_Major_TribeTrade;
     const actions = root.querySelector(".trade-v2-actions");
-    if (State.passage !== "Event_Major_TribeTrade" || !actions ||
-        !canChoose(row, entry) || receipt(row, entry)) return;
-    actions.prepend(choice(row.choice, row.key, () => {
-      if (!deal.open || deal.settled || !canChoose(row, entry)) return;
-      entry.tradeV2Deal = deal;
-      resolve(row, entry, false, "Event_Major_TribeTrade");
-    }));
+    const allowed = () => !receipt(row, entry) && (entry
+      ? State.passage === "Event_Major_TribeTrade" && canChoose(row, entry)
+      : State.passage === "Tribe_Trade" && F.canOffer());
+    if (!actions || !allowed()) return;
+    const trade = setup.trade;
+    const valid = () => F.canTradeService(deal, trade.evaluate(deal, { preview: true }));
+    const button = choice(row.choice, row.key, () => {
+      if (!allowed() || vars().tradeDeal !== deal || !valid()) return;
+      const result = trade.submitOffer({ service: true });
+      if (result?.status !== "accepted") { trade.render(root); return; }
+      if (entry) entry.tradeV2Deal = deal;
+      finishSale(row, entry, State.passage);
+    });
+    button.disabled = !valid();
+    button.append(el("small", "choice-note", button.disabled
+      ? "Предложи не менее 65% цены. Без Внушения и обмена людьми."
+      : "Обмен сразу, на указанных условиях"));
+    actions.prepend(button);
+  };
+
+  F.tomasoOffer = function (root, visit) {
+    const actions = root.querySelector(".trade-v2-actions"), row = paths.way_tomaso_goods;
+    if (!actions || !F.canOffer(current()) || receipt(row) || visit.tradeComplete || visit.outcome) return;
+    const merchant = setup.tomaso;
+    const valid = () => {
+      const { requested, offered } = merchant.quote();
+      return merchant.visit() === visit && !visit.swayActive && !visit.askPeople && !visit.askServices &&
+        visit.askGoods > 0 && visit.askGoods <= visit.goodsStock && requested > 0 && offered >= requested * 0.65 &&
+        visit.offerFood <= vars().food && visit.offerResources <= vars().resources;
+    };
+    const button = choice(row.choice, row.key, () => {
+      if (!F.canOffer(current()) || receipt(row) || !valid()) return;
+      if (!merchant.finalize({ service: true }).ok) return merchant.renderTrade(root);
+      merchant.leaveTrade();
+      finishSale(row, null, "Event_Major_Tomaso_Resolve");
+    });
+    button.disabled = !valid();
+    button.append(el("small", "choice-note", "Только за товары · От 65% цены · Без Внушения"));
+    actions.prepend(button);
   };
 
   // A conversation is an action in the existing Talk or Personal menu.

@@ -72,6 +72,12 @@
       return true;
     };
     F.settlementRoll = () => (vars().fireSettlement.die ??= 1 + Math.floor(State.random() * 20));
+    // The die alone isn't enough: some branches consume a power or change
+    // the very stat being tested. Re-reading the result must not change it.
+    F.settlementStat = function (key) {
+      const stats = vars().fireSettlement.stats ??= {};
+      return stats[key] ??= setup.player.getStatForCheck(key);
+    };
     function canSign(source, deal) {
       const v = vars();
       if (source !== State.passage || !F.canOffer(source === hollow ? v.currentEvent : null)) return false;
@@ -87,7 +93,7 @@
       if (deal.outcome === "sway") gains.belief = -Number(setup.powerById("sway")?.cost ?? 35);
       const button = action("", () => {
         const v = vars();
-        if (!button.isConnected || moment !== State.turns || button.closest(".passage-out") || !canSign(source, deal)) return;
+        if (button.disabled || !button.isConnected || moment !== State.turns || button.closest(".passage-out") || !canSign(source, deal)) return;
         if (gains.belief && Number(v.belief ?? 0) + gains.belief < 0) return;
         button.disabled = true;
         if (source === river) v.tutorialOutcome = deal.outcome;
@@ -100,6 +106,53 @@
       button.append(el("span", "choice-text", deal.row.choice), el("span", "choice-note", "Без броска · " + summary(gains)));
       this.output.append(button);
     } });
+    // The two expedition agreements used to reveal a fourth button. They
+    // now sign, settle the actual quest and navigate in the same action.
+    const expeditions = {
+      path_machi: {
+        source: "Quest_q_kael_cave_tribe_01", result: "Quest_q_kael_cave_tribe_bargain",
+        note: "Оба разведчика вернутся · Сок Мачи +1 · Контакт с Мачи",
+        available: () => !vars().questFlags?.q_kael_cave_tribe_resolutionApplied,
+        settle() {
+          vars().kaelCaveTribeApproach = "peace";
+          setup.tribes.resolveMachiCaveOutcome({ mode: "take_men", popGain: 2, sapQty: 1, unlockTribe: true, relations: 18 });
+        }
+      },
+      path_small: {
+        source: "Quest_Dynamic_SmallTribe", result: "Quest_Dynamic_SmallTribe_Bargain",
+        note: "Обмен сведениями · Без боя и проверки обаяния",
+        available: () => setup.dynamicQuests.isQuestAtCamp(setup.dynamicQuests.getActiveSmallTribeQuest()),
+        settle() {
+          setup.dynamicQuests.finishShareKnowledgeQuest(setup.dynamicQuests.getActiveSmallTribeQuest(), "complete");
+        }
+      }
+    };
+    Macro.add("fireTreaty", { handler() {
+      const key = this.args[0], deal = expeditions[key], row = book.paths[key];
+      const moment = State.turns;
+      const ready = () => F.canOffer() && State.passage === deal.source && State.turns === moment && deal.available();
+      if (!ready()) return;
+      const button = action("", () => {
+        if (!button.isConnected || button.disabled || !ready()) return;
+        button.disabled = true;
+        deal.settle();
+        record(row, { passage: deal.source, gains: { allure: 2 } });
+        Engine.play(deal.result);
+      }, "macro-button");
+      button.dataset.fireChoice = key;
+      button.append(el("span", "choice-text", row.choice), el("span", "choice-note", deal.note));
+      this.output.append(button);
+    } });
+    Macro.add("fireTreatyResult", { handler() {
+      const key = this.args[0], row = book.paths[key];
+      if (expeditions[key]?.result !== State.passage) return;
+      const paid = vars().firelight?.scenes?.[key];
+      if (F.canOffer()) {
+        const lines = el("div", "fl-prose");
+        F.prose(lines, row, paid?.key === key ? effects(paid) : "");
+        this.output.append(lines);
+      } else this.output.append(el("p", "", "Ты исполнил свою часть договора. Новые знакомые держат слово."));
+    } });
     F.pactHere = function () {
       const pact = vars().firePact;
       return !!(pact && pact.passage === State.passage && pact.moment === State.turns && terms[pact.key]);
@@ -107,8 +160,11 @@
     Macro.add("firePactResult", { handler() {
       if (!F.pactHere()) return;
       const v = vars(), { key, paid } = v.firePact, deal = terms[key];
-      if (F.canOffer(deal.follow ? null : v.currentEvent)) F.prose(this.output, deal.row, effects(paid));
-      else this.output.append(el("p", "", "Условия приняты. Обе стороны сдержали слово."), F.resultLine(effects(paid)));
+      if (F.canOffer(deal.follow ? null : v.currentEvent)) {
+        const lines = el("div", "fl-prose");
+        F.prose(lines, deal.row, effects(paid));
+        this.output.append(lines);
+      } else this.output.append(el("p", "", "Условия приняты. Обе стороны сдержали слово."), F.resultLine(effects(paid)));
     } });
     Macro.add("firePactReturn", { handler() {
       const pact = vars().firePact, deal = terms[pact?.key];

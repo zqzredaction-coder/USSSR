@@ -138,7 +138,7 @@ test('opening or closing details does not spend the gift; the separate reply kee
   assert.equal((await balance(page)).at(-1), 3);
 });
 
-test('a direct story reply leaves the original Twine action intact; a hearing has two exclusive outcomes', async t => {
+test('a reply starts the relocation quest immediately, with one result and no bonus to unrelated checks', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
     const { setup, Engine } = SugarCube;
@@ -153,19 +153,22 @@ test('a direct story reply leaves the original Twine action intact; a hearing ha
   assert.equal(await bonus(), 0);
   assert.equal(await page.locator('.fl-media').count(), 0);
   const original = await page.locator('.hub-buttons button:not([data-fire-choice])').elementHandle();
-  await answer(page, 'tutorial_0');
+  await answer(page, 'tutorial_0', 'Event_Tutorial_1');
   await expectScene(page, 'tutorial_0');
-  assert.ok(await original.evaluate(el => el.isConnected));
-  assert.equal(await bonus(), 2);
+  assert.equal(await original.evaluate(el => el.isConnected), false);
+  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
+  const accepted = () => page.evaluate(() => SugarCube.State.variables.quests
+    .filter(q => q.id === 'q_tutorial_migration_01').map(q => q.status));
+  assert.deepEqual(await accepted(), ['active']);
+  assert.equal(await bonus(), 0);
   const paid = await balance(page);
   assert.equal(paid.at(-1), 1);
   await page.reload();
-  await ready(page, 'Event_Tutorial_0');
+  await ready(page, 'Event_Tutorial_1');
   await expectScene(page, 'tutorial_0');
   assert.deepEqual(await balance(page), paid);
-  await proceed(page, 'Event_Tutorial_1');
-  assert.equal(await page.locator('.fl-media').count(), 0);
-  assert.match(await page.locator('.hub-textbox').innerText(), /За свои сапоги/);
+  assert.deepEqual(await accepted(), ['active']);
+  assert.match(await page.locator('.hub-textbox').innerText(), /Пояс мне застегни/);
   await proceed(page);
   assert.equal(await bonus(), 0);
   assert.equal((await balance(page)).at(-1), paid.at(-1));
@@ -195,7 +198,7 @@ test('skipping a reply keeps the original route, and the regular hearing outcome
   await ready(page, 'Event_Tutorial_0');
   await page.locator('.hub-buttons button:not([data-fire-choice])').click();
   await ready(page, 'Event_Tutorial_1');
-  assert.doesNotMatch(await page.locator('.hub-textbox').innerText(), /За свои сапоги/);
+  assert.doesNotMatch(await page.locator('.hub-textbox').innerText(), /Пояс мне застегни/);
   await proceed(page);
   await openEvent(page, 'fire_salt');
   await ready(page, 'Fire_Hearing');
@@ -503,7 +506,7 @@ test('ordinary recruitment keeps the same native die, signs and outcome on redra
   assert.deepEqual(await state(), first);
 });
 
-test('each expedition bargain unlocks its terms in conversation, then resolves the original quest once', async t => {
+test('both expedition agreements settle the original quest in one click, beside the unmodified routes', async t => {
   const page = await camp(t);
   await page.evaluate(() => { SugarCube.setup.hearth.shapeWorld(); });
   for (const [id, passage, key, destination] of [
@@ -520,17 +523,14 @@ test('each expedition bargain unlocks its terms in conversation, then resolves t
       return v.pops;
     }, [id, passage]);
     await ready(page, passage);
-    assert.equal(await page.locator('[data-fire-followup] button:visible').count(), 0);
-    const original = await page.locator('.hub-buttons button:visible:not([data-fire-choice])').allTextContents();
-    await answer(page, key);
-    await redraw(page, passage);
-    await expectScene(page, key);
-    const options = page.locator('.hub-buttons button:visible');
-    assert.deepEqual((await options.allTextContents()).slice(1), original);
+    assert.equal(await page.locator('.fl-media').count(), 0);
+    const original = page.locator('.hub-buttons button:visible:not([data-fire-choice])');
+    assert.equal(await original.count(), key === 'path_machi' ? 2 : 3);
+    assert.equal(await page.locator('[data-fire-way]').count(), await original.count());
     assert.equal(await page.evaluate(() => SugarCube.State.variables.quests[0].status), 'active');
-    await options.first().click();
-    await ready(page, destination);
-    assert.equal(await page.locator('figure.fl-plate .fl-media').count(), 1);
+    await answer(page, key, destination);
+    await expectScene(page, key);
+    assert.equal(await page.locator('.hub-buttons button').count(), 1);
     const result = () => page.evaluate(() => {
       const v = SugarCube.State.variables;
       return [v.quests[0].status, v.quests[0].markerRevealed, v.pops];
@@ -538,12 +538,15 @@ test('each expedition bargain unlocks its terms in conversation, then resolves t
     const expected = ['complete', false, pops + (key === 'path_machi' ? 2 : 0)];
     assert.deepEqual(await result(), expected);
     await redraw(page, destination);
+    await page.reload();
+    await ready(page, destination);
+    await expectScene(page, key);
     assert.deepEqual(await result(), expected);
     await proceed(page, 'Hub_1');
   }
 });
 
-test('the retry still consumes the pilgrimage notice and both native starting points remain available', async t => {
+test('retry consumes the notice; its two starting points are exclusive even after a redraw', async t => {
   const page = await camp(t);
   const id = 'major_unfinished_pilgrimage_retry';
   await page.evaluate(() => {
@@ -555,11 +558,13 @@ test('the retry still consumes the pilgrimage notice and both native starting po
   await ready(page, 'Event_Major_UnfinishedPilgrimage_Retry');
   assert.equal(await page.evaluate(() => SugarCube.State.variables.currentEvent), null);
   assert.equal(await page.evaluate(key => SugarCube.State.variables.eventQueue.some(e => e.id === key), id), false);
+  assert.equal(await page.locator('.hub-buttons button:not([data-fire-choice])').count(), 2);
+  assert.equal(await page.locator('.hub-buttons [data-fire-way]').count(), 2);
   await answer(page, id);
   await redraw(page, 'Event_Major_UnfinishedPilgrimage_Retry');
   await expectScene(page, id);
-  assert.equal(await page.locator('.hub-buttons button').count(), 2);
-  await page.locator('.hub-buttons button').first().click();
+  assert.equal(await page.locator('.hub-buttons button').count(), 1);
+  await page.getByRole('button', { name: 'Продолжить', exact: true }).click();
   await ready(page, 'Event_Major_UnfinishedPilgrimage');
   assert.equal(await page.locator('.fl-media').count(), 0);
   assert.equal((await balance(page)).at(-1), 1);
@@ -595,7 +600,7 @@ test('a named companion answers in the talk panel, with one bond change and no e
   assert.equal(await page.locator('.fl-media, [data-fire-choice]').count(), 0);
 });
 
-test('the optional trader notice opens its native board, not a shortcut that accepts the offer', async t => {
+test('the trader accepts exactly the displayed bundle for service and cannot charge it again', async t => {
   const page = await camp(t);
   await page.evaluate(() => {
     const { State, setup, Engine } = SugarCube;
@@ -633,13 +638,33 @@ test('the optional trader notice opens its native board, not a shortcut that acc
   assert.ok(offered[0]);
   assert.equal(offered[2].resources, (initial[2].resources || 0) + 1);
   assert.equal(await shell.evaluate(el => el.scrollTop), offset);
+  const before = await page.evaluate(() => {
+    const { setup, State } = SugarCube, v = State.variables, d = v.tradeDeal;
+    const eligible = (given, requested, flags = {}) => setup.fire.canTradeService(d, {
+      ...setup.trade.evaluate(d, { preview: true }), offerValue: given, requestValue: requested, ...flags
+    });
+    if (eligible(64, 100) || eligible(100, 100, { swayActive: true }) || eligible(10, 0)) throw Error('invalid service');
+    if (!eligible(65, 100)) throw Error('valid service refused');
+    return Object.keys({ ...d.playerGives, ...d.playerReceives }).map(key =>
+      [key, v[key] - (d.playerGives[key] || 0) + (d.playerReceives[key] || 0)]);
+  });
   await answer(page, 'road_Event_Major_TribeTrade', 'Fire_Resolve');
   await expectScene(page, 'road_Event_Major_TribeTrade');
+  const paid = await balance(page);
+  await page.reload();
+  await ready(page, 'Fire_Resolve');
+  await expectScene(page, 'road_Event_Major_TribeTrade');
+  assert.deepEqual(await balance(page), paid);
   await proceed(page, 'Event_Major_TribeTrade');
-  await page.locator('[data-trade-action="decline"]').waitFor();
-  assert.deepEqual(await deal(), offered);
-  assert.equal(await page.locator('[data-fire-choice]').count(), 0);
-  await page.locator('[data-trade-action="decline"]').click();
+  await page.locator('[data-trade-action="finish"]').waitFor();
+  assert.deepEqual(await deal(), [false, ...offered.slice(1)]);
+  assert.equal(await page.locator('[data-fire-choice], [data-trade-action="decline"]').count(), 0);
+  assert.deepEqual(await page.evaluate(() => {
+    const d = SugarCube.State.variables.tradeDeal;
+    return [d.result.status, d.settled, d.offersMade, d.lastResolutionRolls.acceptance];
+  }), ['accepted', true, 1, null]);
+  assert.deepEqual(await page.evaluate(list => list.map(([key]) => [key, SugarCube.State.variables[key]]), before), before);
+  assert.deepEqual(await balance(page), paid);
   await page.locator('[data-trade-action="finish"]').click();
   await ready(page, 'Event_Screen');
   assert.equal((await balance(page)).at(-1), 1);

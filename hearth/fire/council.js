@@ -310,7 +310,7 @@ window.ChieftainBook.install = function (api) {
   // clones currentEvent and the queue independently when changing passages.
   function receipt(row, entry) {
     if (entry) return owner(entry).fireResult || entry.fireResult;
-    const previous = vars().firelight?.scenes?.[row.key];
+    const previous = vars().firelight?.scenes?.[row.fork || row.key];
     return previous?.turn === turn() ? previous : null;
   }
   function record(row, { entry, passage, detail = "", plain = false, gains: settlement } = {}) {
@@ -349,7 +349,7 @@ window.ChieftainBook.install = function (api) {
     if (entry) {
       owner(entry).fireResult = entry.fireResult = r;
       if (same(V.currentEvent, entry)) V.currentEvent.fireResult = r;
-    } else h.scenes[row.key] = r;
+    } else h.scenes[row.fork || row.key] = r;
     return r;
   }
 
@@ -565,28 +565,43 @@ window.ChieftainBook.install = function (api) {
     if (Number(person[key]) < 0 || Number(npc[key]) < 0 || setup.relationships.getNpcRelationships(id, "partner").length) return null;
     return { npc, person, key };
   };
-  function giveSupport(row, entry) {
-    const h = ledger();
-    h.support = { turn: turn(), key: row.key, id: occurrence(entry) || queueId(entry) };
-    if (entry && row.key.startsWith("major_federation_") && vars().federation) {
+  // An advantage belongs to this particular approach, not to the entire
+  // expedition or a later encounter reusing the same template.
+  F.skillLabel = skill => ({ charisma: "Обаяние", leadership: "Лидерство", wisdom: "Мудрость",
+    strength: "Сила", endurance: "Выносливость", stewardship: "Хозяйственность" })[skill];
+  function giveSupport(row, entry, skill, destination) {
+    const h = ledger(), details = [];
+    const key = row.fork || row.key;
+    if (skill) {
+      h.support = { turn: turn(), skill, passage: State.passage, moment: State.turns, destination };
+      details.push(F.skillLabel(skill) + " +3 на эту проверку");
+    }
+    if (entry && key.startsWith("major_federation_") && vars().federation) {
       const { before, after } = setup.federation.adjustCohesion(2);
-      return "Сплочённость союза " + signed(after - before) + ". ";
+      details.push("Сплочённость союза " + signed(after - before));
     }
     const id = entry?.event?.sourceTribeId || entry?.event?.data?.sourceTribeId;
-    if (id && row.key.startsWith("road_Event_Major_")) {
+    if (id && key.startsWith("road_Event_Major_") && !row.fork && !key.includes("Mishan") && key !== "road_Event_Major_TribeTrade") {
       const tribe = setup.tribes.getById(id);
       if (tribe) {
         const { before, after } = setup.tribes.applyRelationDelta(tribe, 3);
         setup.tribes.upsert(id, tribe);
-        return "Отношения с племенем " + signed(after - before) + ". ";
+        details.push("Отношения с племенем " + signed(after - before));
       }
     }
-    return "";
+    return details.join(" · ");
   }
   F.checkBonus = function (key) {
-    if (!available() || !["charisma", "wisdom", "leadership"].includes(key)) return 0;
     const boost = vars().firelight?.support;
-    if (!boost || boost.turn !== turn()) return 0;
+    if (!available() || !boost || boost.turn !== turn()) return 0;
+    if (boost.skill) {
+      if (boost.skill !== key) return 0;
+      const activate = boost.moment === State.turns && boost.passage === State.passage;
+      const resolve = boost.moment + 1 === State.turns && boost.destination === State.passage;
+      return activate || resolve ? 3 : 0;
+    }
+    // Preserve a pending roll from a pre-contract slot.
+    if (!["charisma", "wisdom", "leadership"].includes(key)) return 0;
     const active = vars().currentEvent;
     if (boost.id) return active && (occurrence(active) || queueId(active)) === boost.id ? 2 : 0;
     return passageRow(State.passage)?.key === boost.key ? 2 : 0;
