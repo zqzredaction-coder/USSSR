@@ -777,3 +777,48 @@ body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contr
 body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contracted .seasonplan-mark { visibility: hidden; }
 #ui-root #passages .fl-price { margin-top: .25rem; color: #d8bc8f; font-size: .93em; line-height: 1.5; }
 #ui-root #passages .fl-question { margin: .8rem 0 .5rem; color: #f3d7ad; line-height: 1.55; }
+
+/* The council also opens in SugarCube's own dialog, outside #passages. */
+#ui-dialog .reform-dialog-body button.fl-vote,
+#ui-root #passages .federation-panel button.fl-vote,
+#ui-root #passages .federation-request-action:has([data-fire-request]) button {
+  display: block !important;
+  margin: 5px 0 !important;
+  padding: .7rem .9rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-transform: none !important;
+  font: 600 14px/1.5 var(--h-type) !important;
+  border-radius: 6px !important;
+  background: #56321d !important;
+  color: #ffe1b8 !important;
+  border: 1px solid #bc874f !important;
+}
+#ui-dialog .fl-vote small { display: block; font-size: .86em; color: #daba94; }
+#ui-dialog .fl-vote:is(:hover, :focus-visible) { outline: 2px solid #f6ca86; }
+#ui-dialog .fl-vote-story { font: 400 15px/1.65 var(--h-type); color: #f5e0c4; }
+#ui-dialog .fl-vote-story .dialogue-speaker { color: #e8bc79; display: block; font-weight: 700; }
+#ui-dialog .fl-vote-story figure { margin: 1em 0; }
+#ui-dialog .fl-vote-story .fl-media { display: block; margin: auto; max-width: 100%; max-height: 36vh; object-fit: contain; }
+#ui-dialog .fl-vote-story .fl-award .value { text-align: left; white-space: normal; }
+#ui-dialog .fl-vote-story .fl-award .label { margin-right: .6rem; font-weight: bold; }
+#ui-root #passages .federation-request-action:has([data-fire-request]) { flex-direction: column; max-width: 21rem; min-width: 0; }
+/* Let the original two buttons wrap under the council bargain. On short
+   screens scroll all three with the text so the warning stays readable. */
+#ui-dialog .reform-dialog-actions > .fl-vote { flex: 1 0 100%; }
+#ui-dialog .reform-dialog-actions .fl-vote .choice-note { color: #f4d398; font-size: .9em; text-wrap: balance; }
+@media (max-height: 650px) {
+  #ui-dialog .reform-dialog-root .reform-dialog-actions:has(> .fl-vote) { position: static; }
+}
+/* Mishan's action buttons are printed on light parchment, not dark wood. */
+#ui-root #passages .mishan-action-tip:has([data-fire-way]) { flex-direction: column; gap: 6px; }
+#ui-root #passages .mishan-action-tip:has([data-fire-way]) > button { font-size: 12px !important; line-height: 1.35 !important; }
+#ui-root #content-wrapper #passages .mishan-action-tip button[data-fire-way] .choice-note {
+  font-size: .95em !important;
+  font-weight: 700 !important;
+  color: #3a2512 !important;
+}

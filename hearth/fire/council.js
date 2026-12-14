@@ -372,9 +372,10 @@ window.ChieftainBook.install = function (api) {
     Engine.play("Fire_Chronicle");
   }
   function responseButton(label, key, subject, select) {
+    const place = State.passage, moment = State.turns;
     const button = action(label, () => {
       if (button.disabled || !button.isConnected || button.closest("[hidden], .passage-out") ||
-          State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
+          State.passage !== place || moment !== State.turns || !canIllustrate(subject)) return;
       select();
     }, "event-inline-action");
     button.dataset.fireChoice = key;
@@ -436,20 +437,36 @@ window.ChieftainBook.install = function (api) {
       group.append(button);
     }
   }
-  function petitions(body, entry, row) {
+  function hearingOffer(root, entry, request) {
+    const row = paths[setup.federation.COUNCIL_REQUEST_NOTICE_ID];
+    const owner = entry || request;
+    if (!request || request.state === "ongoing" || receipt(row, owner) ||
+        !canIllustrate(request) || !canIllustrate(owner)) return;
+    const button = responseButton(row.choice, row.key, owner, () => {
+      const current = setup.federation.getCouncilRequest(request.id);
+      if (!current || current.state === "ongoing" || !canIllustrate(current)) return;
+      F.openHearing(row, owner, () => setup.federation.beginCouncilRequest(request.id));
+    });
+    button.dataset.fireRequest = request.id;
+    button.append(el("small", "choice-note", F.terms(row)));
+    root.append(button);
+  }
+  // The same petition can be opened from a notice or from Federation.
+  // Both entrances must find the same receipt, not a second paid audience.
+  Macro.add("firePetition", { handler() {
+    const id = this.args[0];
+    const entry = vars().eventQueue?.find(e => e.federationRequestIds?.includes(id));
+    hearingOffer(this.output, entry, setup.federation.getCouncilRequest(id));
+  } });
+  function petitions(body, entry) {
     const federation = setup.federation;
     for (const id of entry.federationRequestIds || []) {
       const request = federation.getCouncilRequest(id);
       if (!request || request.state === "ongoing" || !canIllustrate(request)) continue;
       const view = federation.getCouncilRequestView(request);
-      const hear = () => federation.beginCouncilRequest(id);
       body.append(el("p", "fl-question", view.title + " · " + view.participants),
-        action("Выслушать просьбу", hear, "event-inline-action"));
-      if (!receipt(row, entry)) {
-        const button = responseButton(row.choice, row.key, entry, () => F.openHearing(row, entry, hear));
-        button.append(el("small", "choice-note", F.terms(row)));
-        body.append(button);
-      }
+        action("Выслушать просьбу", () => federation.beginCouncilRequest(id), "event-inline-action"));
+      hearingOffer(body, entry, request);
     }
   }
   function reportStory(entry, row, saved) {
@@ -481,7 +498,7 @@ window.ChieftainBook.install = function (api) {
     if (destination === "Event_Major_TribeTrade" || destination === "Event_Major_Tomaso") return;
     const row = F.path(entry), paid = receipt(row, entry);
     if (row.key === setup.federation.COUNCIL_REQUEST_NOTICE_ID) {
-      petitions(body, entry, row);
+      petitions(body, entry);
       if (!paid) return;
     }
     if (!paid && row.key === setup.npcDeath.aftermathEventId) return aftermath(body, entry, row);
@@ -630,6 +647,7 @@ window.ChieftainBook.install = function (api) {
 
   book.installEncounters(api);
   book.installBargains(api, { record, effects, summary });
+  book.installAssembly(api, { receipt, record, effects, commit });
   book.installScenes(api, { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId });
   book.localize({ $, setup, State });
 };

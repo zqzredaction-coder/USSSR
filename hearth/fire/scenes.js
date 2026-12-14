@@ -224,6 +224,7 @@ window.ChieftainBook.installScenes = function (api, state) {
     // A camp can move, a lead may have no valid tile, or the proposed price
     // can change. Diplomacy also opens a result page for a blocked request.
     // A failed *roll* is a real outcome; a deal that never ran is not.
+    if (State.passage === "Mishan_FederationOperations" && !vars().pendingMishanFederationOperationResult?.ok) return;
     if (State.passage === "Tribe_KnowledgeShare" && !vars().dynamicQuestShareResult?.ok) return;
     if (State.passage.startsWith("Tribe_Friendly_InstigateRaid")) {
       const offer = setup.instigateRaid.readOffer(setup.diplomacy.activeTribeId());
@@ -233,8 +234,18 @@ window.ChieftainBook.installScenes = function (api, state) {
     if (local) paid.local = true;
     vars().fireDecision = { key, paid, passage: destination, moment: State.turns + 1, arrived: true };
   });
+  // Prices are native values from the current branch. Do not parse a
+  // translated label or use a fallback tariff from a different quest.
+  const prices = { goods: "Товары", resources: "Материалы", food: "Еда", energy: "ОД",
+    cohesion: "Сплочённость", belief: "Вера", relations: "Отношения" };
+  function priceTag(context, amount) {
+    if (amount == null) return context;
+    const costs = context === "offer" ? setup.instigateRaid.payable(amount).bundle : { [context]: amount };
+    return Object.entries(costs).filter(([, cost]) => cost > 0)
+      .map(([kind, cost]) => prices[kind] + " −" + cost).join(" · ");
+  }
   function offer(macro, attached) {
-    const [key, target, skill, context] = macro.args, row = paths[key];
+    const [key, target, skill, context, amount] = macro.args, row = paths[key];
     if (!row?.choice) return macro.error("Unknown story choice: " + key);
     if (/^(?:Gallery|Replay)/.test(State.passage)) return;
     const base = group(row), entry = perTurn(base) ? null : current();
@@ -277,6 +288,7 @@ window.ChieftainBook.installScenes = function (api, state) {
       bindEnding(button, row, paid, control);
       changed();
     });
+    btn.setAttribute("aria-description", F.terms(row));
     if (attached) {
       btn.dataset.fireWay = base.key;
       // The control is a sibling only after SugarCube has assembled the wiki.
@@ -284,7 +296,7 @@ window.ChieftainBook.installScenes = function (api, state) {
         const native = original(btn);
         if (!native || !frame(btn).box) { btn.remove(); return; }
         const note = native.querySelector(".choice-note")?.textContent.trim();
-        const detail = context === "price" ? native.textContent.match(/\([^()]+\)/)?.[0] : context;
+        const detail = priceTag(context, amount);
         const condition = [detail, note, skill && F.skillLabel(skill) + " +3"].filter(Boolean).join(" · ");
         if (condition) btn.append(el("small", "choice-note", condition));
       });

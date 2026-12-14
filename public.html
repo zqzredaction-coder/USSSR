@@ -885,6 +885,51 @@ body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contr
 body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contracted .seasonplan-mark { visibility: hidden; }
 #ui-root #passages .fl-price { margin-top: .25rem; color: #d8bc8f; font-size: .93em; line-height: 1.5; }
 #ui-root #passages .fl-question { margin: .8rem 0 .5rem; color: #f3d7ad; line-height: 1.55; }
+
+/* The council also opens in SugarCube's own dialog, outside #passages. */
+#ui-dialog .reform-dialog-body button.fl-vote,
+#ui-root #passages .federation-panel button.fl-vote,
+#ui-root #passages .federation-request-action:has([data-fire-request]) button {
+  display: block !important;
+  margin: 5px 0 !important;
+  padding: .7rem .9rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-transform: none !important;
+  font: 600 14px/1.5 var(--h-type) !important;
+  border-radius: 6px !important;
+  background: #56321d !important;
+  color: #ffe1b8 !important;
+  border: 1px solid #bc874f !important;
+}
+#ui-dialog .fl-vote small { display: block; font-size: .86em; color: #daba94; }
+#ui-dialog .fl-vote:is(:hover, :focus-visible) { outline: 2px solid #f6ca86; }
+#ui-dialog .fl-vote-story { font: 400 15px/1.65 var(--h-type); color: #f5e0c4; }
+#ui-dialog .fl-vote-story .dialogue-speaker { color: #e8bc79; display: block; font-weight: 700; }
+#ui-dialog .fl-vote-story figure { margin: 1em 0; }
+#ui-dialog .fl-vote-story .fl-media { display: block; margin: auto; max-width: 100%; max-height: 36vh; object-fit: contain; }
+#ui-dialog .fl-vote-story .fl-award .value { text-align: left; white-space: normal; }
+#ui-dialog .fl-vote-story .fl-award .label { margin-right: .6rem; font-weight: bold; }
+#ui-root #passages .federation-request-action:has([data-fire-request]) { flex-direction: column; max-width: 21rem; min-width: 0; }
+/* Let the original two buttons wrap under the council bargain. On short
+   screens scroll all three with the text so the warning stays readable. */
+#ui-dialog .reform-dialog-actions > .fl-vote { flex: 1 0 100%; }
+#ui-dialog .reform-dialog-actions .fl-vote .choice-note { color: #f4d398; font-size: .9em; text-wrap: balance; }
+@media (max-height: 650px) {
+  #ui-dialog .reform-dialog-root .reform-dialog-actions:has(> .fl-vote) { position: static; }
+}
+/* Mishan's action buttons are printed on light parchment, not dark wood. */
+#ui-root #passages .mishan-action-tip:has([data-fire-way]) { flex-direction: column; gap: 6px; }
+#ui-root #passages .mishan-action-tip:has([data-fire-way]) > button { font-size: 12px !important; line-height: 1.35 !important; }
+#ui-root #content-wrapper #passages .mishan-action-tip button[data-fire-way] .choice-note {
+  font-size: .95em !important;
+  font-weight: 700 !important;
+  color: #3a2512 !important;
+}
 </style>
 </head>
 <body>
@@ -212733,7 +212778,7 @@ setup.traditions.syncSessionState = function () {
 
   // Confirm Adoption: once per confirmation. The button is disabled at once, the pending id is cleared, and
   // setup.federation.adoptReform itself refuses a reform that is no longer available.
-  FU.confirmAdoption = function (button) {
+  FU.confirmAdoption = function (button, service = false) {
     const V = State.variables;
     const id = String(button?.getAttribute("data-fed-adopt") || "");
     if (FU.busy || !id || !button || button.disabled || String(V.pendingReform || "") !== id) return null;
@@ -212750,6 +212795,7 @@ setup.traditions.syncSessionState = function () {
       if (result && result.ok) {
         FU.runVictoryHook();
         FU.pendingNav = "Federation";
+        if (service) setup.fire.vote("reform", result);
       }
     } finally {
       FU.busy = false;
@@ -212768,7 +212814,7 @@ setup.traditions.syncSessionState = function () {
     });
   };
 
-  FU.confirmDisband = function (button) {
+  FU.confirmDisband = function (button, service = false) {
     const V = State.variables;
     if (FU.busy || !button || button.disabled || V.pendingFederationDisband !== true) return null;
     FU.busy = true;
@@ -212783,6 +212829,7 @@ setup.traditions.syncSessionState = function () {
       V.lastFederationDisbandResult = result;
       FU.runVictoryHook();
       FU.pendingNav = "Hub_1";
+      if (service) setup.fire.vote("disband", result);
     } finally {
       FU.busy = false;
     }
@@ -216960,7 +217007,7 @@ This first Clash prototype records the duel as a victory.
   &lt;&lt;if _canPay&gt;&gt;
     &lt;&lt;button &quot;Make up the difference (50 resources)&quot;&gt;&gt;
       &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationWeakLinkState.choice = &quot;makeup&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_WeakLink_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
-    &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;major_federation_weak_link_supply&quot; &quot;Event_Federation_WeakLink_Resolve&quot;&gt;&gt;
+    &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;major_federation_weak_link_supply&quot; &quot;Event_Federation_WeakLink_Resolve&quot; &quot;&quot; &quot;resources&quot; 50&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;Requires 50 resources.&quot;&gt;Make up the difference (50 resources)&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
@@ -223796,7 +223843,7 @@ Then he leans back in his chair and waits.
 &lt;&lt;set _tributePreview = setup.mishanContact.getTributePreview()&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Give him the tribute&lt;/span&gt;&lt;span class=&#39;choice-note&#39;&gt;[&lt;&lt;print _tributePreview.food&gt;&gt; Food, &lt;&lt;print _tributePreview.resources&gt;&gt; Resources, &lt;&lt;print _tributePreview.goods&gt;&gt; Goods]&lt;/span&gt;&quot;&gt;&gt;
   &lt;&lt;if setup.mishanContact.commit(&quot;compliance&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_MishanContact_TestResolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
-&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Event_Major_MishanContact_Test_gift&quot; &quot;Event_Major_MishanContact_TestResolve&quot; &quot;&quot; &quot;price&quot;&gt;&gt;
+&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Event_Major_MishanContact_Test_gift&quot; &quot;Event_Major_MishanContact_TestResolve&quot; &quot;&quot;&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Refuse&lt;/span&gt;&quot;&gt;&gt;
   &lt;&lt;run setup.mishanContact.commit(&quot;refusal&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_MishanContact_TestResolve&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Event_Major_MishanContact_Test_no&quot; &quot;Event_Major_MishanContact_TestResolve&quot;&gt;&gt;
@@ -225520,7 +225567,7 @@ Something unfinished.
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _echoes.canUse&gt;&gt;
-  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Reach Into What Remains [Cost: 15 Belief]&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;if setup.oldBones.commitEchoes()&gt;&gt;&lt;&lt;goto &quot;Event_Major_OldBones_Echoes_1&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;fireWay &quot;major_old_bones&quot;&gt;&gt;
+  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Reach Into What Remains [Cost: 15 Belief]&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;if setup.oldBones.commitEchoes()&gt;&gt;&lt;&lt;goto &quot;Event_Major_OldBones_Echoes_1&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;fireWay &quot;major_old_bones&quot; &quot;&quot; &quot;&quot; &quot;belief&quot; _echoes.cost&gt;&gt;
 &lt;&lt;elseif !_echoes.owned&gt;&gt;
   &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;Requires Lingering Echoes Power.&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Reach Into What Remains [Cost: 15 Belief]&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;else&gt;&gt;
@@ -228175,7 +228222,7 @@ They lay out their wares—objects of carved wood and woven reed, unfamiliar and
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Let power bleed into your words, a subtle fire that warms them to your way of thinking. (Sway: &lt;&lt;print _swayCost&gt;&gt; Belief)&lt;/span&gt;&quot;&gt;&gt;
       &lt;&lt;set _entry.tradeState.choice = &quot;sway&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_Major_TribeTrade_Resolve&quot;&gt;&gt;
-    &lt;&lt;/button&gt;&gt;&lt;&lt;if _entry and _tid and _tribe&gt;&gt;&lt;&lt;fireWay &quot;road_Event_Major_TribeTrade_spell&quot; &quot;Event_Major_TribeTrade_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+    &lt;&lt;/button&gt;&gt;&lt;&lt;if _entry and _tid and _tribe&gt;&gt;&lt;&lt;fireWay &quot;road_Event_Major_TribeTrade_spell&quot; &quot;Event_Major_TribeTrade_Resolve&quot; &quot;&quot; &quot;belief&quot; _swayCost&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot;
 title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief.&#39;) : &#39;You have not acquired Sway.&#39;&gt;&gt;&quot;&gt;
@@ -229680,7 +229727,7 @@ These types tend to sow discord and instability if left unchecked. The question 
     &lt;&lt;button &quot;Sway her to your cause (Sway: &lt;&lt;print _swayCost&gt;&gt; Belief)&quot;&gt;&gt;
       &lt;&lt;set $warOfferingApproach = &quot;sway&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_Major_WarOffering_Result&quot;&gt;&gt;
-    &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;major_war_offering_sway&quot;&gt;&gt;
+    &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;major_war_offering_sway&quot; &quot;&quot; &quot;&quot; &quot;belief&quot; _swayCost&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief.&#39;) : &#39;You have not acquired Sway.&#39;&gt;&gt;&quot;&gt;Sway her to your cause (Sway: &lt;&lt;print _swayCost&gt;&gt; Belief)&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
@@ -229955,7 +230002,7 @@ They are waiting to see where the blessing will come from.
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Give them your blessing personally.&quot;&gt;&gt;&lt;&lt;run setup.whereBlessingFalls.selectChoice(_entry, &quot;personal&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_WhereBlessingFalls_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;major_tradition_where_blessing_falls&quot; &quot;Event_Major_WhereBlessingFalls_Resolve&quot; &quot;charisma&quot;&gt;&gt;
   &lt;&lt;if _spark.canUse&gt;&gt;
-    &lt;&lt;button &quot;Give them something more than words. — Spark&quot;&gt;&gt;&lt;&lt;run setup.whereBlessingFalls.selectChoice(_entry, &quot;spark&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_WhereBlessingFalls_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;major_tradition_where_blessing_falls_spark&quot; &quot;Event_Major_WhereBlessingFalls_Resolve&quot;&gt;&gt;
+    &lt;&lt;button &quot;Give them something more than words. — Spark&quot;&gt;&gt;&lt;&lt;run setup.whereBlessingFalls.selectChoice(_entry, &quot;spark&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_WhereBlessingFalls_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;major_tradition_where_blessing_falls_spark&quot; &quot;Event_Major_WhereBlessingFalls_Resolve&quot; &quot;&quot; &quot;belief&quot; _spark.cost&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;&lt;&lt;print _spark.tooltip&gt;&gt;&quot;&gt;Give them something more than words(Spark: 20 Belief)&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
@@ -232718,6 +232765,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
                       &lt;span class=&quot;federation-request-accepted&quot;&gt;Accepted&lt;/span&gt;
                     &lt;&lt;else&gt;&gt;
                       &lt;&lt;button &quot;Hear Request&quot;&gt;&gt;&lt;&lt;set $lastCouncilRequestOpen = setup.federation.beginCouncilRequest(_requestId)&gt;&gt;&lt;&lt;/button&gt;&gt;
+                      &lt;&lt;firePetition _requestId&gt;&gt;
                     &lt;&lt;/if&gt;&gt;
                   &lt;&lt;/capture&gt;&gt;
                 &lt;/div&gt;
@@ -232909,6 +232957,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
     &lt;&lt;if _result&gt;&gt;
       &lt;section class=&quot;federation-panel federation-reform-result&quot;&gt;
         &lt;div class=&quot;federation-panel-title&quot;&gt;Result&lt;/div&gt;
+        &lt;&lt;fireVoteResult _result&gt;&gt;
         &lt;div class=&quot;federation-reform-result-grid&quot;&gt;
           &lt;div class=&quot;federation-reform-stat&quot;&gt;&lt;span&gt;Reform&lt;/span&gt;&lt;strong&gt;&lt;&lt;print _result.reformName&gt;&gt;&lt;/strong&gt;&lt;/div&gt;
           &lt;div class=&quot;federation-reform-stat&quot;&gt;&lt;span&gt;Reform Progress&lt;/span&gt;&lt;strong&gt;&lt;&lt;print setup.federation.formatReformProgress(_result.progressBefore)&gt;&gt; &amp;rarr; 0&lt;/strong&gt;&lt;/div&gt;
@@ -232981,6 +233030,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
           &lt;&lt;/if&gt;&gt;
         &lt;/div&gt;
         &lt;div class=&quot;federation-actions&quot;&gt;
+          &lt;&lt;fireVote &quot;reform&quot; _preview.def.id&gt;&gt;
           &lt;&lt;button &quot;Confirm Adoption&quot;&gt;&gt;
             &lt;&lt;set $lastReformResult = setup.federation.adoptReform($pendingReform)&gt;&gt;
             &lt;&lt;if $questFlags and $questFlags.q_dominate_region_started&gt;&gt;&lt;&lt;updateVictory_DominateRegion&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -233055,6 +233105,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
     &lt;/div&gt;
 
     &lt;div class=&quot;reform-dialog-actions&quot;&gt;
+      &lt;&lt;fireVote &quot;disband&quot;&gt;&gt;
       &lt;span class=&quot;rd-secondary&quot; data-fed-initial-focus&gt;&lt;&lt;button &quot;Cancel&quot;&gt;&gt;&lt;&lt;set $pendingFederationDisband = false&gt;&gt;&lt;&lt;run setup.federationUI.close()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;
       &lt;span class=&quot;dialog-danger-action&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;macro-button&quot; data-fed-disband=&quot;1&quot;&gt;Yes, Disband It&lt;/button&gt;&lt;/span&gt;
     &lt;/div&gt;
@@ -233076,6 +233127,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
       &lt;div class=&quot;reform-dialog-title&quot;&gt;Federation Disbanded&lt;/div&gt;
       &lt;div class=&quot;rd-result-line&quot;&gt;&lt;&lt;print _result.federationName&gt;&gt; has ended. Federation reforms and buffs are no longer active, and former members are once again outside the pact.&lt;/div&gt;
     &lt;/header&gt;
+    &lt;&lt;fireVoteResult _result&gt;&gt;
     &lt;section class=&quot;rd-section&quot;&gt;
       &lt;div class=&quot;rd-section-head&quot;&gt;&lt;span class=&quot;rd-section-title&quot;&gt;Relations changed&lt;/span&gt;&lt;&lt;if _result.reactions.length&gt;&gt;&lt;span class=&quot;rd-count&quot;&gt;&lt;&lt;print _result.reactions.length&gt;&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
       &lt;&lt;if _result.reactions.length is 0&gt;&gt;
@@ -233159,6 +233211,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
   &lt;/div&gt;
 
   &lt;div class=&quot;reform-dialog-actions&quot;&gt;
+    &lt;&lt;fireVote &quot;reform&quot; _preview.def.id&gt;&gt;
     &lt;span class=&quot;rd-secondary&quot; data-fed-initial-focus&gt;&lt;&lt;button &quot;Cancel&quot;&gt;&gt;&lt;&lt;set $pendingReform = null&gt;&gt;&lt;&lt;run setup.federationUI.close()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;
     &lt;span class=&quot;rd-primary&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;macro-button&quot; @data-fed-adopt=&quot;_preview.def.id&quot;&gt;Confirm Adoption&lt;/button&gt;&lt;/span&gt;
   &lt;/div&gt;
@@ -233185,6 +233238,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
     &lt;div class=&quot;reform-dialog-title&quot;&gt;&lt;&lt;print _result.reformName&gt;&gt; &amp;mdash; Adopted&lt;/div&gt;
     &lt;div class=&quot;rd-result-line&quot;&gt;The council fire shifts. The pact has changed.&lt;/div&gt;
   &lt;/header&gt;
+    &lt;&lt;fireVoteResult _result&gt;&gt;
 
   &lt;div class=&quot;rd-result-facts&quot;&gt;
     &lt;div class=&quot;rd-fact&quot;&gt;&lt;span&gt;Reform Progress&lt;/span&gt;&lt;strong&gt;&lt;&lt;print setup.federation.formatReformProgress(_result.progressBefore)&gt;&gt; &amp;rarr; 0&lt;/strong&gt;&lt;/div&gt;
@@ -233236,7 +233290,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
       &lt;/div&gt;
     &lt;/header&gt;
     &lt;&lt;if _hasFed&gt;&gt;
-      &lt;label class=&quot;reform-dialog-desc&quot; for=&quot;federation-rename-input&quot;&gt;Choose the custom name used before the fixed &lt;b&gt;Federation&lt;/b&gt; suffix.&lt;/label&gt;
+      &lt;label class=&quot;reform-dialog-desc&quot; for=&quot;federation-rename-input&quot;&gt;Введи название. Игра добавит к нему слово «Союз».&lt;/label&gt;
       &lt;div id=&quot;federation-rename-field&quot; class=&quot;federation-rename-field&quot;&gt;
         &lt;input id=&quot;federation-rename-input&quot; type=&quot;text&quot; maxlength=&quot;42&quot; autocomplete=&quot;off&quot; aria-describedby=&quot;federation-rename-error&quot; aria-label=&quot;Federation name&quot;&gt;
         &lt;div class=&quot;federation-rename-suffix&quot;&gt;Federation&lt;/div&gt;
@@ -233244,6 +233298,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
       &lt;div id=&quot;federation-rename-error&quot; class=&quot;federation-rename-error&quot; role=&quot;alert&quot; aria-live=&quot;assertive&quot;&gt;&lt;/div&gt;
       &lt;&lt;run setTimeout(function () { var input = document.getElementById(&quot;federation-rename-input&quot;); if (input) { input.value = setup.federation.getEditableNamePart(); input.focus(); input.select(); } }, 0)&gt;&gt;
       &lt;div class=&quot;reform-dialog-actions&quot;&gt;
+        &lt;&lt;fireVote &quot;rename&quot;&gt;&gt;
         &lt;span class=&quot;rd-secondary&quot;&gt;&lt;&lt;button &quot;Cancel&quot;&gt;&gt;
           &lt;&lt;set $lastFederationRenameResult = null&gt;&gt;
           &lt;&lt;run setup.federationUI.close()&gt;&gt;
@@ -242557,7 +242612,7 @@ try {
           &lt;&lt;set $pendingMishanFederationOperation = _op.id&gt;&gt;
           &lt;&lt;set $pendingMishanFederationOperationResult = setup.mishan.commitFederationOperation(_op.id)&gt;&gt;
           &lt;&lt;goto &quot;Mishan_FederationOperationResult&quot;&gt;&gt;
-        &lt;&lt;/button&gt;&gt;&lt;&lt;if _op.id is &quot;disrupt_tribute&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations_press&quot; &quot;Mishan_FederationOperationResult&quot;&gt;&gt;&lt;&lt;elseif _op.id is &quot;disrupt_extraction&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations_camp&quot; &quot;Mishan_FederationOperationResult&quot;&gt;&gt;&lt;&lt;elseif _op.id is &quot;harass_walled_lands&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations_ring&quot; &quot;Mishan_FederationOperationResult&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations&quot; &quot;Mishan_FederationOperationResult&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/span&gt;
+        &lt;&lt;/button&gt;&gt;&lt;&lt;if _op.id is &quot;disrupt_tribute&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations_press&quot; &quot;Mishan_FederationOperationResult&quot; &quot;&quot; &quot;cohesion&quot; _op.cost&gt;&gt;&lt;&lt;elseif _op.id is &quot;disrupt_extraction&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations_camp&quot; &quot;Mishan_FederationOperationResult&quot; &quot;&quot; &quot;cohesion&quot; _op.cost&gt;&gt;&lt;&lt;elseif _op.id is &quot;harass_walled_lands&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations_ring&quot; &quot;Mishan_FederationOperationResult&quot; &quot;&quot; &quot;cohesion&quot; _op.cost&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_FederationOperations&quot; &quot;Mishan_FederationOperationResult&quot; &quot;&quot; &quot;cohesion&quot; _op.cost&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/span&gt;
         &lt;&lt;/capture&gt;&gt;
       &lt;&lt;else&gt;&gt;
         &lt;span class=&quot;mishan-action-tip ti-btn-tip is-disabled&quot; tabindex=&quot;0&quot; @data-tip=&quot;_op.reason&quot;&gt;&lt;span class=&quot;macro-button disabled&quot; role=&quot;button&quot; aria-disabled=&quot;true&quot;&gt;Unavailable&lt;/span&gt;&lt;/span&gt;
@@ -243451,7 +243506,7 @@ try {
   &lt;/div&gt;
   &lt;&lt;set _fwOpts = { playerBands: _ourBands, targetId: _t ? _t.id : &quot;&quot;, existing: setup.federationWarbands.getDefenseExistingAllies() }&gt;&gt;&lt;&lt;set _fwReturn = &quot;Mishan_PunitiveRaid_Defense_Setup&quot;&gt;&gt;&lt;&lt;include &quot;Raid_V1_FederationDoctrine&quot;&gt;&gt;
   &lt;div class=&quot;raidv1-planreadout&quot; data-raid-tutorial=&quot;confirm&quot;&gt;&lt;h3&gt;Your Defense Plan&lt;/h3&gt;&lt;strong&gt;&lt;&lt;print _withdrawPlan.label&gt;&gt; · &lt;&lt;print setup.raidV1.getPrepChoice($mishanPunitiveRaidDefenseSetup.prepChoice).label&gt;&gt; · Led by &lt;&lt;print _leaderView.name&gt;&gt;&lt;/strong&gt;&lt;p&gt;&lt;&lt;if _fortified&gt;&gt;Fortified&lt;&lt;else&gt;&gt;Exposed&lt;&lt;/if&gt;&gt; camp · &lt;&lt;print _ourBands&gt;&gt; tribal &lt;&lt;print _ourBands === 1 ? &quot;warband&quot; : &quot;warbands&quot;&gt;&gt;&lt;&lt;if $raidCtx.federationDefenseAssist&gt;&gt; · Federation aid: &lt;&lt;print $raidCtx.federationDefenseAssist.tribeName&gt;&gt;&lt;&lt;/if&gt;&gt; · &lt;&lt;print _terrainLabel&gt;&gt; terrain&lt;/p&gt;&lt;/div&gt;
-  &lt;div class=&quot;raidv1-panel raidv1-actionrow raidv1-setupactions&quot;&gt;&lt;&lt;button &quot;Begin Defense&quot;&gt;&gt;&lt;&lt;run setup.mishan.startPunitiveRaidDefense($mishanPunitiveRaidDefenseSetup)&gt;&gt;&lt;&lt;if $raidV1 and $raidV1.active&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;goto &quot;Mishan_PunitiveRaid_Defense_Setup&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_PunitiveRaid_Defense_Setup&quot;&gt;&gt;&lt;/div&gt;
+  &lt;div class=&quot;raidv1-panel raidv1-actionrow raidv1-setupactions&quot;&gt;&lt;&lt;button &quot;Begin Defense&quot;&gt;&gt;&lt;&lt;run setup.mishan.startPunitiveRaidDefense($mishanPunitiveRaidDefenseSetup)&gt;&gt;&lt;&lt;if $raidV1 and $raidV1.active&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;goto &quot;Mishan_PunitiveRaid_Defense_Setup&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if $mishanPunitiveRaidDefenseSetup.prepChoice is &quot;leadership&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_PunitiveRaid_Defense_Setup_leadership&quot;&gt;&gt;&lt;&lt;elseif $mishanPunitiveRaidDefenseSetup.prepChoice is &quot;strength&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_PunitiveRaid_Defense_Setup_strength&quot;&gt;&gt;&lt;&lt;elseif $mishanPunitiveRaidDefenseSetup.prepChoice is &quot;spark&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_PunitiveRaid_Defense_Setup_spark&quot; &quot;&quot; &quot;&quot; &quot;belief&quot; _prepDefs.spark.cost&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;fireWay &quot;way_Mishan_PunitiveRaid_Defense_Setup&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="456" name="Mishan_PunitiveRaid_Result" tags="tribal hideUIscroll raidUI hub_earlytribal_raid" position="3150,3050" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _r = setup.mishan.finalizePunitiveRaid()&gt;&gt;&lt;&lt;set $mishanPunitiveShowLog = $mishanPunitiveShowLog ?? false&gt;&gt;&lt;&lt;set _logButton = $mishanPunitiveShowLog ? &quot;Hide Battle Log&quot; : &quot;View Battle Log&quot;&gt;&gt;
 &lt;&lt;set _sign = function(n){ return Number(n) &gt; 0 ? &quot;+&quot; + Number(n) : String(Number(n) || 0); }&gt;&gt;&lt;&lt;/silently&gt;&gt;
@@ -244294,7 +244349,7 @@ try {
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Remind them what happens when you poke fire (Use Spark) (Spark: &lt;&lt;print _sparkCost&gt;&gt; Belief) — Auto success&lt;/span&gt;&quot;&gt;&gt;
       &lt;&lt;set $q_outcast_brother_01_choice = &quot;spark&quot;&gt;&gt;
       &lt;&lt;goto &quot;Quest1_BrotherSave_Resolve&quot;&gt;&gt;
-    &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;path_brother_flame&quot;&gt;&gt;
+    &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;path_brother_flame&quot; &quot;&quot; &quot;&quot; &quot;belief&quot; _sparkCost&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;&lt;&lt;print _hasSpark ? (&#39;Need &#39; + _sparkCost + &#39; Belief.&#39;) : &#39;You have not acquired Spark.&#39;&gt;&gt;&quot;&gt;
       &lt;span class=&quot;choice-text&quot;&gt;Remind them what happens when you poke fire (Use Spark) (Spark: &lt;&lt;print _sparkCost&gt;&gt; Belief) — Auto success&lt;/span&gt;
@@ -244705,7 +244760,7 @@ That was causing other passages to &quot;stick&quot; to the brother. */
       &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Try to save him with Mend Wounds (Mend Wounds: &lt;&lt;print _mendCost&gt;&gt; Belief)&lt;/span&gt;&quot;&gt;&gt;
         &lt;&lt;set $q_outcast_brother_01_second_choice = &quot;mend_wounds&quot;&gt;&gt;
         &lt;&lt;goto &quot;Quest1_BrotherSave_FinalResolve&quot;&gt;&gt;
-      &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest1_BrotherSave_Resolve&quot; &quot;Quest1_BrotherSave_FinalResolve&quot; &quot;&quot; &quot;price&quot;&gt;&gt;
+      &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest1_BrotherSave_Resolve&quot; &quot;Quest1_BrotherSave_FinalResolve&quot; &quot;&quot; &quot;belief&quot; _mendCost&gt;&gt;
     &lt;&lt;else&gt;&gt;
       &lt;span class=&quot;macro-button disabled&quot; title=&quot;&lt;&lt;print _hasMend ? (&#39;Need &#39; + _mendCost + &#39; Belief.&#39;) : &#39;You have not acquired Mend Wounds.&#39;&gt;&gt;&quot;&gt;
         &lt;span class=&quot;choice-text&quot;&gt;Try to save him with Mend Wounds (Mend Wounds: &lt;&lt;print _mendCost&gt;&gt; Belief)&lt;/span&gt;
@@ -245858,7 +245913,7 @@ The expedition is no longer available here.
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;If human flesh isn&#39;t enough, perhaps wooden flesh might be. — Heartwood Flesh, 10 Belief&lt;/span&gt;&quot;&gt;&gt;
       &lt;&lt;run setup.hollowHill.startHeartwoodAttempt()&gt;&gt;
       &lt;&lt;goto &quot;Quest_HollowHill_Resolve&quot;&gt;&gt;
-    &lt;&lt;/button&gt;&gt;&lt;&lt;if _expedition.ok&gt;&gt;&lt;&lt;fireWay &quot;path_hill_bark&quot; &quot;Quest_HollowHill_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+    &lt;&lt;/button&gt;&gt;&lt;&lt;if _expedition.ok&gt;&gt;&lt;&lt;fireWay &quot;path_hill_bark&quot; &quot;Quest_HollowHill_Resolve&quot; &quot;&quot; &quot;belief&quot; 10&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;&lt;&lt;print _heartwood.reason&gt;&gt;&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;If human flesh isn&#39;t enough, perhaps wooden flesh might be. — Heartwood Flesh, 10 Belief&lt;/span&gt;&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
@@ -246472,14 +246527,14 @@ It won’t be moving anymore.
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _echoes.canUse&gt;&gt;
-  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Reach Into What Remains [Cost: 15 Belief]&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;if setup.oldBones.commitEchoes()&gt;&gt;&lt;&lt;goto &quot;Event_Major_OldBones_Echoes_1&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if setup.oldBones.getQuest(&quot;q_old_bones_strange_remains&quot;)?.status is &quot;active&quot;&gt;&gt;&lt;&lt;fireWay &quot;path_bones_echo&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Reach Into What Remains [Cost: 15 Belief]&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;if setup.oldBones.commitEchoes()&gt;&gt;&lt;&lt;goto &quot;Event_Major_OldBones_Echoes_1&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if setup.oldBones.getQuest(&quot;q_old_bones_strange_remains&quot;)?.status is &quot;active&quot;&gt;&gt;&lt;&lt;fireWay &quot;path_bones_echo&quot; &quot;&quot; &quot;&quot; &quot;belief&quot; _echoes.cost&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;elseif !_echoes.owned&gt;&gt;
   &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;Requires Lingering Echoes Power.&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Reach Into What Remains [Cost: 15 Belief]&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;else&gt;&gt;
   &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;Requires 15 Belief.&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Reach Into What Remains [Cost: 15 Belief]&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;if Number($energy ?? 0) &gt;= 1&gt;&gt;
-  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Study the Remains Again [Cost: 1 Action Point]&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.oldBones.beginWisdomStudy(true)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if setup.oldBones.getQuest(&quot;q_old_bones_strange_remains&quot;)?.status is &quot;active&quot;&gt;&gt;&lt;&lt;fireWay &quot;path_bones&quot; &quot;&quot; &quot;wisdom&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Study the Remains Again [Cost: 1 Action Point]&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.oldBones.beginWisdomStudy(true)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if setup.oldBones.getQuest(&quot;q_old_bones_strange_remains&quot;)?.status is &quot;active&quot;&gt;&gt;&lt;&lt;fireWay &quot;path_bones&quot; &quot;&quot; &quot;wisdom&quot; &quot;energy&quot; 1&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;else&gt;&gt;
   &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;Requires 1 Action Point.&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Study the Remains Again [Cost: 1 Action Point]&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
@@ -246815,7 +246870,7 @@ Somehow, you doubt it.
 &lt;p&gt;&lt;b&gt;That does not mean he is eager to betray Mishan to avoid it. Fear of Kavonok alone would make that dangerous, and after watching him work, you doubt fear is the only thing keeping him loyal. Whatever he thinks of the man ruling the city, Mishan itself appears to matter to him.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Still, a man who values his own life has something to bargain with.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;You already know enough about Tayan&#39;s work to understand that removing him would inconvenience Mishan. A man trusted to inspect its outposts, redirect workers, and decide where its reach should spread almost certainly knows far more than what you learned by watching him.&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;The question is whether you need him alive long enough to hear it.&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Kill Tayan immediately&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveDisposition(&quot;kill&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Kill&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_Tayan_Captive&quot; &quot;Quest_Tayan_Kill&quot;&gt;&gt;&lt;&lt;button &quot;Convince him to talk.&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;normal&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_Tayan_Captive_talk&quot; &quot;Quest_Tayan_Interrogation&quot; &quot;charisma&quot;&gt;&gt;&lt;&lt;if _a.sway&gt;&gt;&lt;&lt;button &quot;Use Sway. - 20 Belief&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;sway&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_Tayan_Captive_sway&quot; &quot;Quest_Tayan_Interrogation&quot; &quot;charisma&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;macro-button disabled&quot; @title=&quot;_a.reason&quot;&gt;Use Sway. - 20 Belief&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="505" name="Quest_Tayan_Capture" tags="woods tribal hideUIscroll storyScroll" position="3300,2350" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;&lt;p&gt;&lt;b&gt;Your people have the site under control by the time Tayan is brought to you.&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;The question is whether you need him alive long enough to hear it.&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Kill Tayan immediately&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveDisposition(&quot;kill&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Kill&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_Tayan_Captive&quot; &quot;Quest_Tayan_Kill&quot;&gt;&gt;&lt;&lt;button &quot;Convince him to talk.&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;normal&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_Tayan_Captive_talk&quot; &quot;Quest_Tayan_Interrogation&quot; &quot;charisma&quot;&gt;&gt;&lt;&lt;if _a.sway&gt;&gt;&lt;&lt;button &quot;Use Sway. - 20 Belief&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;sway&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_Tayan_Captive_sway&quot; &quot;Quest_Tayan_Interrogation&quot; &quot;charisma&quot; &quot;belief&quot; 20&gt;&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;macro-button disabled&quot; @title=&quot;_a.reason&quot;&gt;Use Sway. - 20 Belief&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="505" name="Quest_Tayan_Capture" tags="woods tribal hideUIscroll storyScroll" position="3300,2350" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;&lt;p&gt;&lt;b&gt;Your people have the site under control by the time Tayan is brought to you.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;The struggle around the clearing is dying down. Some of your warriors move between the shelters and pits, securing anything useful and making certain nobody slips away unnoticed, while others deal with what remains of the escort and the workers who were still close enough to become a problem.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;You do not need to give every order yourself. The important part is already understood.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;No loose ends.&lt;/b&gt;&lt;/p&gt;
@@ -246982,7 +247037,7 @@ Somehow, you doubt it.
 &lt;&lt;button &quot;Draw part of the escort away.&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveCapture(&quot;leadership&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_CaptureResult&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _exp.ok&gt;&gt;&lt;&lt;fireWay &quot;path_tayan&quot; &quot;Quest_Tayan_CaptureResult&quot; &quot;leadership&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;button &quot;Take him before they can react.&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveCapture(&quot;strength&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_CaptureResult&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _exp.ok&gt;&gt;&lt;&lt;fireWay &quot;path_tayan_seize&quot; &quot;Quest_Tayan_CaptureResult&quot; &quot;strength&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if _available.wildling&gt;&gt;&lt;&lt;button &quot;Let &lt;&lt;print $wildlingName&gt;&gt; prepare an ambush.&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveCapture(&quot;wildling&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_CaptureResult&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _exp.ok&gt;&gt;&lt;&lt;fireWay &quot;path_tayan_wait&quot; &quot;Quest_Tayan_CaptureResult&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
-&lt;&lt;if _available.spark&gt;&gt;&lt;&lt;button &quot;Use Spark to break the escort. - 15 Belief&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveCapture(&quot;spark&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_CaptureResult&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _exp.ok&gt;&gt;&lt;&lt;fireWay &quot;path_tayan_spark&quot; &quot;Quest_Tayan_CaptureResult&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;macro-button disabled&quot; @title=&quot;_available.sparkReason&quot;&gt;Use Spark to break the escort. - 15 Belief&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if _available.spark&gt;&gt;&lt;&lt;button &quot;Use Spark to break the escort. - 15 Belief&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveCapture(&quot;spark&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_CaptureResult&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _exp.ok&gt;&gt;&lt;&lt;fireWay &quot;path_tayan_spark&quot; &quot;Quest_Tayan_CaptureResult&quot; &quot;&quot; &quot;belief&quot; 15&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;macro-button disabled&quot; @title=&quot;_available.sparkReason&quot;&gt;Use Spark to break the escort. - 15 Belief&lt;/span&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;else&gt;&gt;&lt;&lt;button &quot;Return to Camp&quot; &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="509" name="Quest_Tayan_Interrogation" tags="woods tribal hideUIscroll storyScroll" position="3475,2350" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _r = setup.tayan.getRun()&gt;&gt;&lt;&lt;set _i = _r ? _r.interrogation : null&gt;&gt;&lt;&lt;/silently&gt;&gt;&lt;div class=&quot;hub-textbox&quot;&gt;&lt;&lt;if _i&gt;&gt;&lt;div class=&quot;result-list result-list-check&quot;&gt;&lt;div class=&quot;result-line result-line-check-outcome &lt;&lt;if _i.success&gt;&gt;is-pass&lt;&lt;else&gt;&gt;is-fail&lt;&lt;/if&gt;&gt;&quot;&gt;&lt;span class=&quot;label&quot;&gt;Charisma Check&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;if _i.success&gt;&gt;PASSED&lt;&lt;else&gt;&gt;FAILED&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Roll&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;d20 = &lt;&lt;print _i.check.roll&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Charisma + d20 vs DC&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _i.check.total&gt;&gt; / &lt;&lt;print _i.check.dc&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;&lt;if _i.kind is &quot;sway&quot;&gt;&gt;&lt;p&gt;&lt;b&gt;You decide that Tayan&#39;s caution deserves something more than ordinary persuasion.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;You still begin with words.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Kavonok is not Mishan.&lt;/b&gt;&lt;/p&gt;
@@ -248427,7 +248482,7 @@ You will need to find where it went before another attempt can be made.
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Ignore the remains and continue searching.&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $questFlags.q_wildling_second_remains_choice = &quot;leave&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_WildlingSecond_04&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_WildlingSecond_03&quot; &quot;Quest_WildlingSecond_04&quot;&gt;&gt;
 &lt;&lt;if _echoes.canUse&gt;&gt;
-  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Third Eye: Lingering Echoes — 20 Belief&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;if setup.wildlingSecondQuest.commitEchoes()&gt;&gt;&lt;&lt;goto &quot;Quest_WildlingSecond_03A&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_WildlingSecond_03_echo&quot; &quot;Quest_WildlingSecond_03A&quot;&gt;&gt;
+  &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Third Eye: Lingering Echoes — 20 Belief&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;if setup.wildlingSecondQuest.commitEchoes()&gt;&gt;&lt;&lt;goto &quot;Quest_WildlingSecond_03A&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;fireWay &quot;way_Quest_WildlingSecond_03_echo&quot; &quot;Quest_WildlingSecond_03A&quot; &quot;&quot; &quot;belief&quot; _echoes.cost&gt;&gt;
 &lt;&lt;elseif !_echoes.owned&gt;&gt;
   &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;Requires Lingering Echoes Power.&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Third Eye: Lingering Echoes — 20 Belief&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;else&gt;&gt;
@@ -251918,7 +251973,7 @@ Her gaze hardens again, armor snapping back into place.
     &lt;&lt;button &quot;Begin Defense&quot;&gt;&gt;
       &lt;&lt;run setup.raidV1.initDefense(Object.assign({}, $raidV1DefenseSetup, { targetId: _t.id }))&gt;&gt;
       &lt;&lt;if $raidV1 and $raidV1.active&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Defense_Setup&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
-    &lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;road_Raid_V1_Defense_Setup&quot;&gt;&gt;
+    &lt;&lt;/button&gt;&gt;&lt;&lt;if $raidV1DefenseSetup.prepChoice is &quot;leadership&quot;&gt;&gt;&lt;&lt;fireWay &quot;road_Raid_V1_Defense_Setup_leadership&quot;&gt;&gt;&lt;&lt;elseif $raidV1DefenseSetup.prepChoice is &quot;strength&quot;&gt;&gt;&lt;&lt;fireWay &quot;road_Raid_V1_Defense_Setup_strength&quot;&gt;&gt;&lt;&lt;elseif $raidV1DefenseSetup.prepChoice is &quot;spark&quot;&gt;&gt;&lt;&lt;fireWay &quot;road_Raid_V1_Defense_Setup_spark&quot; &quot;&quot; &quot;&quot; &quot;belief&quot; _prepDefs.spark.cost&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;fireWay &quot;road_Raid_V1_Defense_Setup&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="563" name="Raid_V1_FederationDoctrine" tags="" position="1825,1150" size="100,100">&lt;&lt;nobr&gt;&gt;
@@ -252271,6 +252326,9 @@ Her gaze hardens again, armor snapping back into place.
         &lt;&lt;run setup.raidV1.init($raidV1Setup)&gt;&gt;
         &lt;&lt;if $raidV1 and $raidV1.active&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Setup&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
       &lt;&lt;/button&gt;&gt;
+      &lt;&lt;if $raidV1Setup.commitment is &quot;light&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Raid_V1_Setup_light&quot; &quot;&quot; &quot;&quot; &quot;energy&quot; _apCost&gt;&gt;
+      &lt;&lt;elseif $raidV1Setup.commitment is &quot;full&quot;&gt;&gt;&lt;&lt;fireWay &quot;way_Raid_V1_Setup_full&quot; &quot;&quot; &quot;&quot; &quot;energy&quot; _apCost&gt;&gt;
+      &lt;&lt;else&gt;&gt;&lt;&lt;fireWay &quot;way_Raid_V1_Setup&quot; &quot;&quot; &quot;&quot; &quot;energy&quot; _apCost&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;else&gt;&gt;
       &lt;span class=&quot;macro-button disabled&quot;&gt;Begin Raid (&lt;&lt;print _apCost&gt;&gt; AP)&lt;/span&gt;
     &lt;&lt;/if&gt;&gt;
@@ -254764,21 +254822,21 @@ setTimeout(function () {
 &lt;/div&gt;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _t and _elig.ok&gt;&gt;
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Make the case&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $mishanBreakTributePending = { tribeId:_tid, gift:&quot;none&quot;, turn:setup.mishan.getCurrentTurn(), resolved:false }&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;breakTribute&quot;, _tid, { gift: &quot;none&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_BreakTribute_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute&quot; &quot;Tribe_Friendly_BreakTribute_Resolve&quot; &quot;charisma&quot; &quot;price&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Make the case&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $mishanBreakTributePending = { tribeId:_tid, gift:&quot;none&quot;, turn:setup.mishan.getCurrentTurn(), resolved:false }&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;breakTribute&quot;, _tid, { gift: &quot;none&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_BreakTribute_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute&quot; &quot;Tribe_Friendly_BreakTribute_Resolve&quot; &quot;charisma&quot;&gt;&gt;
 &lt;&lt;if _smallElig.ok&gt;&gt;
-&lt;&lt;button _smallLabel&gt;&gt;&lt;&lt;set $mishanBreakTributePending = { tribeId:_tid, gift:&quot;small&quot;, turn:setup.mishan.getCurrentTurn(), resolved:false }&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;breakTribute&quot;, _tid, { gift: &quot;small&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_BreakTribute_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute_small&quot; &quot;Tribe_Friendly_BreakTribute_Resolve&quot; &quot;charisma&quot; &quot;price&quot;&gt;&gt;
+&lt;&lt;button _smallLabel&gt;&gt;&lt;&lt;set $mishanBreakTributePending = { tribeId:_tid, gift:&quot;small&quot;, turn:setup.mishan.getCurrentTurn(), resolved:false }&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;breakTribute&quot;, _tid, { gift: &quot;small&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_BreakTribute_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute_small&quot; &quot;Tribe_Friendly_BreakTribute_Resolve&quot; &quot;charisma&quot; &quot;goods&quot; _smallCost&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;setup.diplomacy.blockTitle(_smallElig)&quot;&gt;&lt;&lt;print _smallLabel&gt;&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;if _largeElig.ok&gt;&gt;
-&lt;&lt;button _largeLabel&gt;&gt;&lt;&lt;set $mishanBreakTributePending = { tribeId:_tid, gift:&quot;large&quot;, turn:setup.mishan.getCurrentTurn(), resolved:false }&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;breakTribute&quot;, _tid, { gift: &quot;large&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_BreakTribute_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute_large&quot; &quot;Tribe_Friendly_BreakTribute_Resolve&quot; &quot;charisma&quot; &quot;price&quot;&gt;&gt;
+&lt;&lt;button _largeLabel&gt;&gt;&lt;&lt;set $mishanBreakTributePending = { tribeId:_tid, gift:&quot;large&quot;, turn:setup.mishan.getCurrentTurn(), resolved:false }&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;breakTribute&quot;, _tid, { gift: &quot;large&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_BreakTribute_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute_large&quot; &quot;Tribe_Friendly_BreakTribute_Resolve&quot; &quot;charisma&quot; &quot;goods&quot; _largeCost&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;setup.diplomacy.blockTitle(_largeElig)&quot;&gt;&lt;&lt;print _largeLabel&gt;&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;elseif _t&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;setup.diplomacy.blockTitle(_elig)&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Make the case&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Go Back&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and _elig.ok or setup.fire.continuing(&quot;way_Tribe_Friendly_BreakTribute_no&quot;)&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute_no&quot; &quot;&quot; &quot;price&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Go Back&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and _elig.ok or setup.fire.continuing(&quot;way_Tribe_Friendly_BreakTribute_no&quot;)&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_BreakTribute_no&quot; &quot;&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="621" name="Tribe_Friendly_BreakTribute_Resolve" tags="tribal hideUIscroll storyScroll tent" position="2025,1550" size="100,100">&lt;&lt;silently&gt;&gt;
 /* Diplomacy V2 (D1): displays the committed Break Tribute attempt ($diplomacyResult). The attempt
@@ -255062,7 +255120,7 @@ setTimeout(function () {
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Well, that&#39;s unfortunate...&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;&lt;if _canPay&gt;&gt;
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Accept the Price&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.instigateRaid.accept(_tid)&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_InstigateRaid_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_InstigateRaid_Terms&quot; &quot;Tribe_Friendly_InstigateRaid_Resolve&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Accept the Price&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.instigateRaid.accept(_tid)&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_InstigateRaid_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_Friendly_InstigateRaid_Terms&quot; &quot;Tribe_Friendly_InstigateRaid_Resolve&quot; &quot;&quot; &quot;offer&quot; _o&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;_short&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Accept the Price&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
@@ -255188,12 +255246,12 @@ setTimeout(function () {
 &lt;&lt;if _t and _elig.ok&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Your presence is enough (Charisma · risks insult)&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;visit&quot;, _tid, { gift: &quot;none&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_Visit_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and _elig.ok&gt;&gt;&lt;&lt;fireWay &quot;path_visiting&quot; &quot;Tribe_Friendly_Visit_Resolve&quot; &quot;charisma&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if _smallElig.ok&gt;&gt;
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Bring a small gift (-5 Goods · Charisma)&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;visit&quot;, _tid, { gift: &quot;small&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_Visit_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and _elig.ok&gt;&gt;&lt;&lt;fireWay &quot;path_visiting_small&quot; &quot;Tribe_Friendly_Visit_Resolve&quot; &quot;charisma&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Bring a small gift (-5 Goods · Charisma)&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;visit&quot;, _tid, { gift: &quot;small&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_Visit_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and _elig.ok&gt;&gt;&lt;&lt;fireWay &quot;path_visiting_small&quot; &quot;Tribe_Friendly_Visit_Resolve&quot; &quot;charisma&quot; &quot;goods&quot; `setup.diplomacy.giftCost(&quot;visit&quot;, &quot;small&quot;)`&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;setup.diplomacy.blockTitle(_smallElig)&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Bring a small gift (-5 Goods · Charisma)&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;if _largeElig.ok&gt;&gt;
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Bring a large gift (-15 Goods · Charisma)&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;visit&quot;, _tid, { gift: &quot;large&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_Visit_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and _elig.ok&gt;&gt;&lt;&lt;fireWay &quot;path_visiting_large&quot; &quot;Tribe_Friendly_Visit_Resolve&quot; &quot;charisma&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Bring a large gift (-15 Goods · Charisma)&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;visit&quot;, _tid, { gift: &quot;large&quot; })&gt;&gt;&lt;&lt;goto &quot;Tribe_Friendly_Visit_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and _elig.ok&gt;&gt;&lt;&lt;fireWay &quot;path_visiting_large&quot; &quot;Tribe_Friendly_Visit_Resolve&quot; &quot;charisma&quot; &quot;goods&quot; `setup.diplomacy.giftCost(&quot;visit&quot;, &quot;large&quot;)`&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;setup.diplomacy.blockTitle(_largeElig)&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Bring a large gift (-15 Goods · Charisma)&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
@@ -255364,7 +255422,7 @@ setTimeout(function () {
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _t and _elig.code isnot &quot;direct_access&quot;&gt;&gt;&lt;&lt;hearthTerms _tid 2&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if _t and _elig.ok&gt;&gt;
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Walk Their Camp (Ghost Walk: 5 Belief)&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;infiltrate&quot;, _tid)&gt;&gt;&lt;&lt;goto &quot;Tribe_Hostile_Infiltrate_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and (_elig.ok or _elig.code is &quot;no_power&quot; or _elig.code is &quot;belief&quot;)&gt;&gt;&lt;&lt;fireWay &quot;path_returning&quot; &quot;Tribe_Hostile_Infiltrate_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Walk Their Camp (Ghost Walk: 5 Belief)&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $diplomacyResult = setup.diplomacy.commit(&quot;infiltrate&quot;, _tid)&gt;&gt;&lt;&lt;goto &quot;Tribe_Hostile_Infiltrate_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _t and (_elig.ok or _elig.code is &quot;no_power&quot; or _elig.code is &quot;belief&quot;)&gt;&gt;&lt;&lt;fireWay &quot;path_returning&quot; &quot;Tribe_Hostile_Infiltrate_Resolve&quot; &quot;&quot; &quot;belief&quot; setup.diplomacy.ghostWalkCost&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;elseif _t&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;setup.diplomacy.blockTitle(_elig)&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Walk Their Camp (Ghost Walk: 5 Belief)&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
@@ -255682,18 +255740,18 @@ setTimeout(function () {
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Tribe&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;elseif _view.band is &quot;neutral&quot;&gt;&gt;
 &lt;&lt;if _view.hasGoods&gt;&gt;
-&lt;&lt;button `&quot;&lt;span class=&#39;choice-text&#39;&gt;Pay Goods (-&quot; + _view.goodsCost + &quot; Goods)&lt;/span&gt;&quot;`&gt;&gt;&lt;&lt;run setup.dynamicQuests.acceptKnowledgeShare(_tid, &quot;pay&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_KnowledgeShare&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_KnowledgeShare&quot; &quot;Tribe_KnowledgeShare&quot; &quot;&quot; &quot;price&quot;&gt;&gt;
+&lt;&lt;button `&quot;&lt;span class=&#39;choice-text&#39;&gt;Pay Goods (-&quot; + _view.goodsCost + &quot; Goods)&lt;/span&gt;&quot;`&gt;&gt;&lt;&lt;run setup.dynamicQuests.acceptKnowledgeShare(_tid, &quot;pay&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_KnowledgeShare&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_KnowledgeShare&quot; &quot;Tribe_KnowledgeShare&quot; &quot;&quot; &quot;goods&quot; _view.goodsCost&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;&#39;Not enough Goods — Requires &#39; + _view.goodsCost + &#39; Goods.&#39;&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Pay Goods (-&lt;&lt;print _view.goodsCost&gt;&gt; Goods)&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;if _view.canSway&gt;&gt;
-&lt;&lt;button `&quot;&lt;span class=&#39;choice-text&#39;&gt;Use Sway (-&quot; + _view.swayCost + &quot; Belief)&lt;/span&gt;&quot;`&gt;&gt;&lt;&lt;run setup.dynamicQuests.acceptKnowledgeShare(_tid, &quot;sway&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_KnowledgeShare&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_KnowledgeShare_sway&quot; &quot;Tribe_KnowledgeShare&quot; &quot;&quot; &quot;price&quot;&gt;&gt;
+&lt;&lt;button `&quot;&lt;span class=&#39;choice-text&#39;&gt;Use Sway (-&quot; + _view.swayCost + &quot; Belief)&lt;/span&gt;&quot;`&gt;&gt;&lt;&lt;run setup.dynamicQuests.acceptKnowledgeShare(_tid, &quot;sway&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_KnowledgeShare&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_KnowledgeShare_sway&quot; &quot;Tribe_KnowledgeShare&quot; &quot;&quot; &quot;belief&quot; _view.swayCost&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;span class=&quot;macro-button disabled&quot; @title=&quot;_view.swayDisabledReason&quot;&gt;&lt;span class=&quot;choice-text&quot;&gt;Use Sway (-&lt;&lt;print _view.swayCost&gt;&gt; Belief)&lt;/span&gt;&lt;/span&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Tribe&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;else&gt;&gt;
-&lt;&lt;button `&quot;&lt;span class=&#39;choice-text&#39;&gt;Spend Relations (-&quot; + _view.relationCost + &quot; Relations)&lt;/span&gt;&quot;`&gt;&gt;&lt;&lt;run setup.dynamicQuests.acceptKnowledgeShare(_tid, &quot;relations&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_KnowledgeShare&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_KnowledgeShare_favor&quot; &quot;Tribe_KnowledgeShare&quot; &quot;&quot; &quot;price&quot;&gt;&gt;
+&lt;&lt;button `&quot;&lt;span class=&#39;choice-text&#39;&gt;Spend Relations (-&quot; + _view.relationCost + &quot; Relations)&lt;/span&gt;&quot;`&gt;&gt;&lt;&lt;run setup.dynamicQuests.acceptKnowledgeShare(_tid, &quot;relations&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_KnowledgeShare&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;way_Tribe_KnowledgeShare_favor&quot; &quot;Tribe_KnowledgeShare&quot; &quot;&quot; &quot;relations&quot; _view.relationCost&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Tribe&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
@@ -262957,6 +263015,172 @@ window.ChieftainBook.ru = {
   "Adopt": "Принять",
   "Back to Federation": "Назад к союзу",
   "Return to Federation": "Вернуться к союзу",
+  "Handle It Yourself": "Заняться прощанием самому",
+  "Let the Family Handle It": "Доверить прощание семье",
+  "A name before the shared oath": "Слово, которое объединяет",
+  "Rename Federation": "Название союза",
+  "Enter at least two letters before the fixed Federation suffix.": "Введи не меньше двух букв.",
+  "Yes, Disband It": "Да, распустить",
+  "You can end": "Ты можешь распустить",
+  "immediately. The shared oath will be broken, all federation reform effects and buffs will be lost, and the former members will once again be treated as outside tribes for hostile interactions and events.": "прямо сейчас. Общая клятва утратит силу. Реформы и преимущества союза перестанут действовать. Прежние союзники станут чужими племенами.",
+  "This cannot be undone.": "Решение окончательное.",
+  "The other members will not be happy with this decision: every current member loses relations before the federation is disbanded, as shown above.": "Отношения с каждым из союзных племён ухудшатся. Выше указаны потери при обычном роспуске.",
+  "Federation Reform": "Реформа союза",
+  "Progress spent": "Использовано",
+  "Reform Progress": "Подготовка реформы",
+  "Federation Disbanded": "Союз распущен",
+  "Relations changed": "Изменение отношений",
+  "A final council decision": "Последний совет",
+  "Benefit": "Преимущество",
+  "Adoption": "Принятие",
+  "Reform Decision": "Решение о реформе",
+  "Expected member reactions": "Реакция племён при обычном голосовании",
+  "The completed Progress is spent on this reform.": "На реформу уходит вся подготовка.",
+  "This choice is permanent.": "Это решение нельзя отменить.",
+  "Adopting": "Реформа",
+  "permanently closes": "навсегда закроет путь к реформе",
+  ", and member tribes will resent the loss of independence.": ", и племена будут недовольны потерей независимости.",
+  "No other reform path is closed.": "Остальные реформы останутся доступны.",
+  "The Federation becomes permanently bound.": "Теперь союз нерушим.",
+  "cannot be undone.": "остаётся в силе навсегда.",
+  "Member reactions": "Реакция племён",
+  "Closed path": "Закрытый путь",
+  "The council fire shifts. The pact has changed.": "Совет объявил новые условия союза.",
+  "The shared fire goes cold": "Общий очаг погас",
+  "Reform Adopted": "Реформа принята",
+  "— Adopted": "— принято",
+  "— adopted": "— принято",
+  "relations": "отношения",
+  "A major political decision. Confirm only when ready.": "Оцени последствия перед принятием решения.",
+  "The reform was not adopted.": "Реформу не приняли.",
+  "has ended. Federation reforms and buffs are no longer active, and former members are once again outside the pact.": "больше нет. Реформы и преимущества утратили силу. Бывшие союзники больше не связаны клятвой.",
+  "Shared Provisions": "Общие припасы",
+  "Member camps open their trails and their stores to one another, bartering freely and teaching each other the old ways of drying, smoking and caching food against the lean seasons.": "Союзники делятся запасами, торгуют друг с другом и учат соседей сушить и коптить еду на случай голода.",
+  "Trade with Federation members gains +8 acceptance. Passive Food production increases by 10%. Each turn, after everyone has eaten, 5% of your Unpreserved Food is preserved automatically, so it can no longer spoil.": "К согласию на обмен с союзниками +8. Обычная добыча еды растёт на 10 %. После каждой трапезы 5 % свежих запасов автоматически идут в заготовки и больше не портятся.",
+  "Shared Oath": "Общая клятва",
+  "Shared oath, separate fires, one federation.": "Очаги у каждого свои, клятва одна на всех.",
+  "Federation Stability": "Прочность союза",
+  "Federation Tension": "Напряжение в союзе",
+  "Cohesion Range": "Сплочённость",
+  "Equilibrium": "Равновесие",
+  "Cohesion Equilibrium": "Равновесие союза",
+  "Relations With Members": "Отношения с племенами",
+  "Compatibility With Your Tribe": "Согласие с тобой",
+  "Compatibility Between Members": "Согласие племён между собой",
+  "Other Effects": "Прочее",
+  "Temporary Effects": "Временные влияния",
+  "Main Sources of Harmony & Friction": "Что сближает и что разобщает",
+  "Avg. Relations": "В среднем",
+  "Bound Fires": "Союзные очаги",
+  "Members": "Участники",
+  "Mil Str": "Сила войска",
+  "Member": "Союзник",
+  "Former member": "Бывший союзник",
+  "Shared Matters": "Общие дела",
+  "Federation Requests": "Просьбы к совету",
+  "Federation matters arise by season and remain here until answered, withdrawn, or their response window closes.": "Здесь собираются просьбы племён. Они остаются до ответа, отзыва просьбы или истечения срока.",
+  "No matters currently await your attention.": "Сейчас просьб нет.",
+  "Fires:": "Племена:",
+  "Window:": "Срок:",
+  "Oath Paths": "Пути союза",
+  "Reforms": "Реформы",
+  "Tier": "Ступень",
+  "· Tier": "· ступень",
+  "· T": "· ст.",
+  "I Provision": "I · Припасы",
+  "II Military": "II · Войско",
+  "III Unity": "III · Единство",
+  "IV Capstone": "IV · Общая клятва",
+  "Provision": "Припасы",
+  "Unity": "Единство",
+  "Capstone": "Общая клятва",
+  "Will we share our stores, or our sight?": "Делиться припасами или сведениями?",
+  "Will our strength be shared, or will one head command it?": "Общая дружина или единый предводитель?",
+  "Will our people mingle, or will one sacred voice bind them?": "Жить вместе или молиться вместе?",
+  "Bind the federation as a lasting confederation.": "Закрепить союз навеки.",
+  "Needs Progress": "Ещё не готово",
+  "In effect": "Действует",
+  "Path closed": "Путь закрыт",
+  "Now in effect": "Теперь действует",
+  "Permanently bound": "Нерушимый союз",
+  "No result": "Нет результата",
+  "Cannot Adopt": "Реформа недоступна",
+  "Closed path:": "Закрытый путь:",
+  "Confirm Reform": "Принять реформу?",
+  "No reform selected.": "Выбери реформу.",
+  "The federation is now permanently bound.": "Теперь союз нерушим.",
+  "There is no active federation to rename.": "Нет действующего союза.",
+  "There is no active federation to disband.": "Нет действующего союза.",
+  "The federation was not disbanded.": "Союз не распущен.",
+  "No tribes were affected.": "Отношения с племенами не изменились.",
+  "No member tribes reacted.": "Ни одно племя не возразило.",
+  "No member tribes to react.": "В союзе нет других племён.",
+  "No member tribes remain to react.": "В союзе нет других племён.",
+  "Federation name": "Название союза",
+  "Keep the editable name to 42 characters or fewer.": "Название должно быть не длиннее 42 знаков.",
+  "Benefit:": "Преимущество:",
+  "Reform": "Реформа",
+  "Reactions": "Реакция племён",
+  "Expected Reactions": "Ожидаемая реакция",
+  "After adoption": "После принятия",
+  "Adopting this will close the path to:": "Принятие закроет путь к реформе:",
+  "This reform is permanently in effect.": "Реформа принята навсегда.",
+  "Political consequence": "Последствия для союза",
+  "Political consequences": "Последствия для союза",
+  "You adopted": "Ты выбрал реформу",
+  "instead.": "вместо этой.",
+  "An earlier reform choice permanently closed this path.": "Из-за прежней реформы этот путь навсегда закрыт.",
+  "Locked.": "Недоступно.",
+  "Reform Progress grows each turn while Cohesion stands above 50 and slips while it is below.": "При сплочённости выше 50 подготовка идёт вперёд, ниже 50 — отступает.",
+  "Reform Progress:": "Подготовка:",
+  "After adoption:": "После принятия:",
+  "Permanently closes": "Навсегда закрывает",
+  "Already adopted.": "Уже принято.",
+  "Blocked by an earlier choice.": "Этот путь уже закрыт.",
+  "Earlier reform tier required.": "Нужна реформа предыдущей ступени.",
+  "There is no active Federation.": "Нет действующего союза.",
+  "The Federation needs at least one member tribe to adopt a reform.": "Для реформы нужен хотя бы один союзник.",
+  "Reform Progress is complete. Choose this tier's reform.": "Подготовка завершена. Выбери реформу.",
+  "Mishan Campaign · Federation Channel": "Мишан · Совет союзников",
+  "Coordinate Federation": "Общее решение",
+  "Commit the allied tribes to one coordinated operation this turn.": "Племена могут выполнить одно общее поручение за ход.",
+  "Current Cohesion": "Сплочённость",
+  "Federation Operation": "Поручение",
+  "Used this turn": "Уже отдано",
+  "Cohesion": "Сплочённость",
+  "Cost:": "Цена:",
+  "Disrupt Tribute": "Сорвать сбор дани",
+  "Interfere with Mishan's tributary network.": "Помешать Мишан забрать дань.",
+  "Disrupt Extraction": "Помешать добыче",
+  "Coordinate attacks and obstruction against Mishan's Extraction Outpost network.": "Попросить союзников остановить работу на приисках Мишан.",
+  "Joint Reconnaissance": "Общая разведка",
+  "Coordinate scouts and intelligence across the federation.": "Собрать вести от разведчиков всех племён.",
+  "Harass the Walled Lands": "Под стенами Мишан",
+  "Send coordinated warbands against Mishan's outer holdings.": "Отправить дружины союзников на окраины владений Мишан.",
+  "Operation Committed": "Решение принято",
+  "The allied tribes have accepted their shared task.": "Союзники приняли общее поручение.",
+  "Cohesion Remaining": "Осталось сплочённости",
+  "Cohesion Spent": "Потрачено сплочённости",
+  "The operation could not be committed.": "Поручение не принято.",
+  "Used this turn.": "В этом ходу уже использовано.",
+  "Shared Warbands": "Общие дружины",
+  "No member fights alone. When one tribe takes up spears, every member sends warriors of its own to stand beside it.": "Отныне племена защищают друг друга. Каждое присылает своих воинов.",
+  "Every Federation member able to fight sends one warband to each raid you lead and each raid against your camp. Each allied warband is as strong as its own tribe's Military Strength and numbers allow, and its dead and captured are that tribe's, not yours. Before battle, a deployment doctrine decides who holds the front and who waits in reserve.": "При набеге или защите лагеря каждый боеспособный союзник выставит по дружине. Её сила зависит от родного племени. Потери и плен учитываются у него же. Порядок выступления выбирается перед боем.",
+  "Head of the Federation": "Во главе союза",
+  "Your tribe becomes the war-head of the federation. Others contribute strength upward, leaving their own warbands thinner while they remain members.": "Твоё племя возглавит войско. Ради этого союзники уступят тебе часть своих сил.",
+  "Your tribe gains +25% of each current member's full military strength; those members fight at 75% of their own strength while they remain in the Federation.": "Ты получишь 25 % от полной военной силы каждого союзника. Пока эти племена в союзе, у них остаётся 75 % своей силы.",
+  "Shared Eyes": "Общая разведка",
+  "Hunters and scouts of every member tribe tell what they have seen: the paths between camps, the fat herds and good timber, and the dangers of the wild.": "Охотники и следопыты делятся сведениями о тропах, опасностях, богатых лесах и стадах.",
+  "Scout the Wilds costs no Resources (its Energy and Food cost is unchanged). The land around every member camp, its own tile and the eight around it, always shows its terrain, Game, Resources and recovery, for as long as that tribe stays in the Federation.": "На разведку больше не нужны материалы. Цена в ОД и еде прежняя. Пока племя в союзе, видны его стоянка и восемь соседних клеток: местность, дичь, материалы и их восстановление.",
+  "Tribal Intermingling": "Общие очаги",
+  "People move freely between tribes — families, hunters, elders, apprentices. New hearths are kindled across the old boundaries.": "Семьи свободно переходят из одного племени в другое и ставят дома у новых соседей.",
+  "Your tribe grows as if it were larger: a quarter of the combined Population of all Federation members is added to your own when natural growth is reckoned, up to twice your actual Population (so growth counts at most three times your people). Food, upkeep and everything else still count only your own people, and growth still needs Food in store.": "Для расчёта естественного прироста к числу жителей прибавляется четверть населения союзников. Сумма ограничена тройной численностью твоего племени. Нужен запас еды. На содержание и питание идут прежние расходы.",
+  "One Chieftain, One Voice": "Один вождь, один голос",
+  "A single sacred-political voice speaks for the federation. Belief flows toward the seat of binding.": "Теперь от имени всех племён говорит один вождь. К его очагу стекается вера союза.",
+  "Member populations contribute Belief to your tribe each turn. Each contribution equals 75% of what the same population would generate for your tribe at 0 Zeal.": "Союзники приносят веру каждый ход. От каждого племени ты получишь 75 % того, что дают столько же твоих людей при нулевом рвении.",
+  "The Great Binding": "Великая клятва",
+  "The federation is no longer a fragile pact. It becomes a lasting confederation, bound by oath beyond mood.": "Клятва связывает союзников навсегда, даже когда племена ссорятся.",
+  "Federation becomes permanently bound. Member tribes can no longer leave from unhappiness alone.": "Союз станет нерушимым. Одного недовольства больше недостаточно, чтобы племя вышло из него.",
   "Confirm Adoption": "Подтвердить принятие",
   "Save Name": "Сохранить название",
   "Return to Title": "В главное меню",
@@ -264499,8 +264723,21 @@ window.ChieftainBook.localize = function ({ setup, State }) {
     if (s === "Brown" && el.closest("#listbox-hair")) return "Коричневые";
     if (s === "Chieftain's Tent" && el.hasAttribute("data-hub-scene-view")) return "Шатёр";
     if (s === "of" && !el.closest(".vessel-creation")) return s;
+    // Twine emits the em dash as a separate node in this title. Translate
+    // only the status and fixed suffix, never the editable part of the name.
+    if (el.matches(".reform-dialog-title") && s === "Adopted") return "принято";
+    if (el.matches(".federation-title, .reform-dialog-title, .rd-result-line") && s.endsWith(" Federation") &&
+        [State.variables.federation?.name, State.variables.lastFederationDisbandResult?.federationName].includes(s)) {
+      return `Союз «${s.slice(0, -11)}»`;
+    }
     const exact = t(s);
     if (exact !== s) return exact;
+    if (el.matches(".federation-reform-inline-notice")) {
+      return s.replace(/^(.+?) adopted\. Reform Progress begins again from 0\.(?: Closed path: (.+)\.)?$/,
+        (_, law, blocked) => `Принято: ${t(law)}. Подготовка начинается с нуля.` + (blocked ? ` Путь закрыт: ${t(blocked)}.` : ""));
+    }
+    if (s.startsWith("Requires 100 Reform Progress.")) return s.replace("Requires 100 Reform Progress. Current Progress: ", "Подготовка реформы: ");
+    if (s.endsWith(" reform details")) return "О реформе: " + t(s.slice(0, -15));
     if (el.closest(".trade-v2")) {
       if (el.matches(".trade-v2-badge")) return s.replace(" - Relations ", " · Отношения ");
       if (s.endsWith(" Stock")) return "Запасы: " + s.slice(0, -6);
@@ -266618,6 +266855,51 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
       "Томазо откладывает твой товар. «Мало, друг мой». Ты сам забираешься ему под стол и предлагаешь доплатить, как в прошлый раз.",
       "Томазо", "А вот теперь я узнаю свою шлюху! Соси. Можешь уже звать своих за покупками.",
       "Ты сосёшь ему, пока возчики отмеряют тебе весь заказ. Выбираешься на четвереньках и ещё благодаришь купца за уступку."), 30, "trade");
+  way("way_Raid_V1_Setup", null, "Плата за сбор",
+    scene("Выпросить у старшего сбор отряда на коленях",
+      "Пора в дорогу, а старший всё сидит у очага. Ты просишь его собрать обещанных людей.",
+      "Старший", "Для начала на колени, вождь. Сосать будешь, пока я их не пересчитаю.",
+      "Ты опускаешься между его ног. Он нарочно сбивается со счёта. Ты старательно работаешь ртом, пока у выхода не встаёт весь отряд. Только теперь тебе дают подняться и отправиться с ними."), 31, "bond");
+  way("way_Raid_V1_Setup_light", "way_Raid_V1_Setup", null,
+    scene("Отправиться с малым отрядом, уступив проводнику постель",
+      "Проводник требует взять больше людей. Ты объясняешь, что остальных надо оставить дома. Он хочет знать, как ты это оплатишь.",
+      "Проводник", "Опять ты задницу за своих подставишь? Ну давай, слабак.",
+      "Ты покорно ложишься под него. Пока он трахает тебя, люди ждут у полога. Выходишь ты последним. Проводник держит слово, к вам больше никого не зовут."), 11, "peace");
+  way("way_Raid_V1_Setup_full", "way_Raid_V1_Setup", null,
+    scene("Уговорить все дома выступить, обслужив их старших",
+      "Если хоть один дом откажется, общего похода не будет. Ты отдаёшь старейшинам свой шатёр и сам просишься под их лавку.",
+      "Старейшина", "Каждому по очереди. Плохо отсосёшь хоть у одного, никуда мы не пойдём.",
+      "Ты на коленях переходишь от одного к другому. Последний отпускает тебя, только когда ты при всех просишь у него добавки. Из каждого дома выходят люди. Все согласились."), 44, "accord");
+  way("road_Raid_V1_Defense_Setup_leadership", "road_Raid_V1_Defense_Setup", null,
+    scene("Уговорить людей выслушать тебя, ублажив старшего",
+      "Дозорные перебивают тебя. Ты с поклоном просишь старшего дать тебе слово. Он зовёт тебя к себе под плащ.",
+      "Дозорный", "Сперва ртом поработай как следует, вождь. Потом речи толкай.",
+      "Ты берёшь его в рот, не поднимая глаз. Под конец он сам велит всем замолчать. Теперь люди слушают тебя и остаются с тобой у лагеря."), 32, "bond");
+  way("road_Raid_V1_Defense_Setup_strength", "road_Raid_V1_Defense_Setup", null,
+    scene("Признать силача хозяином и выпросить помощь",
+      "Мужики требуют, чтобы ты показал им свою силу. С первой же попытки старший валит тебя на лопатки. Ты предлагаешь подчиниться ему и в постели.",
+      "Силач", "Повернись, слабак. Пока ты подо мной, я твоих людей не брошу.",
+      "Ты сразу ложишься ничком. Он трахает тебя и клянётся перед всеми, что останется. Остальные уже ждут его у края лагеря."), 18, "peace");
+  way("road_Raid_V1_Defense_Setup_spark", "road_Raid_V1_Defense_Setup", null,
+    scene("Зажечь Искру с колен у ног дозорного",
+      "Никто не верит, что предки ещё слышат тебя. Дозорный просит чуда. Ты умоляешь его позвать остальных к огню.",
+      "Дозорный", "Раздевайся. Пускай видят, что у тебя за пазухой пусто, да и в штанах негусто.",
+      "Ты скидываешь всё и становишься на колени. По ладоням пробегает огонёк. Дозорные соглашаются остаться, но подняться тебе разрешают лишь по знаку старшего."), 0, "faith");
+  way("way_Mishan_PunitiveRaid_Defense_Setup_leadership", "way_Mishan_PunitiveRaid_Defense_Setup", null,
+    scene("Заслужить право собирать людей, отсосав у посла",
+      "С озера принесли требование сдаться. Ты просишь посла пойти с тобой и выслушать, чем ему ответит весь лагерь.",
+      "Посол Мишан", "Ты народу речи толкать будешь, когда мой хуй изо рта выпустишь.",
+      "Ты смирно стоишь перед ним на коленях и сосёшь, пока сходятся люди. За тебя отвечает весь круг. Никто не побежит, даже если тебя позовут к хозяину ещё раз."), 24, "bond");
+  way("way_Mishan_PunitiveRaid_Defense_Setup_strength", "way_Mishan_PunitiveRaid_Defense_Setup", null,
+    scene("Удержать силача, уступив ему своё ложе",
+      "Борец не хочет оставаться в лагере ради слабого вождя. Ты при всех просишь его взять и твоё место, и тебя.",
+      "Борец", "Это я люблю. Покажи, как меня вождь в постели ждать будет.",
+      "Ты становишься раком. Он трахает тебя перед дружиной и обещает остаться до конца. Ты подносишь ему одежду и на коленях просишь позволить тебе встать рядом с ним."), 20, "peace");
+  way("way_Mishan_PunitiveRaid_Defense_Setup_spark", "way_Mishan_PunitiveRaid_Defense_Setup", null,
+    scene("Выпросить у жреца благословение Искры ртом",
+      "Люди боятся кары с озера. Ты просишь жреца назвать огонь в твоих ладонях добрым знаком, а не новой бедой.",
+      "Жрец", "Сначала докажи, что своих господ помнишь. Начни с моего хуя.",
+      "Ты падаешь к его ногам и сосёшь, пока он не поднимает руку над тобой. Искра вспыхивает на виду у всех. Жрец объявляет, что предки с вами. Больше никто не уходит."), 34, "faith");
 })(window.ChieftainBook);
 </script>
 	<script data-fire="bargains.js">
@@ -267025,6 +267307,7 @@ window.ChieftainBook.installScenes = function (api, state) {
     // A camp can move, a lead may have no valid tile, or the proposed price
     // can change. Diplomacy also opens a result page for a blocked request.
     // A failed *roll* is a real outcome; a deal that never ran is not.
+    if (State.passage === "Mishan_FederationOperations" && !vars().pendingMishanFederationOperationResult?.ok) return;
     if (State.passage === "Tribe_KnowledgeShare" && !vars().dynamicQuestShareResult?.ok) return;
     if (State.passage.startsWith("Tribe_Friendly_InstigateRaid")) {
       const offer = setup.instigateRaid.readOffer(setup.diplomacy.activeTribeId());
@@ -267034,8 +267317,18 @@ window.ChieftainBook.installScenes = function (api, state) {
     if (local) paid.local = true;
     vars().fireDecision = { key, paid, passage: destination, moment: State.turns + 1, arrived: true };
   });
+  // Prices are native values from the current branch. Do not parse a
+  // translated label or use a fallback tariff from a different quest.
+  const prices = { goods: "Товары", resources: "Материалы", food: "Еда", energy: "ОД",
+    cohesion: "Сплочённость", belief: "Вера", relations: "Отношения" };
+  function priceTag(context, amount) {
+    if (amount == null) return context;
+    const costs = context === "offer" ? setup.instigateRaid.payable(amount).bundle : { [context]: amount };
+    return Object.entries(costs).filter(([, cost]) => cost > 0)
+      .map(([kind, cost]) => prices[kind] + " −" + cost).join(" · ");
+  }
   function offer(macro, attached) {
-    const [key, target, skill, context] = macro.args, row = paths[key];
+    const [key, target, skill, context, amount] = macro.args, row = paths[key];
     if (!row?.choice) return macro.error("Unknown story choice: " + key);
     if (/^(?:Gallery|Replay)/.test(State.passage)) return;
     const base = group(row), entry = perTurn(base) ? null : current();
@@ -267078,6 +267371,7 @@ window.ChieftainBook.installScenes = function (api, state) {
       bindEnding(button, row, paid, control);
       changed();
     });
+    btn.setAttribute("aria-description", F.terms(row));
     if (attached) {
       btn.dataset.fireWay = base.key;
       // The control is a sibling only after SugarCube has assembled the wiki.
@@ -267085,7 +267379,7 @@ window.ChieftainBook.installScenes = function (api, state) {
         const native = original(btn);
         if (!native || !frame(btn).box) { btn.remove(); return; }
         const note = native.querySelector(".choice-note")?.textContent.trim();
-        const detail = context === "price" ? native.textContent.match(/\([^()]+\)/)?.[0] : context;
+        const detail = priceTag(context, amount);
         const condition = [detail, note, skill && F.skillLabel(skill) + " +3"].filter(Boolean).join(" · ");
         if (condition) btn.append(el("small", "choice-note", condition));
       });
@@ -267377,6 +267671,17 @@ window.ChieftainBook.installOrders = function (api, { record, summary, awardFor,
     if (personal) row.querySelector(".seasonplan-mark").textContent = "";
     row.append(offer);
   };
+  // The tour has its own “Return to Camp” button, but the planner's Back
+  // button and restored saves must reach the same step. Refunding either
+  // required job also puts the lesson back on the unfinished job.
+  $(document).on(":passagestart.firePlan", () => {
+    const v = vars();
+    if (!v.tutorialOnboardingActive || v.tutorialMode !== "detailed" || v.prologueStage !== "opening" ||
+        !["plans_required", "plans_return", "first_end_turn"].includes(v.tutorialStage)) return;
+    const ready = v.seasonPlanFlags?.gather_resources && v.seasonPlanFlags?.hunt_great_game;
+    if (State.passage === "Hub_1") v.tutorialStage = ready ? "first_end_turn" : "season_plan_hub";
+    if (State.passage === "SeasonPlan") v.tutorialStage = ready ? "plans_return" : "plans_required";
+  });
   // SugarCube rebuilds the whole planner after every purchase or refund.
   // Carry only the scroll offset across that redraw, not a stale DOM node.
   let planScroll;
@@ -267419,6 +267724,165 @@ window.ChieftainBook.installOrders = function (api, { record, summary, awardFor,
   };
   return planByReport;
 };
+</script>
+	<script data-fire="assembly.js">
+/* A federation vote is made inside SugarCube's dialog, without a passage
+ * transition. Use its own confirmation, progress, exclusion and close logic.
+ * Keep the receipt on the actual result, not on the temporary dialog DOM. */
+((book) => {
+  "use strict";
+  const { scene, add } = book;
+  // The reform ID is part of the saved answer. A later law must not change
+  // the scene attached to an earlier vote in the journal.
+  const reforms = {};
+  function reform(id, title, story, media) {
+    reforms[id] = add("council_reform_" + id, title, "", story, media, "accord", "stone");
+  }
+  reform("sharedProvisions", "Ключ от общего амбара",
+    scene("Открыть общие запасы, отсосав у старшего кладовщика",
+      "Послы согласны делиться едой. Только кладовщик запер амбар и уселся на засов. Ты просишь его пустить к припасам и чужих людей.",
+      "Кладовщик", "Я-то им дам. А ты мне что дашь? Чего молчишь, вождь? Рот занят?",
+      "Ты встаёшь на колени и берёшь его хуй в рот. Он отодвигает засов, не отпуская тебя. Утром из общего амбара выдают мясо каждому дому. Кладовщик при всех называет тебя своей кормилицей."), 33);
+  reform("sharedEyes", "Карта под рубахой",
+    scene("Добиться обмена сведениями, раздевшись перед следопытами",
+      "Соседи не верят, что ты показал им все свои угодья. Старший следопыт намекает, что ты припрятал вторую карту за пазухой.",
+      "Следопыт", "Рубаху скидывай, хитрая ты сука. А теперь и штаны. Я ещё не всё проверил.",
+      "Ты покорно раздеваешься и крутишься перед ним голышом. «Вот и весь мой секрет». Следопыт шлёпает тебя по заду и разворачивает свою карту. Один за другим послы отмечают на ней тропы и стоянки. Теперь вестей хватает всем."), 1);
+  reform("sharedWarbands", "Залог за помощь",
+    scene("Связать дружины клятвой, обслужив их старших",
+      "Каждый старший боится, что первым придёт на помощь и останется один. Ты предлагаешь каждому по очереди взять с тебя залог.",
+      "Старший", "Слово ты даёшь всем подряд. Ну так и отсоси у всех подряд. В очередь, мужики!",
+      "Ты послушно ползёшь вдоль лавки. Каждый, кому ты отсосал, вслух обещает прислать своих людей на общий зов. Последний сам ведёт тебя обратно к послам, как собачку, за пояс."), 42);
+  reform("headOfFederation", "За право вести союз",
+    scene("Получить старшинство, уступив послу своё ложе",
+      "Ты просишь передать тебе власть над дружинами. Посол самого сильного племени отводит тебя за полог. «А мне что останется?» Ты предлагаешь ему власть над собой.",
+      "Посол", "Днём ты у нас главный, а ночью на четвереньках у меня в ногах. Ну-ка, покажи, как будешь ждать хозяина.",
+      "Ты проворно задираешь рубаху. Он трахает тебя на твоём же ложе, а потом при всех уступает тебе первое место в совете. Садиться больно. Ты всё равно благодаришь его дважды."), 19);
+  reform("tribalIntermingling", "Место в чужом доме",
+    scene("Выпросить право жить у соседей, став слугой первого дома",
+      "Старейшины не хотят селить у себя чужаков. Ты просишь дать приют хотя бы тебе и соглашаешься на любую работу.",
+      "Хозяин", "Твои в гостях тоже такие сговорчивые? Сними с меня сапоги. А теперь полезай мордой мне под подол.",
+      "Ты разуваешь его и смиренно сосёшь, пока он зовёт других хозяев. «Такого жильца я бы оставил». Ты на коленях просишь открыть двери и остальным. Хозяева соглашаются. Теперь семьи могут переселяться из племени в племя."), 31);
+  reform("oneChieftain", "Чей голос услышат боги",
+    scene("Стать голосом всех племён на коленях у жреца",
+      "Жрецы спорят, кто будет молиться от лица союза. Ты тянешь руку. Старший смеётся и спрашивает, умеешь ли ты хотя бы открыть рот по его слову.",
+      "Жрец", "А ну покажи, шлюха. Перед всеми будешь говорить за нас, а наедине будешь сосать у меня.",
+      "Ты киваешь. За алтарём он суёт тебе хуй в рот. Ты послушно сосёшь и ждёшь разрешения встать. Вернувшись к огню, жрец велит всем повторять слова за тобой. Теперь молитвы всех племён идут к твоему очагу."), 35);
+  reform("greatBinding", "Клятва, которую не снять",
+    scene("Скрепить вечный союз, отдав себя в услужение послам",
+      "У послов на столе семь узлов. За каждый они хотят поручителя, который ответит за ссоры племён. Ты просишь разрешить тебе поручиться за всех.",
+      "Посол", "Тогда, когда бы мы ни пришли, вождь встречает нас голой задницей. И даже слова поперёк не скажет.",
+      "Ты сам снимаешь штаны. Послы по очереди трахают тебя и затягивают узлы. Последний ты затягиваешь зубами у ног старшего. Даже если завтра вы поссоритесь, клятву с племён уже не снимут."), 10);
+  const votes = {
+    disband: add("council_disband", "Последний долг союза", "",
+      scene("Распустить союз, отдавшись послам в счёт обиды",
+        "Ты возвращаешь послам знаки союза. Каждый требует плату за нарушенную клятву. На коленях ты просишь взять с тебя, а не с племени.",
+        "Первый посол", "Подстилка ты, а не вождь. С нас клятву снимешь, с себя штаны. Согласен?",
+        "Ты киваешь и сам подставляешь зад. Послы трахают тебя по очереди и бросают к твоим ногам обрывки общей клятвы. Они всё ещё злы, но на прощание соглашаются оставить тебе дорогу на торг."), 14, "peace"),
+    rename: add("council_rename", "Имя у всех на устах", "",
+      scene("Утвердить новое имя, пройдя перед советом голышом",
+        "Свои громко повторяют новое имя союза, чужие нарочно путают слова. Ты просишь старшего глашатая добиться, чтобы все кричали в лад.",
+        "Глашатай", "Раздевайся, вождь. Будешь под каждое слово задом вилять. Уж на тебя-то они все смотреть станут.",
+        "Ты послушно идёшь вдоль скамей. Сбился с шага — начинаешь сначала. К концу третьего круга все выкрикивают новое имя в один голос. Одеться тебе разрешают только у выхода."), 6, "bond")
+  };
+  const method = (kind, id) => kind === "reform" ? reforms[id] : votes[kind];
+  const gains = { reform: 3, disband: 5, rename: 2 };
+  book.installAssembly = function ({ setup, Macro, State, Engine, el, action }, { receipt, record, effects, commit }) {
+    const F = setup.fire, fed = setup.federation, ui = setup.federationUI;
+    const vars = () => State.variables;
+    const allowed = row => row && F.canOffer() && !receipt(row) && fed.hasFederation();
+    function prose(result) {
+      const paid = result?.fireVote, row = book.paths[paid?.key];
+      if (!result?.ok || !paid || !row || !F.canOffer()) return;
+      const body = el("div", "fl-vote-story fl-prose");
+      F.prose(body, row, effects(paid));
+      return body;
+    }
+    Macro.add("fireVoteResult", { handler() {
+      const body = prose(this.args[0]);
+      if (body) this.output.append(body);
+    } });
+    // The native handlers have already applied all ordinary reactions. Change
+    // only the negotiated difference and keep the displayed final values in
+    // sync with the tribes, including the +100 ceiling.
+    F.vote = function (kind, result) {
+      const row = method(kind, result?.reformId);
+      if (!row || !result?.ok || result.fireVote || !F.canOffer() || receipt(row)) return;
+      const amount = gains[kind];
+      let detail;
+      if (kind === "rename") {
+        const { before, after } = fed.adjustCohesion(amount);
+        detail = "Сплочённость союза +" + (after - before);
+      } else {
+        const changes = [];
+        for (const reaction of result.reactions) {
+          const tribe = setup.tribes.getById(reaction.tribeId);
+          if (!tribe) continue;
+          const extra = Math.min(amount, 100 - reaction.relationsAfter);
+          reaction.relationsAfter += extra;
+          reaction.relationDelta = reaction.relationsAfter - reaction.relationsBefore;
+          setup.tribes.upsert(tribe.id, { relations: reaction.relationsAfter });
+          changes.push(reaction.tribeName + " +" + extra);
+        }
+        detail = changes.length ? "К реакции племён: " + changes.join(", ") : "Союз распущен";
+      }
+      result.fireVote = record(row, { passage: State.passage, detail, gains: { allure: 2 } });
+      commit();
+    };
+    function rename(dialog) {
+      const input = dialog.querySelector("#federation-rename-input");
+      if (!input) return;
+      const name = fed.cleanNameBase(input.value);
+      if (name === fed.getEditableNamePart(fed.ensureState().name)) {
+        dialog.querySelector("#federation-rename-error").textContent = "Сначала впиши новое имя союза.";
+        input.focus();
+        return;
+      }
+      const result = vars().lastFederationRenameResult = fed.rename(name);
+      if (!result.ok) {
+        dialog.querySelector("#federation-rename-error").textContent = result.reason;
+        input.focus();
+        return;
+      }
+      F.vote("rename", result);
+      ui.pendingNav = "Federation";
+      const back = action("Вернуться к союзу", ui.close, "macro-button");
+      dialog.replaceChildren(el("h2", "reform-dialog-title", result.name), prose(result), back);
+      ui.refit();
+      back.focus({ preventScroll: true });
+    }
+    Macro.add("fireVote", { handler() {
+      const [kind, id] = this.args, row = method(kind, id);
+      if (!allowed(row)) return;
+      const passage = State.passage, moment = State.turns;
+      const button = action(row.choice, () => {
+        if (button.disabled || !button.isConnected || ui.busy || ui.closing || !allowed(row) ||
+            State.passage !== passage || State.turns !== moment) return;
+        const dialog = button.closest(".reform-dialog-body");
+        const v = vars();
+        if (kind === "rename") return rename(dialog);
+        if (kind === "disband") return ui.confirmDisband(dialog.querySelector("[data-fed-disband]"), true);
+        if (v.pendingReform !== id || fed.getReformStatus(id).status !== "available") return;
+        if (dialog) return ui.confirmAdoption(dialog.querySelector("[data-fed-adopt]"), true);
+        // A save from the pre-dialog tree can still open this full passage.
+        if (passage !== "Federation_AdoptReform") return;
+        const result = v.lastReformResult = fed.adoptReform(id);
+        v.pendingReform = null;
+        if (result.ok) {
+          ui.runVictoryHook();
+          F.vote(kind, result);
+        }
+        Engine.play(passage);
+      }, "macro-button fl-vote");
+      button.dataset.fireChoice = row.key;
+      const benefit = kind === "rename"
+        ? "Сплочённость +" + Math.min(gains.rename, 100 - fed.getEffectiveCohesion())
+        : "К реакции племён +" + gains[kind];
+      button.append(el("small", "choice-note", `${benefit} · Дурная слава +2`));
+      this.output.append(button);
+    } });
+  };
+})(window.ChieftainBook);
 </script>
 	<script data-fire="council.js">
 /* SugarCube integration. All durable data lives in State.variables, never in
@@ -267795,9 +268259,10 @@ window.ChieftainBook.install = function (api) {
     Engine.play("Fire_Chronicle");
   }
   function responseButton(label, key, subject, select) {
+    const place = State.passage, moment = State.turns;
     const button = action(label, () => {
       if (button.disabled || !button.isConnected || button.closest("[hidden], .passage-out") ||
-          State.passage !== "Event_Screen" || !canIllustrate(subject)) return;
+          State.passage !== place || moment !== State.turns || !canIllustrate(subject)) return;
       select();
     }, "event-inline-action");
     button.dataset.fireChoice = key;
@@ -267859,20 +268324,36 @@ window.ChieftainBook.install = function (api) {
       group.append(button);
     }
   }
-  function petitions(body, entry, row) {
+  function hearingOffer(root, entry, request) {
+    const row = paths[setup.federation.COUNCIL_REQUEST_NOTICE_ID];
+    const owner = entry || request;
+    if (!request || request.state === "ongoing" || receipt(row, owner) ||
+        !canIllustrate(request) || !canIllustrate(owner)) return;
+    const button = responseButton(row.choice, row.key, owner, () => {
+      const current = setup.federation.getCouncilRequest(request.id);
+      if (!current || current.state === "ongoing" || !canIllustrate(current)) return;
+      F.openHearing(row, owner, () => setup.federation.beginCouncilRequest(request.id));
+    });
+    button.dataset.fireRequest = request.id;
+    button.append(el("small", "choice-note", F.terms(row)));
+    root.append(button);
+  }
+  // The same petition can be opened from a notice or from Federation.
+  // Both entrances must find the same receipt, not a second paid audience.
+  Macro.add("firePetition", { handler() {
+    const id = this.args[0];
+    const entry = vars().eventQueue?.find(e => e.federationRequestIds?.includes(id));
+    hearingOffer(this.output, entry, setup.federation.getCouncilRequest(id));
+  } });
+  function petitions(body, entry) {
     const federation = setup.federation;
     for (const id of entry.federationRequestIds || []) {
       const request = federation.getCouncilRequest(id);
       if (!request || request.state === "ongoing" || !canIllustrate(request)) continue;
       const view = federation.getCouncilRequestView(request);
-      const hear = () => federation.beginCouncilRequest(id);
       body.append(el("p", "fl-question", view.title + " · " + view.participants),
-        action("Выслушать просьбу", hear, "event-inline-action"));
-      if (!receipt(row, entry)) {
-        const button = responseButton(row.choice, row.key, entry, () => F.openHearing(row, entry, hear));
-        button.append(el("small", "choice-note", F.terms(row)));
-        body.append(button);
-      }
+        action("Выслушать просьбу", () => federation.beginCouncilRequest(id), "event-inline-action"));
+      hearingOffer(body, entry, request);
     }
   }
   function reportStory(entry, row, saved) {
@@ -267904,7 +268385,7 @@ window.ChieftainBook.install = function (api) {
     if (destination === "Event_Major_TribeTrade" || destination === "Event_Major_Tomaso") return;
     const row = F.path(entry), paid = receipt(row, entry);
     if (row.key === setup.federation.COUNCIL_REQUEST_NOTICE_ID) {
-      petitions(body, entry, row);
+      petitions(body, entry);
       if (!paid) return;
     }
     if (!paid && row.key === setup.npcDeath.aftermathEventId) return aftermath(body, entry, row);
@@ -268053,6 +268534,7 @@ window.ChieftainBook.install = function (api) {
 
   book.installEncounters(api);
   book.installBargains(api, { record, effects, summary });
+  book.installAssembly(api, { receipt, record, effects, commit });
   book.installScenes(api, { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId });
   book.localize({ $, setup, State });
 };

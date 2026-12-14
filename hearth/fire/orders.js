@@ -114,6 +114,17 @@ window.ChieftainBook.installOrders = function (api, { record, summary, awardFor,
     if (personal) row.querySelector(".seasonplan-mark").textContent = "";
     row.append(offer);
   };
+  // The tour has its own “Return to Camp” button, but the planner's Back
+  // button and restored saves must reach the same step. Refunding either
+  // required job also puts the lesson back on the unfinished job.
+  $(document).on(":passagestart.firePlan", () => {
+    const v = vars();
+    if (!v.tutorialOnboardingActive || v.tutorialMode !== "detailed" || v.prologueStage !== "opening" ||
+        !["plans_required", "plans_return", "first_end_turn"].includes(v.tutorialStage)) return;
+    const ready = v.seasonPlanFlags?.gather_resources && v.seasonPlanFlags?.hunt_great_game;
+    if (State.passage === "Hub_1") v.tutorialStage = ready ? "first_end_turn" : "season_plan_hub";
+    if (State.passage === "SeasonPlan") v.tutorialStage = ready ? "plans_return" : "plans_required";
+  });
   // SugarCube rebuilds the whole planner after every purchase or refund.
   // Carry only the scroll offset across that redraw, not a stale DOM node.
   let planScroll;
