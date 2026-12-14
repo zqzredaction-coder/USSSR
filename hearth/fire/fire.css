@@ -689,3 +689,136 @@ body[data-ui-passage="Tribe_Info"] #ui-root #passages .ti2-trait-cat { max-width
     text-align: center;
   }
 }
+
+/* Price and action are two lines of the same choice, also on narrow parchment. */
+#ui-root #content-wrapper #passages button[data-fire-choice]:has(.choice-note),
+#ui-root #content-wrapper #passages button[data-fire-way]:has(.choice-note) {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center;
+  align-items: center;
+  gap: .35em;
+  padding: .62em .85em !important;
+  white-space: normal !important;
+  max-width: 100%;
+}
+#ui-root #content-wrapper #passages button:is([data-fire-choice],[data-fire-way]) :is(.choice-note,.choice-text) {
+  display: block !important;
+  width: 100% !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-wrap: pretty;
+  word-break: normal;
+  margin: 0;
+}
+#ui-root #content-wrapper #passages button:is([data-fire-choice],[data-fire-way]) .choice-note {
+  color: #f4d398 !important;
+  font-size: .82em !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+#ui-root #passages .ritual-result-actions:has([data-fire-choice]) { flex-wrap: wrap; height: auto; }
+#ui-root #passages .ritual-result-actions [data-fire-choice] { flex: 1 1 17rem; }
+@media (max-width: 650px) {
+  #ui-root #passages .ritual-result-actions:has([data-fire-choice]) button { flex: 1 0 100%; }
+}
+
+/* A personal commission spends the same action as its parent. Keep the
+   native cost column, check mark and touch-accessible description visible. */
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .seasonplan-row:has(.fl-order) {
+  height: auto !important;
+  max-height: none !important;
+  grid-template-rows: auto auto !important;
+  row-gap: 2px !important;
+  padding-bottom: 5px !important;
+}
+#ui-root #content-wrapper #passages button.fl-order {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid !important;
+  gap: 3px;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 7px 10px 7px 25px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 42px !important;
+  max-height: none !important;
+  font: 400 13px/1.32 var(--h-type) !important;
+  background: #92664118 !important;
+  color: #f1d9bc !important;
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  text-align: left !important;
+  text-transform: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  letter-spacing: 0 !important;
+}
+#passages .fl-order small { color: #d3b88e; font: 600 11px/1.4 var(--h-type); }
+#ui-root #passages button.fl-order::before {
+  content: "↳" !important;
+  position: absolute; inset: 6px auto auto 7px;
+  background: none !important; color: #dba569;
+}
+#ui-root #content-wrapper #passages button.fl-order:is([aria-pressed="true"], :enabled:hover, :focus-visible) {
+  background: #643920 !important;
+  color: #fff3d6 !important;
+  border-color: #e4b57e !important;
+}
+#ui-root #passages button.fl-order[aria-pressed="true"]::before { content: "✓" !important; }
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contracted .seasonplan-action {
+  background: #ffffff09 !important;
+  border-color: #85663b59 !important;
+}
+#ui-root #passages .fl-order-story { margin-top: .8em; padding-top: .75em; border-top: 1px solid #bf9a6640; }
+body[data-ui-passage="SeasonPlan"] #ui-root #content-wrapper #passages .fl-contracted .seasonplan-mark { visibility: hidden; }
+#ui-root #passages .fl-price { margin-top: .25rem; color: #d8bc8f; font-size: .93em; line-height: 1.5; }
+#ui-root #passages .fl-question { margin: .8rem 0 .5rem; color: #f3d7ad; line-height: 1.55; }
+
+/* The council also opens in SugarCube's own dialog, outside #passages. */
+#ui-dialog .reform-dialog-body button.fl-vote,
+#ui-root #passages .federation-panel button.fl-vote,
+#ui-root #passages .federation-request-action:has([data-fire-request]) button {
+  display: block !important;
+  margin: 5px 0 !important;
+  padding: .7rem .9rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  white-space: normal !important;
+  text-align: center !important;
+  text-transform: none !important;
+  font: 600 14px/1.5 var(--h-type) !important;
+  border-radius: 6px !important;
+  background: #56321d !important;
+  color: #ffe1b8 !important;
+  border: 1px solid #bc874f !important;
+}
+#ui-dialog .fl-vote small { display: block; font-size: .86em; color: #daba94; }
+#ui-dialog .fl-vote:is(:hover, :focus-visible) { outline: 2px solid #f6ca86; }
+#ui-dialog .fl-vote-story { font: 400 15px/1.65 var(--h-type); color: #f5e0c4; }
+#ui-dialog .fl-vote-story .dialogue-speaker { color: #e8bc79; display: block; font-weight: 700; }
+#ui-dialog .fl-vote-story figure { margin: 1em 0; }
+#ui-dialog .fl-vote-story .fl-media { display: block; margin: auto; max-width: 100%; max-height: 36vh; object-fit: contain; }
+#ui-dialog .fl-vote-story .fl-award .value { text-align: left; white-space: normal; }
+#ui-dialog .fl-vote-story .fl-award .label { margin-right: .6rem; font-weight: bold; }
+#ui-root #passages .federation-request-action:has([data-fire-request]) { flex-direction: column; max-width: 21rem; min-width: 0; }
+/* Let the original two buttons wrap under the council bargain. On short
+   screens scroll all three with the text so the warning stays readable. */
+#ui-dialog .reform-dialog-actions > .fl-vote { flex: 1 0 100%; }
+#ui-dialog .reform-dialog-actions .fl-vote .choice-note { color: #f4d398; font-size: .9em; text-wrap: balance; }
+@media (max-height: 650px) {
+  #ui-dialog .reform-dialog-root .reform-dialog-actions:has(> .fl-vote) { position: static; }
+}
+/* Mishan's action buttons are printed on light parchment, not dark wood. */
+#ui-root #passages .mishan-action-tip:has([data-fire-way]) { flex-direction: column; gap: 6px; }
+#ui-root #passages .mishan-action-tip:has([data-fire-way]) > button { font-size: 12px !important; line-height: 1.35 !important; }
+#ui-root #content-wrapper #passages .mishan-action-tip button[data-fire-way] .choice-note {
+  font-size: .95em !important;
+  font-weight: 700 !important;
+  color: #3a2512 !important;
+}

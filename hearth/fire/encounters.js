@@ -15,34 +15,44 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
   // An uncollected invitation from a previous version goes with the next
   // matching visit or plan. A rerender of the planner never advances a story.
   H.pending = source => ledger().pending.find(id => stories.get(id)?.source === source);
-  H.offer = function (source) {
-    if (!H.enabled()) return null;
-    if (visits[source]) F.visit(source);
+  // Look up the exact terms without reserving a story. The planner and the
+  // settlement must agree even if a player swaps, cancels or reloads.
+  H.nextStory = function (source) {
     const chapter = chapters[source];
-    if (!chapter?.gift) return null;
+    if (!H.enabled() || !chapter?.gift) return null;
     const h = ledger(), pending = H.pending(source);
-    if (pending) return pending;
-    if (h.offered[source] === turn()) return null;
+    if (pending) return stories.get(pending);
     const choices = chapter.stories;
     for (let i = 0; i < choices.length; i++) {
-      const index = ((h.next[source] || 0) + i) % choices.length;
-      const id = choices[index].id;
-      if (h.seen[id]) continue;
-      h.offered[source] = turn();
-      h.next[source] = (index + 1) % choices.length;
-      h.pending.push(id);
-      return id;
+      const story = choices[((h.next[source] || 0) + i) % choices.length];
+      if (!h.seen[story.id]) return story;
     }
     return null;
   };
+  H.offer = function (source) {
+    if (!H.enabled()) return null;
+    if (visits[source]) F.visit(source);
+    const story = H.nextStory(source);
+    if (!story) return null;
+    const h = ledger(), choices = chapters[source].stories;
+    if (h.pending.includes(story.id)) return story.id;
+    if (h.offered[source] === turn()) return null;
+    h.offered[source] = turn();
+    h.next[source] = (choices.indexOf(story) + 1) % choices.length;
+    h.pending.push(story.id);
+    return story.id;
+  };
+  H.quoteGift = function (id, source) {
+    if (!id || !H.enabled() || stories.get(id)?.source !== source || H.pending(source) !== id || ledger().seen[id]) return null;
+    return chapters[source]?.gift;
+  };
   H.takeGift = function (id, source) {
-    const story = stories.get(id);
-    if (!H.enabled() || !story || story.source !== source || !chapters[source]?.gift) return null;
-    const h = ledger(), index = h.pending.indexOf(id);
-    if (index < 0 || h.seen[id]) return null;
-    h.pending.splice(index, 1);
+    const gift = H.quoteGift(id, source);
+    if (!gift) return null;
+    const h = ledger();
+    h.pending.splice(h.pending.indexOf(id), 1);
     h.seen[id] = true;
-    return chapters[source].gift;
+    return gift;
   };
 
   function tale(root, story, guest, result, preview = false) {
@@ -105,7 +115,7 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
     if (!pair || !setup.campNpcs.isGenerated(pair.npc)) return null;
     return pair.npc.gender === "male" && pair.person.gender === "male" ? pair : null;
   };
-  const invites = ["Назвать свою цену за вечер", "Уступить гостю плащ вождя", "Позволить ему снять с тебя бубенцы"];
+  const invites = ["Просить его купить твой рот на вечер", "Отдать ему плащ вождя и лечь под него", "Стать его шлюхой с бубенцами"];
   H.invitation = function (id) {
     const h = ledger();
     return h.lastVisit !== turn() && invites[(h.visits[id] || 0) % invites.length];
@@ -130,9 +140,9 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
   // These are distinct contracts with different economic consequences, not a
   // choice of how to view an event. They live with the other diplomatic actions.
   const terms = [
-    { label: "Заплатить за выпас лаской", reward: "Товары +5", apply() { vars().goods = Number(vars().goods || 0) + 5; } },
-    { label: "Поклясться в мире на одном ложе", reward: "Мир на 5 ходов", apply(id) { setup.tribes.setPeaceOath(id, 5); } },
-    { label: "Принять стражников в гостевом шатре", reward: "Проникновение +3", apply(id) { setup.raidV1.setTribeOffenseInfiltration(id, 3); } }
+    { label: "Отсосать пастуху за выпас", reward: "Товары +5", apply() { vars().goods = Number(vars().goods || 0) + 5; } },
+    { label: "Лечь под вождя ради мира", reward: "Мир на 5 ходов", apply(id) { setup.tribes.setPeaceOath(id, 5); } },
+    { label: "Пройти за служанку, ублажив стражников", reward: "Проникновение +3", apply(id) { setup.raidV1.setTribeOffenseInfiltration(id, 3); } }
   ];
   H.tributeTerms = i => [{ relief: 4, relations: 4 }, { relief: 6, relations: 6 }, { relief: 3, relations: 8 }][i] || { relief: 4, relations: 4 };
   function negotiable(id) {

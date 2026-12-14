@@ -64,8 +64,21 @@ window.ChieftainBook.localize = function ({ setup, State }) {
     if (s === "Brown" && el.closest("#listbox-hair")) return "Коричневые";
     if (s === "Chieftain's Tent" && el.hasAttribute("data-hub-scene-view")) return "Шатёр";
     if (s === "of" && !el.closest(".vessel-creation")) return s;
+    // Twine emits the em dash as a separate node in this title. Translate
+    // only the status and fixed suffix, never the editable part of the name.
+    if (el.matches(".reform-dialog-title") && s === "Adopted") return "принято";
+    if (el.matches(".federation-title, .reform-dialog-title, .rd-result-line") && s.endsWith(" Federation") &&
+        [State.variables.federation?.name, State.variables.lastFederationDisbandResult?.federationName].includes(s)) {
+      return `Союз «${s.slice(0, -11)}»`;
+    }
     const exact = t(s);
     if (exact !== s) return exact;
+    if (el.matches(".federation-reform-inline-notice")) {
+      return s.replace(/^(.+?) adopted\. Reform Progress begins again from 0\.(?: Closed path: (.+)\.)?$/,
+        (_, law, blocked) => `Принято: ${t(law)}. Подготовка начинается с нуля.` + (blocked ? ` Путь закрыт: ${t(blocked)}.` : ""));
+    }
+    if (s.startsWith("Requires 100 Reform Progress.")) return s.replace("Requires 100 Reform Progress. Current Progress: ", "Подготовка реформы: ");
+    if (s.endsWith(" reform details")) return "О реформе: " + t(s.slice(0, -15));
     if (el.closest(".trade-v2")) {
       if (el.matches(".trade-v2-badge")) return s.replace(" - Relations ", " · Отношения ");
       if (s.endsWith(" Stock")) return "Запасы: " + s.slice(0, -6);
