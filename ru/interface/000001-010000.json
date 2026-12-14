@@ -1,0 +1,2230 @@
+{
+  "11": [
+    [55, "General", "Общее"]
+  ],
+  "12": [
+    [52, "Age I", "Эпоха I"]
+  ],
+  "13": [
+    [52, "Age II", "Возраст II"]
+  ],
+  "14": [
+    [52, "Age III", "Возраст III"]
+  ],
+  "15": [
+    [57, "Age I — Kael", "Возраст I — Каэл"]
+  ],
+  "838": [
+    [25, "Food", "Еда"]
+  ],
+  "839": [
+    [30, "Resources", "Материалы"]
+  ],
+  "840": [
+    [26, "Goods", "Товары"]
+  ],
+  "845": [
+    [10, "Tribesmen", "Члены племени"]
+  ],
+  "1329": [
+    [10, "Teaches a permanent crafting method.", "Обучает постоянному методу крафта."]
+  ],
+  "1445": [
+    [58, "No known effect.", "Никакого известного эффекта."]
+  ],
+  "1803": [
+    [50, "Ready to Walk Away", "Готовы уйти"],
+    [81, "Another unsuccessful proposal may end negotiations.", "Ещё одно неудачное предложение может положить конец переговорам."]
+  ],
+  "1804": [
+    [54, "Growing Impatient", "Сердятся"],
+    [84, "Further bargaining is becoming risky.", "Дальнейшие переговоры становятся рискованными."]
+  ],
+  "1805": [
+    [35, "Patient", "Спокойны"]
+  ],
+  "1889": [
+    [23, "Sway cannot be used. These talks have ended.", "Внушение не может быть использован. Эти переговоры закончились."]
+  ],
+  "1890": [
+    [32, "Sway is already gathering.", "Внушение уже собирается."]
+  ],
+  "1891": [
+    [29, "You have not acquired Sway.", "Ты ещё не владеешь Внушением."]
+  ],
+  "1892": [
+    [47, "Sway requires", "Внушение требует"],
+    [69, "Belief. You do not have enough.", "Вера. Тебе не хватает."]
+  ],
+  "1893": [
+    [46, "Sway is active, but it still requires", "Внушение активен, но он все ещё требует"],
+    [92, "Belief when you submit. You do not have enough.", "Вера, когда ты подчиняешься, тебе не хватает."]
+  ],
+  "1894": [
+    [29, "Sway is active for your next offer. It will spend", "Внушение активен для твоего следующего предложения. Он будет тратить"],
+    [87, "Belief when you submit.", "Вера, когда ты подчиняешься."]
+  ],
+  "1895": [
+    [17, "Sway - Spend", "Внушение — Расходы"],
+    [38, "Belief on your next offer. Improves acceptance and can soften an insult into a mere rejection, but does not guarantee success.", "Вера в своё следующее предложение. Улучшает принятие и может смягчить оскорбление в простое отклонение, но не гарантирует успеха."]
+  ],
+  "1916": [
+    [50, "You have not acquired Sway.", "Ты ещё не владеешь Внушением."]
+  ],
+  "1917": [
+    [64, "Sway requires", "Внушение требует"],
+    [93, "Belief. You do not have enough.", "Вера. Тебе не хватает."]
+  ],
+  "1954": [
+    [34, "Listen.", "Выслушать."]
+  ],
+  "2044": [
+    [12, "Draft", "Проект проекта"]
+  ],
+  "2045": [
+    [14, "Choose what your people place on the hide, and what you ask them to lay down in return.", "Выберите, что твои люди размещают на шкуре, и что ты просишь их отдать взамен."]
+  ],
+  "2051": [
+    [11, "Sway may spend", "Внушение может тратить"],
+    [46, "Belief to soften an offer, reduce insult risk, or press for one more chance.", "Вера, чтобы смягчить предложение, уменьшить риск оскорбления или настаивать на ещё одном шансе."]
+  ],
+  "2233": [
+    [43, "No generated candidate passed final stock validation.", "Ни один сгенерированный кандидат не прошел окончательную проверку акций."],
+    [101, "No credible cross-commodity exchange is available from current stock.", "Никакая достоверная межсырожная биржа не доступна из текущих акций."]
+  ],
+  "2262": [
+    [12, "Their Offer", "Их предложение"]
+  ],
+  "2263": [
+    [14, "They set the first bundle between the fires. You may accept it, send them away, or answer with your own terms.", "Они устанавливают первый пучок между кострами. Ты можешь принять его, отправить их или ответить своими собственными условиями."]
+  ],
+  "2267": [
+    [12, "No Exchange Available", "Нет Обмена Доступными"]
+  ],
+  "2268": [
+    [14, "Neither side can form a credible exchange from the goods currently at hand.", "Ни одна из сторон не может сформировать заслуживающий доверия обмен с товаров, находящихся в настоящее время под рукой."]
+  ],
+  "2269": [
+    [14, "No goods change hands.", "Никакие товары не переходят из рук в руки."]
+  ],
+  "2290": [
+    [12, "No Credible Exchange", "Нет Заслуживающего Доверия Обмена"]
+  ],
+  "2291": [
+    [13, "Their bundles cannot form a fair cross-commodity exchange with the stores currently available. The meeting ends without cost.", "Их пакеты не могут сформировать справедливый перекрестный товарный обмен с имеющимися в настоящее время поставками. Заседание заканчивается без затрат."]
+  ],
+  "2377": [
+    [12, "Draft", "Проект проекта"]
+  ],
+  "2378": [
+    [14, "Choose what your people place on the hide, and what you ask them to lay down in return.", "Выберите, что твои люди размещают на шкуре, и что ты просишь их отдать взамен."]
+  ],
+  "2425": [
+    [14, "Offer Reading", "Оценка сделки"]
+  ],
+  "2426": [
+    [12, "Offer Reading", "Оценка сделки"]
+  ],
+  "2427": [
+    [14, "Offer Reading", "Оценка сделки"]
+  ],
+  "2428": [
+    [14, "Offer Reading", "Оценка сделки"]
+  ],
+  "2431": [
+    [14, "They will likely accept this exchange.", "Скорее всего, они примут этот обмен."]
+  ],
+  "2432": [
+    [12, "They may bargain, but the bundle needs more weight.", "Они могут торговаться, но связка нуждается в большем весе."]
+  ],
+  "2433": [
+    [14, "They will likely reject this offer.", "Скорее всего, они отклонят это предложение."]
+  ],
+  "2434": [
+    [14, "This offer may be taken badly.", "Это предложение может быть воспринято плохо."]
+  ],
+  "2438": [
+    [40, "This offer may insult them.", "Это предложение может их оскорбить."]
+  ],
+  "2439": [
+    [38, "Their patience is thinning.", "Их терпение истончается."]
+  ],
+  "2440": [
+    [45, "The offer needs real weight.", "Предложение требует реального веса."]
+  ],
+  "2441": [
+    [43, "A better bundle may keep the exchange warmer.", "Лучший пучок может держать обмен теплее."]
+  ],
+  "2445": [
+    [25, "They value this knowledge highly.", "Они высоко ценят эти знания."]
+  ],
+  "2446": [
+    [64, "They will not part with this teaching cheaply.", "Они не будут расставаться с этим учением дешево."]
+  ],
+  "2449": [
+    [41, "They read this as a generous gift.", "Они читали это как щедрый подарок."],
+    [80, "The extra generosity should warm relations.", "Дополнительная щедрость должна согреть отношения."]
+  ],
+  "2454": [
+    [39, "Sway active: their anger is held down to a cold refusal.", "Влияние активно: их гнев сводится к холодному отказу."]
+  ],
+  "2455": [
+    [46, "Sway active: your words carry unnatural weight. Their resistance softens.", "Поводить активно: твои слова несут неестественный вес. Их сопротивление смягчается."]
+  ],
+  "2456": [
+    [19, "Sway active: your influence softens them, but this bundle may still not be enough.", "Влияние активно: твоё влияние смягчает их, но этого пучка все ещё может быть недостаточно."]
+  ],
+  "2460": [
+    [24, "They seem likely to accept.", "Они, вероятно, смирятся."]
+  ],
+  "2578": [
+    [11, "Choose what your people place on the hide, and what you ask them to lay down in return.", "Выберите, что твои люди размещают на шкуре, и что ты просишь их отдать взамен."]
+  ],
+  "2579": [
+    [14, "They appear ready to accept these terms.", "Они, похоже, готовы принять эти условия."]
+  ],
+  "2580": [
+    [12, "They are interested, though they may ask for different terms.", "Они заинтересованы, хотя они могут попросить разные термины."]
+  ],
+  "2581": [
+    [14, "They are unlikely to accept this proposal as it stands.", "Они вряд ли примут это предложение в его нынешнем виде."]
+  ],
+  "2582": [
+    [14, "This demand risks ending the discussion.", "Это требование рискует положить конец дискуссии."]
+  ],
+  "2585": [
+    [38, "They may take these terms as an insult.", "Они могут принять эти термины как оскорбление."]
+  ],
+  "2586": [
+    [34, "Sway strengthens this proposal and makes them more willing to continue bargaining.", "Внушение укрепляет это предложение и делает их более готовыми продолжать переговоры."]
+  ],
+  "2587": [
+    [79, "They value this knowledge highly.", "Они высоко ценят эти знания."]
+  ],
+  "2588": [
+    [107, "They read this as a generous gift.", "Они читали это как щедрый подарок."],
+    [146, "The extra generosity should warm relations.", "Дополнительная щедрость должна согреть отношения."]
+  ],
+  "2592": [
+    [11, "Offer Reading", "Оценка сделки"]
+  ],
+  "2627": [
+    [50, "This exchange has already been settled.", "Этот обмен уже урегулирован."]
+  ],
+  "2629": [
+    [43, "No tribe is selected.", "Племя не выбрано."]
+  ],
+  "2632": [
+    [33, "Your stores no longer hold what this offer promises.", "Твои магазины больше не держат то, что обещает это предложение."]
+  ],
+  "2637": [
+    [32, "Tribesmen cannot be requested as barter stock.", "Члены племени не могут быть запрошены в качестве бартера."]
+  ],
+  "2640": [
+    [32, "This tribe will not accept Tribesmen in barter.", "Это племя не примет членов племени в бартере."]
+  ],
+  "2643": [
+    [32, "You must leave at least one member of your tribe behind.", "Ты должен оставить хотя бы одного члена своего племени."]
+  ],
+  "2647": [
+    [33, "Their stores no longer hold what you are asking for.", "Их магазины больше не держат то, о чем ты просишь."]
+  ],
+  "2655": [
+    [33, "They no longer have one of the items you ask for.", "У них больше нет одного из предметов, которые ты просишь."]
+  ],
+  "2664": [
+    [33, "They can no longer teach one of the recipes you ask for.", "Они больше не могут научить одному из рецептов, которые ты просишь."]
+  ],
+  "2777": [
+    [13, "They remain interested, but set different terms on the hide.", "Они по-прежнему заинтересованы, но устанавливают разные условия на шкуре."]
+  ],
+  "2819": [
+    [45, "Their stores no longer hold what you are asking for.", "Их магазины больше не держат то, о чем ты просишь."]
+  ],
+  "2888": [
+    [70, "Tribesman", "Соплеменник"],
+    [84, "Tribesmen", "Члены племени"]
+  ],
+  "2899": [
+    [40, "Recipe", "Рецепт"]
+  ],
+  "2911": [
+    [21, "Trade Successful", "Сделка заключена"],
+    [42, "Trade Failed", "Не договорились"]
+  ],
+  "2913": [
+    [7, "You got", "У тебя есть"],
+    [27, "in return for", "в обмен на"]
+  ],
+  "2914": [
+    [18, "No goods changed hands. The exchange ends.", "Никакие товары не переходили из рук в руки. Обмен заканчивается."]
+  ],
+  "2926": [
+    [24, "Sway Gathering", "Внушение на собрании"]
+  ],
+  "2927": [
+    [26, "Sway is still gathering around the bargain.", "Внушение все ещё собирается вокруг сделки."]
+  ],
+  "2928": [
+    [26, "Wait for the influence to settle before submitting.", "Подождите, пока влияние уладится, прежде чем подавать."]
+  ],
+  "2937": [
+    [25, "Sway Blocked", "Внушение Заблокировано"]
+  ],
+  "2939": [
+    [27, "Sway falls away before the offer is spoken.", "Внушение отпадает, прежде чем предложение будет произнесено."]
+  ],
+  "2954": [
+    [13, "Rejected", "Отвергнутый"]
+  ],
+  "2956": [
+    [15, "Adjust the bundle before speaking again.", "Отрегулируйте пучок, прежде чем говорить снова."]
+  ],
+  "2968": [
+    [6, "The pressure of belief makes their will gently bend. They accept. Goods change hands beneath watchful eyes.", "Давление веры заставляет их волю мягко сгибаться. Они принимают. Товары переходят из рук в руки под бдительными глазами."]
+  ],
+  "2969": [
+    [6, "They accept the exchange. Goods change hands beneath watchful eyes.", "Они принимают обмен. Товары переходят из рук в руки под бдительными глазами."]
+  ],
+  "2971": [
+    [28, "The gift warms relations (+", "Подарок согревает отношения (+"]
+  ],
+  "2974": [
+    [28, "New recipe unlocked:", "Новый рецепт разблокирован:"]
+  ],
+  "2975": [
+    [26, "The method is now known to your camp.", "Теперь этот метод известен твоему лагерю."]
+  ],
+  "2977": [
+    [26, "They remember the generosity.", "Они помнят щедрость."]
+  ],
+  "2980": [
+    [28, "The Flesh-Eaters take", "Пожиратели Плоти берут"],
+    [80, "Tribesmen and prepare", "Члены племени и подготовка"],
+    [133, "Food from them.", "Еда от них."]
+  ],
+  "2985": [
+    [7, "Your influence softens them, but not enough. The speaker waits to see whether you sweeten the bundle.", "Влияние смягчает их, но недостаточно. Динамик ждет, подсластишь ли ты пучок."]
+  ],
+  "2986": [
+    [7, "They are not yet moved. The speaker waits to see whether you sweeten the bundle.", "Они ещё не перемещены. Спикер ждет, чтобы увидеть, подсластишь ли ты пучок."]
+  ],
+  "2987": [
+    [50, "Their patience is thinning.", "Их терпение истончается."],
+    [82, "A stronger offer may still be heard.", "Более сильное предложение все ещё может быть услышано."]
+  ],
+  "2990": [
+    [7, "Even your power is not enough to convince them this time.", "Даже твоей силы недостаточно, чтобы убедить их на этот раз."]
+  ],
+  "2991": [
+    [7, "They refuse this bundle.", "Они отказываются от этого пакета."]
+  ],
+  "2993": [
+    [7, "Sway keeps the refusal from turning into an insult.", "Внушение удерживает отказ от превращения в оскорбление."]
+  ],
+  "2994": [
+    [32, "Their patience is thinning.", "Их терпение истончается."],
+    [64, "A different bundle may still be heard.", "Другой пучок все ещё может быть услышан."]
+  ],
+  "3003": [
+    [26, "The words sour. Their speaker gathers the bundle and ends the meeting for now.", "Слова кислые. Их оратор собирает связку и заканчивает встречу на данный момент."]
+  ],
+  "3004": [
+    [44, "No goods changed hands. The exchange ends in insult.", "Никакие товары не переходили из рук в руки. Обмен заканчивается оскорблением."]
+  ],
+  "3017": [
+    [11, "Accepted", "Принято"]
+  ],
+  "3018": [
+    [24, "They accept the exchange. Goods change hands beneath watchful eyes.", "Они принимают обмен. Товары переходят из рук в руки под бдительными глазами."]
+  ],
+  "3022": [
+    [28, "The gift warms relations (+", "Подарок согревает отношения (+"]
+  ],
+  "3023": [
+    [26, "They remember the generosity.", "Они помнят щедрость."]
+  ],
+  "3026": [
+    [28, "New recipe unlocked:", "Новый рецепт разблокирован:"]
+  ],
+  "3027": [
+    [26, "The method is now known to your camp.", "Теперь этот метод известен твоему лагерю."]
+  ],
+  "3030": [
+    [28, "The Flesh-Eaters take", "Пожиратели Плоти берут"],
+    [80, "Tribesmen and prepare", "Члены племени и подготовка"],
+    [133, "Food from them.", "Еда от них."]
+  ],
+  "3045": [
+    [12, "Sway Gathering", "Внушение на собрании"]
+  ],
+  "3046": [
+    [14, "Sway is still gathering around the bargain.", "Внушение все ещё собирается вокруг сделки."]
+  ],
+  "3047": [
+    [14, "Wait for the influence to settle before submitting.", "Подождите, пока влияние уладится, прежде чем подавать."]
+  ],
+  "3059": [
+    [77, "Blocked", "Заблокировано"],
+    [123, "Adjust the bundle before speaking again.", "Отрегулируйте пучок, прежде чем говорить снова."]
+  ],
+  "3069": [
+    [75, "Sway Blocked", "Внушение Заблокировано"],
+    [127, "Sway falls away before the offer is spoken.", "Внушение отпадает, прежде чем предложение будет произнесено."]
+  ],
+  "3089": [
+    [78, "Blocked", "Заблокировано"],
+    [123, "The exchange could not be completed.", "Обмен не мог быть завершен."]
+  ],
+  "3092": [
+    [8, "The pressure of belief makes their will gently bend. They accept. Goods change hands beneath watchful eyes.", "Давление веры заставляет их волю мягко сгибаться. Они принимают. Товары переходят из рук в руки под бдительными глазами."]
+  ],
+  "3093": [
+    [8, "They accept the exchange. Goods change hands beneath watchful eyes.", "Они принимают обмен. Товары переходят из рук в руки под бдительными глазами."]
+  ],
+  "3104": [
+    [13, "Counteroffer", "Контрпредложение"]
+  ],
+  "3116": [
+    [13, "Negotiations Ended", "Переговоры Завершились"]
+  ],
+  "3118": [
+    [9, "Even under Sway, the demand is too much. Their speaker gathers the bundle and ends the meeting.", "Даже при Внушение спрос слишком большой. Их спикер собирает связку и заканчивает встречу."]
+  ],
+  "3119": [
+    [9, "The words sour. Their speaker gathers the bundle and ends the meeting for now.", "Слова кислые. Их оратор собирает связку и заканчивает встречу на данный момент."]
+  ],
+  "3120": [
+    [15, "The exchange ends in insult.", "Обмен заканчивается оскорблением."]
+  ],
+  "3123": [
+    [45, "No goods changed hands. The exchange ends in insult.", "Никакие товары не переходили из рук в руки. Обмен заканчивается оскорблением."]
+  ],
+  "3131": [
+    [13, "Refused", "Отказано"]
+  ],
+  "3132": [
+    [31, "Even your influence does not move them to accept these terms.", "Даже твоё влияние не заставляет их принимать эти условия."],
+    [97, "They refuse this bundle, but the discussion remains open.", "Они отказываются от этого пакета, но дискуссия остаётся открытой."]
+  ],
+  "3148": [
+    [106, "Offer Withdrawn", "Предложение Отозвано"],
+    [134, "Those terms no longer belong to this negotiation.", "Эти условия больше не относятся к этим переговорам."],
+    [196, "Build a new proposal.", "Создайте новое предложение."]
+  ],
+  "3156": [
+    [106, "Offer Withdrawn", "Предложение Отозвано"],
+    [157, "Their standing offer can no longer be fulfilled.", "Их постоянное предложение больше не может быть выполнено."]
+  ],
+  "3167": [
+    [112, "You accept their terms. The binding exchange is honored without another roll.", "Ты принимаешь их условия. Обязательный обмен соблюдается без другого списка."]
+  ],
+  "3182": [
+    [11, "Your Revision", "Твой пересмотр"]
+  ],
+  "3183": [
+    [13, "Their standing offer is withdrawn. Your original proposal remains on the hide for revision.", "Их постоянное предложение отозвано. Твоё первоначальное предложение остаётся на шкуре для пересмотра."]
+  ],
+  "3184": [
+    [13, "Making another proposal risks further patience loss.", "Ещё одно предложение грозит дальнейшей потерей терпения."]
+  ],
+  "3201": [
+    [11, "Negotiations Ended", "Переговоры Завершились"]
+  ],
+  "3202": [
+    [24, "You gather your bundle and leave without insult.", "Ты собираешь свой пучок и уходишь без оскорблений."]
+  ],
+  "3203": [
+    [13, "No goods change hands.", "Никакие товары не переходят из рук в руки."]
+  ],
+  "3205": [
+    [43, "No goods changed hands. You leave the negotiation peacefully.", "Никакие товары не переходили из рук в руки. Ты покидаешь переговоры мирно."]
+  ],
+  "3218": [
+    [13, "Accepted", "Принято"]
+  ],
+  "3219": [
+    [15, "You accept their exchange. The bundles pass from hand to hand without further argument.", "Ты принимаешь их обмен. Пакеты проходят из рук в руки без дальнейших аргументов."],
+    [141, "The gift warms relations (+", "Подарок согревает отношения (+"],
+    [275, "New recipe unlocked:", "Новый рецепт разблокирован:"]
+  ],
+  "3220": [
+    [73, "The method is now known to your camp.", "Теперь этот метод известен твоему лагерю."],
+    [147, "They remember the generosity.", "Они помнят щедрость."]
+  ],
+  "3230": [
+    [13, "Blocked", "Заблокировано"]
+  ],
+  "3232": [
+    [15, "The offer can no longer be completed as written.", "Предложение больше не может быть выполнено в том виде, в котором оно написано."]
+  ],
+  "3241": [
+    [29, "The Flesh-Eaters take", "Пожиратели Плоти берут"],
+    [81, "Tribesmen and prepare", "Члены племени и подготовка"],
+    [134, "Food from them.", "Еда от них."]
+  ],
+  "3255": [
+    [77, "Blocked", "Заблокировано"],
+    [122, "The offer can no longer be completed as written.", "Предложение больше не может быть выполнено в том виде, в котором оно написано."]
+  ],
+  "3258": [
+    [66, "You accept their standing offer. The bundles pass from hand to hand without further argument.", "Ты принимаешь их постоянное предложение. Пакеты проходят из рук в руки без дальнейших аргументов."]
+  ],
+  "3262": [
+    [25, "You decline their opening terms without insult. The exchange ends peacefully.", "Ты отказываешься от их вступительных сроков без оскорбления. Обмен заканчивается мирно."]
+  ],
+  "3270": [
+    [11, "Declined", "Снижение"]
+  ],
+  "3271": [
+    [13, "You send them away without insult. The exchange ends peacefully.", "Ты посылаешь их без оскорблений. Обмен заканчивается мирно."]
+  ],
+  "3461": [
+    [21, "You gather your bundle and return to your people without insult.", "Ты собираешь свой пучок и возвращаешься к своему народу без оскорблений."]
+  ],
+  "3469": [
+    [53, "Trade", "Обмен"]
+  ],
+  "3470": [
+    [60, "Unavailable", "Недоступно"],
+    [103, "Trade is not available right now.", "Торговля сейчас недоступна."]
+  ],
+  "3549": [
+    [89, "Decrease", "Уменьшение"]
+  ],
+  "3550": [
+    [91, "Increase", "Улучшить"]
+  ],
+  "3552": [
+    [84, "Increase", "Улучшить"],
+    [109, "by 10", "на 10"]
+  ],
+  "3555": [
+    [73, "Max", "Всё"],
+    [80, "Set", "Задать"],
+    [100, "to maximum", "к максимуму"]
+  ],
+  "3600": [
+    [43, "Recipe", "Рецепт"]
+  ],
+  "3608": [
+    [104, "Recipe -", "Рецепт -"]
+  ],
+  "3614": [
+    [70, "Nothing laid down yet.", "Пока ничего не заложено."]
+  ],
+  "3647": [
+    [78, "Max", "Всё"]
+  ],
+  "3679": [
+    [204, "Hide", "Скрыть"],
+    [213, "Details", "Подробности"]
+  ],
+  "3685": [
+    [63, "No additional description is available.", "Дополнительного описания нет."]
+  ],
+  "3689": [
+    [45, "Effects", "Эффекты"]
+  ],
+  "3703": [
+    [46, "Recipe", "Рецепт"]
+  ],
+  "3708": [
+    [111, "Already known", "Уже известный"],
+    [129, "Unknown", "Неизвестно"]
+  ],
+  "3709": [
+    [42, "Unlocks", "Разблокировка"]
+  ],
+  "3710": [
+    [42, "Effect", "Эффект"]
+  ],
+  "3711": [
+    [35, "Acquiring this recipe teaches the crafting method. It does not grant the crafted item.", "Приобретение этого рецепта учит методу крафта. Он не предоставляет обработанный предмет."]
+  ],
+  "3733": [
+    [66, "Add", "Добавить"],
+    [73, "Add", "Добавить"],
+    [93, "to the proposed deal", "к предлагаемой сделке"]
+  ],
+  "3737": [
+    [38, "Available:", "Доступно:"],
+    [71, "- In deal:", "- В сделке:"]
+  ],
+  "3747": [
+    [84, "Add", "Добавить"]
+  ],
+  "3748": [
+    [119, "Add", "Добавить"]
+  ],
+  "3749": [
+    [56, "One Tribesman is valued like 10 Goods. At least one member of your tribe must remain.", "Один соплеменник ценится как 10 Товаров. По крайней мере, один член твоего племени должен остаться."]
+  ],
+  "3751": [
+    [37, "Tribesmen", "Члены племени"]
+  ],
+  "3752": [
+    [38, "Available:", "Доступно:"],
+    [71, "- In deal:", "- В сделке:"]
+  ],
+  "3766": [
+    [77, "Add", "Добавить"]
+  ],
+  "3770": [
+    [51, "- Available:", "- Доступно:"],
+    [87, "- In deal:", "- В сделке:"]
+  ],
+  "3777": [
+    [59, "Machi Sap", "Сок Мачи"],
+    [73, "Their current stock", "Их текущие запасы"],
+    [95, "changes in", "изменения в"]
+  ],
+  "3783": [
+    [42, "Recipe", "Рецепт"]
+  ],
+  "3788": [
+    [83, "Add", "Добавить"]
+  ],
+  "3792": [
+    [38, "Recipe - Available:", "Рецепт — Доступный:"],
+    [81, "- In deal: 1", "- В сделке: 1"]
+  ],
+  "3801": [
+    [64, "Goods", "Товары"]
+  ],
+  "3802": [
+    [60, "Items", "Вещи"],
+    [128, "Nothing laid aside for barter right now.", "Ничто не отложено для бартера прямо сейчас."],
+    [212, "Recipes", "Рецепты"],
+    [277, "Their sap method is guarded knowledge and does not refresh.", "Их метод сока является осторожным знанием и не освежается."],
+    [341, "Tribal knowledge is stable and does not refresh each season.", "Племенные знания стабильны и не освежаются каждый сезон."],
+    [454, "No unknown recipes offered right now.", "Никаких неизвестных рецептов, предложенных сейчас."]
+  ],
+  "3827": [
+    [101, "Tribesman", "Соплеменник"],
+    [115, "Tribesmen", "Члены племени"]
+  ],
+  "3835": [
+    [87, "Recipe", "Рецепт"]
+  ],
+  "3846": [
+    [43, "Nothing", "Ничего"]
+  ],
+  "3871": [
+    [82, "Terms unchanged", "Сроки без изменений"]
+  ],
+  "3883": [
+    [51, "Previous submitted offer", "Предыдущее представленное предложение"],
+    [90, "Strength", "Сила"],
+    [178, "Acceptance", "Принятие"]
+  ],
+  "3887": [
+    [64, "- Counteroffer", "- Контрпредложение"],
+    [119, "These complete terms are binding while this offer stands.", "Эти полные условия являются обязательными, пока это предложение остаётся в силе."]
+  ],
+  "3891": [
+    [30, "You Give", "Ты отдаёшь"]
+  ],
+  "3892": [
+    [30, "You Receive", "Ты получаешь"]
+  ],
+  "3894": [
+    [57, "Changes from your submitted offer", "Изменения по сравнению с поданным предложением"]
+  ],
+  "3897": [
+    [65, "Making another proposal withdraws these terms.", "Выдвижение другого предложения снимает эти условия."]
+  ],
+  "3909": [
+    [41, "Trade Result", "Итог торга"]
+  ],
+  "3910": [
+    [64, "Trade Result", "Итог торга"]
+  ],
+  "3919": [
+    [35, "End Event", "Завершить событие"],
+    [49, "Return to Tribe", "Вернуться в племя"]
+  ],
+  "3927": [
+    [91, "Accept Their Terms", "Согласиться"]
+  ],
+  "3928": [
+    [93, "Revise My Offer", "Изменить условия"]
+  ],
+  "3929": [
+    [83, "Walk Away", "Уйти"]
+  ],
+  "3936": [
+    [80, "Submit Offer", "Предложить"]
+  ],
+  "3938": [
+    [35, "Sway Active (", "Внушение активно ("],
+    [66, "Sway (", "Внушение ("]
+  ],
+  "3944": [
+    [111, "Accept Offer", "Принять"]
+  ],
+  "3947": [
+    [78, "Clear Deal", "Сбросить"]
+  ],
+  "3948": [
+    [158, "Decline", "Отказаться"],
+    [170, "Walk Away", "Уйти"]
+  ],
+  "3959": [
+    [92, "Unknown Tribe", "Неизвестное племя"]
+  ],
+  "3964": [
+    [49, "They approach your fire", "Гости у твоего костра"],
+    [77, "You approach their fire", "У чужого костра"]
+  ],
+  "3965": [
+    [45, "A Cautious Exchange", "Осторожный обмен"],
+    [69, "Trade with", "Торговля с"]
+  ],
+  "3967": [
+    [6, "Review their terms, accept them directly, adjust the exchange, or decline.", "Пересмотрите их условия, примите их напрямую, скорректируйте обмен или снизьте."]
+  ],
+  "3968": [
+    [6, "Build the exchange and review its strength before submitting.", "Создайте обмен и проверьте его силу перед подачей."]
+  ],
+  "3973": [
+    [37, "Offer Reading", "Оценка сделки"],
+    [55, "Meeting Outcome", "Результаты встречи"]
+  ],
+  "3989": [
+    [51, "- Relations", "- Отношения"]
+  ],
+  "3992": [
+    [23, "Your Stock", "Твои запасы"],
+    [37, "Select goods for You Give.", "Выберите товары для того, что ты даёшь."]
+  ],
+  "3995": [
+    [40, "Proposed Deal", "Условия обмена"]
+  ],
+  "3996": [
+    [39, "Live exchange", "Идёт торг"]
+  ],
+  "4000": [
+    [12, "You Give", "Ты отдаёшь"]
+  ],
+  "4005": [
+    [12, "You Receive", "Ты получаешь"]
+  ],
+  "4010": [
+    [36, "Stock", "Акции"],
+    [45, "Select goods, items, or recipes for You Receive.", "Выберите товары, предметы или рецепты, которые ты получаешь."]
+  ],
+  "4020": [
+    [73, "This reflects the economic strength of your current bundle. Acceptance Chance below is the exact probability used on your next submission.", "Это отражает экономическую мощь текущего пакета. Вероятность принятия ниже — это точная вероятность, используемая в твоём следующем представлении."],
+    [213, "Offer Strength", "Выгода"]
+  ],
+  "4025": [
+    [42, "Acceptance Chance", "Шанс согласия"]
+  ],
+  "4026": [
+    [75, "Patience", "Терпение"]
+  ],
+  "4223": [
+    [32, "Strange Visitors", "Необычные гости"]
+  ],
+  "4226": [
+    [18, "A Familiar Caravan", "Знакомый караван"]
+  ],
+  "4227": [
+    [17, "Tomaso Vellari has returned with his caravan and is offering another opportunity to trade.", "Томазо Веллари вернулся со своим караваном и предлагает ещё одну возможность для торговли."]
+  ],
+  "4237": [
+    [27, "Meet Tomaso while his caravan remains near camp.", "Познакомьтесь с Томазо, в то время как его караван остаётся рядом с лагерем."]
+  ],
+  "4282": [
+    [122, "You have not acquired Sway.", "Ты ещё не владеешь Внушением."],
+    [185, "Need", "Нужно"],
+    [203, "Belief.", "Вера."],
+    [215, "Let power lend force to your bargain.", "Пусть власть придаст силу своей сделке."]
+  ],
+  "4316": [
+    [31, "Choose what your people place on the hide and what you ask Tomaso to lay down in return.", "Выберите, что твои люди размещают на шкуре и что ты просишь Томазо отдать взамен."],
+    [133, "Tomaso seems likely to accept this exchange.", "Томазо, скорее всего, примет этот обмен."],
+    [189, "He may bargain, but the bundle needs more weight.", "Он может торговаться, но связка нуждается в большем весе."],
+    [252, "He will likely reject this offer.", "Скорее всего, он отклонит это предложение."],
+    [299, "This offer may be taken badly.", "Это предложение может быть воспринято плохо."]
+  ],
+  "4322": [
+    [41, "Select Tomaso's wares before proposing an exchange.", "Выберите товары Томазо, прежде чем предлагать обмен."]
+  ],
+  "4323": [
+    [131, "Your stores no longer cover this offer.", "Твои магазины больше не покрывают это предложение."]
+  ],
+  "4324": [
+    [89, "Sway falls away before the offer is spoken.", "Внушение отпадает, прежде чем предложение будет произнесено."]
+  ],
+  "4332": [
+    [110, "Tomaso accepts the exchange. Goods change hands beneath watchful eyes.", "Томазо принимает обмен. Товары переходят из рук в руки под бдительными глазами."]
+  ],
+  "4334": [
+    [49, "Tomaso is not yet moved. He waits to see whether you sweeten the bundle.", "Томазо ещё не тронут, он ждет, подсластишь ли ты связку."]
+  ],
+  "4335": [
+    [56, "Tomaso refuses this bundle. A different offer may still be heard.", "Томазо отказывается от этого пакета. Другое предложение все ещё может быть услышано."]
+  ],
+  "4336": [
+    [24, "The words sour. Tomaso gathers his wares and ends the meeting.", "Слова кислые. Томазо собирает свои товары и заканчивает встречу."]
+  ],
+  "4356": [
+    [128, "Single service", "Единый сервис"]
+  ],
+  "4359": [
+    [71, "Max", "Всё"]
+  ],
+  "4360": [
+    [134, "Available:", "Доступно:"]
+  ],
+  "4364": [
+    [74, "Add", "Добавить"]
+  ],
+  "4365": [
+    [128, "Available:", "Доступно:"],
+    [169, "· In deal:", "· В сделке:"]
+  ],
+  "4374": [
+    [47, "Nothing laid down yet.", "Пока ничего не заложено."]
+  ],
+  "4377": [
+    [66, "Food", "Еда"]
+  ],
+  "4378": [
+    [71, "Resources", "Материалы"]
+  ],
+  "4380": [
+    [68, "Goods", "Товары"]
+  ],
+  "4381": [
+    [69, "People", "Люди"]
+  ],
+  "4382": [
+    [71, "Services", "Услуги"]
+  ],
+  "4384": [
+    [170, "Sway Active", "Внушение активно"],
+    [186, "Sway", "Внушение"],
+    [330, "Sway (", "Внушение ("]
+  ],
+  "4386": [
+    [72, "A caravan has come to your fire", "Караван пришел к твоему костру"],
+    [137, "Trade with Tomaso Vellari", "Торг с Томазо Веллари"],
+    [194, "Offer Food or Resources. Tomaso's wares are valued only for this visit.", "Предлагайте еду или материалы. Товары Томазо ценятся только для этого визита."],
+    [305, "VELLARI TRADING HOUSE", "ВЕЛЛАРИ ТОРГОВЫЕ ДОМИКИ"]
+  ],
+  "4388": [
+    [73, "Your People Offer", "Твои товары"],
+    [129, "Select goods to place into the bargain.", "Выберите товары для заключения сделки."],
+    [210, "Goods", "Товары"],
+    [241, "Food", "Еда"],
+    [314, "Resources", "Материалы"]
+  ],
+  "4389": [
+    [103, "Proposed Deal", "Условия обмена"],
+    [154, "Offer", "Предложение"],
+    [173, "· Request", "· Запрос"],
+    [285, "You Give", "Ты отдаёшь"],
+    [418, "You Receive", "Ты получаешь"]
+  ],
+  "4390": [
+    [73, "Tomaso Can Offer", "Товары Томазо"],
+    [128, "Select what Tomaso should place into the bargain.", "Выберите то, что Томазо должен поместить в сделку."],
+    [219, "Wares", "Твари"],
+    [250, "Goods", "Товары"],
+    [317, "People", "Люди"],
+    [420, "Services have been purchased.", "Услуги были приобретены."],
+    [477, "Services", "Услуги"]
+  ],
+  "4392": [
+    [95, "Trade Result", "Итог торга"],
+    [112, "Offer Reading", "Оценка сделки"],
+    [227, "This reflects how attractive your current offer appears. It is not the exact chance of acceptance.", "Это отражает, насколько привлекательным кажется твоё текущее предложение. Это не точная вероятность принятия."],
+    [327, "Offer Strength", "Выгода"],
+    [615, "The exchange is complete.", "Обмен завершен."],
+    [645, "You offer", "Ты предлагаешь"],
+    [668, "value; Tomaso's wares total", "стоимость; товары Томазо в общей сложности"],
+    [770, "Tomaso's patience is thinning.", "Терпение Томазо истончается."],
+    [805, "The bargain remains open.", "Сделка остаётся открытой."],
+    [980, "Finish Trading", "Закончить торг"],
+    [1083, "Submit Offer", "Предложить"],
+    [1199, "Clear Deal", "Сбросить"],
+    [1295, "Finish Trading", "Закончить торг"]
+  ],
+  "4486": [
+    [13, "Forgotten Mineworks", "Заброшенные шахты"]
+  ],
+  "4487": [
+    [15, "An ancient mine reopened by the tribe, full of ruined but salvageable worked material.", "Древняя шахта, вновь открытая племенем, полная разрушенного, но спасаемого отработанного материала."]
+  ],
+  "4488": [
+    [15, "Passive Resource production +25% while camped here.", "Пассивное ресурсное производство +25% во время размещения здесь."]
+  ],
+  "4527": [
+    [13, "The Hollow Hill", "Холлоу-Хилл"]
+  ],
+  "4528": [
+    [13, "A worked opening in the mountain may lead to an ancient mine sealed behind a collapse.", "Отверстие в горе может привести к древней шахте, запечатанной за обрушением."]
+  ],
+  "4529": [
+    [18, "Investigate the ancient opening discovered inside the mountain.", "Исследуйте древнее отверстие, обнаруженное внутри горы."]
+  ],
+  "4591": [
+    [26, "Requires Heartwood Flesh.", "Нужна сила «Древесная плоть»."]
+  ],
+  "4592": [
+    [48, "Requires 10 Belief.", "Требуется 10 вера."]
+  ],
+  "4593": [
+    [35, "Requires 1 Action Point.", "Требуется 1 Точка Действия."]
+  ],
+  "4630": [
+    [19, "Completed", "Выполнено"]
+  ],
+  "4651": [
+    [62, "The Hollow Hill", "Холлоу-Хилл"],
+    [87, "Scouts find a worked opening in the mountain.", "Разведчики находят отработанное отверстие в горах."]
+  ],
+  "5399": [
+    [39, "Return", "Назад"]
+  ],
+  "5400": [
+    [34, "Return", "Назад"]
+  ],
+  "5488": [
+    [52, "Passed", "Успех"],
+    [63, "Failed", "Неудача"]
+  ],
+  "5760": [
+    [12, "Music Volume", "Громкость музыки"]
+  ],
+  "5770": [
+    [12, "SFX Volume", "Громкость эффектов"]
+  ],
+  "5780": [
+    [12, "Hub Atmospheric Music", "Музыка в лагере"]
+  ],
+  "5787": [
+    [12, "Click Sound Effect", "Звук нажатия"]
+  ],
+  "5792": [
+    [12, "Immersive Stats", "Описания вместо цифр"]
+  ],
+  "5797": [
+    [12, "Immersive Cursor", "Игровой курсор"]
+  ],
+  "5805": [
+    [10, "NSFW Content", "Контент 18+"]
+  ],
+  "5813": [
+    [10, "Legacy NSFW Art", "Старые иллюстрации 18+"]
+  ],
+  "5814": [
+    [9, "On: show older placeholder art alongside new scenes. Off: only show revised art.", "На: показать старое искусство заполнителя наряду с новыми сценами. Вне: только шоу пересмотренное искусство."]
+  ],
+  "5939": [
+    [19, "return", "назад"],
+    [48, "return", "назад"],
+    [77, "take me back", "вернуться"],
+    [111, "back", "назад"],
+    [137, "return", "назад"],
+    [165, "back", "назад"]
+  ],
+  "6117": [
+    [16, "Creator", "Создатель"]
+  ],
+  "6119": [
+    [15, "Creator", "Создатель"],
+    [26, "Writer", "Писатель"],
+    [36, "Designer", "Дизайнер"],
+    [48, "Programmer", "Программист"]
+  ],
+  "6123": [
+    [18, "3D Art", "Трёхмерная графика"]
+  ],
+  "6125": [
+    [17, "3D Artist", "3D-художник"]
+  ],
+  "6128": [
+    [21, "Patreon Supporters", "Покровители на Patreon"]
+  ],
+  "6129": [
+    [21, "God-King Supporters", "Покровители уровня «Бог-царь»"]
+  ],
+  "6131": [
+    [24, "...and a huge thanks to all the other patrons who help make the project possible!", "…и огромное спасибо всем остальным покровителям, благодаря которым этот проект возможен!"]
+  ],
+  "6132": [
+    [20, "Thank you to everyone who supports The First Gods through feedback, bug reports, discussion, and by simply playing.", "Спасибо всем, кто поддерживает «Первых богов»: оставляет отзывы, сообщает об ошибках, участвует в обсуждениях или просто играет."]
+  ],
+  "6155": [
+    [50, "3D Art", "Трёхмерная графика"]
+  ],
+  "6167": [
+    [47, "Credits", "Авторы"]
+  ],
+  "6168": [
+    [49, "The Pantheon", "Пантеон"]
+  ],
+  "6170": [
+    [107, "Return", "Назад"]
+  ],
+  "6173": [
+    [49, "Credits", "Авторы"]
+  ],
+  "6192": [
+    [77, "With Thanks", "С благодарностью"]
+  ],
+  "6289": [
+    [76, "Off", "Выкл."]
+  ],
+  "6313": [
+    [41, "System", "Система"]
+  ],
+  "6314": [
+    [39, "Settings", "Настройки"]
+  ],
+  "6315": [
+    [41, "Shape how the game is presented to you.", "Здесь можно настроить звук, интерфейс и содержание игры."]
+  ],
+  "6317": [
+    [84, "Return", "Назад"]
+  ],
+  "6321": [
+    [48, "Settings categories", "Категория настроек"]
+  ],
+  "6323": [
+    [38, "Sound", "Звучание"],
+    [47, "Audio", "Звук"],
+    [56, "Balance the soundscape without leaving the current run.", "Настрой музыку и звуковые эффекты, не выходя из игры."]
+  ],
+  "6325": [
+    [49, "Music Volume", "Громкость музыки"],
+    [65, "Controls the volume of music and ambient tracks.", "Громкость музыки и фоновых звуков."]
+  ],
+  "6326": [
+    [57, "Hub Atmospheric Music", "Музыка в лагере"],
+    [82, "Plays the camp atmospheric loop while you are in the Hub.", "Воспроизводить фоновую музыку на главном экране лагеря."]
+  ],
+  "6327": [
+    [47, "SFX Volume", "Громкость эффектов"],
+    [61, "Controls interface and sound effect volume.", "Громкость звуков интерфейса и других эффектов."]
+  ],
+  "6328": [
+    [54, "Click Sound Effect", "Звук нажатия"],
+    [76, "Plays the assigned button and link click sounds.", "Воспроизводить звуки при нажатии кнопок и ссылок."]
+  ],
+  "6331": [
+    [42, "Presentation", "Оформление"],
+    [58, "Interface", "Интерфейс"],
+    [71, "Adjust how information and presentation are shown.", "Выбери, как отображать информацию."]
+  ],
+  "6333": [
+    [52, "Immersive Stats", "Описания вместо цифр"],
+    [71, "Replaces exact values with descriptive ranges where supported.", "Где возможно, заменять точные числа словесной оценкой."]
+  ],
+  "6334": [
+    [53, "Immersive Cursor", "Игровой курсор"],
+    [73, "Uses the custom in-world cursor styling.", "Использует пользовательский стиль курсора в мире."]
+  ],
+  "6337": [
+    [40, "Content Control", "Ограничения"],
+    [59, "Content", "Содержание"],
+    [70, "Choose which optional explicit content and art sets are visible.", "Выбери, какие откровенные сцены и наборы иллюстраций показывать в игре."]
+  ],
+  "6339": [
+    [49, "NSFW Content", "Контент 18+"],
+    [65, "Enables explicit sexual content and associated scenes.", "Включить откровенный сексуальный контент и связанные с ним сцены."]
+  ],
+  "6340": [
+    [54, "Legacy NSFW Art", "Старые иллюстрации 18+"],
+    [73, "Shows older placeholder artwork alongside revised NSFW scenes.", "Показывать прежние временные иллюстрации вместе с обновлёнными сценами 18+."],
+    [139, "Requires NSFW Content.", "Требуется Контент 18+."]
+  ],
+  "6343": [
+    [37, "Run Management", "Управление игрой"],
+    [55, "Game", "Игра"],
+    [63, "Run-management actions for the current story.", "Здесь можно управлять текущей игрой."]
+  ],
+  "6347": [
+    [56, "Restart Current Run", "Начать сначала"]
+  ],
+  "6348": [
+    [55, "Return to the beginning and create a new world.", "Вернуться к началу и создать новый мир."]
+  ],
+  "6350": [
+    [100, "Restart", "Начать заново"]
+  ],
+  "6358": [
+    [90, "Reset to Defaults", "Сбросить настройки"]
+  ],
+  "6414": [
+    [18, "Restart?", "Перезапуск?"]
+  ],
+  "6415": [
+    [60, "This will restart the story from the beginning.", "Это перезапустит историю с самого начала."],
+    [206, "Go Back", "Назад"],
+    [275, "Yes, restart", "Да, начать заново"]
+  ],
+  "6477": [
+    [48, "On", "Вкл."],
+    [55, "Off", "Выкл."]
+  ],
+  "6601": [
+    [47, "Unknown time", "Неизвестное время"]
+  ],
+  "6611": [
+    [14, "Unknown time", "Неизвестное время"]
+  ],
+  "6622": [
+    [31, "God", "Бог"],
+    [59, "Mortal", "Смертный"],
+    [70, "Godling", "Полубог"]
+  ],
+  "6672": [
+    [100, "Spring", "Весна"]
+  ],
+  "6673": [
+    [116, "Mild", "Мягкий"]
+  ],
+  "6787": [
+    [29, "Turn", "Ход"]
+  ],
+  "6826": [
+    [17, "Turn", "Ход"]
+  ],
+  "6928": [
+    [9, "Legacy save metadata", "Запись из старой версии"]
+  ],
+  "6931": [
+    [40, "Pop.", "Поп."]
+  ],
+  "6933": [
+    [36, "Turn", "Ход"]
+  ],
+  "6946": [
+    [49, "Autosave", "Автосохранение"]
+  ],
+  "6948": [
+    [40, "No Autosave Yet", "Пока нет автосохранений"]
+  ],
+  "6949": [
+    [44, "An automatic save is created every 5 completed turns.", "Игра сохраняется автоматически каждые 5 завершённых ходов."]
+  ],
+  "6956": [
+    [47, "Autosave", "Автосохранение"]
+  ],
+  "6961": [
+    [88, "Load", "Загрузить"]
+  ],
+  "6975": [
+    [49, "Slot", "Слот"]
+  ],
+  "6977": [
+    [47, "Empty Slot", "Пустая ячейка"]
+  ],
+  "6978": [
+    [57, "Preserve the current run here.", "Сохранить текущий пробег здесь."],
+    [92, "No saved state in this slot.", "В этой ячейке нет сохранения."]
+  ],
+  "6980": [
+    [124, "Save Here", "Сохранить"]
+  ],
+  "6989": [
+    [47, "Slot", "Слот"]
+  ],
+  "6994": [
+    [109, "Load", "Загрузить"]
+  ],
+  "6995": [
+    [127, "Overwrite", "Заменить"]
+  ],
+  "6996": [
+    [138, "Delete", "Удалить"]
+  ],
+  "7009": [
+    [41, "System", "Система"]
+  ],
+  "7010": [
+    [39, "Saves", "Сохранения"]
+  ],
+  "7011": [
+    [41, "Preserve a moment. Return to it when needed.", "Сохрани этот момент, чтобы вернуться к нему позже."]
+  ],
+  "7013": [
+    [82, "Return", "Назад"]
+  ],
+  "7019": [
+    [54, "Automatic Save", "Автосохранение"]
+  ],
+  "7026": [
+    [54, "Manual Saves", "Сохранения вручную"]
+  ],
+  "7027": [
+    [76, "Used", "Используется"]
+  ],
+  "7036": [
+    [54, "Save Management", "Управление сохранениями"]
+  ],
+  "7040": [
+    [93, "Export Saves", "Экспорт сохранений"]
+  ],
+  "7041": [
+    [93, "Import Saves", "Импорт сохранений"]
+  ],
+  "7044": [
+    [57, "Danger", "Осторожно"]
+  ],
+  "7046": [
+    [121, "Clear Browser Saves", "Удалить сохранения из браузера"]
+  ],
+  "7047": [
+    [55, "Exported save files are unaffected.", "Экспортированные файлы сохранений останутся нетронутыми."]
+  ],
+  "7086": [
+    [181, "Cancel", "Отмена"]
+  ],
+  "7121": [
+    [33, "Overwrite Slot", "Перезаписать слот"],
+    [72, "The existing save in this slot will be replaced by the current run.", "Существующее сохранение в этом слоте будет заменено текущим пробегом."],
+    [143, "Overwrite", "Заменить"]
+  ],
+  "7128": [
+    [33, "Delete Slot", "Удалить Слот"],
+    [69, "This saved state will be removed.", "Это сохраненное состояние будет удалено."]
+  ],
+  "7143": [
+    [33, "Clear browser saves?", "Чистый браузер экономит?"],
+    [57, "All browser-stored Autosave and Manual Save slots will be removed. Exported save files are not affected.", "Все автоматические и ручные сохранения в браузере будут удалены. Экспортированные файлы останутся нетронутыми."],
+    [165, "Clear Saves", "Стереть"]
+  ],
+  "7186": [
+    [5, "Witless", "Бессвященный"]
+  ],
+  "7187": [
+    [5, "Aware", "В курсе"]
+  ],
+  "7188": [
+    [5, "Thoughtful", "Вдумчивый"]
+  ],
+  "7189": [
+    [5, "Perceptive", "Проницательные"]
+  ],
+  "7190": [
+    [5, "Insightful", "Проницательные"]
+  ],
+  "7191": [
+    [5, "Keen-Minded", "Увлеченный"]
+  ],
+  "7192": [
+    [5, "Wise", "Уайз"]
+  ],
+  "7193": [
+    [5, "Deep-Seeing", "Глубокое Проживание"]
+  ],
+  "7194": [
+    [5, "Veil-Sighted", "Вуаль-Зум"]
+  ],
+  "7195": [
+    [5, "Omen-Reading", "Омен-Рединг"]
+  ],
+  "7196": [
+    [5, "Spirit-Keen", "Дух-Кин"]
+  ],
+  "7197": [
+    [5, "Fate-Wise", "Судьба-Мудрый"]
+  ],
+  "7198": [
+    [5, "Truth-Reading", "Чтение правды"]
+  ],
+  "7199": [
+    [5, "World-Sighted", "Мир-вид"]
+  ],
+  "7200": [
+    [5, "All-Seeing", "Всевидение"]
+  ],
+  "7201": [
+    [5, "Godly Insight", "Божественное Прозрение"]
+  ],
+  "7204": [
+    [5, "Feeble", "Фебл"]
+  ],
+  "7205": [
+    [5, "Sturdy", "Старди"]
+  ],
+  "7206": [
+    [5, "Strong", "Сильный"]
+  ],
+  "7207": [
+    [5, "Forceful", "Сильный"]
+  ],
+  "7208": [
+    [5, "Mighty", "Могучий"]
+  ],
+  "7209": [
+    [5, "Iron-Sinewed", "Железный шлюз"]
+  ],
+  "7210": [
+    [5, "Bone-Breaking", "Костный перелом"]
+  ],
+  "7211": [
+    [5, "War-Shaped", "Форма войны"]
+  ],
+  "7212": [
+    [5, "Beast-Strong", "Зверь-Сильный"]
+  ],
+  "7213": [
+    [5, "Crushing", "Сокрушение"]
+  ],
+  "7214": [
+    [5, "Monstrous", "чудовищный"]
+  ],
+  "7215": [
+    [5, "Titanic", "Титаник"]
+  ],
+  "7216": [
+    [5, "Earth-Shaking", "Земно-трясущаяся"]
+  ],
+  "7217": [
+    [5, "Mountain-Breaking", "Горно-ломатный"]
+  ],
+  "7218": [
+    [5, "World-Breaking", "Сокрушитель миров"]
+  ],
+  "7219": [
+    [5, "Godly Strength", "Бедная Сила"]
+  ],
+  "7222": [
+    [5, "Frail", "Слабие"]
+  ],
+  "7223": [
+    [5, "Hardy", "Харди"]
+  ],
+  "7224": [
+    [5, "Resilient", "Устойчивый"]
+  ],
+  "7225": [
+    [5, "Steadfast", "Стэдфаст"]
+  ],
+  "7226": [
+    [5, "Stalwart", "Сталварт"]
+  ],
+  "7227": [
+    [5, "Tireless", "Неутомимые"]
+  ],
+  "7228": [
+    [5, "Iron-Lunged", "Железный Лунгед"]
+  ],
+  "7229": [
+    [5, "Stone-Blooded", "Каменнокровный"]
+  ],
+  "7230": [
+    [5, "Long-Suffering", "Многострадальность"]
+  ],
+  "7231": [
+    [5, "Relentless", "Неумолимый"]
+  ],
+  "7232": [
+    [5, "Death-Defying", "Смерть-бросить вызов"]
+  ],
+  "7233": [
+    [5, "Storm-Walking", "Шторм-прогулка"]
+  ],
+  "7234": [
+    [5, "Grave-Enduring", "Гравийно-непродолжительное"]
+  ],
+  "7235": [
+    [5, "Undying", "Бессмертный"]
+  ],
+  "7236": [
+    [5, "World-Enduring", "Мир-эндуринг"]
+  ],
+  "7237": [
+    [5, "Godly Endurance", "Блаженная выносливость"]
+  ],
+  "7240": [
+    [5, "Unproven", "Непроверенный"]
+  ],
+  "7241": [
+    [5, "Steady", "Спокойствие"]
+  ],
+  "7242": [
+    [5, "Capable", "Способный"]
+  ],
+  "7243": [
+    [5, "Commanding", "Властно"]
+  ],
+  "7244": [
+    [5, "Inspiring", "Вдохновляющий"]
+  ],
+  "7245": [
+    [5, "Rallying", "Ралли"]
+  ],
+  "7246": [
+    [5, "Will-Bearing", "Воля-Несущая"]
+  ],
+  "7247": [
+    [5, "Oath-Binding", "Объединение клятвы"]
+  ],
+  "7248": [
+    [5, "Presence-Wreathed", "Присутствие-Венчик"]
+  ],
+  "7249": [
+    [5, "Fear-Casting", "Страх-кастинг"]
+  ],
+  "7250": [
+    [5, "Host-Guiding", "Ведущий-наводящий"]
+  ],
+  "7251": [
+    [5, "Banner-Calling", "Баннер-звонок"]
+  ],
+  "7252": [
+    [5, "Fate-Driving", "Судьба-Вождение"]
+  ],
+  "7253": [
+    [5, "Soul-Marking", "Соул-Маркинг"]
+  ],
+  "7254": [
+    [5, "Realm-Bending", "Властелин мира"]
+  ],
+  "7255": [
+    [5, "Divine Authority", "Божественный авторитет"]
+  ],
+  "7258": [
+    [5, "Off-Putting", "Офф-Путтинг"]
+  ],
+  "7259": [
+    [5, "Noticeable", "Заметно"]
+  ],
+  "7260": [
+    [5, "Engaging", "Помолвка"]
+  ],
+  "7261": [
+    [5, "Charming", "Очаровательный"]
+  ],
+  "7262": [
+    [5, "Compelling", "Убедительный"]
+  ],
+  "7263": [
+    [5, "Silver-Tongued", "Серебро-Тонгед"]
+  ],
+  "7264": [
+    [5, "Spellbinding", "Заклинательность"]
+  ],
+  "7265": [
+    [5, "Heart-Stirring", "Сердечно-перемешивающая"]
+  ],
+  "7266": [
+    [5, "Will-Swaying", "Уилл-Сауинг"]
+  ],
+  "7267": [
+    [5, "Crowd-Holding", "Крауд-Холдинг"]
+  ],
+  "7268": [
+    [5, "Soul-Stirring", "Душа-перемешивание"]
+  ],
+  "7269": [
+    [5, "Fate-Touched", "Отмеченный судьбой"]
+  ],
+  "7270": [
+    [5, "Desire-Wreathed", "В ореоле желания"]
+  ],
+  "7271": [
+    [5, "Mass-Enthralling", "Массовое Восхищение"]
+  ],
+  "7272": [
+    [5, "Myth-Voiced", "Озвученный мифом"]
+  ],
+  "7273": [
+    [5, "Godly Presence", "Божественное Присутствие"]
+  ],
+  "7276": [
+    [5, "Wasteful", "Расточительный"]
+  ],
+  "7277": [
+    [5, "Orderly", "Упорядоченный"]
+  ],
+  "7278": [
+    [5, "Reliable", "Надежно"]
+  ],
+  "7279": [
+    [5, "Deliberate", "Преднамеренные"]
+  ],
+  "7280": [
+    [5, "Efficient", "Эффективный"]
+  ],
+  "7281": [
+    [5, "Sure-Handed", "С твёрдой рукой"]
+  ],
+  "7282": [
+    [5, "Resourceful", "Находчивый"]
+  ],
+  "7283": [
+    [5, "Camp-Keeping", "Лагерь-Хепепинг"]
+  ],
+  "7284": [
+    [5, "Burden-Bearing", "Бременно-несущее"]
+  ],
+  "7285": [
+    [5, "Store-Binding", "Магазин-обязательный"]
+  ],
+  "7286": [
+    [5, "Domain-Keeping", "Домен-Хепенинг"]
+  ],
+  "7287": [
+    [5, "Prosperity-Shaping", "Процветание-Формирование"]
+  ],
+  "7288": [
+    [5, "Realm-Steadying", "Спокойствие"]
+  ],
+  "7289": [
+    [5, "Kingdom-Keeping", "Хранитель царства"]
+  ],
+  "7290": [
+    [5, "World-Ordering", "Мировой Ордеринг"]
+  ],
+  "7291": [
+    [5, "Divine Stewardship", "Божественное попечительство"]
+  ],
+  "7323": [
+    [12, "Base", "Основа"],
+    [68, "; Temporary modifier:", "; Временный модификатор:"]
+  ],
+  "7365": [
+    [35, "Fractured", "Раскол"]
+  ],
+  "7366": [
+    [35, "Shaken", "Разлад"]
+  ],
+  "7367": [
+    [35, "Steady", "Спокойствие"]
+  ],
+  "7368": [
+    [35, "Settled", "Спокойны"]
+  ],
+  "7369": [
+    [21, "Unified", "Едины"]
+  ],
+  "7372": [
+    [33, "Faithless", "Безверие"]
+  ],
+  "7373": [
+    [33, "Doubtful", "Сомнения"]
+  ],
+  "7374": [
+    [33, "Smoldering", "Тлеет"]
+  ],
+  "7375": [
+    [33, "Roused", "Воодушевлены"]
+  ],
+  "7376": [
+    [19, "Fervent", "Пылкие"]
+  ],
+  "7601": [
+    [19, "Far Left", "Крайние левые"]
+  ],
+  "7602": [
+    [19, "Far Center", "Дальний центр"]
+  ],
+  "7603": [
+    [19, "Far Right", "Крайне правые"]
+  ],
+  "7604": [
+    [19, "Mid Left", "Средний Левый"]
+  ],
+  "7605": [
+    [19, "Mid Center", "Средний Центр"]
+  ],
+  "7606": [
+    [19, "Mid Right", "Средний Справа"]
+  ],
+  "7607": [
+    [19, "Close Left", "Близко слева"]
+  ],
+  "7608": [
+    [19, "Close Center", "Закрыть Центр"]
+  ],
+  "7609": [
+    [19, "Close Right", "Близко Справа"]
+  ],
+  "7912": [
+    [19, "PLAN YOUR TURN", "ПЛАНИРУЕШЬ СВОЁ ОЧЕРЕДЬ"]
+  ],
+  "7939": [
+    [13, "Test Challenger", "Тест Челленджер"]
+  ],
+  "7976": [
+    [16, "Unknown", "Неизвестно"]
+  ],
+  "7996": [
+    [59, "Enemy", "Противник"]
+  ],
+  "8022": [
+    [16, "Shadow Entity", "Теневая Субтия"]
+  ],
+  "8053": [
+    [31, "Q. Strike", "Q. Забастовка"],
+    [45, "Quick Strike", "Быстрая забастовка"]
+  ],
+  "8054": [
+    [31, "H. Blow", "H. Удар"],
+    [43, "Heavy Blow", "Тяжёлый удар"]
+  ],
+  "8055": [
+    [15, "Guard", "Страж"]
+  ],
+  "8056": [
+    [16, "Counter", "Ответный удар"]
+  ],
+  "8057": [
+    [17, "Forward", "Вперёд"]
+  ],
+  "8058": [
+    [18, "Backward", "Назад"]
+  ],
+  "8059": [
+    [26, "D. Rush", "Д. Раш"],
+    [38, "Driving Rush", "Вождение спешка"]
+  ],
+  "8072": [
+    [16, "Varok", "Варок"]
+  ],
+  "8436": [
+    [11, "Light Attack", "Лёгкий удар"]
+  ],
+  "8437": [
+    [17, "Light Attack", "Лёгкий удар"]
+  ],
+  "8438": [
+    [17, "Heavy Attack", "Тяжёлый удар"]
+  ],
+  "8439": [
+    [11, "Defend", "Защита"]
+  ],
+  "8440": [
+    [12, "Counter", "Ответный удар"]
+  ],
+  "8441": [
+    [10, "Focus", "Сосредоточение"]
+  ],
+  "8442": [
+    [16, "Read Intent", "Предугадать ход"]
+  ],
+  "8443": [
+    [16, "Mend Wound", "Исцеление"]
+  ],
+  "8444": [
+    [10, "Spark", "Искра"]
+  ],
+  "8445": [
+    [14, "Foresight", "Предвидение"]
+  ],
+  "8446": [
+    [13, "Forward", "Вперёд"]
+  ],
+  "8447": [
+    [14, "Backward", "Назад"]
+  ],
+  "8448": [
+    [12, "Special", "Специальный"]
+  ],
+  "8449": [
+    [9, "Wait", "Ждать"]
+  ],
+  "8481": [
+    [19, "Queue 1 AP attack. Can be countered. Hits before retreat.", "Добавить атаку за 1 ОД. Её можно парировать. Удар опережает отступление."]
+  ],
+  "8482": [
+    [19, "Queue 2 AP attack. More damage. Cannot be countered.", "Добавить атаку за 2 ОД. Наносит больше урона, контрудар невозможен."]
+  ],
+  "8483": [
+    [13, "Queue guard. Reduces incoming attack damage.", "Добавить защиту. Снижает урон от атаки противника."]
+  ],
+  "8484": [
+    [14, "Queue counter. Punishes light attacks.", "Добавить контрудар против лёгкой атаки."]
+  ],
+  "8485": [
+    [12, "Queue 2 AP focus. Restore 1 FP during the exchange.", "Добавить сосредоточение за 2 ОД. Восстанавливает 1 ОК во время обмена ударами."]
+  ],
+  "8486": [
+    [18, "Spend 1 AP now. Test Wisdom to reveal enemy queued actions in random order.", "Сразу потратить 1 ОД на проверку мудрости. При успехе раскрывает действия противника в случайном порядке."]
+  ],
+  "8487": [
+    [18, "Queue 1 AP, 1 FP power. Heal 8 HP during the exchange.", "Добавить применение силы за 1 ОД и 1 ОК. Восстанавливает 8 ОЗ во время обмена ударами."]
+  ],
+  "8488": [
+    [12, "Queue 1 AP, 1 FP power. Ranged strike for steady damage at any distance.", "Добавить применение силы за 1 ОД и 1 ОК. Дальняя атака наносит одинаковый урон на любой дистанции."]
+  ],
+  "8489": [
+    [16, "Spend 1 FP now, 0 AP. Reveal the enemy's full current action pattern in true order.", "Сразу потратить 1 ОК и 0 ОД. Раскрывает весь текущий замысел противника в правильном порядке."]
+  ],
+  "8490": [
+    [15, "Queue movement one range closer.", "Запланировать сближение на одну позицию."]
+  ],
+  "8491": [
+    [16, "Queue movement one range farther.", "Запланировать отступление на одну позицию."]
+  ],
+  "8492": [
+    [18, "Remove queued player actions.", "Убрать твои действия из очереди."]
+  ],
+  "8493": [
+    [15, "Resolve queued actions against enemy actions.", "Разыграть действия из очереди против действий противника."]
+  ],
+  "8494": [
+    [13, "No power actions yet.", "Пока нет доступных действий с применением силы."]
+  ],
+  "8506": [
+    [79, "Action", "Действия"]
+  ],
+  "8513": [
+    [17, "L. Attack", "Л. Атака"]
+  ],
+  "8514": [
+    [17, "H. Attack", "H. Нападение"]
+  ],
+  "8529": [
+    [41, "LIGHT ATTACK!", "ЛЁГКАЯ АТАКА!"]
+  ],
+  "8530": [
+    [41, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"]
+  ],
+  "8531": [
+    [35, "DEFENDED!", "ЗАЩИТА!"]
+  ],
+  "8532": [
+    [36, "COUNTER!", "КОНТРУДАР!"]
+  ],
+  "8533": [
+    [34, "FOCUS!", "СОСРЕДОТОЧЕНИЕ!"]
+  ],
+  "8534": [
+    [40, "READ INTENT!", "ЧТЕНИЕ НАМЕРЕНИЙ!"]
+  ],
+  "8535": [
+    [40, "MEND WOUND!", "ИСЦЕЛЕНИЕ РАНЫ!"]
+  ],
+  "8536": [
+    [34, "SPARK!", "ИСКРА!"]
+  ],
+  "8537": [
+    [38, "FORESIGHT!", "ПРЕДВИДЕНИЕ!"]
+  ],
+  "8538": [
+    [37, "FORWARD!", "ВПЕРЁД!"]
+  ],
+  "8539": [
+    [38, "BACKWARD!", "НАЗАД!"]
+  ],
+  "8540": [
+    [36, "SPECIAL!", "ОСОБЫЙ ПРИЁМ!"]
+  ],
+  "8541": [
+    [10, "READY!", "ГОДНЫЕ!"]
+  ],
+  "8609": [
+    [24, "The clash is already decided.", "Столкновение уже решено."]
+  ],
+  "8610": [
+    [29, "Wait for the exchange playback to finish.", "Дождитесь окончания обменного воспроизведения."]
+  ],
+  "8611": [
+    [62, "Wait for the turn to finish resolving.", "Дождись подведения итогов хода."]
+  ],
+  "8612": [
+    [35, "Powers are not wired into Clash V1 yet.", "Полномочия ещё не подключены к Поединок V1."]
+  ],
+  "8613": [
+    [84, "Using Spark would blow your cover.", "Искра выдаст тебя."],
+    [123, "Using Mend Wound would blow your cover.", "Исцеление раны выдаст тебя."]
+  ],
+  "8614": [
+    [92, "You have not acquired", "У тебя ещё нет этой способности:"]
+  ],
+  "8615": [
+    [111, "Not enough Focus Points.", "Недостаточно очков концентрации."]
+  ],
+  "8616": [
+    [85, "The enemy's current action pattern is already revealed.", "Текущий замысел противника уже раскрыт."]
+  ],
+  "8617": [
+    [140, "Focus Points are already full.", "Запас очков концентрации уже полон."]
+  ],
+  "8618": [
+    [177, "requires Mid or Close range.", "требует средней или ближней дистанции."]
+  ],
+  "8619": [
+    [108, "The enemy is already close in your planned sequence.", "По твоему плану противник к этому моменту уже будет близко."]
+  ],
+  "8620": [
+    [109, "The enemy is already far away in your planned sequence.", "По твоему плану противник к этому моменту уже будет далеко."]
+  ],
+  "8621": [
+    [70, "Not enough Clash AP.", "Недостаточно ОД для поединка."]
+  ],
+  "8717": [
+    [55, "Queued", "В очереди"]
+  ],
+  "8728": [
+    [20, "PLAN RESET", "ПЛАН ПЕРЕЗАГРУЗКА"]
+  ],
+  "8729": [
+    [31, "PLAN RESET", "ПЛАН ПЕРЕЗАГРУЗКА"],
+    [53, "Your queued actions are cleared.", "Очередные действия очищены."]
+  ],
+  "8822": [
+    [14, "Unknown", "Неизвестно"]
+  ],
+  "8876": [
+    [44, "Success", "Успех"],
+    [79, "Partial Success", "Частичный успех"],
+    [99, "Fail", "Провал"]
+  ],
+  "8879": [
+    [7, "Unknown", "Неизвестно"]
+  ],
+  "8892": [
+    [20, "READ INTENT", "ЧИТАЙТЕ НА МНЕНИЕ"]
+  ],
+  "8894": [
+    [12, "READ INTENT", "ЧИТАЙТЕ НА МНЕНИЕ"]
+  ],
+  "8895": [
+    [26, ": Wisdom", ": Мудрость"],
+    [85, "vs DC", "против СЛ"]
+  ],
+  "8897": [
+    [25, "Read Intent:", "Читать намерение:"],
+    [56, ". Enemy intent:", ". Вражеское намерение:"]
+  ],
+  "8929": [
+    [7, "Unknown", "Неизвестно"]
+  ],
+  "8940": [
+    [20, "FORESIGHT", "ПРЕДВИДЕНИЕ"]
+  ],
+  "8942": [
+    [12, "FORESIGHT", "ПРЕДВИДЕНИЕ"]
+  ],
+  "8943": [
+    [13, "The Third Eye opens. Enemy pattern revealed in true order:", "Третий глаз открывается. Вражеский паттерн раскрывается в истинном порядке:"]
+  ],
+  "8945": [
+    [25, "Foresight: enemy action pattern revealed in order:", "Предвидение: вражеская схема действия выявила по порядку:"]
+  ],
+  "8985": [
+    [42, "Look ahead.", "Взгляните вперёд."]
+  ],
+  "9073": [
+    [31, "You hold distance; there is nowhere useful to move.", "Ты держишь дистанцию: двигаться некуда."],
+    [87, "The challenger tests the distance but finds no space.", "Претендент прикидывает расстояние, но для движения нет места."]
+  ],
+  "9076": [
+    [56, "You press the distance to", "Ты наступаешь. Дистанция:"],
+    [101, "You create space to", "Ты отступаешь. Дистанция:"]
+  ],
+  "9077": [
+    [34, "The challenger closes to", "Претендент приближается. Дистанция:"],
+    [78, "The challenger backs away to", "Претендент отступает. Дистанция:"]
+  ],
+  "9083": [
+    [14, "The challenger lands a heavy attack", "Претендент наносит тяжёлый удар"],
+    [54, "Varok drives a heavy blow into you", "Варок обрушивает на тебя тяжёлый удар"]
+  ],
+  "9084": [
+    [14, "The challenger attacks", "Претендент атакует"],
+    [41, "Varok lands a quick strike", "Варок стремительно атакует"]
+  ],
+  "9085": [
+    [14, "The challenger catches your attack with a counter", "Претендент отвечает контрударом"],
+    [68, "Varok catches the opening and answers with a counterstrike", "Варок замечает брешь в твоей защите и отвечает контрударом"]
+  ],
+  "9086": [
+    [14, "The challenger's heavy attack", "Тяжёлый удар претендента"],
+    [48, "Varok's heavy blow", "Тяжёлый удар Варока"]
+  ],
+  "9087": [
+    [14, "The challenger closes", "Претендент приближается"],
+    [40, "Varok presses forward", "Варок наступает"]
+  ],
+  "9088": [
+    [14, "The challenger backs away", "Претендент отступает"],
+    [44, "Varok steps back", "Варок делает шаг назад"]
+  ],
+  "9089": [
+    [14, "The challenger braces", "Претендент принимает защитную стойку"],
+    [40, "Varok raises his guard", "Варок встаёт в защитную стойку"]
+  ],
+  "9090": [
+    [14, "the challenger's guard", "защиту претендента"],
+    [41, "Varok's guard", "защиту Варока"]
+  ],
+  "9091": [
+    [14, "The challenger", "Претендент"],
+    [33, "Varok", "Варок"]
+  ],
+  "9092": [
+    [14, "the challenger", "претендент"],
+    [33, "Varok", "Варок"]
+  ],
+  "9107": [
+    [15, "EXCHANGE", "ОБМЕН"]
+  ],
+  "9157": [
+    [99, "You commit to a heavy swing, but the challenger slips out of reach.", "Ты замахиваешься для тяжёлого удара, но претендент успевает отойти."],
+    [171, "You swing, but the distance has opened too far.", "Ты замахиваешься, но расстояние уже слишком велико."]
+  ],
+  "9158": [
+    [97, "The challenger commits to a heavy strike as you slip out of reach.", "Претендент замахивается для тяжёлого удара, но ты успеваешь отойти."],
+    [168, "The challenger attacks from too far away.", "Претендент атакует издалека и не достаёт до тебя."]
+  ],
+  "9161": [
+    [27, "You open the distance before Varok can connect. Driving Rush misses, but his momentum carries him straight back into close range.", "Ты отступаешь, прежде чем Варок успевает ударить. Его натиск не достигает цели, но по инерции он снова оказывается вплотную к тебе."]
+  ],
+  "9163": [
+    [27, "You brace as Varok crashes into you, absorbing part of Driving Rush for", "Ты встречаешь натиск Варока и смягчаешь удар, получая"],
+    [114, "damage. The impact leaves you Disoriented.", "урона. От столкновения ты теряешь ориентацию."]
+  ],
+  "9165": [
+    [27, "You try to catch Varok as he rushes in, but his momentum drives straight through your counter for", "Ты пытаешься перехватить несущегося на тебя Варока, но он прорывается сквозь твою контратаку и наносит"],
+    [140, "damage. You are Disoriented.", "урона. Ты теряешь ориентацию."]
+  ],
+  "9167": [
+    [27, "Varok drives forward behind his shoulder and crashes into you with Driving Rush for", "Варок выставляет плечо и с разбега врезается в тебя, нанося"],
+    [126, "damage. You are Disoriented.", "урона. Ты теряешь ориентацию."]
+  ],
+  "9184": [
+    [37, "The challenger surges in hard", "Претендент бросается вперёд"],
+    [92, "The challenger lands a heavy attack", "Претендент наносит тяжёлый удар"],
+    [132, "The challenger attacks", "Претендент атакует"],
+    [162, "for", "и наносит"],
+    [182, "damage.", "урона."]
+  ],
+  "9188": [
+    [40, "The challenger gathers force but cannot close any further.", "Претендент собирается с силами, но подойти ближе уже не может."],
+    [103, "The challenger gathers force and surges closer.", "Претендент собирается с силами и устремляется вперёд."]
+  ],
+  "9195": [
+    [13, "FOCUS!", "СОСРЕДОТОЧЕНИЕ!"]
+  ],
+  "9198": [
+    [16, "You steady your focus and restore", "Ты сосредоточиваешься и восстанавливаешь"],
+    [71, "FP.", "ОК."]
+  ],
+  "9201": [
+    [13, "MEND WOUND!", "ИСЦЕЛЕНИЕ РАНЫ!"]
+  ],
+  "9203": [
+    [16, "You draw the wound closed and restore", "Ты затягиваешь рану и восстанавливаешь"],
+    [73, "HP.", "ОЗ."]
+  ],
+  "9206": [
+    [13, "SPARK!", "ИСКРА!"]
+  ],
+  "9211": [
+    [16, "A bright spark snaps across the distance for", "Яркая искра проносится между вами и наносит"],
+    [81, "damage.", "урона."]
+  ],
+  "9214": [
+    [13, "COUNTER!", "КОНТРУДАР!"]
+  ],
+  "9221": [
+    [18, "The challenger catches your attack with a counter. You take", "Претендент отвечает контрударом. Ты получаешь"],
+    [95, "damage", "урона"],
+    [117, ", and your blow still deals", ", но твой удар всё же наносит"]
+  ],
+  "9223": [
+    [36, "The challenger's counter finds no contact.", "Претендент тоже промахивается с контрударом."]
+  ],
+  "9226": [
+    [13, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"]
+  ],
+  "9230": [
+    [18, "You drive through the challenger's counter with a heavy blow for", "Ты прорываешься сквозь контратаку. Твой тяжёлый удар наносит"],
+    [99, "damage.", "урона."]
+  ],
+  "9235": [
+    [13, "COUNTER!", "КОНТРУДАР!"]
+  ],
+  "9242": [
+    [37, "The heavy rush", "Мощный натиск"],
+    [56, "The enemy attack", "Удар врага"],
+    [79, "crashes into your counter. You take", "сталкивается с твоим контрударом. Ты получаешь"],
+    [126, "; the challenger takes", ", а претендент —"]
+  ],
+  "9244": [
+    [35, "Your counter waits, but no opening reaches you.", "Удобного момента для контрудара так и не представилось."]
+  ],
+  "9247": [
+    [34, "DRIVING RUSH!", "МОЩНЫЙ НАТИСК!"],
+    [73, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [91, "SPECIAL!", "ОСОБЫЙ ПРИЁМ!"]
+  ],
+  "9257": [
+    [37, "The heavy rush", "Мощный натиск"],
+    [56, "The challenger's heavy attack", "Тяжёлый удар претендента"],
+    [92, "breaks through your counter for", "пробивает твою контратаку и наносит"],
+    [140, "damage.", "урона."]
+  ],
+  "9262": [
+    [34, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [52, "DEFENDED!", "ЗАЩИТА!"]
+  ],
+  "9267": [
+    [39, "Your heavy attack batters the enemy's guard for", "Твой тяжёлый удар приходится в защиту врага и наносит"],
+    [99, "damage.", "урона."],
+    [111, "You strike into the enemy's guard for", "Ты бьёшь в защиту противника и наносишь"],
+    [161, "damage.", "урона."]
+  ],
+  "9272": [
+    [34, "DRIVING RUSH!", "МОЩНЫЙ НАТИСК!"],
+    [73, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [91, "DEFENDED!", "ЗАЩИТА!"]
+  ],
+  "9286": [
+    [18, "You brace against the", "Ты выдерживаешь"],
+    [64, "heavy rush", "мощный натиск"],
+    [100, "heavy blow", "тяжёлый удар"],
+    [115, "incoming blow", "удар противника"],
+    [136, "and take", "и получаешь"],
+    [157, "damage.", "урона."]
+  ],
+  "9288": [
+    [18, "You guard as", "Ты защищаешься, пока"]
+  ],
+  "9291": [
+    [13, "CLASH!", "СТОЙКА!"]
+  ],
+  "9295": [
+    [18, "You strike for", "Ты ударяешь и наносишь"],
+    [49, "damage.", "урона."]
+  ],
+  "9305": [
+    [18, "The challenger answers for", "Претендент отвечает ударом и наносит"],
+    [61, "damage.", "урона."]
+  ],
+  "9310": [
+    [34, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [52, "LIGHT ATTACK!", "ЛЁГКАЯ АТАКА!"]
+  ],
+  "9314": [
+    [46, "You snap a light attack in before the challenger can break away for", "Ты успеваешь нанести лёгкий удар, прежде чем претендент отступает, и наносишь"],
+    [130, "damage.", "урона."],
+    [165, "You land a heavy blow", "Ты наносишь тяжёлый удар"],
+    [191, "You strike cleanly", "Ты бьёшь точно"],
+    [216, "for", "и причиняешь"],
+    [236, "damage.", "урона."]
+  ],
+  "9319": [
+    [34, "DRIVING RUSH!", "МОЩНЫЙ НАТИСК!"],
+    [71, "SPECIAL!", "ОСОБЫЙ ПРИЁМ!"],
+    [105, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [123, "ENEMY ATTACK!", "ВРАЖЕСКАЯ АТАКА!"]
+  ],
+  "9326": [
+    [37, "The challenger surges in hard", "Претендент бросается вперёд"],
+    [92, "The challenger lands a heavy attack", "Претендент наносит тяжёлый удар"],
+    [132, "The challenger attacks", "Претендент атакует"],
+    [162, "for", "и наносит"],
+    [182, "damage.", "урона."]
+  ],
+  "9331": [
+    [42, "The challenger gathers force but cannot close any further.", "Претендент собирается с силами, но подойти ближе уже не может."],
+    [105, "The challenger gathers force and surges closer.", "Претендент собирается с силами и устремляется вперёд."]
+  ],
+  "9337": [
+    [13, "COUNTER!", "КОНТРУДАР!"]
+  ],
+  "9338": [
+    [16, "You wait for an opening, but no strike comes.", "Ты ждёшь удобного момента, но удара так и нет."]
+  ],
+  "9340": [
+    [13, "COUNTER!", "КОНТРУДАР!"]
+  ],
+  "9341": [
+    [16, "The challenger looks for a counter, but no strike comes.", "Претендент ищет момент для контрудара, но атаки нет."]
+  ],
+  "9343": [
+    [13, "DEFENDED!", "ЗАЩИТА!"]
+  ],
+  "9344": [
+    [33, "You hold your guard through the exchange.", "Ты сохраняешь защиту до конца обмена ударами."],
+    [79, "The challenger braces and watches your movement.", "Претендент принимает защитную стойку и следит за твоими движениями."]
+  ],
+  "9346": [
+    [54, "WITHDRAW!", "УХОДИ!"],
+    [68, "ADVANCE!", "АВАНС!"]
+  ],
+  "9348": [
+    [13, "PAUSE", "ПАУЗА"]
+  ],
+  "9349": [
+    [16, "Both sides watch for an opening.", "Обе стороны следят за открытием."]
+  ],
+  "9353": [
+    [13, "DRIVING RUSH!", "МОЩНЫЙ НАТИСК!"]
+  ],
+  "9431": [
+    [46, "FORWARD!", "ВПЕРЁД!"],
+    [59, "BACKWARD!", "НАЗАД!"]
+  ],
+  "9432": [
+    [74, "The challenger closes the distance.", "Претендент приближается."],
+    [114, "The challenger backs away.", "Претендент отступает."]
+  ],
+  "9469": [
+    [14, "HEAVY WIND UP", "СИЛЬНУЮ КРАТКУ"]
+  ],
+  "9470": [
+    [15, "You draw back for a heavy blow.", "Ты замахиваешься для тяжёлого удара."]
+  ],
+  "9501": [
+    [14, "COUNTER!", "КОНТРУДАР!"]
+  ],
+  "9502": [
+    [15, "You catch the incoming strike on your guard.", "Ты блокируешь удар."]
+  ],
+  "9515": [
+    [14, "RETURN BLOW!", "ОТВЕТНЫЙ УДАР!"]
+  ],
+  "9516": [
+    [15, "You answer with a quick counterstrike for", "Ты отвечаешь быстрым контрударом и наносишь"],
+    [77, "damage.", "урона."]
+  ],
+  "9532": [
+    [41, "Your blow still bites for", "Твой удар всё же наносит"],
+    [87, "damage.", "урона."]
+  ],
+  "9535": [
+    [14, "COUNTER!", "КОНТРУДАР!"]
+  ],
+  "9536": [
+    [15, "The challenger catches your light attack on their guard.", "Претендент блокирует твой лёгкий удар."]
+  ],
+  "9549": [
+    [14, "RETURN BLOW!", "ОТВЕТНЫЙ УДАР!"]
+  ],
+  "9550": [
+    [15, "The challenger answers with a quick counterstrike for", "Претендент отвечает быстрым контрударом и наносит"],
+    [90, "damage.", "урона."]
+  ],
+  "9565": [
+    [51, "DRIVING RUSH!", "МОЩНЫЙ НАТИСК!"],
+    [93, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [111, "ENEMY ATTACK!", "ВРАЖЕСКАЯ АТАКА!"]
+  ],
+  "9569": [
+    [36, "The challenger lands a heavy attack", "Претендент наносит тяжёлый удар"],
+    [76, "The challenger attacks", "Претендент атакует"],
+    [105, "for", "и наносит"],
+    [130, "damage.", "урона."]
+  ],
+  "9570": [
+    [35, "The challenger commits to a heavy strike, but the distance is too great.", "Претендент замахивается для тяжёлого удара, но расстояние слишком велико."],
+    [112, "The challenger attacks from too far away.", "Претендент атакует издалека и не достаёт до тебя."]
+  ],
+  "9571": [
+    [47, "FOCUS!", "СОСРЕДОТОЧЕНИЕ!"],
+    [81, "MEND WOUND!", "ИСЦЕЛЕНИЕ РАНЫ!"],
+    [97, "SPARK!", "ИСКРА!"]
+  ],
+  "9573": [
+    [10, "You steady your focus and restore", "Ты сосредоточиваешься и восстанавливаешь"],
+    [65, "FP.", "ОК."]
+  ],
+  "9575": [
+    [10, "You draw the wound closed and restore", "Ты затягиваешь рану и восстанавливаешь"],
+    [67, "HP.", "ОЗ."]
+  ],
+  "9576": [
+    [10, "A bright spark snaps across the distance for", "Яркая искра проносится между вами и наносит"],
+    [75, "damage.", "урона."]
+  ],
+  "9618": [
+    [49, "DRIVING RUSH!", "МОЩНЫЙ НАТИСК!"],
+    [86, "SPECIAL!", "ОСОБЫЙ ПРИЁМ!"],
+    [123, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [141, "ENEMY ATTACK!", "ВРАЖЕСКАЯ АТАКА!"]
+  ],
+  "9619": [
+    [52, "HEAVY ATTACK!", "ТЯЖЁЛАЯ АТАКА!"],
+    [70, "LIGHT ATTACK!", "ЛЁГКАЯ АТАКА!"]
+  ],
+  "9622": [
+    [27, "The challenger surges in hard", "Претендент бросается вперёд"],
+    [85, "The challenger lands a heavy attack", "Претендент наносит тяжёлый удар"],
+    [125, "The challenger attacks", "Претендент атакует"],
+    [155, "for", "и наносит"],
+    [180, "damage.", "урона."]
+  ],
+  "9623": [
+    [48, "You land a heavy blow", "Ты наносишь тяжёлый удар"],
+    [74, "You strike cleanly", "Ты бьёшь точно"],
+    [99, "for", "и причиняешь"],
+    [123, "damage.", "урона."]
+  ],
+  "9725": [
+    [43, "Exchange", "Обмен"]
+  ],
+  "9767": [
+    [22, "DISORIENTED", "ДЕЗОРИЕНТИРОВАННЫЙ"]
+  ],
+  "9768": [
+    [33, "DISORIENTED", "ДЕЗОРИЕНТИРОВАННЫЙ"],
+    [56, "Driving Rush leaves you off balance. -1 Clash AP this turn.", "От натиска ты теряешь равновесие. −1 ОД в поединке на этот ход."]
+  ],
+  "9770": [
+    [22, "PLAN YOUR TURN", "ПЛАНИРУЕШЬ СВОЁ ОЧЕРЕДЬ"]
+  ],
+  "9771": [
+    [33, "PLAN YOUR TURN", "ПЛАНИРУЕШЬ СВОЁ ОЧЕРЕДЬ"],
+    [59, "Clash AP is restored. Build your next queue.", "Поединок ОД восстановлен. Постройте следующую очередь."]
+  ],
+  "9852": [
+    [20, "VICTORY", "ПОБЕДА"]
+  ],
+  "9854": [
+    [12, "VICTORY", "ПОБЕДА"]
+  ],
+  "9855": [
+    [13, "The challenger staggers toward the center of the ground.", "Претендент шатается к центру земли."]
+  ],
+  "9879": [
+    [27, "VICTORY", "ПОБЕДА"]
+  ],
+  "9881": [
+    [16, "VICTORY", "ПОБЕДА"]
+  ],
+  "9882": [
+    [17, "The challenger can no longer stand against you.", "Претендент больше не может противостоять тебе."]
+  ],
+  "9912": [
+    [44, "Victory", "Победа"],
+    [64, "Varok is spent. He can no longer keep pace with you.", "Варок тратится. Он больше не может идти в ногу с тобой."],
+    [124, "The opening you have been waiting for is finally there.", "Открытие, которого ты ждал, наконец-то там."]
+  ],
+  "9913": [
+    [44, "Victory", "Победа"],
+    [64, "The challenger drops and yields the ground.", "Претендент падает и уступает землю."]
+  ],
+  "9916": [
+    [34, "Final state: you had", "Окончательное состояние: у тебя было"],
+    [82, "HP remaining.", "ОЗ в остатке."]
+  ],
+  "9917": [
+    [88, "Continue", "Продолжить"]
+  ],
+  "9921": [
+    [18, "Clash - Victory", "Поединок — победа"]
+  ],
+  "9998": [
+    [51, "Defending", "Защищаясь"]
+  ],
+  "9999": [
+    [52, "Counter ready", "Счетчик готов"]
+  ],
+  "10000": [
+    [71, "Disoriented", "Дезориентированный"]
+  ]
+}

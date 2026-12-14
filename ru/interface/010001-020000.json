@@ -1,0 +1,3051 @@
+{
+  "10001": [
+    [49, "Braced", "Приготовлено"]
+  ],
+  "10051": [
+    [100, "Enemy", "Противник"]
+  ],
+  "10052": [
+    [109, "Enemy", "Противник"],
+    [161, "HP", "ОЗ"]
+  ],
+  "10065": [
+    [67, "PLAN YOUR TURN", "ПЛАНИРУЕШЬ СВОЁ ОЧЕРЕДЬ"],
+    [93, "Queue actions, then resolve the turn.", "Выбери действия, а затем разыграй ход."]
+  ],
+  "10075": [
+    [69, "HP", "ОЗ"]
+  ],
+  "10076": [
+    [69, "AP", "ОД"]
+  ],
+  "10077": [
+    [69, "FP", "ОК"]
+  ],
+  "10078": [
+    [84, "Ready", "Готово"]
+  ],
+  "10080": [
+    [72, "You Queued", "Ты встал в очередь"],
+    [139, "None", "Нет"]
+  ],
+  "10083": [
+    [101, "Enemy", "Противник"],
+    [120, "Queued", "В очереди"]
+  ],
+  "10087": [
+    [44, "Range:", "Диапазон:"]
+  ],
+  "10088": [
+    [71, "Battle Log", "Боевой журнал"]
+  ],
+  "10106": [
+    [36, "No exchanges yet.", "Обменов пока нет."]
+  ],
+  "10108": [
+    [18, "Clash — Battle Log", "Поединок — ход боя"]
+  ],
+  "10188": [
+    [5, "Light Attack", "Лёгкий удар"]
+  ],
+  "10189": [
+    [5, "Heavy Attack", "Тяжёлый удар"]
+  ],
+  "10190": [
+    [5, "Defend", "Защита"]
+  ],
+  "10191": [
+    [5, "Counter", "Ответный удар"]
+  ],
+  "10192": [
+    [5, "Focus", "Сосредоточение"]
+  ],
+  "10193": [
+    [5, "Read Intent", "Предугадать ход"]
+  ],
+  "10194": [
+    [5, "Mend Wound", "Исцеление"]
+  ],
+  "10195": [
+    [5, "Spark", "Искра"]
+  ],
+  "10196": [
+    [5, "Foresight", "Предвидение"]
+  ],
+  "10197": [
+    [5, "Forward", "Вперёд"]
+  ],
+  "10198": [
+    [5, "Backward", "Назад"]
+  ],
+  "10199": [
+    [5, "Clear Queue", "Очистить очередь"]
+  ],
+  "10200": [
+    [5, "Resolve Turn", "Разыграть ход"]
+  ],
+  "10203": [
+    [12, "Show attacks and defenses.", "Показать приёмы нападения и защиты."]
+  ],
+  "10204": [
+    [15, "Show movement actions.", "Показать варианты перемещения."]
+  ],
+  "10205": [
+    [14, "Show focus and tactical reading actions.", "Показать действия для сосредоточения и оценки намерений противника."]
+  ],
+  "10206": [
+    [13, "Show power actions.", "Показать доступные силы."]
+  ],
+  "10228": [
+    [29, "Open exchange log.", "Открыть журнал боя."]
+  ],
+  "10229": [
+    [25, "Battle Log: Open exchange log.", "Ход боя: открыть журнал обмена ударами."]
+  ],
+  "10296": [
+    [35, "Left", "Слева"],
+    [51, "Center", "Центр"],
+    [68, "Right", "Правый"]
+  ],
+  "10298": [
+    [13, "Strength", "Сила"]
+  ],
+  "10299": [
+    [14, "Endurance", "Выносливость"]
+  ],
+  "10300": [
+    [11, "Wisdom", "Мудрость"]
+  ],
+  "10301": [
+    [15, "Leadership", "Лидерство"]
+  ],
+  "10302": [
+    [13, "Charisma", "Обаяние"]
+  ],
+  "10303": [
+    [16, "Stewardship", "Хозяйственность"]
+  ],
+  "10304": [
+    [9, "Zeal", "Рвение"]
+  ],
+  "10305": [
+    [11, "Mil Str", "Сила войска"]
+  ],
+  "10306": [
+    [12, "Mil Str", "Сила войска"]
+  ],
+  "10310": [
+    [20, "Stat", "Навык"]
+  ],
+  "10319": [
+    [12, "Light", "Лёгкий"]
+  ],
+  "10327": [
+    [11, "Send roughly a third of your warbands for a fast strike with lower exposure.", "Отправьте примерно треть своих военных полос для быстрого удара с более низким воздействием."]
+  ],
+  "10330": [
+    [12, "Standard", "Обычный"]
+  ],
+  "10338": [
+    [11, "Commit about half your available warbands for a balanced raid.", "Совершишь около половины своих доступных военных полос для сбалансированного набега."]
+  ],
+  "10343": [
+    [12, "Full", "Полный"]
+  ],
+  "10349": [
+    [11, "Commit every available warband for the heaviest push and the heaviest risk.", "Совершите все доступные военные полосы для самого тяжелого толчка и самого тяжелого риска."]
+  ],
+  "10355": [
+    [12, "Warcry", "Боевой клич"]
+  ],
+  "10362": [
+    [11, "Base raid bonus: your warbands start with +1 Morale and +1 DEF.", "Базовый бонус на набег: твои военные диапазоны начинаются с +1 Боевой дух и +1 ЗАЩ."]
+  ],
+  "10365": [
+    [12, "Ambush", "Засада"]
+  ],
+  "10372": [
+    [11, "Base raid bonus: enemy warbands start with -1 Morale.", "Базовый набег бонус: вражеские отряды начинаются с -1 Моральный."]
+  ],
+  "10375": [
+    [12, "Rush", "Натиск"]
+  ],
+  "10382": [
+    [11, "Base raid bonus: your warbands start with +1 ATK and -1 DEF.", "Базовый бонус на набег: твои военные диапазоны начинаются с +1 АТК и -1 ЗАЩ."]
+  ],
+  "10387": [
+    [12, "Raid Victory", "Набег Победа"]
+  ],
+  "10388": [
+    [20, "Raid Success", "Набег Успех"]
+  ],
+  "10389": [
+    [17, "Raid Inconclusive", "Набег Безрезультатный"]
+  ],
+  "10390": [
+    [20, "Mutual Collapse", "Взаимный коллапс"]
+  ],
+  "10391": [
+    [20, "White Peace", "Белый мир"]
+  ],
+  "10392": [
+    [13, "Organized Withdrawal", "Организованный вывод средств"]
+  ],
+  "10393": [
+    [11, "Raid Broken", "Набег Сломан"]
+  ],
+  "10404": [
+    [51, "Center", "Центр"]
+  ],
+  "10417": [
+    [31, "River", "Река"]
+  ],
+  "10418": [
+    [32, "Forest", "Лес"]
+  ],
+  "10419": [
+    [34, "Mountain", "Горы"]
+  ],
+  "10420": [
+    [10, "Open Ground", "Открытая местность"]
+  ],
+  "10522": [
+    [65, "Attacker", "Злоумышленник"],
+    [78, "Defender", "Защитник"]
+  ],
+  "10530": [
+    [12, "Defense Against", "Защита против"],
+    [61, "Raiders", "Налётчики"]
+  ],
+  "10532": [
+    [10, "Raid On", "Набег На"],
+    [51, "Unknown Tribe", "Неизвестное племя"]
+  ],
+  "10551": [
+    [14, "Rouse Your Men", "Воодушевить своих людей"]
+  ],
+  "10552": [
+    [18, "Leadership", "Лидерство"]
+  ],
+  "10553": [
+    [13, "Steady the line and turn panic into resolve.", "Устойте линию и превратите панику в решимость."]
+  ],
+  "10554": [
+    [16, "Leadership check, DC 10. Success: +2 friendly resolve, +1 morale, and +1 DEF to every friendly warband. Failure: -1 friendly resolve and -1 morale to every friendly warband.", "Проверка лидерства, СЛ 10. Успех: +2 дружественная решимость, +1 моральный дух и +1 ЗАЩ для каждой дружественной военной группы. Неудача: -1 дружественная решимость и -1 моральный дух для каждой дружественной военной группы."]
+  ],
+  "10558": [
+    [14, "Show Them Your Might", "Показать свою силу"]
+  ],
+  "10559": [
+    [18, "Strength", "Сила"]
+  ],
+  "10560": [
+    [13, "Meet the charge with naked force and shock their front.", "Познакомьтесь с зарядом с голой силой и шокируйте их фронт."]
+  ],
+  "10561": [
+    [16, "Strength check, DC 11. Success: -2 enemy resolve, and the center enemy warband takes -2 HP and -1 morale before round 1. Failure: -1 friendly resolve.", "Проверка силы, СЛ 11. Успех: -2 вражеская решимость, и центральный вражеский отряд берёт -2 ОЗ и -1 моральный дух перед раундом 1. Неудача: -1 дружеская решимость."]
+  ],
+  "10565": [
+    [14, "Answer With Spark", "Ответить искрой"]
+  ],
+  "10566": [
+    [18, "Belief", "Вера"]
+  ],
+  "10569": [
+    [13, "Burn fear into the first wave before steel fully meets.", "Сжечь страх в первую волну до того, как сталь полностью встретится."]
+  ],
+  "10570": [
+    [16, "Costs", "Цена:"],
+    [40, "Belief. Immediate effect: -4 enemy resolve, and every enemy warband takes -2 HP and -2 morale before the first round.", "вера. Немедленный эффект: -4 вражеская решимость, и каждый вражеский отряд берёт -2 ОЗ и -2 моральный дух перед первым раундом."]
+  ],
+  "10574": [
+    [14, "No Time For Tricks", "Не до фокусов"]
+  ],
+  "10576": [
+    [13, "Take your place and trust the line to hold.", "Займите своё место и доверьтесь линии, чтобы держать."]
+  ],
+  "10577": [
+    [16, "No check. No opening stat changes. The battle begins with the lines as they stand.", "Без проверки. Никаких изменений в начальной навыке. Битва начинается с линий, когда они стоят."]
+  ],
+  "10591": [
+    [14, "Ordered Withdrawal", "Организованное отступление"]
+  ],
+  "10595": [
+    [13, "Withdraw becomes available two rounds earlier, but every friendly warband loses 1 ATK.", "Отступление доступно на два раунда раньше, но все твои отряды теряют по 1 АТК."]
+  ],
+  "10596": [
+    [16, "Withdraw becomes available on round 2 instead of round 4. Tradeoff: every friendly warband starts the battle with -1 ATK.", "Отступить можно со 2-го раунда вместо 4-го. Цена: все твои отряды начинают бой с −1 АТК."]
+  ],
+  "10600": [
+    [14, "Normal", "Обычно"]
+  ],
+  "10604": [
+    [13, "Fight the defense as normal. Withdraw unlocks on round 4.", "Сражайтесь в обороне как обычно. Отзыв разблокируется в раунде 4."]
+  ],
+  "10605": [
+    [16, "No extra bonuses or penalties. Withdraw becomes available on round 4.", "Никаких дополнительных бонусов или штрафов. Снятие становится доступным в 4-м раунде."]
+  ],
+  "10609": [
+    [14, "Last Stand", "Последний рубеж"]
+  ],
+  "10613": [
+    [13, "Withdraw is unavailable, but every friendly warband gains 2 ATK.", "Отступить нельзя, зато все твои отряды получают +2 АТК."]
+  ],
+  "10614": [
+    [16, "Withdraw is disabled for this battle. In exchange, every friendly warband starts with +2 ATK.", "Снятие отключено для этой битвы. Взамен каждый дружественный отряд начинается с +2 АТК."]
+  ],
+  "10625": [
+    [49, "Open Ground", "Открытая местность"]
+  ],
+  "10631": [
+    [12, "Round", "Круглый"],
+    [32, "of", "из"],
+    [52, ". Set encounter. Terrain:", ". Установить встречу. Рельеф:"],
+    [98, ". Fronts: A", ". Фронты: A"]
+  ],
+  "10637": [
+    [12, "Round", "Круглый"],
+    [32, "of", "из"],
+    [52, ". Preparation:", ". Подготовка:"],
+    [85, ". Posture:", ". Осанка:"],
+    [117, ". Terrain:", ". Рельеф:"],
+    [148, ". Fronts: A", ". Фронты: A"]
+  ],
+  "10640": [
+    [10, "Round", "Круглый"],
+    [30, "of", "из"],
+    [50, ". Commitment:", ". Обязательство:"],
+    [130, ". Approach:", ". Подход:"],
+    [204, ". Terrain:", ". Рельеф:"],
+    [235, ". Fronts: A", ". Фронты: A"]
+  ],
+  "10818": [
+    [22, "Requires", "Требуется"]
+  ],
+  "10822": [
+    [30, "Lower exposure", "Низкая экспозиция"],
+    [64, "Highest exposure", "Самая высокая экспозиция"],
+    [85, "Standard exposure", "Стандартная экспозиция"]
+  ],
+  "11044": [
+    [29, "Yourself", "Ты сам"]
+  ],
+  "11053": [
+    [47, "Yourself", "Ты сам"]
+  ],
+  "11128": [
+    [14, "Divine Command", "Божественное Повеление"]
+  ],
+  "11129": [
+    [13, "Victories you lead personally grant +10-15 Zeal.", "Победы, которые ты возглавляешь лично, грант +10-15 Рвение."]
+  ],
+  "11136": [
+    [14, "Against Current Custom", "Против Нынешнего Обычая"]
+  ],
+  "11137": [
+    [13, "All friendly warbands begin with -", "Все дружественные отряды начинаются с -"],
+    [78, "% Morale.", "% Моральный."]
+  ],
+  "11143": [
+    [14, "Natural Order", "Естественный порядок"]
+  ],
+  "11144": [
+    [13, "All friendly warbands begin with +", "Все дружественные отряды начинаются с +"],
+    [76, "% Morale.", "% Моральный."]
+  ],
+  "11149": [
+    [12, "Shared Voice", "Равноправие"]
+  ],
+  "11150": [
+    [11, "Current custom gives this leader no Morale modifier.", "Текущий обычай не даёт этому лидеру никакого модификатора морали."]
+  ],
+  "11162": [
+    [53, "Female", "Женский"],
+    [64, "Male", "мужского пола"]
+  ],
+  "11167": [
+    [5, "Raid leader appointed:", "Назначен лидер набега:"],
+    [68, "against custom", "против обычаев"],
+    [88, "in keeping with custom", "в соответствии с обычаем"]
+  ],
+  "11182": [
+    [34, "You", "Ты"]
+  ],
+  "11183": [
+    [40, "Your", "Твоя"]
+  ],
+  "11184": [
+    [45, "your", "твоя"]
+  ],
+  "11185": [
+    [35, "yourself", "лично"]
+  ],
+  "11186": [
+    [39, "you", "тебя"]
+  ],
+  "11187": [
+    [39, "yourself", "себя"]
+  ],
+  "11221": [
+    [12, "Yourself", "Ты сам"]
+  ],
+  "11222": [
+    [35, "Yourself", "Ты сам"]
+  ],
+  "11271": [
+    [23, "Uses your raid stats.", "Использует свою навыки набега."]
+  ],
+  "11274": [
+    [5, "Wis", "Муд"]
+  ],
+  "11275": [
+    [5, "Str", "Сил"]
+  ],
+  "11277": [
+    [5, "Ldr", "Лид"]
+  ],
+  "11278": [
+    [5, "Cha", "Оба"]
+  ],
+  "11279": [
+    [5, "Stw", "Хоз"]
+  ],
+  "11282": [
+    [8, "Stats:", "Навык:"]
+  ],
+  "11283": [
+    [8, "Stats:", "Навык:"]
+  ],
+  "11290": [
+    [58, "Yourself", "Ты сам"]
+  ],
+  "11293": [
+    [7, "Wisdom", "Мудрость"]
+  ],
+  "11294": [
+    [7, "Strength", "Сила"]
+  ],
+  "11295": [
+    [7, "Endurance", "Выносливость"]
+  ],
+  "11296": [
+    [7, "Charisma", "Обаяние"]
+  ],
+  "11297": [
+    [7, "Stewardship", "Хозяйственность"]
+  ],
+  "11310": [
+    [47, "cannot use battle powers.", "не может использовать боевые силы."]
+  ],
+  "11351": [
+    [30, "Enemy Leader", "Вражеский вождь"]
+  ],
+  "11371": [
+    [85, "Raid General", "Генерал-набег"]
+  ],
+  "11377": [
+    [153, "Not yet defined", "Пока не определено"]
+  ],
+  "11386": [
+    [12, "Raid General", "Генерал-набег"]
+  ],
+  "11424": [
+    [29, "has been raised by", "был поднят"],
+    [75, "the raiders", "налётчики"],
+    [93, "to lead this strike.", "чтобы возглавить эту забастовку."]
+  ],
+  "11502": [
+    [142, "Enemy General", "Генерал-враг"]
+  ],
+  "11506": [
+    [64, "Enemy General", "Генерал-враг"]
+  ],
+  "11513": [
+    [74, "Enemy General", "Генерал-враг"]
+  ],
+  "11529": [
+    [56, "Enemy Leader", "Вражеский вождь"]
+  ],
+  "11561": [
+    [39, "No bonus", "Нет бонуса"]
+  ],
+  "11562": [
+    [23, "ATK / +", "АТК / +"],
+    [42, "DEF / +", "ДЭФ / +"],
+    [64, "Morale", "Боевой дух"]
+  ],
+  "11578": [
+    [84, "You", "Ты"]
+  ],
+  "11605": [
+    [12, "Injured", "Раненые"]
+  ],
+  "11702": [
+    [41, "The raid leader", "Лидер набега"]
+  ],
+  "11718": [
+    [71, "Enemy Leader", "Вражеский вождь"]
+  ],
+  "11752": [
+    [86, "Enemy Leader", "Вражеский вождь"]
+  ],
+  "11759": [
+    [34, "Raid General", "Генерал-набег"]
+  ],
+  "11828": [
+    [36, "The leader", "Лидер"]
+  ],
+  "11880": [
+    [43, "Warband", "Отряд"],
+    [55, "Raiders", "Налётчики"]
+  ],
+  "11940": [
+    [37, "Warband", "Отряд"]
+  ],
+  "11941": [
+    [67, "Raiders", "Налётчики"],
+    [79, "Defenders", "Защитники"]
+  ],
+  "11969": [
+    [42, "Defense Victory", "Победа в обороне"]
+  ],
+  "11970": [
+    [50, "Defense Holds", "Защита Удерживает"]
+  ],
+  "11971": [
+    [83, "White Peace", "Белый мир"]
+  ],
+  "11972": [
+    [50, "Mutual Collapse", "Взаимный коллапс"]
+  ],
+  "11973": [
+    [43, "Fighting Withdrawal", "Борьба с выводом"]
+  ],
+  "11974": [
+    [41, "Camp Overrun", "Лагерь Прорыв"]
+  ],
+  "11976": [
+    [52, "Raid Complete", "Набег завершён"]
+  ],
+  "11986": [
+    [72, "your ally", "твой союзник"]
+  ],
+  "11987": [
+    [44, "The raiders break against the joined line, and", "Налётчики ломаются против соединенной линии, и"],
+    [107, "'s camp still stands.", "Лагерь все ещё стоит."]
+  ],
+  "11988": [
+    [52, "You hold long enough for", "Ты держишься достаточно долго для"],
+    [94, "to survive the attack, though the victory comes hard.", "чтобы пережить атаку, хотя победа приходит тяжело."]
+  ],
+  "11989": [
+    [85, "Eight rounds pass without a clean break. The raiders peel away, leaving the oath bloodied but intact.", "Восемь патронов проходят без чистого перерыва. Налетчики отслаиваются, оставляя присягу окровавленной, но нетронутой."]
+  ],
+  "11990": [
+    [52, "Both battle lines break in the same exchange. Neither side can claim the field or carry away decisive spoils.", "Обе линии фронта ломаются в одном и том же обмене. Ни одна из сторон не может претендовать на поле или унести решающие трофеи."]
+  ],
+  "11991": [
+    [45, "You pull back in stages, saving warriors while the raiders tear through what your ally could not carry away.", "Ты отступаешь поэтапно, спасая воинов, в то время как налетчики разрывают то, что твой союзник не мог унести."]
+  ],
+  "11992": [
+    [43, "The joined line collapses and the raiders overrun the allied camp before fading back into the wilds.", "Соединенная линия рушится, и налетчики захватывают лагерь союзников, прежде чем угаснуть обратно в дебри."]
+  ],
+  "11994": [
+    [42, "The raiders break against your line and the camp still stands at the end of the slaughter.", "Налетчики ломаются против твоей линии, и лагерь все ещё стоит в конце бойни."]
+  ],
+  "11995": [
+    [50, "You hold the camp and bleed the attackers hard enough that they abandon the push.", "Ты держишь лагерь и обескровливаешь нападавших достаточно сильно, чтобы они отказались от толчка."]
+  ],
+  "11996": [
+    [83, "Eight rounds pass without a clean break. The raiders peel away and the camp survives, though the victory tastes of mud and blood.", "Восемь раундов проходят без чистого перерыва. Налетчики отслаиваются, и лагерь выживает, хотя победа вкусит грязь и кровь."]
+  ],
+  "11997": [
+    [50, "Both battle lines break in the same exchange. Neither side can claim the field or carry away decisive spoils.", "Обе линии фронта ломаются в одном и том же обмене. Ни одна из сторон не может претендовать на поле или унести решающие трофеи."]
+  ],
+  "11998": [
+    [43, "You abandon the ground in stages, saving what you can while the raiders tear through what is left behind.", "Ты покидаешь землю поэтапно, сохраняя то, что можешь, в то время как налётчики разрывают то, что осталось."]
+  ],
+  "11999": [
+    [41, "Your line collapses and the raiders force their way through the camp, seizing what they can before fading back into the wilds.", "Твоя линия рушится, и налётчики пробираются через лагерь, захватывая то, что они могут, прежде чем угаснуть обратно в дебри."]
+  ],
+  "12000": [
+    [12, "The defense ends without a clean conclusion.", "Защита заканчивается без чистого заключения."]
+  ],
+  "12003": [
+    [40, "Their warbands break and the camp falls open before you.", "Их отряды ломаются, и лагерь открывается перед тобой."]
+  ],
+  "12004": [
+    [48, "You drive them back far enough to take spoils before they regroup.", "Ты отводишь их достаточно далеко, чтобы взять добычу, прежде чем они перегруппируются."]
+  ],
+  "12005": [
+    [41, "You pull the party out before the line fully collapses.", "Ты вытаскиваешь вечеринку до того, как линия полностью рухнет."]
+  ],
+  "12006": [
+    [45, "Eight rounds of bloodshed pass without a breakthrough. The defenders hold the field and your raid limps home on whatever strength remains.", "Восемь раундов кровопролития проходят без прорыва. Защитники держат поле, и твой набег хромает дома с любой силой."]
+  ],
+  "12007": [
+    [48, "Both battle lines break in the same exchange. Neither side can claim the field or carry away decisive spoils.", "Обе линии фронта ломаются в одном и том же обмене. Ни одна из сторон не может претендовать на поле или унести решающие трофеи."]
+  ],
+  "12008": [
+    [39, "The raid shatters under resistance and your people are forced to scatter.", "Набег разбивается под сопротивлением, и твой народ вынужден рассеиваться."]
+  ],
+  "12009": [
+    [10, "Neither side breaks cleanly before the raid runs out of momentum.", "Ни одна из сторон не ломается чисто, прежде чем набег иссякнет."]
+  ],
+  "12513": [
+    [116, "Federation ally", "Союзник"]
+  ],
+  "12983": [
+    [50, "Federation ally", "Союзник"]
+  ],
+  "12990": [
+    [55, "Federation ally", "Союзник"]
+  ],
+  "13004": [
+    [31, "Aftermath:", "Последствия:"],
+    [68, ". Casualties", ". Потери"],
+    [99, ", camp losses", ", потери лагеря"],
+    [134, "food /", "еда /"],
+    [161, "resources /", "материалы /"],
+    [195, "goods, and population shift", "товары и смена населения"]
+  ],
+  "13207": [
+    [58, "No tribe selected.", "Ни одно племя не выбрано."]
+  ],
+  "13221": [
+    [18, "While here you also manage to pick up an interesting story. Perhaps its worth following up on it...", "Находясь здесь, тебе также удается подобрать интересную историю. Возможно, её стоит следить за ней…"]
+  ],
+  "13222": [
+    [16, "Story overheard", "История подслушала"]
+  ],
+  "13223": [
+    [44, "New lead", "Новая зацепка"]
+  ],
+  "13231": [
+    [18, "You also picked up something interesting when nobody was paying much attention...", "Ты также подобрали что-то интересное, когда никто не обращал особого внимания…"]
+  ],
+  "13232": [
+    [43, "Recipe taken", "Рецепт взят"],
+    [60, "Item taken", "Взятый предмет"]
+  ],
+  "13233": [
+    [34, "Something useful", "Что-то полезное"]
+  ],
+  "13293": [
+    [32, "Killed!", "Убит!"],
+    [44, "Injured!", "Травмирован!"]
+  ],
+  "13295": [
+    [23, "was killed in action by the enemy during the fighting!", "был убит в бою противником во время боевых действий!"]
+  ],
+  "13296": [
+    [23, "was badly injured during the fighting and will be unable to lead raids or hold a camp position for", "получает тяжёлую рану в бою и не сможет возглавлять набеги или занимать должность в лагере ещё"]
+  ],
+  "13314": [
+    [24, "Injured for", "Ранение на"],
+    [100, "Cannot lead raids or hold a camp position.", "Нельзя возглавлять набеги и занимать должность в лагере."]
+  ],
+  "13318": [
+    [50, "Raid leader killed in action", "Лидер набега убит в бою"]
+  ],
+  "13324": [
+    [52, "Raid leader killed in action", "Лидер набега убит в бою"]
+  ],
+  "13334": [
+    [24, "Removed from camp. Blood Signs +2. Hearth Signs -2. Stability -5.", "Удалено из лагеря. Знаки крови +2. Признаки осадка -2. Порядок -5."]
+  ],
+  "13355": [
+    [19, "Injured for", "Ранение на"]
+  ],
+  "13358": [
+    [60, "carries an injury out of the battle.", "У него есть травма вне боя."]
+  ],
+  "13366": [
+    [7, "The captured raid general is held as a prisoner.", "Захваченный генерал набега содержится в плену."]
+  ],
+  "13367": [
+    [7, "The temporary raid general is removed from the battle.", "Генерал временного набега отстранен от боя."]
+  ],
+  "13370": [
+    [9, "The elder council names a new old leader immediately. The captured leader is held as a prisoner.", "Старший совет немедленно называет нового старого лидера. Захваченный лидер содержится в плену."]
+  ],
+  "13371": [
+    [9, "The elder council names a new old leader immediately.", "Старший совет немедленно назначает нового старого лидера."]
+  ],
+  "13374": [
+    [7, "The tribe is leaderless for 3 turns. Its Mil Str is reduced by 25% while leaderless. The captured leader is held as a prisoner.", "Племя без лидера на 3 оборота. Его улица Мил уменьшена на 25% без лидера. Захваченный лидер содержится в плену."]
+  ],
+  "13375": [
+    [7, "The tribe is leaderless for 3 turns. Its Mil Str is reduced by 25% while leaderless.", "Племя не является лидером на 3 оборота. Его ул. Мил уменьшается на 25%, будучи без лидера."]
+  ],
+  "13389": [
+    [55, "escapes the final collapse.", "ускользает от окончательного коллапса."]
+  ],
+  "13398": [
+    [14, "Captured!", "Захвачен!"]
+  ],
+  "13406": [
+    [60, "is caught in the final collapse and dragged back to your camp alive.", "Его поймали в окончательном коллапсе и затащили обратно в свой лагерь живыми."]
+  ],
+  "13418": [
+    [12, "Killed!", "Убит!"]
+  ],
+  "13425": [
+    [56, "is caught in the final collapse and killed before the fighting ends.", "Он пойман в окончательном коллапсе и убит до окончания боевых действий."]
+  ],
+  "13587": [
+    [41, "food /", "еда /"],
+    [70, "resources /", "материалы /"]
+  ],
+  "13614": [
+    [23, "Your Camp", "Твой лагерь"]
+  ],
+  "13642": [
+    [52, "Successful Offensive Raid", "Успешный наступательный набег"],
+    [82, "Failed Offensive Raid", "Неудачный наступательный набег"]
+  ],
+  "13703": [
+    [65, "Federation ally", "Союзник"]
+  ],
+  "13722": [
+    [64, "the defeated tribe", "побежденное племя"]
+  ],
+  "13730": [
+    [33, "Captured trade stock:", "Захваченный торговый фонд:"]
+  ],
+  "13736": [
+    [85, "Personally led offensive raid won", "Лично ведомый наступательный набег победил"],
+    [123, "NPC-led offensive raid won", "Наступательный набег под руководством персонаж победил"]
+  ],
+  "13741": [
+    [31, "Blood Signs +", "Признаки крови +"],
+    [68, "from the offensive raid.", "из наступательного набега."]
+  ],
+  "13742": [
+    [31, "Aftermath:", "Последствия:"],
+    [68, ". Casualties", ". Потери"],
+    [99, ", loot", ", лут"],
+    [132, "from", "от"],
+    [153, "stock (", "запас ("],
+    [178, "%), capture", "%), захват"],
+    [207, "population (", "население ("],
+    [238, "%), and lose", "%), и проиграть"],
+    [268, "population to slaughter or scatter.", "Население, чтобы зарезать или разбросать."]
+  ],
+  "13777": [
+    [55, "Raid", "Набег"]
+  ],
+  "14003": [
+    [15, "Preparation", "Подготовка"]
+  ],
+  "14006": [
+    [9, "You move through the camp before the clash fully joins, forcing fear into shape with your own presence.", "Ты перемещаешься по лагерю до того, как столкновение полностью объединится, заставляя страх в форму своим собственным присутствием."]
+  ],
+  "14007": [
+    [9, "The line looks to you before it looks to the raiders.", "Линия смотрит на тебя, прежде чем она обратится к налетчикам."]
+  ],
+  "14012": [
+    [21, "Resolve Check", "Решить Проверить"]
+  ],
+  "14014": [
+    [11, "Success: your defenders gain resolve and a steadier line.", "Успех: твои защитники обретают решимость и более стабильную линию."]
+  ],
+  "14015": [
+    [11, "Failure: doubt spreads and the first impact comes harder.", "Неудача: сомнения распространяются, и первое воздействие наступает тяжелее."]
+  ],
+  "14020": [
+    [13, "Your words land. The line tightens instead of fraying.", "Твои слова приземляются. Линия затягивается вместо изнашивания."]
+  ],
+  "14021": [
+    [13, "Men who were about to glance backward fix their eyes on the charge.", "Мужчины, которые собирались оглянуться назад, фиксируют свои глаза на заряде."]
+  ],
+  "14027": [
+    [16, "Preparation: your command hardens the defense.", "Подготовка: твоя команда ужесточает оборону."]
+  ],
+  "14032": [
+    [13, "Your voice reaches them, but not deeply enough.", "Твой голос доходит до них, но недостаточно глубоко."]
+  ],
+  "14033": [
+    [13, "The line still holds, though nerves shake beneath it.", "Линия все ещё держится, хотя нервы трясутся под ней."]
+  ],
+  "14039": [
+    [16, "Preparation falters and unease spreads through the camp.", "Подготовка колеблется и беспокойство распространяется по лагерю."]
+  ],
+  "14047": [
+    [15, "Preparation", "Подготовка"]
+  ],
+  "14050": [
+    [9, "You answer the charge with a display of brutal certainty, meant to make the first rank hesitate.", "Ты отвечаешь на обвинение демонстрацией жестокой уверенности, предназначенной для того, чтобы заставить первый ранг колебаться."]
+  ],
+  "14051": [
+    [9, "If they flinch now, the whole rush comes in crooked.", "Если они вздрагивают сейчас, вся спешка приходит кривой."]
+  ],
+  "14056": [
+    [21, "Resolve Check", "Решить Проверить"]
+  ],
+  "14058": [
+    [11, "Success: the attackers hit the line bloodied and off-balance.", "Успех: нападавшие попали в линию окровавленной и забалансированной."]
+  ],
+  "14059": [
+    [11, "Failure: the opening volley is wasted and their push keeps its momentum.", "Неудача: открывающий залп потрачен впустую, и их толчок сохраняет свой импульс."]
+  ],
+  "14064": [
+    [13, "Your throw lands where it needs to and the front of the assault stutters.", "Твой бросок приземляется там, где это нужно, и передняя часть штурма заикается."]
+  ],
+  "14065": [
+    [13, "That one hesitation ripples farther than the wound itself.", "Это колебание рябит дальше, чем сама рана."]
+  ],
+  "14071": [
+    [16, "Preparation: your strike batters the attackers before the lines fully meet.", "Подготовка: твой удар бьет нападающих перед полностью встречающимися линиями."]
+  ],
+  "14076": [
+    [13, "Your force is real, but the moment goes wide.", "Твоя сила реальна, но момент идёт широко."]
+  ],
+  "14077": [
+    [13, "The enemy keeps coming without the stagger you wanted.", "Враг продолжает приходить без того шатания, которое ты хотел."]
+  ],
+  "14082": [
+    [16, "Preparation misfires and the attackers keep their momentum.", "Подготовка осечков и нападавшие сохраняют свой импульс."]
+  ],
+  "14091": [
+    [17, "Preparation", "Подготовка"]
+  ],
+  "14092": [
+    [16, "No Time For Tricks", "Не до фокусов"]
+  ],
+  "14094": [
+    [11, "You reach for the Spark and touch nothing worth trusting.", "Ты тянешься к Искры и трогаешь ничего, кому стоит доверять."]
+  ],
+  "14095": [
+    [11, "There is no time to mourn it. You fall back on spear, voice, and nerve alone.", "Нет времени оплакивать его. Ты возвращаешься к копью, голосу и нервам в одиночестве."]
+  ],
+  "14101": [
+    [15, "Preparation", "Подготовка"]
+  ],
+  "14104": [
+    [9, "Belief gathers in your palm and answers in pale flame.", "Вера собирается на ладони и отвечает в бледном пламени."]
+  ],
+  "14105": [
+    [9, "When it breaks across the first wave, fear travels through the attackers faster than the fire itself.", "Когда он прорывается через первую волну, страх проходит через нападавших быстрее, чем сам костёр."]
+  ],
+  "14107": [
+    [21, "Continue", "Продолжить"]
+  ],
+  "14118": [
+    [28, "Belief", "Вера"]
+  ],
+  "14123": [
+    [21, "Continue", "Продолжить"]
+  ],
+  "14129": [
+    [13, "Preparation", "Подготовка"]
+  ],
+  "14132": [
+    [7, "There is no time for a clever answer.", "Нет времени на умный ответ."]
+  ],
+  "14133": [
+    [7, "You plant your feet, trust the line, and wait for the raiders to cross into killing range.", "Ты ставишь ноги, доверяешь линии и ждёшь, пока налетчики перейдут в диапазон убийств."]
+  ],
+  "14162": [
+    [31, "Preparation: Spark tears through the first wave and shakes the attackers before the clash.", "Подготовка: искра разрывает первую волну и трясет нападающих перед столкновением."]
+  ],
+  "14177": [
+    [17, "Preparation", "Подготовка"]
+  ],
+  "14180": [
+    [11, "You loose the Spark before the charge fully lands.", "Ты сбросил Искру до того, как заряд полностью приземлится."]
+  ],
+  "14181": [
+    [11, "Silver fire rips through the leading edge, costing you", "Серебряный огонь разрывается через передний край, что стоит тебе"],
+    [84, "Belief but breaking the enemy's nerve before the real crush begins.", "Вера, но сломать нервы врага до того, как начнется настоящая давка."]
+  ],
+  "14265": [
+    [45, "Your tribe", "Твоё племя"]
+  ],
+  "14285": [
+    [82, "Federation ally", "Союзник"]
+  ],
+  "14326": [
+    [70, "Federation ally", "Союзник"]
+  ],
+  "14397": [
+    [47, "Enemy Leader", "Вражеский вождь"]
+  ],
+  "14441": [
+    [74, "Federation Ally", "Союзник"],
+    [96, "Warband", "Отряд"]
+  ],
+  "14446": [
+    [31, "Raiders strike from", "Налётчики бастуют от"],
+    [76, "and your camp scrambles to meet them.", "И твой лагерь пытается встретиться с ними."]
+  ],
+  "14448": [
+    [105, ", a raid general, to lead the attack.", ", генерал набега, чтобы возглавить атаку."]
+  ],
+  "14450": [
+    [53, "is led by", "во главе с"],
+    [110, "in person.", "лично."]
+  ],
+  "14452": [
+    [31, "Their assault is", "Масштаб их атаки:"],
+    [91, ". Your camp fields", ". На защиту лагеря выходит"],
+    [192, "plus one federation warband", "и ещё один отряд союза"],
+    [230, ", while the raiders commit", ", а нападающие выставляют"],
+    [285, "of", "из"]
+  ],
+  "14453": [
+    [31, "Terrain:", "Местность:"],
+    [65, ". Active fronts: attacker", ". Активные фронты: злоумышленник"],
+    [129, ", defender", ", защитник"]
+  ],
+  "14455": [
+    [33, "Hidden paths around the camp give every defending warband +", "Скрытые пути вокруг лагеря дают каждому защищающейся военной полосе +"],
+    [120, "DEF.", "ЗАЩ."]
+  ],
+  "14457": [
+    [33, "The open plain around the camp leaves every defending warband", "Открытая равнина вокруг лагеря оставляет каждую защищающуюся отряд"],
+    [123, "DEF.", "ЗАЩ."]
+  ],
+  "14459": [
+    [31, "Posture:", "Осанка:"]
+  ],
+  "14461": [
+    [85, "A federation ally", "Союзник союза"],
+    [109, "answers the raid and joins your line.", "отвечает на набег и присоединяется к своей линии."]
+  ],
+  "14464": [
+    [33, "Fortifications stiffen the camp's defense.", "Укрепления ужесточают оборону лагеря."]
+  ],
+  "14467": [
+    [33, "Reserve war-spears are handed out before the clash, sharpening every counterstrike.", "Резервные военные копья раздаются перед столкновением, обостряя каждый контрудар."]
+  ],
+  "14546": [
+    [45, "Your tribe", "Твоё племя"]
+  ],
+  "14547": [
+    [18, "Your Warband", "Твой отряд"]
+  ],
+  "14564": [
+    [48, "Federation ally", "Союзник"]
+  ],
+  "14565": [
+    [38, "Federation Ally", "Союзник"],
+    [60, "Warband", "Отряд"]
+  ],
+  "14598": [
+    [37, "Federation ally", "Союзник"]
+  ],
+  "14660": [
+    [47, "Enemy Leader", "Вражеский вождь"]
+  ],
+  "14703": [
+    [79, "Federation Ally", "Союзник"],
+    [101, "Warband", "Отряд"]
+  ],
+  "14704": [
+    [23, "Your Warband", "Твой отряд"]
+  ],
+  "14707": [
+    [31, "You answer", "Ты отвечаешь"],
+    [67, "your ally", "твой союзник"],
+    [82, "'s plea and meet the raiders from", "Призыв и встретиться с рейдерами от"]
+  ],
+  "14709": [
+    [105, ", a raid general, to lead the attack.", ", генерал набега, чтобы возглавить атаку."]
+  ],
+  "14711": [
+    [53, "is led by", "во главе с"],
+    [110, "in person.", "лично."]
+  ],
+  "14713": [
+    [31, "Their assault is", "Их нападение — это"],
+    [91, ". Your side fields one player warband and one federation warband.", ". Твоя сторона поставляет один игрок военный диапазон и один военный диапазон союза."]
+  ],
+  "14714": [
+    [31, "Terrain:", "Местность:"],
+    [65, ". Active fronts: attacker", ". Активные фронты: злоумышленник"],
+    [129, ", defender", ", защитник"]
+  ],
+  "14716": [
+    [33, "Hidden paths around the defended ground give every defending warband +", "Скрытые пути вокруг защищенной земли дают каждому защищающемуся боевому диапазону +"],
+    [131, "DEF.", "ЗАЩ."]
+  ],
+  "14718": [
+    [33, "The open plain around the defended ground leaves every defending warband", "Открытая равнина вокруг защищенной земли оставляет каждую защищающуюся отряд"],
+    [134, "DEF.", "ЗАЩ."]
+  ],
+  "14721": [
+    [53, "The allied camp", "Союзный лагерь"],
+    [74, "'s fortifications stiffen the defense.", "Укрепления ужесточают оборону."]
+  ],
+  "14724": [
+    [33, "Reserve war-spears are handed to your own warband before the clash.", "Резервные военные копья вручаются твоему собственному боевому отряде перед столкновением."]
+  ],
+  "14835": [
+    [55, "Federation ally", "Союзник"]
+  ],
+  "14836": [
+    [45, "Federation Ally", "Союзник"],
+    [67, "Warband", "Отряд"]
+  ],
+  "14849": [
+    [45, "Federation ally", "Союзник"]
+  ],
+  "14851": [
+    [77, "the target", "цель"]
+  ],
+  "14874": [
+    [39, "this tribe", "это племя"]
+  ],
+  "14964": [
+    [133, "Federation Ally", "Союзник"],
+    [155, "Warband", "Отряд"]
+  ],
+  "14968": [
+    [31, "{{leaderName}} gather", "{{leaderName}} объявля"],
+    [149, "raid against", "набег против"]
+  ],
+  "14969": [
+    [31, "{{leaderName}} commit", "{{leaderName}} выставля"],
+    [131, "of", "из"],
+    [220, "for this strike.", "для этого набега."]
+  ],
+  "14971": [
+    [75, "sends one support warband for this quest raid.", "Посылает один опорный отряд для этого квестового набега."]
+  ],
+  "14973": [
+    [31, "Approach:", "Подход:"],
+    [63, ". Leader:", ". Лидер:"]
+  ],
+  "14974": [
+    [31, "Terrain:", "Местность:"],
+    [65, ". Active fronts: attacker", ". Активные фронты: злоумышленник"],
+    [129, ", defender", ", защитник"]
+  ],
+  "14976": [
+    [33, "Hidden paths around the target camp give every defending warband +", "Скрытые пути вокруг целевого лагеря дают каждому защищающемуся боевому диапазону +"],
+    [127, "DEF.", "ЗАЩ."]
+  ],
+  "14978": [
+    [33, "The open plain around the target camp leaves every defending warband", "Открытая равнина вокруг целевого лагеря оставляет каждую защищающуюся отряд"],
+    [130, "DEF.", "ЗАЩ."]
+  ],
+  "14981": [
+    [33, "Your raiders carry reserve war-spears, giving every band a harder first punch.", "Твои налётчики несут резервные военные копья, давая каждой группе более жесткий первый удар."]
+  ],
+  "14984": [
+    [33, "Blood drives the opening charge: every attacking warband begins with +2 ATK and -1 DEF.", "Кровь приводит к началу заряда: каждый атакующий военный диапазон начинается с +2 АТК и -1 ЗАЩ."]
+  ],
+  "14987": [
+    [33, "The target camp has been fortified for this defense, stiffening every enemy warband.", "Лагерь-мишень был укреплен для этой обороны, ужесточая каждую вражескую отряд."]
+  ],
+  "14990": [
+    [33, "Ghost Walk leaves hidden openings behind. Every lane begins with +", "Призрачный шаг оставляет скрытые отверстия позади. Каждая позиция начинается с +"],
+    [125, "ATK, +", "АТК, +"],
+    [157, "DEF, and +", "ЗАЩ, и +"]
+  ],
+  "14993": [
+    [33, "Lingering Echoes: Their old habits are already known to you. Every player warband begins with +", "Затяжные Отголоски: Их старые привычки уже известны тебе. Каждый игрок Отряд начинается с +"],
+    [158, "ATK.", "АТК."]
+  ],
+  "14998": [
+    [43, "'s appointment runs against the Voices of Authority. Every friendly warband begins with", "Назначение идёт против Голосов Власти. Каждая дружественная отряд начинается с"],
+    [177, "% less morale.", "На процент меньше морального духа."]
+  ],
+  "15003": [
+    [43, "'s appointment follows the natural order expected by the camp. Every friendly warband begins with", "Назначение следует естественному порядку, ожидаемому лагерем. Каждая дружественная отряд начинается с"],
+    [185, "% more morale.", "На % больше морального духа."]
+  ],
+  "15125": [
+    [31, "Enemy reserves reinforce the", "Вражеские резервы укрепляют"]
+  ],
+  "15194": [
+    [30, "No friendly warband occupies this lane.", "Ни одна дружественная отряд не занимает эту позицию."]
+  ],
+  "15195": [
+    [40, "Focus can only be changed during an open round.", "Фокус может быть изменен только во время открытого раунда."]
+  ],
+  "15196": [
+    [45, "This warband is already using automatic focus.", "Эта военная полоса уже использует автоматическую направленность."],
+    [96, "This focus is already active.", "Этот фокус уже активен."]
+  ],
+  "15197": [
+    [46, "This warband has already changed focus this round.", "Эта военная полоса уже изменила фокус этого раунда."]
+  ],
+  "15198": [
+    [37, "You need 1 command point to change focus.", "Тебе нужна 1 командная точка, чтобы изменить фокус."]
+  ],
+  "15199": [
+    [106, "No valid enemy formation occupies that lane.", "Ни одно действующее вражеское формирование не занимает эту позицию."]
+  ],
+  "15243": [
+    [75, "No target", "Нет цели"]
+  ],
+  "15246": [
+    [86, "No target", "Нет цели"]
+  ],
+  "15254": [
+    [107, "No target", "Нет цели"]
+  ],
+  "15263": [
+    [26, "No warband occupies this lane.", "Ни один отряд не занимает эту позицию."]
+  ],
+  "15265": [
+    [31, "has no valid target.", "не имеет действительной цели."],
+    [53, "FOCUS ·", "ФОКУС ·"],
+    [81, "Manual", "Руководство"],
+    [92, "Automatic", "Автоматический"],
+    [110, "MOMENTUM · This warband remains tied to", "ИНИЦИАТИВА · Эта отряд остаётся привязанной к"],
+    [173, "lane Momentum (", "Импульс позиции ("]
+  ],
+  "15269": [
+    [96, "Lane", "Лейн"]
+  ],
+  "15270": [
+    [14, "FOCUS ·", "ФОКУС ·"],
+    [42, "Manual", "Руководство"],
+    [53, "Automatic", "Автоматический"],
+    [87, "· Cross-lane", "· Кросс-лейн"],
+    [105, "· Same lane", "· Та же перевалка"]
+  ],
+  "15272": [
+    [7, "ATTACK · -1 ATK and -1 effective Morale for this cross-lane attack.", "АТАКА · При атаке с другой позиции −1 АТК и −1 к действующему боевому духу."]
+  ],
+  "15273": [
+    [7, "ATTACK · No cross-lane attack penalty.", "АТАКА · Отсутствие штрафа за кросс-позицию атаки."]
+  ],
+  "15275": [
+    [16, "FACING ·", "ЛЕЧЕНИЕ ·"],
+    [55, "is facing this warband; target DEF", "Сталкивается с этой отрядом; цель ЗАЩ"]
+  ],
+  "15277": [
+    [16, "FACING ·", "ЛЕЧЕНИЕ ·"],
+    [55, "is focused on", "сфокусирован на"],
+    [98, "; target DEF", "; цель ЗАЩ"],
+    [143, "(-1 exposed).", "(-1 открытый)."]
+  ],
+  "15281": [
+    [18, "EXPOSURE ·", "ЭКСПОЗИРОВКА ·"],
+    [61, "in", "в"],
+    [87, "is targeting this warband while it looks", "Нацеливается на эту отряд, пока она выглядит"]
+  ],
+  "15283": [
+    [18, "HOME LANE ·", "ДОМАШНЯЯ ПЕРЕЛЕЗА ·"],
+    [62, "is present but focused on", "присутствует, но сосредоточен на"],
+    [124, "; it is not targeting this warband.", "Он не нацелен на эту отряд."]
+  ],
+  "15285": [
+    [18, "HOME LANE · No opposing warband currently occupies", "СВОЯ ПОЗИЦИЯ · Сейчас нет вражеского отряда на позиции"]
+  ],
+  "15288": [
+    [14, "MOMENTUM · Successful counters feed", "ИНИЦИАТИВА · Успешная лента счетчиков"],
+    [78, "; this warband still uses", "; эта отряд все ещё использует"],
+    [127, "Momentum (", "Импульс ("]
+  ],
+  "15289": [
+    [41, "ACTION · Change focus for 1 CP.", "Действия · Изменение фокуса для 1 ОП."]
+  ],
+  "15295": [
+    [42, "Auto", "Авто Авто"]
+  ],
+  "15296": [
+    [41, "Current setting · 0 CP", "Текущая настройка · 0 ОП"],
+    [68, "Cost · 1 CP", "Стоимость · 1 ОП"]
+  ],
+  "15297": [
+    [18, "OPTION ·", "ОПЦИЯ ·"]
+  ],
+  "15298": [
+    [37, "UNAVAILABLE ·", "НЕДОСТУПНО ·"]
+  ],
+  "15303": [
+    [16, "TARGET · No valid enemy formation.", "ЦЕЛЬ · Нет подходящего вражеского строя."]
+  ],
+  "15304": [
+    [16, "MOMENTUM · Home effects remain tied to", "ИНИЦИАТИВА · Домашние эффекты остаются привязанными к"]
+  ],
+  "15307": [
+    [14, "TARGET ·", "ЦЕЛЬ ·"],
+    [53, "in", "в"],
+    [103, "· Cross-lane: -1 ATK, -1 Morale", "· Перекрестный переулок: -1 АТК, -1 Моральный"],
+    [140, "· Same lane: no attack penalty", "· Та же позиция: никакого штрафа за атаку"]
+  ],
+  "15309": [
+    [8, "FACING · Target faces this warband · DEF", "НАПРАВЛЕНИЕ · Цель обращена к этому отряду · ЗАЩ"]
+  ],
+  "15310": [
+    [8, "FACING · Target looks", "НАПРАВЛЕНИЕ · Цель смотрит"],
+    [60, "· DEF", "· ЗАЩ"],
+    [98, "(-1 exposed)", "(-1 Обнаженный)"]
+  ],
+  "15312": [
+    [16, "EXPOSURE ·", "ЭКСПОЗИРОВКА ·"],
+    [59, "in", "в"],
+    [85, "is targeting this warband.", "нацеливается на эту отряд."]
+  ],
+  "15314": [
+    [16, "HOME ·", "ДОМ ·"],
+    [97, "; it is not targeting this warband.", "Он не нацелен на эту отряд."]
+  ],
+  "15316": [
+    [14, "MOMENTUM · Counter →", "ИМПУЛьс · Счетчик →"],
+    [64, "· Home effects →", "· Домашние эффекты →"]
+  ],
+  "15331": [
+    [22, "returns to automatic focus.", "возвращение к автоматическому фокусу."]
+  ],
+  "15332": [
+    [22, "now focuses the", "теперь фокусируется на"]
+  ],
+  "15333": [
+    [47, "1 command point spent.", "1 командный пункт потраченный."]
+  ],
+  "15364": [
+    [16, "Current HP:", "Текущая ОЗ:"]
+  ],
+  "15365": [
+    [16, "Base max HP:", "Базовый макс ОЗ:"]
+  ],
+  "15366": [
+    [16, "HP from band size:", "ОЗ из размера группы:"]
+  ],
+  "15367": [
+    [35, "Damage taken: -", "Ущерб, взятый: -"],
+    [70, "Damage taken: none", "Ущерб, нанесенный: нет"]
+  ],
+  "15369": [
+    [18, "Battle event change:", "Изменение боевого события:"]
+  ],
+  "15372": [
+    [18, "Below half HP:", "Ниже половины ОЗ:"],
+    [70, "ATK until the band steadies.", "АТК до тех пор, пока группа не стабилизируется."]
+  ],
+  "15374": [
+    [16, "HP is not modified by orders or leader focus right now.", "ОЗ не изменяется по приказу или фокусу лидера прямо сейчас."]
+  ],
+  "15384": [
+    [16, "Base morale:", "Базовый моральный дух:"]
+  ],
+  "15385": [
+    [34, "Morale already lost: -", "Моральный уже потерянный: -"],
+    [75, "Morale already lost: none", "Моральный дух уже потерян: ни одного"]
+  ],
+  "15386": [
+    [16, "Order change:", "Изменение приказа:"]
+  ],
+  "15388": [
+    [18, "Battle event change:", "Изменение боевого события:"]
+  ],
+  "15391": [
+    [18, "Battle event modifier:", "Модификатор боевого события:"],
+    [81, "this round", "в этом раунде"]
+  ],
+  "15393": [
+    [16, "Leader focus:", "Лидер фокус:"]
+  ],
+  "15395": [
+    [18, "Below half morale:", "Ниже половины морального духа:"],
+    [74, "DEF until confidence returns.", "ЗАЩ до тех пор, пока уверенность не вернется."]
+  ],
+  "15397": [
+    [16, "Effective morale this round:", "Эффективный моральный дух в этом раунде:"]
+  ],
+  "15405": [
+    [16, "Base ATK:", "Базовый АТК:"]
+  ],
+  "15406": [
+    [16, "Order change:", "Изменение приказа:"]
+  ],
+  "15408": [
+    [18, "Battle event base change:", "Изменение базы боевых действий:"]
+  ],
+  "15411": [
+    [18, "Battle event modifier:", "Модификатор боевого события:"],
+    [78, "this round", "в этом раунде"]
+  ],
+  "15413": [
+    [16, "Leader focus:", "Лидер фокус:"]
+  ],
+  "15414": [
+    [16, "Condition change:", "Изменение условия:"]
+  ],
+  "15415": [
+    [16, "Effective ATK this round:", "Итоговая АТК в этом раунде:"]
+  ],
+  "15424": [
+    [16, "Base DEF:", "Базовый ЗАЩ:"]
+  ],
+  "15426": [
+    [18, "Camp fortification: +", "Укрепление лагеря: +"]
+  ],
+  "15428": [
+    [16, "Order change:", "Изменение приказа:"]
+  ],
+  "15430": [
+    [18, "Battle event base change:", "Изменение базы боевых действий:"]
+  ],
+  "15433": [
+    [18, "Battle event modifier:", "Модификатор боевого события:"],
+    [78, "this round", "в этом раунде"]
+  ],
+  "15435": [
+    [16, "Leader focus:", "Лидер фокус:"]
+  ],
+  "15436": [
+    [16, "Condition change:", "Изменение условия:"]
+  ],
+  "15437": [
+    [37, "Momentum: +", "Импульс: +"]
+  ],
+  "15438": [
+    [16, "Effective DEF this round:", "Эффективный ЗАЩ этот раунд:"]
+  ],
+  "15503": [
+    [28, "Preparing the Defense", "Подготовка обороны"],
+    [54, "Preparing for Battle", "Подготовка к битве"]
+  ],
+  "15504": [
+    [17, "Military Strength is useful context, not a guarantee. Warband count and terrain shape the fronts that can be contested, while your choices determine how the battle begins.", "Военная сила — это полезный контекст, а не гарантия. Подсчет отряда и местность формируют фронты, которые могут быть оспорены, в то время как твой выбор определяет, как начинается битва."]
+  ],
+  "15508": [
+    [28, "Choose Your Defense Plan", "Выберите свой план обороны"],
+    [57, "Choose Your Battle Plan", "Выберите свой план битвы"]
+  ],
+  "15510": [
+    [15, "Defense Posture sets how the camp answers the threat. Preparation attempts to create an opening advantage, while Leader shows the commander who will hold the line.", "Оборонная поза определяет, как лагерь отвечает на угрозу. Подготовка пытается создать преимущество открытия, в то время как лидер показывает командира, который будет держать линию."]
+  ],
+  "15511": [
+    [15, "Commitment sets warbands, AP cost, and exposure. Approach sets the opening tactic, while Leader changes command and combat bonuses.", "Обязательство устанавливает военные диапазоны, стоимость ОД и экспозицию. Подход устанавливает тактику открытия, в то время как лидер меняет командные и боевые бонусы."]
+  ],
+  "15515": [
+    [18, "Review Before You Begin", "Обзор, прежде чем начать"]
+  ],
+  "15516": [
+    [17, "The plan summary reflects your current selections. Review it, change anything you wish, then begin when ready; the tutorial will not start the battle for you.", "Резюме плана отражает текущий выбор. Пересмотришь его, изменишь все, что пожелаешь, а затем начните, когда будешь готовы; учебник не начнёт битву за тебя."]
+  ],
+  "15525": [
+    [18, "Warbands on the Field", "Отряды на поле"]
+  ],
+  "15526": [
+    [17, "Enemies stand at the top and friendly warbands at the bottom. HP is combat endurance; Morale is willingness to continue. Either reaching zero can break a formation, while ATK and DEF shape each clash.", "Враги стоят наверху и дружественные отряды внизу. ОЗ — это боевая выносливость; Морале — это готовность продолжать. Либо достижение нуля может сломать формирование, в то время как АТК и ЗАЩ формируют каждое столкновение."]
+  ],
+  "15530": [
+    [18, "Commands and Lane Momentum", "Команды и переулок Инициатива"]
+  ],
+  "15531": [
+    [17, "Select a lane, then issue Push, Hold, or Rally. Push counters Rally, Rally counters Hold, and Hold counters Push. Orders spend CP; successful counters can build Momentum in that lane, and unused CP is lost at End Round.", "Выберите позицию движения, затем выдайте Натиск, Оборона или Сбор. Натиск счетчики Сбор, Сбор счетчики Оборона и держать счетчики Натиск. Приказы тратят ОП; успешные счетчики могут построить Инициатива в этой позиции, а неиспользованный ОП теряется в Завершить раунд."]
+  ],
+  "15535": [
+    [18, "Focus and Flanking", "Фокус и фланг"]
+  ],
+  "15536": [
+    [17, "Click a friendly targeting arrow to change focus for 1 CP. A warband can attack an adjacent enemy—even while opposed at home—to concentrate pressure and contribute to the target lane's Momentum. The flanker stays exposed to its home opponent and uses its home lane's Momentum effects.", "Нажмите на дружественную стрелку таргетинга, чтобы изменить фокус на 1 ОП. Отряд может атаковать соседнего врага, даже находясь против дома, чтобы сконцентрировать давление и внести свой вклад в Импульс целевой позиции. Фланкер остаётся открытым для своего домашнего соперника и использует эффекты Инициатива своей домашней позиции."]
+  ],
+  "15540": [
+    [18, "Resolve the Round", "Решить раунд"]
+  ],
+  "15541": [
+    [17, "Resolve is each army's will to continue. End Round resolves all chosen orders and advances combat; the battle log records the details.", "Решимость — это воля каждой армии продолжаться. Завершить раунд решает все выбранные приказы и продвигает боевые действия; журнал боя записывает детали."]
+  ],
+  "15552": [
+    [26, "The Cost of Holding", "Стоимость холдинга"],
+    [57, "Victory Has a Cost", "Победа имеет стоимость"],
+    [80, "Read the Aftermath", "Читайте последствия"]
+  ],
+  "15554": [
+    [11, "Holding the camp can still cost permanent lives and stock. Compare the outcome, casualties, captives, and detailed breakdown to understand what the defense truly cost.", "Удержание лагеря все ещё может стоить постоянных жизней и запасов. Сравните результат, потери, пленники и подробную разбивку, чтобы понять, сколько на самом деле стоила защита."]
+  ],
+  "15555": [
+    [11, "A battle's result is more than victory or defeat. Compare permanent population losses, captives, and spoils, then open the detailed breakdown before deciding whether the raid was worthwhile.", "Результат битвы — это больше, чем победа или поражение. Сравните постоянные потери населения, пленников и трофеи, а затем откройте подробную разбивку, прежде чем решить, стоит ли набег."]
+  ],
+  "15684": [
+    [116, "of", "из"]
+  ],
+  "15695": [
+    [40, "Close", "Закрыть"],
+    [50, "Skip", "Пропустить"]
+  ],
+  "15703": [
+    [26, "Back", "Назад"]
+  ],
+  "15710": [
+    [53, "Finish", "Закончить"],
+    [64, "Continue", "Продолжить"]
+  ],
+  "15816": [
+    [73, "No target", "Нет цели"]
+  ],
+  "15817": [
+    [32, "Targeting", "Нацеливание"],
+    [88, "No target", "Нет цели"]
+  ],
+  "15837": [
+    [48, "Order", "Порядок"],
+    [133, "ATK", "АТК"]
+  ],
+  "15838": [
+    [48, "Order", "Порядок"],
+    [133, "DEF", "ЗАЩ"]
+  ],
+  "15839": [
+    [51, "Order", "Порядок"],
+    [142, "Morale", "Боевой дух"]
+  ],
+  "15840": [
+    [48, "Event", "Событие"],
+    [133, "base ATK", "база АТК"]
+  ],
+  "15841": [
+    [48, "Event", "Событие"],
+    [133, "base DEF", "база ЗАЩ"]
+  ],
+  "15842": [
+    [51, "Event", "Событие"],
+    [142, "Morale", "Боевой дух"]
+  ],
+  "15843": [
+    [52, "Event", "Событие"],
+    [145, "ATK", "АТК"]
+  ],
+  "15844": [
+    [52, "Event", "Событие"],
+    [145, "DEF", "ЗАЩ"]
+  ],
+  "15845": [
+    [55, "Event", "Событие"],
+    [154, "Morale", "Боевой дух"]
+  ],
+  "15846": [
+    [84, "ATK (bloodied)", "АТК (кровавая)"]
+  ],
+  "15847": [
+    [84, "DEF (shaken)", "ЗАЩ (потрясен)"]
+  ],
+  "15850": [
+    [8, "Leader Focus: +", "Лидер Фокус: +"],
+    [60, "ATK, +", "АТК, +"],
+    [103, "DEF, +", "ЗАЩ, +"],
+    [149, "Morale", "Боевой дух"]
+  ],
+  "15856": [
+    [71, "No target", "Нет цели"]
+  ],
+  "15858": [
+    [34, "Focused on", "Сосредоточьтесь на"],
+    [73, "Targeting", "Нацеливание"],
+    [88, "Supporting", "Поддержка"]
+  ],
+  "15859": [
+    [9, "No target", "Нет цели"]
+  ],
+  "15953": [
+    [39, "This battle is already decided.", "Эта битва уже решена."]
+  ],
+  "15954": [
+    [104, "Wait for the round to begin.", "Подождите, пока начнется раунд."]
+  ],
+  "15955": [
+    [62, "Wait for the round to begin.", "Подождите, пока начнется раунд."]
+  ],
+  "15956": [
+    [32, "Wait for the round to begin.", "Подождите, пока начнется раунд."]
+  ],
+  "15957": [
+    [53, "No command points remain this round.", "В этом раунде не осталось командных точек."]
+  ],
+  "15958": [
+    [75, "Terrain closes this front to your side.", "Местность закрывает этот фронт на твою сторону."]
+  ],
+  "15960": [
+    [44, "The leader has already repositioned this round.", "Лидер уже перестроил этот раунд."]
+  ],
+  "15961": [
+    [46, "The leader already focuses this lane.", "Лидер уже фокусирует эту позицию."]
+  ],
+  "15964": [
+    [32, "This lane already contains a friendly warband.", "Эта позиция уже содержит дружественную военную позицию."]
+  ],
+  "15965": [
+    [94, "No friendly reserve is available.", "Дружественный резерв не имеется."]
+  ],
+  "15968": [
+    [33, "No friendly warband is available to move.", "Дружелюбная отряд недоступна для перемещения."]
+  ],
+  "15970": [
+    [25, "There is no adjacent lane in that direction.", "В этом направлении нет прилегающей позиции."]
+  ],
+  "15971": [
+    [76, "Terrain closes the destination lane.", "Местность закрывает переулок назначения."]
+  ],
+  "15972": [
+    [50, "The destination already contains a friendly warband.", "Пункт назначения уже содержит дружественную отряд."]
+  ],
+  "15975": [
+    [33, "No friendly warband is holding this lane.", "Ни один дружественный отряд не удерживает эту позицию."]
+  ],
+  "15976": [
+    [66, "This warband already received an order this round.", "Этот военный оркестр уже получил приказ на этот раунд."]
+  ],
+  "15983": [
+    [50, "Unavailable:", "Недоступно:"]
+  ],
+  "16213": [
+    [40, "Enemy warband", "Вражеский отряд"]
+  ],
+  "16263": [
+    [46, "shifts from the", "сдвиги от"],
+    [116, "lane toward the", "позиция по направлению"]
+  ],
+  "16287": [
+    [48, "rallies in the", "митинги в"]
+  ],
+  "16294": [
+    [66, "commits to a push in the", "привержены толчку в"],
+    [97, "surges through the open", "всплески через открытый"]
+  ],
+  "16301": [
+    [48, "braces in the", "брекеты в"]
+  ],
+  "16341": [
+    [56, "cannot carry out its intended", "не может осуществить свой предполагаемый"],
+    [107, "order after the battlefield changes and adapts with", "порядок после поля боя меняется и адаптируется с"]
+  ],
+  "16365": [
+    [45, "No plan!", "Никакого плана!"],
+    [66, "No enemy warband is holding the", "Ни один вражеский отряд не удерживает"]
+  ],
+  "16367": [
+    [45, "No plan!", "Никакого плана!"],
+    [81, "has no planned command for the", "не имеет запланированного командования для"],
+    [144, "lane this round.", "положите этот раунд."]
+  ],
+  "16369": [
+    [119, "intends to shift toward the", "намерена сместиться в сторону"]
+  ],
+  "16372": [
+    [26, "intends to push in the", "намерена подтолкнуть в"]
+  ],
+  "16373": [
+    [26, "intends to brace and hold in the", "намеревается приготовиться и удержаться в"]
+  ],
+  "16374": [
+    [27, "intends to rally in the", "намерена сплотиться в"]
+  ],
+  "16376": [
+    [26, "Push", "Натиск"],
+    [40, "Hold", "Оборона"],
+    [55, "Rally", "Сбор"]
+  ],
+  "16377": [
+    [63, "No plan!", "Никакого плана!"],
+    [111, "No planned command.", "Никакой запланированной команды."]
+  ],
+  "16453": [
+    [31, "Momentum fades in the", "Импульс исчезает в"]
+  ],
+  "16493": [
+    [28, "Yours", "Твоя"]
+  ],
+  "16494": [
+    [56, "Enemy", "Противник"]
+  ],
+  "16495": [
+    [10, "None", "Нет"]
+  ],
+  "16501": [
+    [29, "Effect: no momentum effect.", "Эффект: без эффекта импульса."]
+  ],
+  "16503": [
+    [58, "morale damage dealt", "ущерб моральному духу нанесен"]
+  ],
+  "16504": [
+    [52, "morale damage taken", "ущерб моральному духу взят"]
+  ],
+  "16505": [
+    [54, "DEF", "ЗАЩ"]
+  ],
+  "16506": [
+    [10, "Effect:", "Эффект:"]
+  ],
+  "16519": [
+    [26, "Momentum: None", "Инициатива: Нет"],
+    [46, "Momentum:", "Инициатива:"]
+  ],
+  "16526": [
+    [49, "Enemy", "Противник"]
+  ],
+  "16532": [
+    [12, "Your", "Твоя"],
+    [35, "lane catches", "уловы позиции"],
+    [86, "off-balance. Their momentum falters!", "вне баланса. Их импульс колеблется!"]
+  ],
+  "16534": [
+    [12, "Your", "Твоя"],
+    [35, "lane manages to outmaneuver", "лейн умудряется перехитрить"],
+    [100, ". You gain momentum!", ". Ты набираешь обороты!"]
+  ],
+  "16536": [
+    [45, "turns your own plan against you. Your momentum falters!", "Поворачивает свой собственный план против тебя. Твой импульс колеблется!"]
+  ],
+  "16538": [
+    [45, "reads your", "читает твоё"],
+    [74, "lane and breaks your rhythm. They gain momentum!", "переулок и ломает твой ритм. Они набирают обороты!"]
+  ],
+  "16544": [
+    [13, "Lane Momentum", "Импульс позиции движения"]
+  ],
+  "16545": [
+    [12, "Counter!", "Счетчик!"]
+  ],
+  "16550": [
+    [8, "Counter: your", "Счетчик: твой"],
+    [40, "lane outmaneuvered", "позиция перехитрила"],
+    [123, "Their momentum falters.", "Их импульс колеблется."],
+    [151, "Momentum rises.", "Индустрация возрастает."]
+  ],
+  "16551": [
+    [8, "Counter:", "Счетчик:"],
+    [55, "countered your", "противостояло твоему"],
+    [115, "Your momentum falters.", "Твой импульс колеблется."],
+    [142, "Enemy momentum rises.", "Вражеский импульс повышается."]
+  ],
+  "16684": [
+    [40, "Labels", "Этикетки"]
+  ],
+  "16701": [
+    [35, "Counter: opposing plans cancel in the", "Счетчик: противоположные планы отменены в"],
+    [127, "lane; momentum holds.", "позиция; импульс держится."]
+  ],
+  "16710": [
+    [41, "Labels", "Этикетки"]
+  ],
+  "16711": [
+    [37, "Contributors:", "Авторы:"]
+  ],
+  "16795": [
+    [34, "attacks into the", "атаки в"]
+  ],
+  "16796": [
+    [41, "for", "—"],
+    [63, "damage", "урона"]
+  ],
+  "16797": [
+    [37, "and", "и"],
+    [63, "morale", "моральный дух"]
+  ],
+  "16804": [
+    [79, "is destroyed.", "он уничтожен."],
+    [97, "breaks and routs.", "порывы и разгромы."]
+  ],
+  "16815": [
+    [64, "overruns open ground and strips 1 enemy resolve.", "Наводняет открытый грунт и разрезает 1 решимость противника."]
+  ],
+  "16820": [
+    [31, ": enemy pressure strips 1 of your resolve.", "Вражеское давление лишает 1 своей решимости."]
+  ],
+  "16915": [
+    [35, "The leader's lane collapses and your side loses extra resolve.", "Позиция лидера рушится, и твоя сторона теряет дополнительную решимость."]
+  ],
+  "16923": [
+    [76, "'s lane collapses and the enemy loses extra resolve.", "Позиция рухнула, и враг теряет дополнительную решимость."]
+  ],
+  "16972": [
+    [52, "deals", "наносит"],
+    [85, "damage", "урона"]
+  ],
+  "16973": [
+    [46, "and", "и"],
+    [81, "morale", "моральный дух"]
+  ],
+  "16974": [
+    [35, "deals", "наносит"],
+    [71, "damage", "урона"]
+  ],
+  "16975": [
+    [49, "and", "и"],
+    [87, "morale", "моральный дух"]
+  ],
+  "16979": [
+    [16, "Enemy", "Противник"]
+  ],
+  "16983": [
+    [16, "Friendly line", "Дружелюбная линия"]
+  ],
+  "16996": [
+    [54, "overruns open ground and strips", "Переполнения открытого грунта и полос"],
+    [103, "enemy resolve.", "вражеская решимость."]
+  ],
+  "17006": [
+    [29, ": enemy pressure strips", ": Вражеские полосы давления"],
+    [70, "of your resolve.", "с твоей решимости."]
+  ],
+  "17028": [
+    [33, "Both battle lines collapse in the same exchange. Neither side claims decisive spoils.", "Обе линии фронта рушатся в одном и том же обмене. Ни одна из сторон не претендует на решающие трофеи."]
+  ],
+  "17038": [
+    [65, "The attackers break and fall back.", "Нападавшие ломаются и отступают."],
+    [104, "Enemy resolve breaks.", "Вражеские решающие разрывы."]
+  ],
+  "17048": [
+    [65, "Your defense line breaks.", "Твоя линия обороны разрывается."],
+    [95, "Your raid line breaks.", "Твоя линия набега ломается."]
+  ],
+  "17059": [
+    [9, "Eight rounds pass without a clean break. The raiders finally pull away.", "Восемь патронов проходят без чистого перерыва. Налётчики, наконец, отъезжают."]
+  ],
+  "17060": [
+    [9, "Eight rounds pass without a breakthrough. The defenders hold.", "Восемь раундов проходят без прорыва. Защитники держатся."]
+  ],
+  "17082": [
+    [39, "Withdrawal in Round", "Снятие в раунде"]
+  ],
+  "17085": [
+    [22, "Both battle lines collapsed", "Обе линии фронта рухнули"]
+  ],
+  "17086": [
+    [20, "Enemy Resolve broke", "Враг Решимость сломалась"]
+  ],
+  "17087": [
+    [21, "Enemy had no fighting warbands remaining", "У противника не осталось отрядов"]
+  ],
+  "17088": [
+    [21, "Your Resolve broke", "Твоя Решимка сломалась"]
+  ],
+  "17089": [
+    [22, "Your line had no fighting warbands remaining", "У твоей линии не осталось отрядов"]
+  ],
+  "17090": [
+    [17, "Maximum rounds reached", "Максимальные раунды достигнуты"]
+  ],
+  "17091": [
+    [23, "Battle concluded", "Битва завершена"]
+  ],
+  "17152": [
+    [33, "Push", "Натиск"]
+  ],
+  "17153": [
+    [33, "Hold", "Оборона"]
+  ],
+  "17154": [
+    [35, "Rally", "Сбор"]
+  ],
+  "17155": [
+    [35, "Spark", "Искра"]
+  ],
+  "17156": [
+    [47, "Mend Wounds", "Исцеление ран"]
+  ],
+  "17157": [
+    [43, "Foresight", "Предвидение"]
+  ],
+  "17308": [
+    [69, "Enemy", "Противник"],
+    [79, "Your", "Твоя"]
+  ],
+  "17315": [
+    [27, "Enemy", "Противник"],
+    [37, "Enemy Resolve", "Решимость врага"],
+    [56, "Your Resolve", "Твоя решимость"]
+  ],
+  "17319": [
+    [12, "Command Points", "Командные точки"]
+  ],
+  "17323": [
+    [12, "Belief", "Вера"]
+  ],
+  "17326": [
+    [36, "HP", "ОЗ"]
+  ],
+  "17327": [
+    [39, "Max HP", "Макс ОЗ"]
+  ],
+  "17328": [
+    [40, "Morale", "Боевой дух"]
+  ],
+  "17329": [
+    [43, "Max Morale", "Макс Морале"]
+  ],
+  "17330": [
+    [37, "Base ATK", "Базовый АТК"]
+  ],
+  "17331": [
+    [37, "Base DEF", "База ЗАЩ"]
+  ],
+  "17332": [
+    [41, "ATK", "АТК"],
+    [76, "this round", "в этом раунде"]
+  ],
+  "17333": [
+    [41, "DEF", "ЗАЩ"],
+    [76, "this round", "в этом раунде"]
+  ],
+  "17334": [
+    [44, "Morale", "Боевой дух"],
+    [85, "this round", "в этом раунде"]
+  ],
+  "17358": [
+    [16, "Effect:", "Эффект:"]
+  ],
+  "17394": [
+    [45, "Resolve Check", "Решить Проверить"]
+  ],
+  "17395": [
+    [40, "Continue", "Продолжить"]
+  ],
+  "17404": [
+    [110, "Continue", "Продолжить"]
+  ],
+  "17625": [
+    [74, "or", "или"]
+  ],
+  "17633": [
+    [74, "or", "или"]
+  ],
+  "17652": [
+    [7, "You have managed to corner", "Тебе удалось загнать в угол"],
+    [54, ". A fight breaks out!", ". Драка вспыхивает!"]
+  ],
+  "17653": [
+    [44, "managed to corner", "удалось загнать в угол"],
+    [82, ". A fight breaks out!", ". Драка вспыхивает!"]
+  ],
+  "17657": [
+    [13, "Battle Event", "Бойцовское событие"]
+  ],
+  "17658": [
+    [12, "Leader cornered!", "Лидер загнан в угол!"]
+  ],
+  "17666": [
+    [19, "Resolve Clash", "Решить Столкновение"]
+  ],
+  "17668": [
+    [9, "Attacker Strength + d6 is checked against Defender Endurance + d6.", "Сила нападающего + к6 против выносливости защитника + к6."]
+  ],
+  "17669": [
+    [9, "If the defender falls, their side loses half of each remaining active lane's morale.", "Если защитник падает, их сторона теряет половину морального духа каждой оставшейся активной позиции."]
+  ],
+  "17670": [
+    [9, "If the defender survives, they shift to another active lane.", "Если защитник выживает, они переходят на другую активную позицию."]
+  ],
+  "17673": [
+    [19, "Continue", "Продолжить"]
+  ],
+  "17691": [
+    [30, "Opposed clash", "Противоположное столкновение"]
+  ],
+  "17692": [
+    [30, "PENDING", "В ОЖИДАНИИ"]
+  ],
+  "17695": [
+    [47, "Strength + d6", "Сила + d6"]
+  ],
+  "17699": [
+    [47, "Endurance + d6", "Выносливость + d6"]
+  ],
+  "17703": [
+    [93, "Possible Outcomes", "Возможные Исходы"]
+  ],
+  "17726": [
+    [30, "Opening check", "Начальная проверка"]
+  ],
+  "17727": [
+    [30, "READY TO ROLL", "ГОТОВЬСЯ К РОЛЛУ"]
+  ],
+  "17730": [
+    [30, "Formula", "Формула"]
+  ],
+  "17731": [
+    [47, "+ d20 vs DC", "+ бросок d20, сложность"]
+  ],
+  "17734": [
+    [30, "Stat total before roll", "Основное общее количество до ролла"]
+  ],
+  "17738": [
+    [93, "Possible Outcomes", "Возможные Исходы"]
+  ],
+  "17750": [
+    [36, "ATTACKER WINS", "НАПАДАЮЩИЙ ПОБЕЖДАЕТ"],
+    [54, "DEFENDER HOLDS", "ЗАЩИТНИК ДЕРЖИТСЯ"]
+  ],
+  "17755": [
+    [32, "Opposed clash", "Противоположное столкновение"]
+  ],
+  "17759": [
+    [60, "Strength + d6", "Сила + d6"]
+  ],
+  "17763": [
+    [60, "Endurance + d6", "Выносливость + d6"]
+  ],
+  "17778": [
+    [34, "PASSED", "УСПЕХ"],
+    [45, "FAILED", "НЕУДАЧА"]
+  ],
+  "17780": [
+    [33, "+ Bonus", "+ Бонус"],
+    [47, "- Bonus", "- Бонус"]
+  ],
+  "17784": [
+    [7, "Best stat check", "Лучшая государственная проверка"]
+  ],
+  "17785": [
+    [42, "Combined check", "Комбинированная проверка"]
+  ],
+  "17795": [
+    [30, "Stat contribution", "Основной взнос"]
+  ],
+  "17799": [
+    [30, "Die roll", "Ди-ролл"]
+  ],
+  "17803": [
+    [30, "Total vs difficulty", "Итого против сложности"]
+  ],
+  "17804": [
+    [51, "vs DC", "против СЛ"]
+  ],
+  "17817": [
+    [99, "Raid Event", "Набег-мероприятие"]
+  ],
+  "17821": [
+    [73, "waiting", "в очереди"]
+  ],
+  "17822": [
+    [7, "No more queued events", "Других событий в очереди нет"]
+  ],
+  "17871": [
+    [83, "Raid Event", "Набег-мероприятие"]
+  ],
+  "17958": [
+    [35, "Leader cornered:", "Лидер загнан в угол:"],
+    [100, "is captured", "был схвачен"],
+    [117, "is killed", "погибает"],
+    [132, ". Enemy morale buckles and enemy resolve falls from", ". Вражеский моральный дух пряжки и вражеская решимость падает от"],
+    [212, "to", "к"]
+  ],
+  "17964": [
+    [35, "Leader cornered: you survive, but lose 1 Endurance permanently.", "Лидер загнан в угол: ты выживаешь, но теряешь 1 Выносливость навсегда."]
+  ],
+  "17971": [
+    [35, "Leader cornered:", "Лидер загнан в угол:"],
+    [78, "is killed. Your side's resolve falls from", "Убит. Решимость твоей стороны падает от"],
+    [148, "to", "к"]
+  ],
+  "17979": [
+    [35, "Leader cornered:", "Лидер загнан в угол:"],
+    [73, "survives with an injury and loses 1 Endurance.", "Выживает с травмой и теряет 1 выносливость."]
+  ],
+  "17988": [
+    [33, "Leader cornered:", "Лидер загнан в угол:"],
+    [71, "survives the clash", "переживает столкновение"],
+    [118, "and shifts to the", "и сдвиги в"]
+  ],
+  "17993": [
+    [15, "Clash Won", "Столкновение Победа"]
+  ],
+  "17994": [
+    [60, "Leader Captured", "Лидер Захвачен"],
+    [80, "Leader Killed", "Лидера Убили"],
+    [99, "Leader Broken", "Лидер Сломанный"]
+  ],
+  "17998": [
+    [37, "is dragged from the crush alive. The remaining defenders feel the loss at once.", "вытаскивается из давки заживо. Оставшиеся защитники чувствуют потерю сразу."]
+  ],
+  "17999": [
+    [37, "falls in the crush. The remaining defenders feel the loss at once.", "Падает в давке. Оставшиеся защитники сразу чувствуют проигрыш."]
+  ],
+  "18000": [
+    [30, "is overwhelmed in the fighting.", "Он перегружен в боях."]
+  ],
+  "18001": [
+    [36, "Morale shock:", "Моральный шок:"],
+    [81, "total morale lost across remaining active lanes.", "Полный моральный дух, потерянный на оставшихся активных позициях."]
+  ],
+  "18002": [
+    [32, "Resolve shock:", "Решить шок:"],
+    [80, "resolve lost.", "решимость потеряна."]
+  ],
+  "18008": [
+    [15, "Clash Survived", "Столкновение выжило"]
+  ],
+  "18009": [
+    [14, "Leader Escapes", "Лидер Побеги"]
+  ],
+  "18011": [
+    [25, "survives the first rush.", "он пережил первую спешку."]
+  ],
+  "18012": [
+    [31, "They fall back to the", "Они возвращаются к"],
+    [132, "There is nowhere left to fall back to.", "Не к чему можно вернуться."]
+  ],
+  "18055": [
+    [30, ": check succeeds.", ": Проверить удается."],
+    [69, ": check fails.", ": проверка не удается."]
+  ],
+  "18126": [
+    [10, "No battle log entries were recorded.", "Записи боевого бревна не были записаны."]
+  ],
+  "18129": [
+    [18, "Battle Log", "Боевой журнал"]
+  ],
+  "18132": [
+    [42, "Raid Record", "Рекорд набега"]
+  ],
+  "18133": [
+    [40, "Battle Log", "Боевой журнал"]
+  ],
+  "18188": [
+    [15, "Opening Check", "Вступительная проверка"]
+  ],
+  "18189": [
+    [14, "Read Their Movement", "Читайте Их Движение"]
+  ],
+  "18191": [
+    [9, "The first hidden steps matter most here. The opening turns on whether their line has truly noticed the raid yet.", "Первые скрытые шаги имеют наибольшее значение здесь. Отверстие включает в себя, действительно ли их линия заметила набег."]
+  ],
+  "18192": [
+    [9, "A sharp read can spoil the defenders before the round even settles.", "Резкое прочтение может испортить защитников ещё до того, как раунд осядет."]
+  ],
+  "18198": [
+    [11, "Success: center defenders lose 1 Morale and 1 DEF for the round.", "Успех: центральные защитники проигрывают 1 Моральный дух и 1 ЗАЩ за раунд."]
+  ],
+  "18199": [
+    [11, "Failure: center defenders gain 1 temporary ATK.", "Неудача: центральные защитники набирают 1 временный АТК."]
+  ],
+  "18202": [
+    [19, "Check Success", "Проверить Успех"]
+  ],
+  "18203": [
+    [18, "Their Center Opens", "Их Центр Открывается"]
+  ],
+  "18205": [
+    [13, "The weak seam in their first response is caught and the strike is signaled before they can fully brace.", "Слабый шов в их первом ответе пойман, и удар сигнализируется, прежде чем они смогут полностью приготовиться."]
+  ],
+  "18206": [
+    [13, "The center defenders start the clash ragged and exposed.", "Центральные защитники начинают столкновение рваным и разоблаченным."]
+  ],
+  "18209": [
+    [16, "Ambush opening: the center defenders are caught off guard.", "Открытие засады: центральные защитники застигнуты врасплох."]
+  ],
+  "18212": [
+    [19, "Check Fail", "Проверить неудачу"]
+  ],
+  "18213": [
+    [18, "They Saw Enough", "Они Видели Достаточно"]
+  ],
+  "18215": [
+    [13, "The defenders are not blind. By the time", "Защитники не слепы. К тому времени"],
+    [80, "people close, the center has already tightened.", "люди закрываются, центр уже затянулся."]
+  ],
+  "18216": [
+    [13, "The opening pressure is blunted before it can fully land.", "Давление открытия притупляется, прежде чем оно сможет полностью приземлиться."]
+  ],
+  "18219": [
+    [16, "Ambush opening falters and the center defenders answer sharply.", "Засада, открывающая колеблется, и центральные защитники отвечают резко."]
+  ],
+  "18235": [
+    [15, "Opening Check", "Вступительная проверка"]
+  ],
+  "18236": [
+    [14, "Keep The Charge Together", "Держите Заряд Вместе"]
+  ],
+  "18238": [
+    [9, "A rush lives or dies on whether raw force reaches the line before disorder does.", "Спешка живет или умирает о том, достигает ли сырая сила линии до того, как это произойдет."]
+  ],
+  "18239": [
+    [9, "If the charge holds together and the footing stays true, the first impact can overwhelm them.", "Если заряд держится вместе, и опора остаётся верной, первое воздействие может сокрушить их."]
+  ],
+  "18245": [
+    [11, "Success: leader lane gains 1 temporary ATK and the raid gains 1 Command Point.", "Успех: на позиции вождя временно +1 АТК. Ты получаешь 1 очко приказа в этом набеге."]
+  ],
+  "18246": [
+    [11, "Failure: leader lane loses 1 temporary DEF and your Resolve drops by 1.", "Неудача: лидерская позиция теряет 1 временный ЗАЩ, и твоя Решимость падает на 1."]
+  ],
+  "18249": [
+    [19, "Check Success", "Проверить Успех"]
+  ],
+  "18250": [
+    [18, "Momentum Holds", "Импульс Удерживает"]
+  ],
+  "18252": [
+    [13, "The charge stays tight enough to feel like one body instead of many.", "Заряд остаётся достаточно жестким, чтобы чувствовать себя одним телом, а не многими."]
+  ],
+  "18253": [
+    [34, "foremost lane hits with extra force and the line surges with sudden confidence.", "первая позиция бьет с дополнительной силой, и линия скачет с внезапной уверенностью."]
+  ],
+  "18256": [
+    [16, "Rush opening holds together, granting a sharper first strike.", "Открытие Рывок держится вместе, предоставляя более резкий первый удар."]
+  ],
+  "18259": [
+    [19, "Check Fail", "Проверить неудачу"]
+  ],
+  "18260": [
+    [18, "The Ground Breaks Your Rhythm", "Земля нарушает твой ритм"]
+  ],
+  "18262": [
+    [13, "Bodies bunch, footing goes uneven, and the forward push loses some of its protection before contact.", "Тела, опора неровна, и форвардный толчок теряет часть своей защиты перед контактом."]
+  ],
+  "18263": [
+    [13, "The raid still hits, but with more hunger than shape.", "Набег все ещё бьет, но с большим голодом, чем с формой."]
+  ],
+  "18266": [
+    [16, "Rush opening loses cohesion and the line arrives exposed.", "Отверстие спешки теряет сплоченность, и линия прибывает обнаженной."]
+  ],
+  "18281": [
+    [13, "Opening Check", "Вступительная проверка"]
+  ],
+  "18282": [
+    [12, "Carry The Warcry", "Несите Воинство"]
+  ],
+  "18284": [
+    [7, "The first roar is a test of nerve as much as lungs. If it lands well, the field tilts before blades do.", "Первый рев является испытанием нерва так же, как и легких. Если он хорошо приземляется, поле наклоняется перед лезвиями."]
+  ],
+  "18285": [
+    [7, "If it falters, the enemy hears uncertainty instead of threat.", "Если он колеблется, враг слышит неопределенность вместо угрозы."]
+  ],
+  "18291": [
+    [9, "Success: enemy Resolve -1 and leader lane gains 1 temporary Morale.", "Успех: вражеский Решимость -1 и переулок лидера набирает 1 временный моральный дух."]
+  ],
+  "18292": [
+    [9, "Failure: leader lane loses 1 Morale and your Resolve drops by 1.", "Неудача: лидер переулок теряет 1 Моральный дух, и твоя Решимость падает на 1."]
+  ],
+  "18295": [
+    [19, "Check Success", "Проверить Успех"]
+  ],
+  "18296": [
+    [18, "Their Nerves Bend", "Их Нервы Сгибаются"]
+  ],
+  "18298": [
+    [34, "voice catches and carries. For a heartbeat, the defenders feel smaller than they did a moment before.", "Голос ловит и несет. Для сердцебиения защитники чувствуют себя меньше, чем за мгновение до этого."]
+  ],
+  "18299": [
+    [13, "The lead warband answers with steadier breath and harder eyes.", "Ведущий отряд отвечает с более устоятельным дыханием и более твердыми глазами."]
+  ],
+  "18302": [
+    [14, "Warcry opening shakes the defenders and steadies the leader lane.", "Открытие Боевой клич потрясает защитников и стабилизирует лидерскую позицию."]
+  ],
+  "18305": [
+    [17, "Check Fail", "Проверить неудачу"]
+  ],
+  "18306": [
+    [16, "They Answer The Cry", "Они Отвечают На Крик"]
+  ],
+  "18308": [
+    [11, "The defenders do not flinch. Their answer rolls back over the field and steals a little certainty from your front.", "Защитники не дрогают. Их ответ откатывается над полем и крадет немного уверенности с фронта."]
+  ],
+  "18309": [
+    [11, "The clash begins with more resistance than your people hoped for.", "Столкновение начинается с большего сопротивления, чем надеялся твой народ."]
+  ],
+  "18312": [
+    [14, "Warcry opening fails to break them and the leader lane wavers.", "Открытие Боевой клич не может сломать их, и лидер переулок колеблется."]
+  ],
+  "18322": [
+    [37, "Opening check:", "Начальная проверка:"]
+  ],
+  "18330": [
+    [16, "No opening check", "Без начальной проверки"]
+  ],
+  "18344": [
+    [47, "or", "или"]
+  ],
+  "18347": [
+    [29, "+ d20 vs DC", "+ бросок d20, сложность"]
+  ],
+  "18375": [
+    [26, "Command", "Командование"],
+    [55, "CP", "ОП"]
+  ],
+  "18381": [
+    [48, "Power", "Сила духа"],
+    [73, "CP", "ОП"],
+    [112, "Belief", "Вера"]
+  ],
+  "18388": [
+    [35, "Resolve the active battle dialog to continue.", "Установите активный диалог битвы, чтобы продолжить."]
+  ],
+  "18389": [
+    [33, "The round is resolving.", "С этим раундом предстоит решиться."]
+  ],
+  "18390": [
+    [23, "No Command Points remain. End the round when ready.", "Никаких командных точек не осталось. Закончите раунд, когда будут готовы."]
+  ],
+  "18393": [
+    [14, "No friendly warband occupies the", "Ни одна дружественная отряд не занимает"],
+    [60, "lane. Deploy a reserve here or select another lane.", "позиция. Развернуть резерв здесь или выбрать другую позицию."]
+  ],
+  "18395": [
+    [12, "No friendly warband occupies the", "Ни одна дружественная отряд не занимает"],
+    [58, "lane. Select a lane containing one of your warbands.", "позиция. Выберите позицию, содержащую одну из твоих военных позиций."]
+  ],
+  "18397": [
+    [10, "Choose an order for the", "Выберите приказ для"]
+  ],
+  "18406": [
+    [7, "Voices gather before the first clash and the sound moves through the line like a single breath.", "Голоса собираются перед первым столкновением, и звук движется через линию, как одно дыхание."]
+  ],
+  "18407": [
+    [7, "The cry is not just noise. It is", "Крик — это не просто шум. Это"],
+    [66, "first attempt to shape the field.", "Первая попытка сформировать поле."]
+  ],
+  "18410": [
+    [7, "The raid settles into a quieter rhythm as", "Набег оседает в более спокойном ритме, как"],
+    [75, "people search for the seam before the defenders can properly face them.", "Люди ищут шов до того, как защитники смогут должным образом противостоять им."]
+  ],
+  "18411": [
+    [7, "Everything depends on how much of", "Все зависит от того, сколько"],
+    [67, "movement was truly hidden.", "движение было действительно скрыто."]
+  ],
+  "18414": [
+    [7, "The order is simple: close fast and make them deal with impact before they can think clearly.", "Порядок прост: закройте быстро и заставьте их справиться с воздействием, прежде чем они смогут ясно мыслить."]
+  ],
+  "18415": [
+    [7, "What matters now is whether speed survives the ground between", "Сейчас важно, выживает ли скорость между"],
+    [89, "and the defenders.", "и защитников."]
+  ],
+  "18421": [
+    [13, "Chosen Tactic", "Выбранная тактика"]
+  ],
+  "18422": [
+    [30, "Opening", "Открытие"]
+  ],
+  "18533": [
+    [16, "Runner Through The Chaos", "Бегущий через хаос"]
+  ],
+  "18535": [
+    [11, "A breathless runner forces through the noise with", "Бездыханный бегун пробивается сквозь шум с"],
+    [87, "last shouted order clenched in memory.", "Последний кричал приказ, сжатый в памяти."]
+  ],
+  "18540": [
+    [16, "Orders Reach The Line", "Приказы Достигают Линии"]
+  ],
+  "18542": [
+    [11, "The warning lands in time. The lane stiffens, shields settle, and the men brace properly.", "Предупреждение приземляется во времени. Переулок жесткий, щиты оседают, и мужчины готовятся должным образом."]
+  ],
+  "18547": [
+    [14, "Runner Through the Chaos steadies one open lane.", "Бегун Сквозь Хаос стабилизирует одну открытую позицию."]
+  ],
+  "18550": [
+    [16, "The Message Breaks Apart", "Сообщение Разрывается На Части"]
+  ],
+  "18552": [
+    [11, "The order dies in fragments. Men look to each other instead of forward, and uncertainty spreads.", "Порядок умирает фрагментами. Мужчины смотрят друг на друга, а не вперёд, и неопределенность распространяется."]
+  ],
+  "18557": [
+    [14, "Runner Through the Chaos leaves one open lane confused.", "Бегущий через хаос оставляет одну открытую позицию в замешательстве."]
+  ],
+  "18565": [
+    [16, "Weak Seam Spotted", "Слабый шов Пятнистый"]
+  ],
+  "18567": [
+    [11, "A brief gap opens where shields and bodies are no longer meeting cleanly.", "Краткий разрыв открывается там, где щиты и тела больше не встречаются чисто."]
+  ],
+  "18572": [
+    [16, "The Break Is Exploited", "Перерыв Эксплуатируется"]
+  ],
+  "18574": [
+    [11, "The signal comes fast and true. The enemy front is pressed exactly where it is softest.", "Сигнал приходит быстро и правдиво. Вражеский фронт нажимается именно там, где он самый мягкий."]
+  ],
+  "18579": [
+    [14, "Weak Seam Spotted exposes an enemy lane.", "Слабый шов Замечен разоблачает вражескую позицию."]
+  ],
+  "18582": [
+    [37, "Line Overreaches", "Строй слишком растянулся"]
+  ],
+  "18584": [
+    [11, "The opportunity is real, but the push comes at the wrong angle and leaves", "Возможность реальна, но толчок идёт под неправильным углом и уходит"],
+    [111, "own lane loose.", "собственная позиция свободна."]
+  ],
+  "18589": [
+    [14, "Weak Seam Spotted draws the lane out of shape.", "Слабый шов Замечен выводит позицию из формы."]
+  ],
+  "18597": [
+    [16, "Stones From The Rear", "Камни Сзади"]
+  ],
+  "18599": [
+    [11, "The enemy notices an unusually dangerous fighter in the lane and tries to crowd from every side at once.", "Противник замечает необычно опасного бойца в переулке и пытается толпиться со всех сторон сразу."]
+  ],
+  "18604": [
+    [16, "They Learn The Cost", "Они Узнают Стоимость"]
+  ],
+  "18606": [
+    [11, "Bodies crumple under", "Тела смяты под"],
+    [58, "answer. The would-be circle breaks before it fully closes.", "Ответ. Потенественный круг разрывается, прежде чем он полностью закроется."]
+  ],
+  "18611": [
+    [14, "Stones From the Rear turns into a brutal counterattack.", "Камни из тыла превращаются в жестокую контратаку."]
+  ],
+  "18614": [
+    [16, "They Buy A Moment", "Они Покупают Момент"]
+  ],
+  "18616": [
+    [11, "They cannot stop", "Они не могут остановиться"],
+    [47, ", but they do slow the attack long enough for", ", но они замедляют атаку достаточно долго для"],
+    [119, "own line to pay for it.", "собственная линия, чтобы заплатить за это."]
+  ],
+  "18621": [
+    [14, "Stones From the Rear costs the leader lane time and blood.", "Камни из тыла стоят лидеру переулка времени и крови."]
+  ],
+  "18630": [
+    [16, "Loose Ground", "Свободная земля"]
+  ],
+  "18632": [
+    [11, "Roots, slick mud, or wet stones turn one lane's footing treacherous in a blink.", "Корни, скользкая грязь или мокрые камни превращают одну позицию в моргание."]
+  ],
+  "18637": [
+    [16, "Better Use Of The Ground", "Лучшее Использование Почвы"]
+  ],
+  "18639": [
+    [32, "side keeps its balance first, and the enemy is forced onto the worse footing.", "Сторона держит равновесие в первую очередь, и враг натягивается на худшую основу."]
+  ],
+  "18644": [
+    [14, "Loose Ground throws an enemy lane off balance.", "Из-за рыхлой почвы противник на одной из позиций теряет равновесие."]
+  ],
+  "18647": [
+    [37, "Line Slips", "Линия Слипс"]
+  ],
+  "18649": [
+    [11, "The stumble is yours instead. The lane spends precious moments recovering its footing.", "Вместо этого спотыкание принадлежит тебе. Позиция тратит драгоценные моменты на восстановление своей опоры."]
+  ],
+  "18654": [
+    [14, "Loose Ground disrupts one lane.", "Свободная земля разрушает одну позицию."]
+  ],
+  "18663": [
+    [16, "Brush And Smoke", "Кисть И Дым"]
+  ],
+  "18665": [
+    [11, "Smoke, brush, and moving bodies blur the lane just when timing matters most.", "Дым, кисть и движущиеся тела размывают позицию как раз тогда, когда время имеет наибольшее значение."]
+  ],
+  "18670": [
+    [16, "The Read Holds", "Чтение держится"]
+  ],
+  "18672": [
+    [11, "The enemy swing comes in late and messy once", "Вражеские качели приходят поздно и грязные один раз"],
+    [82, "people keep their sense of the line.", "Люди сохраняют чувство линии."]
+  ],
+  "18677": [
+    [14, "Brush and Smoke spoils an enemy attack.", "Кисть и дым портят вражескую атаку."]
+  ],
+  "18680": [
+    [16, "The Lane Loses The Read", "Переулок Теряет Чтение"]
+  ],
+  "18682": [
+    [32, "warband misreads the churn of bodies and gives up the sharper reaction.", "отряд неверно оценивает суматоху в толпе и уступает противнику инициативу."]
+  ],
+  "18687": [
+    [14, "Brush and Smoke muddles one lane.", "Кисть и дым путают одну позицию."]
+  ],
+  "18696": [
+    [16, "Narrow Killing Ground", "Узкая Убийство"]
+  ],
+  "18698": [
+    [11, "The ground compresses the clash into a tighter knot than either side expected.", "Земля сжимает столкновение в более плотный узел, чем ожидала обе стороны."]
+  ],
+  "18703": [
+    [16, "They Get The Worse Of It", "Они Получают Худшее Из Этого"]
+  ],
+  "18705": [
+    [11, "The enemy is forced into the harsher angle while the lane stays better ordered.", "Противник находится под более жестким углом, в то время как позиция остаётся лучше упорядоченной."]
+  ],
+  "18710": [
+    [14, "Narrow Killing Ground traps an enemy lane in bad footing.", "Узкий уголок убивает вражескую позицию в плохом положении."]
+  ],
+  "18713": [
+    [37, "People Bunch Up", "Люди сбиваются в кучу"]
+  ],
+  "18715": [
+    [11, "The lane crowds too tightly, losing both shape and confidence in the crush.", "Переулок толпится слишком плотно, теряя как форму, так и уверенность в давке."]
+  ],
+  "18720": [
+    [14, "Narrow Killing Ground bunches one lane.", "Узкий Убийство Грунт спускается по одной позиции."]
+  ],
+  "18731": [
+    [16, "Break Their Nerve Before Contact", "Сломать Их Нервы Перед Контактом"]
+  ],
+  "18733": [
+    [32, "advance surges with enough certainty to make a waiting enemy front hesitate.", "передовые всплески с достаточной уверенностью, чтобы заставить ожидающий вражеский фронт колебаться."]
+  ],
+  "18738": [
+    [16, "Their Guard Wavers", "Их охрана колеблется"]
+  ],
+  "18740": [
+    [11, "The scream and advance hit together. Even their steadier fighters flinch before contact.", "Крик и продвижение ударили вместе. Даже их более стойкие бойцы вздрагивают перед контактом."]
+  ],
+  "18745": [
+    [14, "Break Their Nerve Before Contact rattles an enemy front.", "Сломайте их нервы, прежде чем контакт потрепает вражеский фронт."]
+  ],
+  "18748": [
+    [16, "They Harden Instead", "Вместо Этого Они Закрепляются"]
+  ],
+  "18750": [
+    [11, "The attempt at intimidation stiffens them. They answer fear with stubborn violence.", "Попытка запугивания ужесточает их. Они отвечают на страх упрямым насилием."]
+  ],
+  "18755": [
+    [14, "Break Their Nerve Before Contact hardens an enemy lane.", "Сломайте их нервы, прежде чем контакт затвердеет вражескую позицию."]
+  ],
+  "18766": [
+    [16, "Overrun The Edge", "Перебить Край"]
+  ],
+  "18768": [
+    [11, "There is a moment where one more brutal shove might tear the line wide open.", "Есть момент, когда ещё один жестокий толчок может широко разорвать линию."]
+  ],
+  "18773": [
+    [16, "The Edge Gives Way", "Край Уступает Пути"]
+  ],
+  "18775": [
+    [32, "push crashes through first.", "толчок разбивается первым."],
+    [81, "lane surges, and the enemy reels under it.", "позиция скачет, и под ним катится враг."]
+  ],
+  "18781": [
+    [14, "Overrun The Edge turns the leader lane into a harder push.", "«Прорыв с края» усиливает натиск на позиции вождя."]
+  ],
+  "18784": [
+    [16, "The Push Overextends", "Толчок Перенасыщает"]
+  ],
+  "18786": [
+    [11, "The effort is real, but it leaves", "Усилия реальны, но они уходят"],
+    [71, "own guard open before the break truly comes.", "Собственная охрана открывается до того, как перерыв действительно наступает."]
+  ],
+  "18791": [
+    [14, "Overrun The Edge leaves the leader lane exposed.", "«Прорыв с края» оставляет позицию вождя без прикрытия."]
+  ],
+  "18802": [
+    [16, "Raiders Find A Gap In The Palisade", "Налётчики Находят Пробел В Палисаде"]
+  ],
+  "18804": [
+    [11, "A weak approach or badly watched angle appears for only a heartbeat.", "Слабый подход или плохо наблюдаемый угол появляется только для сердцебиения."]
+  ],
+  "18809": [
+    [16, "The Weak Point Is Real", "Слабая Точка Жизни Реальна"]
+  ],
+  "18811": [
+    [11, "The flaw is caught cleanly and turned into a sharp opening before they can cover it.", "Недостаток пойман чисто и превращен в резкое отверстие, прежде чем они смогут его покрыть."]
+  ],
+  "18816": [
+    [14, "Raiders Find a Gap in the Palisade opens a vulnerable enemy front.", "«Брешь в частоколе» открывает уязвимый участок вражеского фронта."]
+  ],
+  "18819": [
+    [16, "It Was A Trap", "Это Была Ловушка"]
+  ],
+  "18821": [
+    [11, "The angle looked open until it snapped shut.", "Угол выглядел открытым, пока он не замкнулся."],
+    [77, "lane pays for the bad read.", "лейн платит за плохое чтение."]
+  ],
+  "18826": [
+    [14, "Raiders Find a Gap in the Palisade punishes an overeager lane.", "«Брешь в частоколе» дорого обходится отряду, который слишком рьяно рванулся вперёд."]
+  ],
+  "18837": [
+    [16, "Momentum Of The Raid", "Импульс Набега"]
+  ],
+  "18839": [
+    [11, "For a moment the whole advance starts moving like one will instead of many bodies.", "На мгновение все продвижение начинает двигаться, как один, вместо многих тел."]
+  ],
+  "18844": [
+    [16, "The Push Holds Together", "Толчок Держится Вместе"]
+  ],
+  "18846": [
+    [32, "line catches the rhythm and keeps it. The men around", "линия ловит ритм и держит его. Мужчины вокруг"],
+    [105, "hit harder and believe in it.", "Ударить сильнее и поверить в это."]
+  ],
+  "18851": [
+    [14, "Momentum of the Raid sharpens the leader lane.", "Импульс Набега обостряет переулок лидера."]
+  ],
+  "18854": [
+    [16, "The Press Turns Ragged", "Пресса Становится Рваной"]
+  ],
+  "18856": [
+    [11, "The hunger is there, but shape is not. The front grows overeager and loose.", "Голод есть, но форма — нет. Фронт становится перегруженным и рыхлым."]
+  ],
+  "18861": [
+    [14, "Momentum of the Raid leaves the leader lane ragged.", "Импульс Набега оставляет лидерскую позицию рваной."]
+  ],
+  "18872": [
+    [16, "Brace The Line", "Приготовить Линию"]
+  ],
+  "18874": [
+    [11, "A clean order and planted feet threaten to turn panic back into discipline.", "Чистый приказ и посаженные ноги угрожают превратить панику обратно в дисциплину."]
+  ],
+  "18879": [
+    [16, "The Lane Steadies", "Линия выравнивается"]
+  ],
+  "18881": [
+    [11, "The men lock in behind the order and meet the pressure with harder faces and tighter footing.", "Мужчины запираются за приказом и встречают давление более жесткими лицами и более плотной опорой."]
+  ],
+  "18886": [
+    [14, "Brace The Line stiffens a friendly front.", "Брейс Линия ужесточает дружелюбный фронт."]
+  ],
+  "18889": [
+    [16, "Order Comes Too Late", "Приказ Приходит Слишком Поздно"]
+  ],
+  "18891": [
+    [11, "The line tries to settle, but the pressure is already inside it.", "Линия пытается освоиться, но давление уже внутри."]
+  ],
+  "18896": [
+    [14, "Brace The Line fails to settle a friendly front.", "«Укрепить строй» не помогает удержать участок своего фронта."]
+  ],
+  "18907": [
+    [16, "Funnel Them In", "Воронить Их В"]
+  ],
+  "18909": [
+    [11, "There is a chance to force the attackers into a tighter and uglier angle of approach.", "Есть шанс загнать нападавших в более жесткий и уродливый угол подхода."]
+  ],
+  "18914": [
+    [16, "The Trap Takes Shape", "Ловушка принимает Форму"]
+  ],
+  "18916": [
+    [11, "The order lands and the lane closes around them, stripping some of the force from their push.", "Приказ приземляется, и переулок закрывается вокруг них, лишая часть силы их толчка."]
+  ],
+  "18921": [
+    [14, "Funnel Them In blunts an attacking lane.", "Воронить их в тупых атакующих позициях."]
+  ],
+  "18924": [
+    [16, "They Hit The Better Angle", "Они Бьют По Лучшему Углу"]
+  ],
+  "18926": [
+    [11, "The lane never tightens in time. The attackers get the space they wanted instead.", "Переулок никогда не затягивается во времени. Злоумышленники получают пространство, в котором они хотели."]
+  ],
+  "18931": [
+    [14, "Funnel Them In leaves an attacking lane with extra force.", "«Заманить в теснину» придаёт атакующим дополнительные силы на одной из позиций."]
+  ],
+  "18942": [
+    [16, "Rally Behind The Stakes", "Ралли За Ставками"]
+  ],
+  "18944": [
+    [32, "cry reminds one of the outer lanes what it is protecting.", "Крик напоминает одну из внешних позиций, что она защищает."]
+  ],
+  "18949": [
+    [16, "They Remember Why They Stand", "Они Помнят, Почему Они Стоят"]
+  ],
+  "18951": [
+    [11, "The lane answers with renewed heart and a little more stubbornness than before.", "Переулок отвечает с обновленным сердцем и немного больше упрямства, чем раньше."]
+  ],
+  "18956": [
+    [14, "Rally Behind the Stakes restores heart to a friendly lane.", "«Собраться за кольями» поднимает боевой дух на одной из твоих позиций."]
+  ],
+  "18959": [
+    [16, "Fear Runs Faster", "Страх Бежит Быстрее"]
+  ],
+  "18961": [
+    [11, "The words do not catch. Anxiety spreads faster than courage through the defense.", "Слова не ловят. Тревога распространяется быстрее, чем мужество через оборону."]
+  ],
+  "18966": [
+    [14, "Rally Behind the Stakes fails and your resolve slips.", "Попытка собраться за кольями не удалась. Твоя решимость слабеет."]
+  ],
+  "18977": [
+    [16, "Drag The Wounded Back", "Перетащите Раненый Назад"]
+  ],
+  "18979": [
+    [11, "A few hands risk the front to pull the hurt clear before they collapse where they stand.", "Несколько рук рискуют фронтом, чтобы вытащить боль, прежде чем они рухнут там, где они стоят."]
+  ],
+  "18984": [
+    [16, "The Rescue Holds", "Спасение держится"]
+  ],
+  "18986": [
+    [11, "The lane gives up a few arms for a moment, but the wounded are pulled clear in time.", "Переулок на мгновение сдает несколько рук, но раненых вовремя тянет ясно."]
+  ],
+  "18991": [
+    [14, "Drag The Wounded Back saves strength in a damaged lane.", "«Оттащить раненых» позволяет сберечь силы на пострадавшей позиции."]
+  ],
+  "18994": [
+    [16, "The Attempt Costs More", "Попытка Стоит Больше"]
+  ],
+  "18996": [
+    [11, "The rescue is clumsy under pressure, and the lane loses some of its bite for it.", "Спасение неуклюжее под давлением, и позиция теряет часть своего укуса."]
+  ],
+  "19001": [
+    [14, "Drag The Wounded Back costs a damaged lane momentum.", "«Оттащить раненых» стоит пострадавшему отряду инициативы."]
+  ],
+  "19010": [
+    [16, "The God Walks The Line", "Бог идёт по линии"]
+  ],
+  "19012": [
+    [11, "Your presence at close range feels like more than mortal command for one hard moment.", "Твоё присутствие на близком расстоянии ощущается как нечто большее, чем смертная команда в один трудный момент."]
+  ],
+  "19017": [
+    [16, "Conviction Surges", "Осуждение Всплеск"]
+  ],
+  "19019": [
+    [11, "Fear falls away around you. Your warband hits with sharper purpose while enemy certainty cracks.", "Страх падает вокруг тебя. Твоя отряд бьет с более острой целью, в то время как вражеская уверенность трескается."]
+  ],
+  "19025": [
+    [14, "The God Walks The Line surges through your leader lane.", "«Бог идёт по линии» проходит через переулок твоего лидера."]
+  ],
+  "19028": [
+    [16, "Awe Turns Unsteady", "Благоговение даёт трещину"]
+  ],
+  "19030": [
+    [11, "Expectation hangs too heavily in the air, and your own lane loses some of its balance under it.", "Ожидание слишком сильно висит в воздухе, и твоя собственная позиция теряет часть своего баланса под ним."]
+  ],
+  "19035": [
+    [14, "The God Walks The Line leaves your leader lane off balance.", "«Бог обходит строй» лишает устойчивости позицию твоего вождя."]
+  ],
+  "19046": [
+    [16, "Monstrous Blow", "Чудовищеный удар"]
+  ],
+  "19048": [
+    [11, "For an instant the battle narrows to one impossible display of force.", "На мгновение сражение сужается до одного невозможного проявления силы."]
+  ],
+  "19053": [
+    [16, "The Front Recoils", "Фронтовые откаты"]
+  ],
+  "19055": [
+    [11, "Bodies fly and the enemy line pays for standing in front of", "Тела летают, и вражеская линия платит за то, что стоит перед"]
+  ],
+  "19060": [
+    [14, "Monstrous Blow crushes the enemy in", "чудовищный удар сокрушает врага в"]
+  ],
+  "19063": [
+    [16, "The Strike Lands, But Not Enough", "Забастовка Приземляется, Но Недостаточно"]
+  ],
+  "19065": [
+    [11, "Men still fall, but the display does not crack the lane as deeply as it might have.", "Мужчины все ещё падают, но дисплей не ломает позицию так глубоко, как мог бы."]
+  ],
+  "19070": [
+    [14, "Monstrous Blow shakes the enemy without breaking them.", "Чудовищенский удар потряс врага, не сломав его."]
+  ],
+  "19078": [
+    [16, "Voice Above The Battle", "Голос Над Битвой"]
+  ],
+  "19080": [
+    [32, "command cuts cleanly through the wider chaos and reaches a lane starting to drift.", "Команда прорезает чисто через более широкий хаос и достигает позиции, начинающей дрейфовать."]
+  ],
+  "19085": [
+    [16, "The Lane Snaps Back Into Order", "Линия возвращается в порядок"]
+  ],
+  "19087": [
+    [11, "The order lands exactly where it is needed, restoring shape and buying the raid one more command to spend.", "Приказ приземляется именно там, где это необходимо, восстанавливая форму и покупая набег ещё одну команду, чтобы потратить."]
+  ],
+  "19093": [
+    [14, "Voice Above the Battle restores order and grants 1 command point.", "Голос над битвой восстанавливает порядок и предоставляет 1 командный пункт."]
+  ],
+  "19096": [
+    [16, "The Order Arrives Too Late", "Приказ Приходит Слишком Поздно"]
+  ],
+  "19098": [
+    [11, "The command is heard, but not in time to stop the lane from fraying first.", "Командование слышно, но не вовремя, чтобы остановить позицию от износа."]
+  ],
+  "19103": [
+    [14, "Voice Above the Battle reaches a lane too late.", "Голос над битвой достигает позиции слишком поздно."]
+  ],
+  "19115": [
+    [16, "Unnatural Fear", "Неестественный страх"]
+  ],
+  "19117": [
+    [11, "Something in the way you move stops feeling entirely human to the fighters before you.", "Что-то в том, как ты двигаешься, перестает чувствовать себя полностью человеком для бойцов перед тобой."]
+  ],
+  "19122": [
+    [16, "Enemy Certainty Cracks", "Вражеские трещины определенности"]
+  ],
+  "19124": [
+    [11, "The front in front of you hesitates, and that hesitation steals both force and nerve.", "Фронт перед тобой колеблется, и это нерешительность крадет как силу, так и нервы."]
+  ],
+  "19129": [
+    [14, "Unnatural Fear shivers through the enemy in your lane.", "Неестественный страх држит через врага в твоей позиции."]
+  ],
+  "19132": [
+    [16, "They Panic Into Violence", "Они Паникуют В Насилии"]
+  ],
+  "19134": [
+    [11, "The fear turns wild rather than weak, and the enemy answers with reckless aggression.", "Страх становится диким, а не слабым, и враг отвечает безрассудной агрессией."]
+  ],
+  "19139": [
+    [14, "Unnatural Fear drives the enemy into reckless violence.", "Неестественный страх толкает врага в безрассудное насилие."]
+  ],
+  "19159": [
+    [40, "Battlefield Event", "Событие на поле боя"]
+  ],
+  "19160": [
+    [44, "Raid Event", "Набег-мероприятие"]
+  ],
+  "19168": [
+    [17, "Event Success", "Событие Успех"]
+  ],
+  "19169": [
+    [65, "Raid Event", "Набег-мероприятие"]
+  ],
+  "19175": [
+    [17, "Event Fail", "Событие Неудача"]
+  ],
+  "19176": [
+    [65, "Raid Event", "Набег-мероприятие"]
+  ],
+  "19223": [
+    [13, "Victory Spoils", "Победные Трофеи"]
+  ],
+  "19224": [
+    [12, "Enjoy The Spoils", "Наслаждайтесь Трофеями"]
+  ],
+  "19227": [
+    [12, "Raid spoils revel", "Пир в честь добычи"]
+  ],
+  "19232": [
+    [7, "Victory strips the camp of order. Fires gutter low while your people turn the captured ground into a long, savage celebration.", "Победа раздевает лагерь порядка. Огни стучат низко, в то время как твои люди превращают захваченную землю в долгий, дикий праздник."]
+  ],
+  "19233": [
+    [7, "What follows is not strategy or plunder, only appetite.", "Далее следует не стратегия или грабеж, а только аппетит."]
+  ],
+  "19238": [
+    [19, "Continue", "Продолжить"]
+  ],
+  "19240": [
+    [9, "Pure flavor: the check only changes the scene text.", "Чистый вкус: проверка только меняет текст сцены."]
+  ],
+  "19241": [
+    [9, "Success keeps the revel going and unlocks the victory image.", "Успех поддерживает наследие и открывает образ победы."]
+  ],
+  "19244": [
+    [17, "Endurance Holds", "Выносливость держится"]
+  ],
+  "19245": [
+    [16, "The Night Stretches", "Ночные растяжки"]
+  ],
+  "19249": [
+    [18, "Raid spoils revel", "Пир в честь добычи"]
+  ],
+  "19255": [
+    [18, "Raid spoils victory revel", "Набег портит победный ревель"]
+  ],
+  "19261": [
+    [11, "You give a sign to your men. It is not long before the camp is filled with screams, moans, and sounds that blur uneasily between them. The air grows thick with smoke, sweat, and sex as the firelight jerks across a chaotic revel of conquest.", "Ты подаешь знак своим людям. Незадолго до того, как лагерь будет заполнен криками, стонами и звуками, которые беспокойно размываются между ними. Воздух густеет от дыма, пота и секса, когда огонь дергается через хаотичный вкус завоевания."]
+  ],
+  "19262": [
+    [11, "While your warriors are fierce, they are merely human. One by one they roll away from their prizes, spent and glassy-eyed, some collapsing into sated sleep as their stamina fails them.", "В то время как твои воины жестоки, они просто люди. Один за другим они откатываются от своих призов, потраченных и стеклянными глазами, некоторые рушатся в сытый сон, когда их выносливость подводит их."]
+  ],
+  "19263": [
+    [11, "You, however, are built of harder stuff. Long after the fires burn low, you remain the last force still moving through the wreckage of the night.", "Ты, однако, построены из более сложных вещей. Долгое время после того, как костры горят низко, ты остаёшься последней силой, все ещё движущейся через обломки ночи."]
+  ],
+  "19264": [
+    [11, "When it finally ebbs, you breathe in and steady yourself amid the aftermath, oddly calm.", "Когда он, наконец, приходит, ты вдыхаешь и стабилизируешься после этого, странно спокойно."]
+  ],
+  "19268": [
+    [17, "Endurance Fades", "Выносливость исчезает"]
+  ],
+  "19269": [
+    [16, "The Thrill Burns Out", "Азарт угасает"]
+  ],
+  "19272": [
+    [16, "Raid spoils revel", "Пир в честь добычи"]
+  ],
+  "19277": [
+    [11, "You give the sign, and the camp answers with desperate heat as your men lose themselves in the spoils of victory.", "Ты даешь знак, и лагерь отвечает отчаянной жарой, когда твои люди теряют себя в трофеях победы."]
+  ],
+  "19278": [
+    [11, "You take one of the captives easily enough, but the sensation turns flat almost at once. There is no challenge in it, no resistance worth remembering.", "Ты берёшь одного из пленников достаточно легко, но ощущение становится плоским почти сразу. В нем нет ни вызова, ни сопротивления, которое стоило бы запомнить."]
+  ],
+  "19279": [
+    [11, "The moment burns out early, not because you cannot continue, but because you no longer care to.", "Момент выгорает рано, не потому, что ты не можешь продолжать, а потому, что ты больше не заботишься."]
+  ],
+  "19280": [
+    [11, "You step back, draw a long breath, and let the din fall away from you.", "Ты отступаешь, тянешь долгий вдох и позволяешь шуму отвалиться от тебя."]
+  ],
+  "19291": [
+    [13, "Raid Aftermath", "Набег Последствия"]
+  ],
+  "19292": [
+    [27, "Raid Aftermath", "Набег Последствия"]
+  ],
+  "19294": [
+    [21, "The raid leaves its mark on the one who led it.", "Набег оставляет свой след на том, кто его возглавил."]
+  ],
+  "19298": [
+    [16, "Continue", "Продолжить"]
+  ],
+  "19307": [
+    [13, "Raid Aftermath", "Набег Последствия"]
+  ],
+  "19308": [
+    [27, "Killed!", "Убит!"]
+  ],
+  "19310": [
+    [21, "The enemy leader was caught in the final collapse.", "Вражеский лидер попал в окончательный коллапс."]
+  ],
+  "19314": [
+    [16, "Continue", "Продолжить"]
+  ],
+  "19353": [
+    [51, "learns from leading the raid. Leadership +1.", "Узнает от руководства набегом. Лидерство +1."]
+  ],
+  "19360": [
+    [79, "The raid leader", "Лидер набега"]
+  ],
+  "19362": [
+    [13, "Skill Improvement", "Улучшение навыков"]
+  ],
+  "19363": [
+    [12, "Leadership Sharpened", "Лидерство Заострено"]
+  ],
+  "19365": [
+    [7, "The raid has taught", "Набег научил"],
+    [40, "a thing or two about leadership.", "Кое-что или две о лидерстве."]
+  ],
+  "19366": [
+    [7, "+1 Leadership", "+1 к лидерству"]
+  ],
+  "19368": [
+    [19, "Continue", "Продолжить"]
+  ],
+  "19406": [
+    [29, "Abandon The Camp?", "Отказаться От Лагеря?"],
+    [51, "Break Off The Raid?", "Разорвать Набег?"]
+  ],
+  "19409": [
+    [9, "Once the order is given, the defense will fall back and the raiders will strip whatever your people cannot carry out with them.", "Как только приказ будет отдан, защита отступит, и налётчики лишат все, что твой народ не может выполнить с ними."]
+  ],
+  "19410": [
+    [9, "This ends the battle immediately as a fighting withdrawal.", "Это немедленно заканчивает битву как боевой отход."]
+  ],
+  "19413": [
+    [9, "Once the order is given, the raiders will disengage and the battle will end immediately as a withdrawal.", "Как только приказ будет отдан, налётчики разъединятся, и битва закончится немедленно в качестве отвода."]
+  ],
+  "19414": [
+    [9, "If you meant to keep fighting, this is your chance to stop the order.", "Если ты собирался продолжать борьбу, это твой шанс остановить порядок."]
+  ],
+  "19417": [
+    [13, "Confirm Withdrawal", "Подтвердить вывод"]
+  ],
+  "19423": [
+    [16, "Keep Fighting", "Продолжайте бороться"]
+  ],
+  "19428": [
+    [16, "Confirm Withdrawal", "Подтвердить вывод"]
+  ],
+  "19439": [
+    [13, "Confirm End Round", "Подтвердить конец раунда"]
+  ],
+  "19440": [
+    [12, "Leave Commands Unused?", "Оставить Команды Неиспользованными?"]
+  ],
+  "19443": [
+    [7, "You still have", "У тебя осталось"],
+    [76, "available this round.", "на этот раунд."]
+  ],
+  "19444": [
+    [7, "Ending the round now will hand the field over to enemy actions and resolve the fighting immediately.", "Завершение раунда сейчас передаст поле вражеским действиям и немедленно разрешит боевые действия."]
+  ],
+  "19448": [
+    [16, "Keep Planning", "Держите планирование"]
+  ],
+  "19453": [
+    [16, "End Round", "Завершить раунд"]
+  ],
+  "19515": [
+    [73, "supports into the", "поддерживает позицию «"],
+    [151, "lane for", "». Урон:"],
+    [182, "damage", "урона"]
+  ],
+  "19516": [
+    [39, "and", "и"],
+    [69, "morale", "моральный дух"]
+  ],
+  "19520": [
+    [42, "Enemy", "Противник"],
+    [52, "Friendly line", "Дружелюбная линия"]
+  ],
+  "19671": [
+    [31, "Round", "Круглый"],
+    [93, "command points ready.", "командные пункты готовы."]
+  ],
+  "19683": [
+    [136, "You are surrounded! Fight or die!", "Ты окружен, сражайся или умри!"]
+  ],
+  "19684": [
+    [38, "Last Stand: withdraw is unavailable for this defense.", "Последняя битва: вывод недоступен для этой защиты."]
+  ],
+  "19688": [
+    [12, "You cannot abandon the camp until round", "Ты не можешь покинуть лагерь до круга"],
+    [71, ". Until then the tribe must hold the line.", "До тех пор племя должно держать линию."]
+  ],
+  "19714": [
+    [14, "Spark", "Искра"]
+  ],
+  "19719": [
+    [13, "Call a shard of white flame into the leader's lane.", "Назовите осколок белого пламени в переулок лидера."]
+  ],
+  "19720": [
+    [19, "-2 HP, -3 Morale, -1 DEF to the opposing defenders.", "-2 ОЗ, -3 Моральный, -1 ДЭФ противостоящим защитникам."]
+  ],
+  "19724": [
+    [14, "Mend Wounds", "Исцеление ран"]
+  ],
+  "19729": [
+    [13, "Call a restorative pulse into the leader's lane.", "Назовите восстановительный пульс на позицию лидера."]
+  ],
+  "19730": [
+    [19, "+4 HP to the friendly warband holding that lane.", "+4 ОЗ к дружественной военной позиции, держащей эту позицию."]
+  ],
+  "19734": [
+    [14, "Foresight", "Предвидение"]
+  ],
+  "19740": [
+    [13, "Open the Third Eye over the battle.", "Откройте третий глаз над битвой."]
+  ],
+  "19741": [
+    [19, "Reveals every enemy warband's current-round plan without a Leadership roll.", "Раскрывает текущий план каждого вражеского отряда без лидерства."]
+  ],
+  "19784": [
+    [22, "Acquire this power first.", "Приобретите эту власть в первую очередь."]
+  ],
+  "19785": [
+    [39, "This battle is already decided.", "Эта битва уже решена."]
+  ],
+  "19788": [
+    [32, "Wait for the next round to act.", "Подождите следующего раунда."]
+  ],
+  "19790": [
+    [85, "Not enough Belief.", "Недостаточно веры."]
+  ],
+  "19791": [
+    [73, "All current enemy plans are already revealed.", "Все текущие вражеские планы уже раскрыты."]
+  ],
+  "19794": [
+    [53, "No command points remain this round.", "В этом раунде не осталось командных точек."]
+  ],
+  "19795": [
+    [75, "Terrain closes this attacking front.", "Местность закрывает этот атакующий фронт."]
+  ],
+  "19796": [
+    [66, "For now, this power can only be cast in the leader's lane.", "На данный момент эта власть может быть отлита только в переулке лидера."]
+  ],
+  "19797": [
+    [31, "A friendly warband must hold the lane to channel this power.", "Дружелюбная отряд должна удерживать позицию, чтобы направить эту силу."]
+  ],
+  "19800": [
+    [14, "That warband is already at full HP.", "Эта военная полоса уже находится на полном ОЗ."]
+  ],
+  "19803": [
+    [12, "There is no opposing warband in that lane.", "В этой позиции нет противоположной отряда."]
+  ],
+  "19805": [
+    [83, "Not enough Belief.", "Недостаточно веры."]
+  ],
+  "19807": [
+    [42, "will be ready again in", "снова станет доступно через"]
+  ],
+  "19813": [
+    [22, "Acquire this power to use it in battle.", "Приобретите эту силу, чтобы использовать её в бою."]
+  ],
+  "19816": [
+    [5, "Costs", "Цена:"],
+    [45, "CP and", "ОП и"],
+    [90, "Belief.", "Вера."]
+  ],
+  "19819": [
+    [65, "Cooldown:", "До повтора:"]
+  ],
+  "19820": [
+    [38, "Restriction: currently limited to the leader's lane.", "Ограничение: в настоящее время ограничено позицией лидера."]
+  ],
+  "19822": [
+    [26, "Unavailable:", "Недоступно:"]
+  ],
+  "19848": [
+    [4, "push", "натиск"],
+    [20, "Offensive order. Costs 1 CP. +2 ATK and -1 DEF. Push beats Rally.", "Приказ атаковать. Цена: 1 ОП. +2 АТК, −1 ЗАЩ. Натиск сильнее сбора."]
+  ],
+  "19849": [
+    [4, "hold", "оборона"],
+    [20, "Defensive order. Costs 1 CP. +2 DEF and +1 Morale. Hold beats Push.", "Приказ обороняться. Цена: 1 ОП. +2 ЗАЩ, +1 к боевому духу. Оборона сильнее натиска."]
+  ],
+  "19850": [
+    [4, "rally", "сбор"],
+    [22, "Recovery order. Costs 1 CP. +1 DEF and restores Morale. Rally beats Hold.", "Приказ собраться. Цена: 1 ОП. +1 ЗАЩ, восстановление боевого духа. Сбор сильнее обороны."]
+  ],
+  "19851": [
+    [4, "reposition", "переместить"],
+    [39, "Move leader focus to this lane. Costs 1 CP; once per round.", "Перевести внимание вождя на этот фланг. Цена: 1 ОП. Один раз за раунд."]
+  ],
+  "19852": [
+    [5, "shift left", "сдвиг влево"],
+    [34, "Move this warband one lane left. Costs 1 CP.", "Сдвинуть этот отряд на одну позицию влево. Цена: 1 ОП."]
+  ],
+  "19853": [
+    [5, "shift right", "сдвиг вправо"],
+    [36, "Move this warband one lane right. Costs 1 CP.", "Сдвинуть этот отряд на одну позицию вправо. Цена: 1 ОП."]
+  ],
+  "19854": [
+    [4, "deploy", "вывести"],
+    [23, "Deploy the next friendly reserve here. Costs 1 CP.", "Вывести сюда следующий отряд из резерва. Цена: 1 ОП."]
+  ],
+  "19877": [
+    [30, "That power is not available.", "Эта власть недоступна."]
+  ],
+  "19891": [
+    [18, "Foresight revealed this stored plan without a Leadership check.", "Предвидение раскрыл этот сохраненный план без проверки лидерства."],
+    [83, "Intended order:", "Задуманный приказ:"]
+  ],
+  "19899": [
+    [64, "no lanes", "без позиций"]
+  ],
+  "19900": [
+    [20, "Foresight reveals the enemy's current plans.", "Предвидение раскрывает текущие планы противника."]
+  ],
+  "19901": [
+    [47, "opens over the battle and reveals enemy plans in the", "раскрывает замыслы врага на направлении:"]
+  ],
+  "19903": [
+    [15, "Power Unleashed", "Мощность развязана"]
+  ],
+  "19906": [
+    [9, "The Third Eye parts. For a breath, the battle arrives before it happens.", "Части Третьего Глаза. На вдох битва наступает до того, как она произойдет."]
+  ],
+  "19907": [
+    [9, "Enemy plans are revealed across", "Стали известны планы врага. Затронуто:"],
+    [109, "for the current round.", "на этот раунд."]
+  ],
+  "19928": [
+    [75, "HP to", "ОЗ к"],
+    [103, "your warband", "твой отряд"],
+    [122, "in the", "в"]
+  ],
+  "19930": [
+    [15, "Power Unleashed", "Мощность развязана"]
+  ],
+  "19933": [
+    [9, "Warmth floods the", "Тепло наводняет"],
+    [84, "lane as torn flesh knits and the line steadies.", "позиция как разорванные плотские вязки и линия стабильная."]
+  ],
+  "19934": [
+    [26, "Your warband", "Твоя отряд"],
+    [72, "HP.", "ОЗ."]
+  ],
+  "19949": [
+    [30, "scorches the", "обжарки"],
+    [100, "lane for", "позиция для"],
+    [151, "morale, and", "моральный дух, и"],
+    [179, "DEF.", "ЗАЩ."]
+  ],
+  "19953": [
+    [16, "Enemy", "Противник"]
+  ],
+  "19958": [
+    [15, "Power Unleashed", "Мощность развязана"]
+  ],
+  "19961": [
+    [9, "A shard of white flame answers your will in the", "Осколок белого пламени отвечает твоей воле в"]
+  ],
+  "19962": [
+    [48, "damage, loses", "ущерб, проигрыш"],
+    [81, "morale, and its guard is stripped by", "моральный дух, и его охрана лишена"]
+  ],
+  "19970": [
+    [20, "You have spent all command points for this round. Press End Round to resolve the fighting.", "Ты потратил все командные точки для этого раунда. Нажмите Завершить раунд, чтобы разрешить боевые действия."]
+  ],
+  "19982": [
+    [39, "This battle is already decided.", "Эта битва уже решена."]
+  ],
+  "19983": [
+    [32, "Wait for the round to begin.", "Подождите, пока начнется раунд."]
+  ],
+  "19984": [
+    [53, "No command points remain this round.", "В этом раунде не осталось командных точек."]
+  ],
+  "19985": [
+    [47, "There is no enemy warband in this lane.", "В этой позиции нет вражеской отряда."]
+  ],
+  "19988": [
+    [12, "You have already probed this lane this round.", "Ты уже исследовал эту позицию в этом раунде."]
+  ],
+  "19998": [
+    [16, "Spend 1 CP. Roll Leadership + d20 against DC 10-15 to predict this lane's next AI order.", "Потратьте 1 ОП. Бросок Лидерство + d20 против СЛ 10-15, чтобы предсказать следующий приказ Ии этой позиции."]
+  ],
+  "20000": [
+    [28, "Unavailable:", "Недоступно:"]
+  ]
+}

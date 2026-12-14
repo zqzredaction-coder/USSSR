@@ -1,0 +1,2452 @@
+{
+  "40023": [
+    [92, "Your Warband", "Твой отряд"]
+  ],
+  "40024": [
+    [89, "Small Tribe Defenders", "Защитники малых племен"]
+  ],
+  "40025": [
+    [31, "Your people close on the small tribe with one warband.", "Твои люди закрываются на маленьком племени с одной отрядом."]
+  ],
+  "40026": [
+    [31, "The small tribe gathers one defending warband.", "Маленькое племя собирает одну защищающую отряд."]
+  ],
+  "40027": [
+    [31, "Terrain:", "Местность:"],
+    [65, ". Active fronts: attacker", ". Активные фронты: злоумышленник"],
+    [129, ", defender", ", защитник"]
+  ],
+  "40044": [
+    [33, "There is no small tribe battle to resolve.", "Не существует маленькой битвы племени, которую нужно решить."]
+  ],
+  "40059": [
+    [22, "Victory!", "Победа!"],
+    [35, "Defeat!", "Поражение!"]
+  ],
+  "40076": [
+    [65, "There is no battle aftermath to resolve.", "Нет никаких последствий битвы, чтобы решить."]
+  ],
+  "40094": [
+    [18, "The small camp breaks. Some flee into the country, but others surrender, carrying what they can into your keeping.", "Маленький лагерь ломается. Некоторые бегут в страну, но другие сдаются, неся все, что могут, в твоё содержание."]
+  ],
+  "40100": [
+    [18, "Your line cannot hold them. The small tribe scatters into the land, and the lead is spent.", "Линия твоя не может удержать их. Маленькое племя рассеивается в землю, и свинец тратится."]
+  ],
+  "40172": [
+    [42, "No accessible nearby quest tile could be found.", "Не было найдено доступной близлежащей квестовой клетки."]
+  ],
+  "40178": [
+    [11, "Follow the Guarded Mishan", "Следуйте за Охраняемым Мишаном"],
+    [47, "Follow the Guarded Mishan", "Следуйте за Охраняемым Мишаном"]
+  ],
+  "40180": [
+    [11, "Your scouts are following a Mishan official guarded by six armed men.", "Твои разведчики следят за чиновником Мишана, которого охраняют шесть вооруженных людей."]
+  ],
+  "40181": [
+    [16, "Reach the marked tile before the guarded Mishan group moves on.", "Дотянитесь до отмеченной клетки, прежде чем охраняемая группа Мишан будет двигаться дальше."]
+  ],
+  "40183": [
+    [18, "Guarded Mishan", "охраняемый Мишан"]
+  ],
+  "40186": [
+    [17, "The trail grows cold", "Тропа становится холодной"],
+    [54, "follow the guarded Mishan", "Следуйте за охраняемым Мишаном"]
+  ],
+  "40187": [
+    [47, "Follow the Guarded Mishan Failed!", "Следуйте за охраняемым Мишаном, который потерпел неудачу!"]
+  ],
+  "40188": [
+    [18, "Tayan disappears into the country with his escort. The opportunity is gone.", "Таян исчезает в стране со своим эскортом. Возможность исчезла."]
+  ],
+  "40222": [
+    [107, "There is no active trail to follow.", "Нет никакого активного следа, чтобы следовать."]
+  ],
+  "40223": [
+    [70, "The guarded Mishan are not at this camp.", "Охраняемого Мишана в этом лагере нет."]
+  ],
+  "40247": [
+    [32, "You have not acquired Spark.", "Ты не приобрел Спарка."],
+    [95, "Need 15 Belief.", "Нужна 15 вера."]
+  ],
+  "40307": [
+    [52, "Tayan's fate", "Судьба Таяна"]
+  ],
+  "40330": [
+    [41, "Tayan's task state is missing.", "Задача Таяна отсутствует."]
+  ],
+  "40365": [
+    [107, "The guarded Mishan can no longer be intercepted.", "Охраняемый Мишан больше не может быть перехвачен."]
+  ],
+  "40369": [
+    [104, "Choose a valid approach.", "Выберите действительный подход."]
+  ],
+  "40370": [
+    [86, "The Wildling is not available.", "Одежда недоступна."]
+  ],
+  "40371": [
+    [108, "Spark is unavailable.", "Искра недоступна."]
+  ],
+  "40387": [
+    [96, "Need 15 Belief.", "Нужна 15 вера."]
+  ],
+  "40410": [
+    [89, "Tayan is not available for questioning.", "Таян недоступен для допроса."]
+  ],
+  "40414": [
+    [68, "You have not acquired Sway.", "Ты ещё не владеешь Внушением."]
+  ],
+  "40415": [
+    [80, "Need 20 Belief.", "Нужается 20 вера."]
+  ],
+  "40416": [
+    [95, "Need 20 Belief.", "Нужается 20 вера."]
+  ],
+  "40431": [
+    [92, "You have not acquired Sway.", "Ты ещё не владеешь Внушением."],
+    [154, "Need 20 Belief.", "Нужается 20 вера."]
+  ],
+  "40437": [
+    [72, "Tayan is no longer your captive.", "Таян больше не твой пленник."]
+  ],
+  "40440": [
+    [76, "Choose Tayan's fate.", "Выберите судьбу Таяна."]
+  ],
+  "40441": [
+    [77, "There is no bargain to honor.", "Нет никакой сделки, чтобы почтить."]
+  ],
+  "40476": [
+    [26, "Quest", "Задание"],
+    [55, "Failed", "Неудача"],
+    [66, "Completed", "Выполнено"]
+  ],
+  "40478": [
+    [20, "Population", "Население"],
+    [53, "Belief", "Вера"],
+    [88, "Preparedness", "Готовность"]
+  ],
+  "40479": [
+    [23, "Consolidation of Rule", "Консолидация правила"],
+    [67, "Mishan Anger", "Гнев Мишана"]
+  ],
+  "40480": [
+    [15, "Blood", "Кровь"],
+    [42, "Life", "Жизнь"]
+  ],
+  "40595": [
+    [75, "Broken Chain is still on cooldown.", "Сломанная цепь все ещё находится в холоде."]
+  ],
+  "40598": [
+    [42, "No accessible nearby quest tile could be found.", "Не было найдено доступной близлежащей квестовой клетки."]
+  ],
+  "40608": [
+    [11, "Broken Chain", "Сломанная цепь"]
+  ],
+  "40609": [
+    [12, "Broken Chain", "Сломанная цепь"]
+  ],
+  "40613": [
+    [11, "Scouts have found eight armed guards driving four bound captives toward the Lake City.", "Разведчики обнаружили восемь вооруженных охранников, движущихся с четырьмя связанными пленниками в сторону Лейк-Сити."]
+  ],
+  "40614": [
+    [16, "Reach the marked tile and investigate the slave caravan before it moves on.", "Доберитесь до отмеченной клетки и исследуйте караван рабов, прежде чем он будет двигаться дальше."]
+  ],
+  "40618": [
+    [18, "Broken Chain", "Сломанная цепь"]
+  ],
+  "40624": [
+    [17, "Caravan departs", "Караван отправляется"]
+  ],
+  "40625": [
+    [18, "intercept the caravan", "перехват каравана"]
+  ],
+  "40627": [
+    [19, "Broken Chain Failed!", "Сломанная Цепь Потерпела Неудачу!"]
+  ],
+  "40628": [
+    [18, "The slave caravan leaves the area before your people can intercept it.", "Караван-рабынь покидает этот район, прежде чем твои люди смогут его перехватить."]
+  ],
+  "40702": [
+    [43, "There is no active Broken Chain quest.", "Активного задания Разорванная цепь не существует."]
+  ],
+  "40703": [
+    [76, "The caravan is not at this camp.", "Каравана в этом лагере нет."]
+  ],
+  "40716": [
+    [40, "You need at least 1 Action Point to investigate the caravan.", "Тебе нужен как минимум 1 точка действия, чтобы исследовать караван."]
+  ],
+  "40738": [
+    [33, "The caravan is not ready to attack.", "Караван не готов атаковать."]
+  ],
+  "40754": [
+    [16, "Leadership", "Лидерство"]
+  ],
+  "40780": [
+    [80, "Open Ground", "Открытая местность"]
+  ],
+  "40790": [
+    [11, "Slaver Caravan", "Рабский Караван"]
+  ],
+  "40795": [
+    [18, "Slaver Captain", "Капитан-рабовладельец"]
+  ],
+  "40797": [
+    [19, "Slaver Captain", "Капитан-рабовладельец"]
+  ],
+  "40801": [
+    [25, "The Slaver Captain commands the caravan's disciplined escort.", "Капитан-рабельщик командует дисциплинированным сопровождением каравана."]
+  ],
+  "40810": [
+    [43, "There is no Broken Chain quest to fight.", "Нет никакого сломанного цепного задания, чтобы сражаться."]
+  ],
+  "40811": [
+    [106, "The caravan is not ready to attack.", "Караван не готов атаковать."]
+  ],
+  "40819": [
+    [58, "Your tribe does not have enough people ready to form a warband.", "У твоего племени не хватает людей, готовых сформировать отряд."]
+  ],
+  "40824": [
+    [56, "The Leadership check is unavailable.", "Проверка лидерства недоступна."]
+  ],
+  "40855": [
+    [45, "The Slaver Captain could not be generated.", "Капитан-рабыня не мог быть сгенерирован."]
+  ],
+  "40865": [
+    [17, "Slaver Caravan", "Рабский Караван"]
+  ],
+  "40866": [
+    [18, "Broken Chain", "Сломанная цепь"]
+  ],
+  "40895": [
+    [42, "Slaver Captain", "Капитан-рабовладельец"]
+  ],
+  "40896": [
+    [14, "Slaver Captain", "Капитан-рабовладельец"]
+  ],
+  "40945": [
+    [28, "Your Tribe", "Твоё племя"]
+  ],
+  "40956": [
+    [84, "Your Warband", "Твой отряд"]
+  ],
+  "40957": [
+    [81, "Slaver Warband", "Воинский отряд рабов"]
+  ],
+  "40958": [
+    [31, "You personally lead one warband against the caravan.", "Ты лично ведёшь один отряд против каравана."]
+  ],
+  "40959": [
+    [31, "The Slaver Captain commands one Slaver Warband.", "Капитан-рабельщик командует одним отрядом рабов."]
+  ],
+  "40960": [
+    [31, "Terrain:", "Местность:"],
+    [65, ". Active fronts: attacker", ". Активные фронты: злоумышленник"],
+    [129, ", defender", ", защитник"]
+  ],
+  "40979": [
+    [61, "There is no Broken Chain battle to resolve.", "Нет никакой битвы с разбитой цепью, чтобы решить."]
+  ],
+  "40994": [
+    [22, "Victory", "Победа"],
+    [34, "Defeat", "Поражение"]
+  ],
+  "41014": [
+    [95, "Invalid Broken Chain outcome.", "Недействительный результат сломанной цепи."]
+  ],
+  "41017": [
+    [40, "There is no Broken Chain quest to resolve.", "Нет никакого сломанного цепного поиска, чтобы решить."]
+  ],
+  "41030": [
+    [90, "There is no Broken Chain outcome to conclude.", "Нет никакого результата Разорванная цепь, чтобы завершить."]
+  ],
+  "41034": [
+    [43, "The Broken Chain quest record is missing.", "Запись задания Разорванная цепь отсутствует."]
+  ],
+  "41035": [
+    [99, "The Broken Chain outcome is invalid.", "Результат Разорванная цепь является недействительным."]
+  ],
+  "41050": [
+    [44, "Broken Chain: captives killed", "Сломанная цепь: пленники убиты"]
+  ],
+  "41053": [
+    [43, "Broken Chain: captives freed", "Сломанная цепь: пленники освобождены"]
+  ],
+  "41181": [
+    [77, "Tribute Collectors is already active.", "Коллекционеры дани уже активны."]
+  ],
+  "41182": [
+    [82, "Tribute Collectors is still in its post-resolution buffer.", "После завершения события «Сборщики дани» ещё не истёк срок ожидания."]
+  ],
+  "41185": [
+    [42, "No legal nearby quest tile could be found.", "Никакой законной близлежащей квестовой клетки найти не удалось."]
+  ],
+  "41194": [
+    [11, "Tribute Collectors", "Коллекционеры дани"]
+  ],
+  "41195": [
+    [12, "Tribute Collectors", "Коллекционеры дани"]
+  ],
+  "41199": [
+    [11, "Your scouts have followed a small Mishan party moving between minor groups scattered through the region.", "Твои разведчики последовали за небольшой партией Мишана, перемещающейся между незначительными группами, разбросанными по региону."]
+  ],
+  "41200": [
+    [16, "Reach the marked tile and intercept the Mishan collectors before they return home.", "Доберитесь до отмеченной клетки и перехватите коллекционеров Мишана, прежде чем они вернутся домой."]
+  ],
+  "41204": [
+    [18, "Tribute Collectors", "Коллекционеры дани"]
+  ],
+  "41210": [
+    [17, "Collectors depart", "Коллекционеры уходят"]
+  ],
+  "41211": [
+    [18, "intercept the Mishan collectors", "перехват коллекционеров Мишана"]
+  ],
+  "41213": [
+    [19, "Tribute Collectors Failed!", "Сборщики Дани Потерпели Неудачу!"]
+  ],
+  "41214": [
+    [18, "The Mishan collectors leave the area with their tribute before your people can intercept them.", "Коллекционеры Мишана покидают этот район со своей данью, прежде чем твои люди смогут перехватить их."]
+  ],
+  "41277": [
+    [43, "There is no active Tribute Collectors quest.", "Активных коллекционеров дани не существует."]
+  ],
+  "41278": [
+    [89, "Your camp is not at the collectors' location.", "Твоё лагерь не находится в месте расположения коллекционеров."]
+  ],
+  "41281": [
+    [101, "You need at least 1 Action Point to intercept the collectors.", "Для перехвата коллекционеров нужно не менее 1 точки действия."]
+  ],
+  "41296": [
+    [92, "Open Ground", "Открытая местность"]
+  ],
+  "41300": [
+    [58, "Mishan Tribute Collectors", "Коллекционеры Мишан Дань"]
+  ],
+  "41303": [
+    [20, "Mishan Collector Captain", "Мишан Коллекционер Капитан"]
+  ],
+  "41305": [
+    [21, "Collector Captain", "Коллекционер капитан"]
+  ],
+  "41316": [
+    [122, "The collectors are not ready to attack.", "Коллекционеры не готовы атаковать."]
+  ],
+  "41321": [
+    [58, "Your tribe cannot form a warband.", "Твоё племя не может сформировать отряд."]
+  ],
+  "41339": [
+    [47, "The Mishan commander could not be generated.", "Командир Мишана не мог быть сгенерирован."]
+  ],
+  "41343": [
+    [56, "Mishan Tribute Collectors", "Коллекционеры Мишан Дань"],
+    [98, "Tribute Collectors", "Коллекционеры дани"]
+  ],
+  "41348": [
+    [124, "Collector Captain", "Коллекционер капитан"]
+  ],
+  "41367": [
+    [92, "Your Warband", "Твой отряд"],
+    [186, "Your Tribe", "Твоё племя"]
+  ],
+  "41368": [
+    [89, "Mishan Collector Warband", "Мишан Коллекционер Отряд"]
+  ],
+  "41369": [
+    [31, "You lead one warband against the Mishan tribute collectors.", "Ты возглавляешь одну отряд против коллекционеров трибьютов Мишана."]
+  ],
+  "41370": [
+    [31, "The collectors field one Mishan-quality warband.", "Коллекционеры выставляют одну военную полосу Мишан-качества."]
+  ],
+  "41371": [
+    [31, "Terrain:", "Местность:"],
+    [65, ". Current Mishan military strength:", ". Текущая военная мощь Мишана:"]
+  ],
+  "41390": [
+    [163, "There is no Tribute Collectors battle to resolve.", "Нет никакой битвы сборщиков дани, чтобы решить."]
+  ],
+  "41403": [
+    [117, "Victory", "Победа"],
+    [129, "Defeat", "Поражение"]
+  ],
+  "41435": [
+    [21, "Knowledge Share", "Обмен знаниями"],
+    [51, "Following Lead", "По следу"]
+  ],
+  "41452": [
+    [51, "This direct camp action is not available right now.", "Это прямое лагерное действие сейчас недоступно."]
+  ],
+  "41456": [
+    [28, "Knowledge Share", "Обмен знаниями"]
+  ],
+  "41459": [
+    [99, "another lead", "очередная зацепка"]
+  ],
+  "41460": [
+    [24, "Your people are already following another shared lead:", "Твои люди уже следуют другой общей зацепке:"]
+  ],
+  "41463": [
+    [28, "Following Lead", "По следу"]
+  ],
+  "41466": [
+    [24, "Ask this tribe to share trails, old camp memories, and practical knowledge.", "Попросите это племя поделиться тропами, старыми лагерными воспоминаниями и практическими знаниями."]
+  ],
+  "41470": [
+    [26, "Knowledge Share", "Обмен знаниями"]
+  ],
+  "41501": [
+    [33, "An item", "Предмет"]
+  ],
+  "41504": [
+    [12, "Item Breaks!", "Перерывы На Предмет!"]
+  ],
+  "41505": [
+    [11, "Because of either age or overuse", "Из-за возраста или чрезмерного использования"],
+    [50, "has broken!", "Сломался!"]
+  ],
+  "41541": [
+    [12, "Fortress at the Lake", "Крепость у озера"]
+  ],
+  "41545": [
+    [11, "Across the water, stone rises where it should not. Old walls. Older silence.", "Через воду камень поднимается там, где не должен. Старые стены. Старая тишина."]
+  ],
+  "41614": [
+    [12, "A Richer Land", "Богатая Земля"]
+  ],
+  "41618": [
+    [11, "The land here is thick with sign—yet you are not the only ones who noticed.", "Земля здесь густая с табличкой, но ты не единственные, кто заметил."]
+  ],
+  "41657": [
+    [12, "Shadows By The River", "Тени У Реки"]
+  ],
+  "41661": [
+    [11, "The river search turns from absence to intrusion when Kael's scouts report they were being watched.", "Поиски реки превращаются из отсутствия в вторжение, когда разведчики Каэла сообщают, что за ними следили."]
+  ],
+  "41730": [
+    [12, "Scouts Missing", "Пропали разведчики"]
+  ],
+  "41733": [
+    [11, "Two of Kael's scouts have not returned from the river. Until they are found, your camp is short two people, and Kael wants to speak with you before the trail goes cold.", "Двое из разведчиков Каэла не вернулись из реки. Пока они не будут найдены, в твоём лагере не хватает двух человек, и Каэл хочет поговорить с тобой, прежде чем след остынет."]
+  ],
+  "42027": [
+    [22, "Nara", "Нара"]
+  ],
+  "42059": [
+    [11, "The Missing Hunters", "Пропавшие охотники"]
+  ],
+  "42060": [
+    [11, "Two hunters are still missing after a hunting party was scattered in the deeper forest.", "Двое охотников все ещё числятся пропавшими без вести после того, как охотничья вечеринка была разбросана в более глубоком лесу."]
+  ],
+  "42061": [
+    [16, "Launch an expedition from the current camp tile to find the two missing hunters.", "Начните экспедицию из нынешней лагерной клетки, чтобы найти двух пропавших охотников."]
+  ],
+  "42255": [
+    [99, "Free Spirit is not active.", "Свободный дух не активен."]
+  ],
+  "42256": [
+    [98, "That request is not available.", "Эта просьба недоступна."]
+  ],
+  "42257": [
+    [57, "Nara is already considering a request.", "Нара уже рассматривает запрос."]
+  ],
+  "42259": [
+    [46, "Requires 25 Love.", "Требуется 25 Любви."]
+  ],
+  "42282": [
+    [58, "Nara Returns with Supplies", "Нара возвращается с поставками"],
+    [94, "Nara disappears beyond the camp for a time and eventually returns carrying something useful.", "Нара на время исчезает за пределами лагеря и в конечном итоге возвращается с чем-то полезным."]
+  ],
+  "42289": [
+    [54, "Something Useful", "Что-то полезное"],
+    [80, "Nara comes back with an object she found or took from somewhere in the surrounding wilds.", "Нара возвращается с объектом, который она нашла или взяла откуда-то в окружающих дебрях."]
+  ],
+  "42290": [
+    [45, "Item gained:", "Полученный товар:"]
+  ],
+  "42295": [
+    [55, "Scouted Surroundings", "Окрестности разведаны"],
+    [85, "Nara has spent time ranging through the nearby lands and quietly shows you what she found.", "Нара провела время, проходя через близлежащие земли, и тихо показывает тебе, что она нашла."]
+  ],
+  "42296": [
+    [45, "Scouted Surroundings:", "Окрестности разведаны:"]
+  ],
+  "42299": [
+    [56, "Shadow the Mishan", "Наблюдение за Мишаном"],
+    [83, "Nara has been watching Mishan movements and returns with useful observations.", "Нара наблюдала за движениями Мишана и возвращается с полезными наблюдениями."]
+  ],
+  "42300": [
+    [45, "Preparedness +", "Готовность +"]
+  ],
+  "42349": [
+    [60, "Unknown stat.", "Неизвестная навык."]
+  ],
+  "42350": [
+    [82, "Claimed is not active.", "Утверждается, что он не активен."]
+  ],
+  "42351": [
+    [54, "Already trained Nara this turn.", "На этом ходе уже тренировала Нара."]
+  ],
+  "42352": [
+    [37, "Requires 10 Obedience.", "Требуется 10 Послушаний."]
+  ],
+  "42353": [
+    [36, "Nara has reached the training cap.", "Нара достигла тренировочного кепка."]
+  ],
+  "42354": [
+    [40, "You must have higher", "У тебя должно быть высшее"],
+    [112, "than Nara.", "чем у Нары."]
+  ],
+  "42802": [
+    [96, "Death draft is missing.", "Проект смерти отсутствует."]
+  ],
+  "42808": [
+    [74, "Death draft has no victim ID.", "Призыв к смерти не имеет удостоверения жертвы."]
+  ],
+  "42809": [
+    [113, "Unsupported death mechanism:", "Неподтвержденный механизм смерти:"]
+  ],
+  "42810": [
+    [85, "Draft mechanism and true cause disagree.", "Проект механизма и истинное дело не согласны."]
+  ],
+  "42812": [
+    [110, "Murder draft requires a distinct killer.", "Призыв к убийству требует отдельного убийцы."]
+  ],
+  "42813": [
+    [86, "Non-murder draft cannot name a killer.", "Неубийственный призыв не может назвать убийцу."]
+  ],
+  "42920": [
+    [77, "Victim already belongs to a different death incident.", "Жертва уже принадлежит к другому смертельному инциденту."]
+  ],
+  "42925": [
+    [74, "Victim is not an active camp follower.", "Жертва не является активным спутником лагеря."]
+  ],
+  "42929": [
+    [70, "Victim is not eligible for generic death finalization.", "Жертва не имеет права на общую доработку смерти."]
+  ],
+  "42934": [
+    [83, "Victim is not eligible for generic death finalization.", "Жертва не имеет права на общую доработку смерти."]
+  ],
+  "42937": [
+    [69, "Victim already has an unrelated permanent fate.", "У жертвы уже есть несвязанная постоянная судьба."]
+  ],
+  "42940": [
+    [76, "Murder draft killer cannot be snapshotted.", "Убийца с целью убийства не может быть снят."]
+  ],
+  "43069": [
+    [48, "Unknown finalization failure", "Неизвестная неудача в окончательной доработке"]
+  ],
+  "43082": [
+    [71, "Death incident was not found.", "Инцидент со смертью не был обнаружен."]
+  ],
+  "43178": [
+    [40, "Post-removal invariants failed:", "Инварианты после снятия не удались:"]
+  ],
+  "43214": [
+    [71, "Batch contains competing incidents for one victim.", "В одной группе несколько происшествий с одной и той же жертвой."]
+  ],
+  "43239": [
+    [112, "Finalization produced no result.", "Завершение завершения не дало результата."]
+  ],
+  "43386": [
+    [48, "A follower", "Спутник"]
+  ],
+  "43388": [
+    [22, "has died. Those closest to them are asking whether you wish to oversee what follows.", "Умерли. Ближайшие к ним спрашивают, хочешь ли ты наблюдать за тем, что следует."]
+  ],
+  "43389": [
+    [44, "You have chosen to handle", "Ты решил справиться"],
+    [82, "'s death yourself. The matter now awaits you among the camp's major concerns.", "Смерть сама. Дело теперь ждет тебя среди основных проблем лагеря."]
+  ],
+  "43391": [
+    [14, "'s family will see to the burial. Your refusal to oversee the rites is noticed.", "Семья будет следить за погребением. Твой отказ наблюдать за обрядами замечен."]
+  ],
+  "43392": [
+    [7, "The camp will see to", "Лагерь позаботится о"],
+    [40, "'s burial. Your refusal to oversee the rites is noticed.", "Похороны. Твой отказ наблюдать за обрядами замечен."]
+  ],
+  "43394": [
+    [12, "A Quiet Death", "Тихая смерть"]
+  ],
+  "43528": [
+    [15, "The notice has been concluded.", "Уведомление было завершено."]
+  ],
+  "43529": [
+    [16, "The notice is closed; the death remains part of the camp's history.", "Уведомление закрыто; смерть остаётся частью истории лагеря."]
+  ],
+  "43530": [
+    [14, "The opportunity has passed, but the death remains part of the camp's history.", "Возможность прошла, но смерть остаётся частью истории лагеря."]
+  ],
+  "43532": [
+    [59, "The aftermath state has been updated.", "Последующее состояние было обновлено."]
+  ],
+  "43555": [
+    [82, "The burial has been left in other hands.", "Погребение было оставлено в других руках."]
+  ],
+  "43558": [
+    [33, "You have already taken responsibility for this death.", "Ты уже взял на себя ответственность за эту смерть."]
+  ],
+  "43576": [
+    [104, "The burial has already been left in other hands.", "Погребение уже осталось в других руках."]
+  ],
+  "43585": [
+    [43, "The larger matter could not be placed before the Council Fire.", "Более широкое дело не может быть поставлено на рассмотрение Совета пожара."]
+  ],
+  "43593": [
+    [14, "You will handle the death yourself.", "Ты справишься со смертью сам."]
+  ],
+  "43599": [
+    [14, "You will handle the death yourself.", "Ты справишься со смертью сам."]
+  ],
+  "43686": [
+    [59, "The murderer is no longer available for punishment.", "Убийца больше не доступен для наказания."]
+  ],
+  "43688": [
+    [33, "The murderer is not a valid follower target.", "Убийца не является действительной целью спутника."]
+  ],
+  "43694": [
+    [73, "They", "Они"]
+  ],
+  "43792": [
+    [56, "someone close to them", "кто-то близкий к ним"]
+  ],
+  "43811": [
+    [46, "The death record is unavailable.", "Запись о смерти недоступна."]
+  ],
+  "43826": [
+    [43, "The burial has already been arranged.", "Погребение уже организовано."]
+  ],
+  "43849": [
+    [79, "The murderer", "Убийца"]
+  ],
+  "43886": [
+    [7, "The family will see to the burial. Your refusal to oversee the rites is noticed.", "Семья будет следить за погребением. За твоим отказом наблюдать за обрядами замечен."]
+  ],
+  "43887": [
+    [7, "The camp will see to the burial. Your refusal to oversee the rites is noticed.", "Лагерь позаботится о захоронении. Замечен твой отказ наблюдать за обрядами."]
+  ],
+  "43928": [
+    [14, "Requires: Lingering Echoes", "Требуется: Затяжные Эхо"]
+  ],
+  "43942": [
+    [99, "Investigation is not available.", "Расследование недоступно."]
+  ],
+  "43965": [
+    [49, "The murderer has been identified.", "Убийца был опознан."],
+    [87, "The murderer has been identified, but is beyond punishment.", "Убийца был опознан, но не подлежит наказанию."]
+  ],
+  "43970": [
+    [46, "The death record is unavailable.", "Запись о смерти недоступна."]
+  ],
+  "43972": [
+    [54, "The dead have already been questioned for this death.", "Погибшие уже допрошены за эту смерть."]
+  ],
+  "43980": [
+    [13, "A familiar presence", "Знакомое присутствие"]
+  ],
+  "43981": [
+    [14, "A natural passing", "естественная проходка"]
+  ],
+  "43982": [
+    [15, "No foul play", "Никакой нечестной игры"]
+  ],
+  "43983": [
+    [14, "No useful memory", "Нет полезной памяти"]
+  ],
+  "43991": [
+    [16, "Belief", "Вера"]
+  ],
+  "43992": [
+    [16, "Echo", "Эхо"]
+  ],
+  "44010": [
+    [40, "The final memory yields an answer.", "Окончательная память даёт ответ."],
+    [79, "The final memory yields no useful answer.", "Окончательная память не даёт полезного ответа."]
+  ],
+  "44023": [
+    [46, "The death record is unavailable.", "Запись о смерти недоступна."]
+  ],
+  "44026": [
+    [131, "Punishment is unavailable.", "Наказание недоступно."]
+  ],
+  "44041": [
+    [54, "The murderer could not be imprisoned.", "Убийца не мог быть заключен в тюрьму."]
+  ],
+  "44043": [
+    [70, "The murderer", "Убийца"]
+  ],
+  "44045": [
+    [22, "Love", "Любовь"]
+  ],
+  "44046": [
+    [22, "Trust", "Доверие"]
+  ],
+  "44047": [
+    [22, "Obedience", "Послушание"]
+  ],
+  "44048": [
+    [14, "Status", "Состояние"],
+    [31, "Prisoner", "Пленник"]
+  ],
+  "44055": [
+    [39, "has been imprisoned. The funeral still awaits.", "Он был заключен в тюрьму. Похороны все ещё ждут."]
+  ],
+  "44060": [
+    [46, "The death record is unavailable.", "Запись о смерти недоступна."]
+  ],
+  "44063": [
+    [131, "Punishment is unavailable.", "Наказание недоступно."]
+  ],
+  "44065": [
+    [86, "The murderer", "Убийца"]
+  ],
+  "44072": [
+    [74, "The execution could not be completed.", "Казнь не могла быть завершена."]
+  ],
+  "44084": [
+    [33, "The execution occurred, but active-state cleanup failed:", "Казнь произошла, но очистка действующего государства провалилась:"]
+  ],
+  "44089": [
+    [33, "The execution occurred, but cleanup left active references:", "Казнь произошла, но уборка оставила активные ссылки:"]
+  ],
+  "44093": [
+    [55, "A Quiet Death: Blood for Blood", "Тихая смерть: кровь для крови"]
+  ],
+  "44094": [
+    [35, "Died", "Умер"]
+  ],
+  "44099": [
+    [39, "has been executed. The funeral still awaits.", "Он был казнен. Похороны все ещё ждут."]
+  ],
+  "44104": [
+    [46, "The death record is unavailable.", "Запись о смерти недоступна."]
+  ],
+  "44110": [
+    [110, "The funeral has already been arranged.", "Похороны уже организованы."]
+  ],
+  "44116": [
+    [24, "Goods", "Товары"]
+  ],
+  "44119": [
+    [24, "Goods", "Товары"]
+  ],
+  "44127": [
+    [88, "The murderer", "Убийца"]
+  ],
+  "44144": [
+    [54, "The funeral has been concluded.", "Похороны завершены."]
+  ],
+  "44148": [
+    [49, "A follower", "Спутник"]
+  ],
+  "44152": [
+    [7, "The news comes without much ceremony.", "Новость приходит без особых церемоний."]
+  ],
+  "44153": [
+    [15, "is dead.", "он мертв."]
+  ],
+  "44154": [
+    [7, "There had been no cries, no sudden commotion, nothing to suggest that anything was wrong until someone discovered the body.", "Не было ни криков, ни внезапной суматохи, ничего, чтобы предположить, что что-то было не так, пока кто-то не обнаружил тело."]
+  ],
+  "44155": [
+    [7, "Age has a way of catching up with even the strongest. Some last longer than others, but few are fortunate enough to choose when their time comes.", "Возраст имеет способ догнать даже самых сильных. Некоторые из них длятся дольше, чем другие, но немногие из них достаточно удачливы, чтобы выбрать, когда придет их время."]
+  ],
+  "44156": [
+    [7, "For now, there is little reason to suspect anything beyond the ordinary course of life.", "На данный момент мало оснований подозревать что-либо, кроме обычного хода жизни."]
+  ],
+  "44157": [
+    [7, "The camp waits to hear what arrangements should be made.", "Лагерь ждет, чтобы услышать, какие меры должны быть приняты."]
+  ],
+  "44161": [
+    [5, "A body is found not far from camp.", "Тело найдено недалеко от лагеря."]
+  ],
+  "44162": [
+    [13, "lies cold by the time they are brought before you.", "Ложь холодная к тому времени, когда они предстанут перед тобой."]
+  ],
+  "44163": [
+    [5, "There are explanations, of course. There are always explanations. A bad fall. A careless step in the dark. Some misfortune that no one happened to witness.", "Есть объяснения, конечно. Всегда есть объяснения. Плохое падение. Неосторожный шаг в темноте. Какое-то несчастье, что никто не стал свидетелем."]
+  ],
+  "44164": [
+    [5, "Those who found the body have little more to offer than guesses.", "Те, кто нашел тело, могут предложить немного больше, чем догадки."]
+  ],
+  "44165": [
+    [5, "Such things happen. People die, sometimes without anyone there to see it.", "Такие вещи случаются. Люди умирают, иногда без кого-либо, чтобы увидеть это."]
+  ],
+  "44166": [
+    [5, "For now, the camp has little reason to doubt the simple explanations.", "На данный момент в лагере мало оснований сомневаться в простых объяснениях."]
+  ],
+  "44167": [
+    [5, "Someone comes to ask what should be done with the body.", "Кто-то приходит спросить, что нужно делать с телом."]
+  ],
+  "44171": [
+    [7, "You look over the body once more.", "Ты ещё раз оглядываешься на тело."]
+  ],
+  "44172": [
+    [7, "Something about the injuries catches your attention.", "Что-то в травмах привлекает внимание."]
+  ],
+  "44173": [
+    [7, "They might pass for the marks of an accident, but there are details that do not quite fit. You question those who found", "Они могут сойти за следы несчастного случая, но есть детали, которые не совсем подходят. Ты ставишь под сомнение тех, кто нашел"],
+    [139, ", asking them to repeat what they saw.", "Попросите их повторить то, что увидели."]
+  ],
+  "44174": [
+    [7, "Their answers do little to satisfy you.", "Их ответы мало что делают, чтобы удовлетворить тебя."]
+  ],
+  "44175": [
+    [7, "Perhaps there is more to this death than anyone realizes.", "Возможно, в этой смерти есть нечто большее, чем кто-либо понимает."]
+  ],
+  "44182": [
+    [51, "the dead follower", "мертвый спутник"]
+  ],
+  "44183": [
+    [58, "the person responsible", "ответственное лицо"]
+  ],
+  "44185": [
+    [5, "You turn your attention to the body.", "Ты обращаешь своё внимание на тело."]
+  ],
+  "44186": [
+    [5, "The living may lie. They may forget, misremember, or conceal what they know.", "Живые могут лежать. Они могут забыть, забыть или скрыть то, что они знают."]
+  ],
+  "44187": [
+    [5, "The dead are harder to question.", "Мертвых сложнее допрашивать."]
+  ],
+  "44188": [
+    [5, "But not entirely beyond your reach.", "Но не совсем за пределами твоей досягаемости."]
+  ],
+  "44189": [
+    [5, "You close your eyes and reach into what remains.", "Ты закрываешь глаза и тянешься к тому, что остаётся."]
+  ],
+  "44190": [
+    [5, "For a moment, there is nothing.", "На мгновение ничего нет."]
+  ],
+  "44191": [
+    [5, "Then your third eye opens.", "Затем открывается твой третий глаз."]
+  ],
+  "44194": [
+    [5, "For an instant, you are no longer standing over the body.", "На мгновение ты больше не стоишь над телом."]
+  ],
+  "44195": [
+    [5, "The last moments return in fragments. A sudden movement. Someone nearby. The confused realization that something has gone terribly wrong.", "Последние мгновения возвращаются фрагментами. Внезапное движение. Кто-то рядом. Запутанное осознание того, что что-то пошло не так."]
+  ],
+  "44196": [
+    [5, "There is another presence. Familiar.", "Есть ещё одно присутствие. Знакомо."]
+  ],
+  "44197": [
+    [5, "You struggle to understand what is happening, but the memory is breaking apart even as you reach through it.", "Ты изо всех сил пытаешься понять, что происходит, но память распадается, даже когда ты достигаешь этого."]
+  ],
+  "44198": [
+    [5, "Then comes recognition.", "Затем приходит признание."]
+  ],
+  "44199": [
+    [5, "For one brief instant, you know who is responsible.", "На мгновение ты знаешь, кто несет ответственность."]
+  ],
+  "44200": [
+    [5, "And the memory ends.", "И память заканчивается."]
+  ],
+  "44201": [
+    [5, "You open your eyes.", "Ты открываешь глаза."]
+  ],
+  "44202": [
+    [5, "You have not seen everything. There are moments missing, and much of what remains is confused by pain and fear.", "Ты не видел всего. Не хватает моментов, и многое из того, что остаётся, смущено болью и страхом."]
+  ],
+  "44203": [
+    [5, "But you know that", "Но ты знаешь, что"],
+    [38, "was murdered.", "был убит."]
+  ],
+  "44204": [
+    [5, "More importantly, you recognize the person responsible.", "Что ещё более важно, ты признаешь ответственного."]
+  ],
+  "44205": [
+    [5, "It was", "Это было"]
+  ],
+  "44206": [
+    [5, "Perhaps that is where you should begin.", "Возможно, именно с этого и стоит начать."]
+  ],
+  "44209": [
+    [5, "For an instant, you are no longer standing over the body.", "На мгновение ты больше не стоишь над телом."]
+  ],
+  "44210": [
+    [5, "You lie beneath familiar sleeping furs. Your limbs are heavy, and the morning chill seems to have found its way through every covering.", "Ты лежишь под знакомыми спальными мехами. Твои конечности тяжелые, и утренний холод, кажется, нашел свой путь через каждое покрытие."]
+  ],
+  "44211": [
+    [5, "Someone is speaking nearby. You know the voice, though you cannot quite make out the words.", "Кто-то говорит рядом. Ты знаешь голос, хотя ты не можешь разглядеть слова."]
+  ],
+  "44212": [
+    [5, "You try to answer.", "Ты пытаешься ответить."]
+  ],
+  "44213": [
+    [5, "Instead, your eyes close.", "Вместо этого твои глаза закрываются."]
+  ],
+  "44214": [
+    [5, "There is no struggle. No sudden pain. Only a weariness that grows until even the effort of thinking becomes too much.", "Нет никакой борьбы. Нет внезапной боли. Только усталость, которая растет, пока даже усилия мышления не станут слишком сильными."]
+  ],
+  "44215": [
+    [5, "Then the vision ends.", "Затем видение заканчивается."]
+  ],
+  "44216": [
+    [5, "You open your eyes.", "Ты открываешь глаза."]
+  ],
+  "44217": [
+    [5, "There was no murderer here. No hidden enemy.", "Здесь не было убийцы, не было скрытого врага."]
+  ],
+  "44218": [
+    [15, "simply reached the end of their life.", "Просто подошел к концу своей жизни."]
+  ],
+  "44221": [
+    [5, "For an instant, you are no longer standing over the body.", "На мгновение ты больше не стоишь над телом."]
+  ],
+  "44222": [
+    [5, "You are somewhere familiar, occupied with a task that scarcely deserves remembering.", "Ты где-то знакомы, заняты задачей, которая едва ли заслуживает запоминания."]
+  ],
+  "44223": [
+    [5, "Then something goes wrong.", "Потом что-то идёт не так."]
+  ],
+  "44224": [
+    [5, "A misstep. A moment's carelessness. The sudden realization that you are falling, or that something has slipped beyond your control.", "Оплошность. Неосторожность момента. Внезапное осознание того, что ты падаешь, или что что-то проскользнуло вне твоего контроля."]
+  ],
+  "44225": [
+    [5, "Pain comes first.", "Боль на первом месте."]
+  ],
+  "44226": [
+    [5, "Then confusion, fear, and the desperate effort to hold on.", "Затем замешательство, страх и отчаянные усилия, чтобы удержаться."]
+  ],
+  "44227": [
+    [5, "The memory ends almost as quickly as it began.", "Память заканчивается почти так же быстро, как и начиналась."]
+  ],
+  "44228": [
+    [5, "You open your eyes.", "Ты открываешь глаза."]
+  ],
+  "44229": [
+    [5, "You search the vision for another presence. A hand raised in anger. A threatening voice. Anything that might suggest deliberate harm.", "Ты ищешь видение другого присутствия. Рука, поднятая в гневе. Угрожающий голос. Все, что может нанести преднамеренный вред."]
+  ],
+  "44230": [
+    [5, "There is nothing.", "Ничего нет."]
+  ],
+  "44231": [
+    [5, "Whatever took", "Все, что взяло"],
+    [33, "'s life, it was no act of murder.", "Жизнь, это не было актом убийства."]
+  ],
+  "44234": [
+    [5, "Your third eye opens, and you reach into what remains.", "Третий глаз открывается, и ты тянешься к тому, что осталось."]
+  ],
+  "44235": [
+    [5, "For a moment, the dead answer.", "На мгновение мертвый ответ."]
+  ],
+  "44236": [
+    [5, "You see fragments of", "Ты видишь фрагменты"],
+    [40, "'s final thoughts. A familiar face. The sound of laughter. A place they once knew, or something they had meant to do before the end.", "Последние мысли. Знакомое лицо. Звук смеха. Место, которое они когда-то знали, или что-то, что они должны были сделать до конца."]
+  ],
+  "44237": [
+    [5, "You reach deeper, searching for the moment of death.", "Ты углубляешься в поиски момента смерти."]
+  ],
+  "44238": [
+    [5, "But the memories slip away.", "Но воспоминания ускользают."]
+  ],
+  "44239": [
+    [5, "There is nothing here that explains what happened. Only the scattered remnants of a life that has already ended.", "Здесь нет ничего, что объясняет то, что произошло. Только рассеянные остатки жизни, которая уже закончилась."]
+  ],
+  "44240": [
+    [5, "Meaningful to them, perhaps.", "Смысл для них, возможно."]
+  ],
+  "44241": [
+    [5, "Useless to you.", "Бесполезно для тебя."]
+  ],
+  "44246": [
+    [51, "the dead follower", "мертвый спутник"]
+  ],
+  "44247": [
+    [58, "the murderer", "убийца"]
+  ],
+  "44250": [
+    [9, "The vision has given you a name, but a name alone is not proof.", "Видение дало тебе имя, но имя само по себе не является доказательством."]
+  ],
+  "44251": [
+    [9, "You return to the camp and begin asking questions.", "Ты возвращаешься в лагерь и начинаешь задавать вопросы."]
+  ],
+  "44252": [
+    [9, "You know whom you are looking for. What remains is finding something that will justify acting upon that knowledge.", "Ты знаешь, кого ищешь. Что остаётся, так это найти что-то, что оправдает действие на это знание."]
+  ],
+  "44253": [
+    [9, "You speak to those who last saw", "Ты говоришь с теми, кто в последний раз видел"],
+    [55, ", then to anyone who might have noticed something unusual.", "Тогда всем, кто мог заметить что-то необычное."]
+  ],
+  "44254": [
+    [9, "There are contradictions. Small ones, mostly, but enough to make you press further.", "Есть противоречия. Маленькие, в основном, но достаточно, чтобы заставить тебя дальше нажимать."]
+  ],
+  "44257": [
+    [9, "You leave the body and return to the camp.", "Ты покидаешь тело и возвращаешься в лагерь."]
+  ],
+  "44258": [
+    [9, "You begin with those who found", "Начните с тех, кто нашел"],
+    [54, ", then question anyone who might have seen them before their death.", "Затем допросите всех, кто мог видеть их до их смерти."]
+  ],
+  "44259": [
+    [9, "Your questions are simple, precise, and shaped differently for each mouth they are placed before.", "Твои вопросы просты, точны и сформированы по-разному для каждого рта, который они помещают раньше."]
+  ],
+  "44260": [
+    [9, "Some remember very little. Others remember rather too much, offering details that change whenever you ask them to repeat their accounts.", "Некоторые помнят очень мало. Другие помнят довольно много, предлагая детали, которые меняются всякий раз, когда ты просишь их повторить свои учетные записи."]
+  ],
+  "44261": [
+    [9, "You listen, compare their answers, and ask again.", "Ты слушаешь, сравниваешь их ответы и спрашиваешь ещё раз."]
+  ],
+  "44262": [
+    [9, "Gradually, a few things become difficult to explain.", "Постепенно несколько вещей становится трудно объяснить."]
+  ],
+  "44265": [
+    [5, "The answers eventually lead you to", "Ответы в конечном итоге приводят тебя к"]
+  ],
+  "44266": [
+    [5, "Unfortunately, there is no longer anyone to confront. Whatever questions you might have asked will remain unanswered.", "К сожалению, больше не с кем столкнуться. Какие бы вопросы ты ни задавали, они останутся без ответа."]
+  ],
+  "44267": [
+    [5, "Still, the accounts agree on enough to leave little doubt.", "Тем не менее, счета согласны с тем, что достаточно, чтобы не оставлять никаких сомнений."]
+  ],
+  "44268": [
+    [5, "You know who killed", "Ты знаешь, кто убил"]
+  ],
+  "44269": [
+    [5, "There is simply no one left to punish.", "Просто некому наказывать."]
+  ],
+  "44272": [
+    [5, "At last, you come to", "Наконец-то ты пришел в"]
+  ],
+  "44273": [
+    [5, "You ask them one final question, built from every answer that came before it.", "Ты задаёшь им один последний вопрос, построенный из каждого ответа, который был до него."]
+  ],
+  "44274": [
+    [5, "They answer.", "Они отвечают."]
+  ],
+  "44275": [
+    [5, "And it is not the answer an innocent person would have given.", "И это не тот ответ, который дал бы невинный человек."]
+  ],
+  "44276": [
+    [5, "You let them continue, watching as they attempt to explain one thing without contradicting another.", "Ты позволяешь им продолжать, наблюдая, как они пытаются объяснить одну вещь, не противореча другой."]
+  ],
+  "44277": [
+    [5, "It does not take long.", "Это не займет много времени."]
+  ],
+  "44278": [
+    [5, "By the time they fall silent, you have heard enough.", "К тому времени, когда они замолчат, ты уже достаточно услышали."]
+  ],
+  "44279": [
+    [5, "Whether they realize what you have understood, they do not show it.", "Осознают ли они то, что ты понял, они этого не показывают."]
+  ],
+  "44280": [
+    [15, "did not die by chance.", "не умер случайно."]
+  ],
+  "44281": [
+    [5, "And now you know whose doing it was.", "И теперь ты знаешь, чье это было."]
+  ],
+  "44286": [
+    [51, "the victim", "потерпевший"]
+  ],
+  "44287": [
+    [58, "the murderer", "убийца"]
+  ],
+  "44289": [
+    [5, "You have made your decision.", "Ты принял своё решение."]
+  ],
+  "44290": [
+    [15, "is brought before you. A few of the camp's warriors stand nearby, while others gather to see what the commotion is about.", "Несколько воинов лагеря стоят рядом, в то время как другие собираются, чтобы посмотреть, о чем суета."]
+  ],
+  "44291": [
+    [5, "You name", "Ты имя"],
+    [28, ", then explain what you have learned.", "Затем объяснишь то, что ты узнал."]
+  ],
+  "44292": [
+    [15, "listens without interrupting.", "Слушает, не прерывая."]
+  ],
+  "44293": [
+    [5, "At first, their expression gives little away.", "Поначалу их выражение мало что даёт."]
+  ],
+  "44294": [
+    [5, "Then you tell them what you intend to do.", "Затем ты говоришь им, что ты собираешься делать."]
+  ],
+  "44297": [
+    [5, "You are silent for a time.", "Ты какое-то время молчишь."]
+  ],
+  "44298": [
+    [5, "Only your hand moves.", "Только твоя рука двигается."]
+  ],
+  "44299": [
+    [5, "At the gesture, two of your warriors step forward, confusion plain on their faces.", "При жесте два твоих воина делают шаг вперёд, путаница на их лицах."],
+    [103, "wears the same look, though theirs cracks faster.", "Носит тот же вид, хотя их трещины быстрее."]
+  ],
+  "44300": [
+    [5, "\\\"Bind them.\\\"", "«Свяжите их»."]
+  ],
+  "44301": [
+    [5, "Panic follows.", "За этим следует паника."]
+  ],
+  "44302": [
+    [15, "protests, stammers, tries to wrap themselves in innocence. The warriors do not care. Your command has been given, and the only person their pleas might sway is you.", "протесты, заикания, пытаются завернуться в невинность. Воинам все равно. Твоя заповедь была дана, и единственный человек, которым могут повлиять их просьбы, — это ты."]
+  ],
+  "44303": [
+    [5, "You do not move.", "Ты не двигаешься."]
+  ],
+  "44304": [
+    [5, "The struggle is brief.", "Борьба короткая."]
+  ],
+  "44305": [
+    [5, "Rope closes around", "Веревка закрывается вокруг"],
+    [38, "'s wrists. Soon they are dragged away while the camp whispers over the crime you have laid at their feet.", "Вскоре их утаскивают, пока лагерь шепчет о преступлении, которое ты возложил к их ногам."]
+  ],
+  "44306": [
+    [5, "By the time the warriors disappear with their prisoner, much of the camp has gathered.", "К тому времени, когда воины исчезают вместе со своим пленником, большая часть лагеря собралась."]
+  ],
+  "44307": [
+    [5, "There will be plenty of talk before the day is done.", "Будет много разговоров до того, как день будет закончен."]
+  ],
+  "44308": [
+    [5, "But", "Но"],
+    [23, "'s family has waited long enough. The killer has been dealt with. The dead have not.", "Семья ждала достаточно долго. С убийцей разобрались. Мертвые — нет."]
+  ],
+  "44309": [
+    [5, "There is still a funeral to arrange.", "Есть ещё похороны, которые нужно организовать."]
+  ],
+  "44312": [
+    [5, "You look at", "Ты смотришь на"],
+    [32, "for a long moment.", "на долгий момент."]
+  ],
+  "44313": [
+    [5, "Then your hand moves.", "Затем твоя рука двигается."]
+  ],
+  "44314": [
+    [5, "It closes around their throat before they understand what is happening. They claw at your wrist, panic blooming across their face, but there is no use. You press them down to the earth with almost gentle certainty, your grip never loosening.", "Он закрывает их горло, прежде чем они поймут, что происходит. Они когтями в твоё запястье, паника расцветает на их лице, но нет никакой пользы. Ты прижимаешь их к земле с почти нежной уверенностью, твоя хватка никогда не ослабевает."]
+  ],
+  "44315": [
+    [5, "Confusion becomes anger.", "Путаница превращается в гнев."]
+  ],
+  "44316": [
+    [5, "Anger becomes fear.", "Гнев становится страхом."]
+  ],
+  "44317": [
+    [5, "Then fear becomes nothing.", "Страх становится ничем."]
+  ],
+  "44318": [
+    [5, "Only when the body goes limp do you notice the crowd that has gathered.", "Только когда тело хромает, ты замечаешь толпу, которая собралась."]
+  ],
+  "44319": [
+    [5, "You rise casually, one hand still holding the dead weight by the throat, and raise it for all to see.", "Ты поднимаешься случайно, одна рука все ещё держит мертвый груз за горло, и поднимаешь его для всех, чтобы увидеть."]
+  ],
+  "44320": [
+    [5, "Before the watching camp, you name", "Перед просмотром лагеря ты назовешь"],
+    [54, "'s crime.", "Преступление."]
+  ],
+  "44321": [
+    [5, "Then you name the punishment.", "Тогда ты назовешь наказание."]
+  ],
+  "44322": [
+    [5, "When you let go, the body falls to the ground.", "Когда ты отпускаешь, тело падает на землю."]
+  ],
+  "44323": [
+    [5, "Two bodies now wait for fire, earth, or whatever mercy the tribe can offer the dead.", "Два тела теперь ждут огня, земли или любой милости, которую племя может предложить мертвым."]
+  ],
+  "44324": [
+    [5, "Whatever judgment you have passed, it cannot undo what happened to", "Какое бы суждение ты ни приняли, оно не может отменить то, что произошло."]
+  ],
+  "44325": [
+    [5, "There is still the matter of their funeral.", "Вопрос об их похоронах по-прежнему остаётся."]
+  ],
+  "44330": [
+    [51, "the dead follower", "мертвый спутник"]
+  ],
+  "44331": [
+    [58, "the murderer", "убийца"]
+  ],
+  "44336": [
+    [9, "Those closest to", "Те, кто ближе всего к"],
+    [41, "are there as well, grieving in their own fashion.", "Они там тоже, скорбят по-своему."]
+  ],
+  "44337": [
+    [26, "says little, but their silence weighs heavier than any wail.", "говорит мало, но их молчание весит тяжелее, чем любой вопль."]
+  ],
+  "44340": [
+    [9, "No close relatives stand among the mourners.", "Среди скорбящих нет близких родственников."]
+  ],
+  "44341": [
+    [9, "Still, a few remain until the very end. Some knew", "Тем не менее, некоторые остаются до самого конца. Некоторые знали"],
+    [74, "well enough to share a memory. Others have come simply because someone ought to.", "Достаточно хорошо, чтобы поделиться воспоминанием. Другие пришли просто потому, что кто-то должен."]
+  ],
+  "44342": [
+    [9, "Eventually, they leave too.", "В конце концов, они тоже уходят."]
+  ],
+  "44347": [
+    [7, "You leave the matter with those closest to", "Ты оставляешь дело с теми, кто ближе"]
+  ],
+  "44348": [
+    [7, "They take responsibility for the body and the rites. The burial passes without cost or public judgment from you.", "Они берут на себя ответственность за тело и обряды. Погребение проходит без затрат или общественного суждения от тебя."]
+  ],
+  "44350": [
+    [7, "With no close family to take charge, the camp sees to", "Не имея близкой семьи, чтобы взять на себя ответственность, лагерь видит, чтобы"],
+    [75, "'s burial.", "Похороны."]
+  ],
+  "44351": [
+    [7, "The body is cared for and laid to rest without cost or public judgment from you.", "О теле ухаживают и укладывают на отдых без затрат или публичного суждения от тебя."]
+  ],
+  "44355": [
+    [7, "You spare no expense.", "Ты не жалеешь средств."]
+  ],
+  "44356": [
+    [17, "was a member of the tribe, and whatever else may be true, they deserve to be seen out of this world with proper respect.", "Он был членом племени, и что бы ни было правдой, они заслуживают того, чтобы их видели вне этого мира с должным уважением."]
+  ],
+  "44357": [
+    [7, "Goods are set aside for the rites, and word is sent throughout the camp. By the appointed hour, a sizeable gathering has formed.", "Товары отведены для обрядов, и слово отправляется по всему лагерю. К назначенному часу образовалось значительное собрание."]
+  ],
+  "44358": [
+    [7, "Some come because they knew", "Некоторые приходят, потому что они знали"]
+  ],
+  "44359": [
+    [7, "Others come because of you.", "Другие приходят из-за тебя."]
+  ],
+  "44362": [
+    [17, "had served the camp as", "служил в лагере как"]
+  ],
+  "44363": [
+    [7, "A few of those who worked alongside them have come to pay their respects. There is some quiet talk of who might take their place.", "Некоторые из тех, кто работал вместе с ними, пришли отдать дань уважения. Есть некоторые тихие разговоры о том, кто может занять их место."]
+  ],
+  "44364": [
+    [7, "That matter can wait until tomorrow.", "Этот вопрос может подождать до завтра."]
+  ],
+  "44367": [
+    [7, "At last, the rites are finished, and the mourners begin to disperse.", "Наконец, обряды закончены, и скорбящие начинают разойтись."]
+  ],
+  "44368": [
+    [7, "Whatever else may be said of your judgment, none can complain that", "Что бы ещё ни говорили о твоём суждении, никто не может жаловаться, что"],
+    [89, "was poorly buried.", "был плохо похоронен."]
+  ],
+  "44372": [
+    [7, "You make sure the body is cared for.", "Убедишься, что о теле заботятся."]
+  ],
+  "44373": [
+    [17, "is given a proper, if modest, sendoff. No great display is made of it, but neither are they treated as refuse to be dragged from sight.", "Дается надлежащая, хотя и скромная, отправка. Из него не сделано большого дисплея, но они не рассматриваются как отказывающиеся быть вытащенными из поля зрения."]
+  ],
+  "44374": [
+    [7, "A number of the camp gather to watch the rites. A few words are spoken, and the body is laid to rest.", "Ряд лагерей собираются, чтобы посмотреть на обряды. Несколько слов произносятся, и тело укладывается на покой."]
+  ],
+  "44376": [
+    [7, "By the time the gathering ends, there is little left to distinguish the occasion from any other burial.", "К тому времени, когда собрание закончится, остаётся мало, чтобы отличить случай от любого другого захоронения."]
+  ],
+  "44377": [
+    [7, "Perhaps that is enough.", "Возможно, этого достаточно."]
+  ],
+  "44378": [
+    [7, "The dead have been given their due.", "Погибшим было отдано должное."]
+  ],
+  "44382": [
+    [7, "You leave the arrangements to those closest to", "Ты оставляешь договоренности тем, кто ближе"]
+  ],
+  "44383": [
+    [7, "They take the body without protest, but your absence from the rites does not pass unnoticed.", "Они забирают тело без протеста, но твоё отсутствие на обрядах не проходит незамеченным."]
+  ],
+  "44384": [
+    [24, "says little. The distance in their manner says enough.", "Мало что говорит. Расстояние в их манере говорит достаточно."]
+  ],
+  "44385": [
+    [7, "The burial is completed without you.", "Погребение завершается без тебя."]
+  ],
+  "44387": [
+    [7, "You leave the arrangements to the camp.", "Ты оставляешь мероприятия в лагере."]
+  ],
+  "44388": [
+    [7, "A few followers prepare the body and carry out the necessary rites, but your refusal to oversee them is noticed.", "Несколько спутников готовят тело и проводят необходимые обряды, но твой отказ наблюдать за ними замечен."]
+  ],
+  "44389": [
+    [7, "The burial is completed without ceremony from you.", "Погребение завершается без церемонии."]
+  ],
+  "44390": [
+    [7, "By evening, the matter has been put out of sight, though not entirely out of mind.", "К вечеру дело было убрано из поля зрения, хотя и не совсем из головы."]
+  ],
+  "44394": [
+    [7, "Either because you cannot afford anything better, or because you simply do not care enough to bother, you order some of your followers to deal with it.", "Либо потому, что ты не можешь позволить себе ничего лучше, либо потому, что ты просто недостаточно заботишься о том, чтобы беспокоиться, ты приказываешь некоторым из своих спутников справиться с этим."]
+  ],
+  "44395": [
+    [7, "The body is carried away and buried far from the busiest parts of camp.", "Тело уносят и хоронят далеко от самых оживленных частей лагеря."]
+  ],
+  "44396": [
+    [7, "There is no gathering. No ceremony worth speaking of.", "Нет никакого собрания. Никакой церемонии не стоит говорить."]
+  ],
+  "44397": [
+    [7, "Out of sight.", "С глаз долой."]
+  ],
+  "44398": [
+    [7, "Out of mind.", "Из головы."]
+  ],
+  "44401": [
+    [7, "Those closest to", "Те, кто ближе всего к"],
+    [39, "do not miss the slight.", "не пропустите легкое."]
+  ],
+  "44402": [
+    [24, "says little, but the look they give you is colder than grief alone.", "говорит мало, но взгляд, который они дают тебе, холоднее, чем горе в одиночку."]
+  ],
+  "44404": [
+    [21, "There is more important work to do.", "Есть более важная работа, которую нужно сделать."]
+  ],
+  "44408": [
+    [7, "No order is given against", "Никакого приказа против"]
+  ],
+  "44409": [
+    [7, "Perhaps there are reasons to spare them. Perhaps the tribe has greater troubles. Perhaps you simply do not care.", "Возможно, есть причины пощадить их. Возможно, у племени большие неприятности. Возможно, тебе просто все равно."]
+  ],
+  "44410": [
+    [7, "Whatever the reason, you let the matter rest.", "Какой бы ни была причина, ты позволяешь делу покоиться."]
+  ],
+  "44411": [
+    [17, "remains among your people.", "остаётся среди своего народа."]
+  ],
+  "44412": [
+    [7, "For now, at least.", "На данный момент, по крайней мере."]
+  ],
+  "44415": [
+    [7, "During the rites, you notice someone watching you from among the gathered.", "Во время обрядов ты заметил, что кто-то наблюдает за тобой из числа собравшихся."]
+  ],
+  "44417": [
+    [7, "When your eyes meet, they give you a small, almost friendly smile.", "Когда твои глаза встречаются, они дают тебе маленькую, почти дружелюбную улыбку."]
+  ],
+  "44418": [
+    [7, "Then the faintest wave.", "Потом самая слабая волна."]
+  ],
+  "44419": [
+    [7, "You cannot help wondering what they believe your silence means.", "Ты не можешь не задаться вопросом, что, по их мнению, означает твоё молчание."]
+  ],
+  "44438": [
+    [25, "A follower has died. The camp waits for your decision.", "Спутник умер. Лагерь ждет твоего решения."]
+  ],
+  "44439": [
+    [48, "A follower", "Спутник"]
+  ],
+  "44442": [
+    [14, "'s family will see to the burial. Your refusal to oversee the rites is noticed.", "Семья будет следить за погребением. Твой отказ наблюдать за обрядами замечен."]
+  ],
+  "44443": [
+    [7, "The camp will see to", "Лагерь позаботится о"],
+    [40, "'s burial. Your refusal to oversee the rites is noticed.", "Похороны. Твой отказ наблюдать за обрядами замечен."]
+  ],
+  "44444": [
+    [52, "You have chosen to handle", "Ты решил справиться"],
+    [90, "'s death yourself.", "Смерть сама."]
+  ],
+  "44445": [
+    [18, "has died. Those closest to them are asking whether you wish to oversee what follows.", "Умерли. Ближайшие к ним спрашивают, хочешь ли ты наблюдать за тем, что следует."]
+  ],
+  "44469": [
+    [48, "Result", "Итог"]
+  ],
+  "44499": [
+    [126, "Result", "Итог"]
+  ],
+  "44508": [
+    [96, "The matter is no longer available.", "Вопрос больше не доступен."],
+    [257, "Return to the Council Fire", "Возвращение в Совет Пожар"]
+  ],
+  "44515": [
+    [14, "Lingering Echoes", "Отголоски прошлого"]
+  ],
+  "44516": [
+    [36, "PASSED", "УСПЕХ"],
+    [47, "FAILED", "НЕУДАЧА"]
+  ],
+  "44551": [
+    [86, "End Event", "Завершить событие"]
+  ],
+  "44562": [
+    [133, "Unavailable", "Недоступно"]
+  ],
+  "44563": [
+    [131, "Unavailable", "Недоступно"]
+  ],
+  "44934": [
+    [23, "Expedition Travel", "Дальний поход"]
+  ],
+  "44944": [
+    [26, "Set Out", "В путь"]
+  ],
+  "44946": [
+    [24, "Prepare a small party to travel to known expedition location without moving the camp.", "Собери небольшой отряд и отправься в известное место экспедиции, не перенося лагерь."]
+  ],
+  "45022": [
+    [26, "No NPC tribe icons found.", "Никаких икон племени персонаж не найдено."]
+  ],
+  "45030": [
+    [22, "Debug: Tribe Coordinates", "Отладка: Координаты племени"]
+  ],
+  "45153": [
+    [26, "Forest", "Лес"]
+  ],
+  "45154": [
+    [14, "Balanced Game and Resources", "Поровну дичи и материалов"]
+  ],
+  "45161": [
+    [29, "Mountains", "Горы"]
+  ],
+  "45162": [
+    [14, "Resource-rich, poor Game", "Много материалов, мало дичи"]
+  ],
+  "45169": [
+    [25, "River", "Река"]
+  ],
+  "45170": [
+    [14, "Food-leaning (unchanged river identity)", "В основном еда (свойства реки не изменились)"]
+  ],
+  "45177": [
+    [30, "Grasslands", "Равнины"]
+  ],
+  "45178": [
+    [14, "Game-rich, poor Resources", "Много дичи, мало материалов"]
+  ],
+  "45185": [
+    [28, "Lakeside", "У озера"]
+  ],
+  "45186": [
+    [14, "Strong Food (the inhabitable Lake terrain)", "Много еды (пригодный для жизни берег озера)"]
+  ],
+  "45193": [
+    [29, "Deep Lake", "Глубокое озеро"]
+  ],
+  "45194": [
+    [14, "None (open water)", "Нет (открытая вода)"]
+  ],
+  "45238": [
+    [37, "Unknown terrain code", "Неизвестный код местности"],
+    [71, "at", "у"]
+  ],
+  "45407": [
+    [11, "Shaping Grounds", "Формирование оснований"]
+  ],
+  "45408": [
+    [13, "This land is rich in workable stone, clay, bone, wood, and other materials suited for craft. Your people shape more goods here than elsewhere - but other tribes know this too. After all, it is often easier to steal fine things than to make them.", "Эта земля богата работоспособным камнем, глиной, костью, деревом и другими материалами, подходящими для судов. Здесь больше товаров, чем где-либо ещё, но другие племена тоже это знают. В конце концов, часто легче украсть прекрасные вещи, чем сделать их."]
+  ],
+  "45409": [
+    [13, "Craft Goods produces x2 Goods while camped here. Raid chance against this camp is increased.", "Изготовить товары производит x2 Товары, находясь здесь в лагере. Шанс на набег против этого лагеря увеличивается."]
+  ],
+  "45415": [
+    [11, "Sacred Hill", "Священный холм"]
+  ],
+  "45416": [
+    [13, "The hill rises above the surrounding land like a watching spirit. Fires burn brighter here, voices carry farther, and the people feel more spiritually inclined than usual.", "Холм возвышается над окружающей землей, как наблюдающий дух. Огони здесь горят ярче, голоса несут дальше, и люди чувствуют себя более духовно склонными, чем обычно."]
+  ],
+  "45417": [
+    [13, "Zeal equilibrium +5 while camped here. Interpret Omens gives increased rewards while camped here.", "Рвение равновесие +5 во время разбивки здесь. Толкование знамений даёт повышенные награды, находясь в лагере здесь."]
+  ],
+  "45423": [
+    [11, "Narrow Approaches", "Узкие подходы"]
+  ],
+  "45424": [
+    [13, "The land is difficult to attack directly.", "На землю трудно атаковать напрямую."]
+  ],
+  "45425": [
+    [13, "Attackers have -1 Front when raiding this tile.", "Злоумышленники имеют -1 Фронт при набеге на эту клетку."]
+  ],
+  "45430": [
+    [11, "Hidden Paths", "Скрытые пути"]
+  ],
+  "45431": [
+    [13, "The area is full of side routes and ambush trails.", "Район полон боковых маршрутов и засадных троп."]
+  ],
+  "45432": [
+    [13, "Defending Warbands gain +1 DEF while defending this tile.", "Защита отряды выигрывает +1 ЗАЩ, защищая эту клетку."]
+  ],
+  "45437": [
+    [11, "Rich Hunting Grounds", "Богатые Охотничьи Угодья"]
+  ],
+  "45438": [
+    [13, "Large herds and plentiful game surround the settlement.", "Вокруг поселения пасутся большие стада. Дичи в изобилии."]
+  ],
+  "45439": [
+    [13, "Increased passive Food production while camped here.", "Увеличение пассивного производства продуктов питания во время размещения здесь."]
+  ],
+  "45444": [
+    [11, "Hungry Ground", "Голодная земля"]
+  ],
+  "45445": [
+    [13, "The people dream of fires, offerings, and mouths screaming from beneath the soil. Faith grows easily here, but hunger also seems to set in quicker.", "Люди мечтают о пожарах, подношениях и ртах, кричащих из-под почвы. Вера здесь легко растет, но голод также, кажется, наступает быстрее."]
+  ],
+  "45446": [
+    [13, "Zeal equilibrium +5 while camped here. Food consumption is increased while camped here.", "Рвение равновесие +5 во время разбивки здесь. Потребление пищи увеличивается во время размещения здесь."]
+  ],
+  "45452": [
+    [11, "Bitter Winds", "Горькие Ветры"]
+  ],
+  "45453": [
+    [13, "Cold winds sweep across this land even in the kinder seasons. Fires struggle against the gusts, and keeping food dry and properly stored is a constant difficulty.", "Холодные ветры проносятся по этой земле даже в более добрые сезоны. Пожары борются с порывами, и поддержание пищи сухой и правильно сохраненной является постоянной трудностью."]
+  ],
+  "45454": [
+    [13, "Stability equilibrium −5. Food Spoilage rate +1 percentage point.", "Уравновесие устойчивости −5. Коэффициент продовольственной потопливности +1 процентный пункт."]
+  ],
+  "45460": [
+    [11, "Exposed Plain", "Открытая равнина"]
+  ],
+  "45461": [
+    [13, "The open land feeds many, but hides little. Herds, smoke, and people can be seen from far away.", "Открытая земля питает многих, но мало что скрывает. Стада, дым, и людей можно увидеть издалека."]
+  ],
+  "45462": [
+    [13, "Passive Food production +20%. Defending Warbands suffer −1 DEF.", "Пассивное производство продуктов питания +20%. Защищающие военные полосы страдают −1 ЗАЩ."]
+  ],
+  "45468": [
+    [11, "Predator Territory", "Территория Хищника"]
+  ],
+  "45469": [
+    [13, "The land is rich with game, but hunters are not the only hungry things that stalk it.", "Земля богата дичью, но охотники — не единственные голодные вещи, которые её преследуют."]
+  ],
+  "45470": [
+    [13, "Increased passive Food production while camped here. Enables Predator Territory normal events while camped here.", "Пока здесь стоит лагерь, пассивный приток еды выше. Здесь возможны обычные события «Владения хищников»."]
+  ],
+  "45475": [
+    [11, "Bad Water", "Плохая вода"]
+  ],
+  "45476": [
+    [13, "The water here tastes wrong. It fills the belly but leaves sickness in its wake.", "Вода здесь на вкус неправильная. Она наполняет живот, но оставляет болезнь на своем пути."]
+  ],
+  "45477": [
+    [13, "Food consumption is increased while camped here.", "Потребление пищи увеличивается во время размещения здесь."]
+  ],
+  "45625": [
+    [24, "Discovered!", "Обнаружено!"]
+  ],
+  "45629": [
+    [53, "Effect:", "Эффект:"]
+  ],
+  "45682": [
+    [44, "Unusual Signs: ???", "Необычные Признаки: ???"],
+    [70, "Unusual Signs:", "Необычные Признаки:"]
+  ],
+  "45683": [
+    [114, "Effect:", "Эффект:"]
+  ],
+  "45692": [
+    [14, "River", "Река"]
+  ],
+  "45693": [
+    [16, "Fish", "Рыба"]
+  ],
+  "45694": [
+    [20, "Bankside Materials", "Находки у воды"]
+  ],
+  "45695": [
+    [19, "The current runs on, but you can’t judge the river’s bounty from here.", "Течение течет, но отсюда нельзя судить о щедрости реки."]
+  ],
+  "45696": [
+    [22, "You’d need to scout this stretch to know what it offers.", "Тебе нужно найти эту натяжку, чтобы знать, что она предлагает."]
+  ],
+  "45697": [
+    [26, "The reeds and clay might be plentiful… or not.", "Камыш и глина могут быть в изобилии… или нет."]
+  ],
+  "45699": [
+    [17, "The current runs strong and clean.", "Текущее течение крепкое и чистое."]
+  ],
+  "45700": [
+    [17, "The river cuts a steady path through the land.", "Река прорезает устойчивый путь через сушу."]
+  ],
+  "45701": [
+    [17, "The water is clear, but the shallows feel quiet.", "Вода чистая, но отмели чувствуют себя тихо."]
+  ],
+  "45702": [
+    [17, "The river runs clear, but life within it is scarce.", "Река течет ясно, но жизнь внутри нее скудна."]
+  ],
+  "45705": [
+    [17, "The waters teem with fish. Sustenance is plentiful here.", "Воды кишат рыбой. Пропитания здесь обильно."]
+  ],
+  "45706": [
+    [17, "Enough fish to feed a group, if you work for it.", "Достаточно рыбы, чтобы накормить группу, если ты работаешь на нее."]
+  ],
+  "45707": [
+    [17, "Fish can be found, but not in great numbers.", "Рыбу можно найти, но не в большом количестве."]
+  ],
+  "45708": [
+    [17, "You see little worth netting here.", "Ты видишь здесь мало чего стоившего."]
+  ],
+  "45711": [
+    [17, "Thick reeds and good clay line the banks—plenty for weaving and shaping.", "Толстые камыши и хорошая глиняная линия банки — много для ткачания и формирования."]
+  ],
+  "45712": [
+    [17, "Some reeds and workable clay can be gathered along the water.", "Некоторые камыши и работоспособная глина могут быть собраны вдоль воды."]
+  ],
+  "45713": [
+    [17, "A little reed and clay here and there, but not much.", "Немного тростника и глины здесь и там, но не так много."]
+  ],
+  "45714": [
+    [17, "The banks are bare—little reed, little clay worth taking.", "Банки голые — маленький тростник, маленькая глина, которую стоит взять."]
+  ],
+  "45718": [
+    [14, "Lake", "Озеро"]
+  ],
+  "45719": [
+    [16, "Fish", "Рыба"]
+  ],
+  "45720": [
+    [20, "Reeds & Eggs", "Камыш и яйца"]
+  ],
+  "45721": [
+    [19, "Still water, distant ripples—hard to read at a glance.", "Ещё вода, далекая рябь — трудно читаемая с первого взгляда."]
+  ],
+  "45722": [
+    [22, "You can’t tell how lively the water is from here.", "Ты не можешь сказать, насколько живая вода отсюда."]
+  ],
+  "45723": [
+    [26, "The shore might hide nests and thick reeds… or be bare.", "Берег может спрятать гнезда и толстые камышки… или быть голым."]
+  ],
+  "45725": [
+    [17, "A broad, still expanse mirrors the sky.", "Широкое, все ещё простор отражает небо."]
+  ],
+  "45726": [
+    [17, "Quiet water and soft shorelines.", "Тихая вода и мягкие береговые линии."]
+  ],
+  "45727": [
+    [17, "The water is calm, but strangely empty.", "Вода спокойная, но странно пустая."]
+  ],
+  "45728": [
+    [17, "Still water, little movement.", "Тем не менее, вода, небольшое движение."]
+  ],
+  "45731": [
+    [17, "Schools gather near the reeds. A reliable bounty.", "Школы собираются возле камыша. Надежная награда."]
+  ],
+  "45732": [
+    [17, "There’s decent fishing here, though not effortless.", "Здесь есть приличная рыбалка, хотя и не без усилий."]
+  ],
+  "45733": [
+    [17, "A few catches, if you’re patient.", "Несколько уловов, если ты терпелив."]
+  ],
+  "45734": [
+    [17, "Nothing stirs beneath the surface.", "Ничто не шевелится под поверхностью."]
+  ],
+  "45737": [
+    [17, "Reeds grow thick and nests are plenty—easy gathering if you’re careful.", "Камыши толстеют, а гнезд довольно много — легко собираться, если ты осторожен."]
+  ],
+  "45738": [
+    [17, "Some reeds and a few nests can be found around the edges.", "Некоторые камыши и несколько гнезд можно найти по краям."]
+  ],
+  "45739": [
+    [17, "A little reed and the occasional nest, but it’s sparse.", "Немного тростника и случайное гнездо, но оно редкое."]
+  ],
+  "45740": [
+    [17, "The shore is quiet—little to gather besides water.", "Берег тихий — мало что можно собрать, кроме воды."]
+  ],
+  "45744": [
+    [14, "Forest", "Лес"]
+  ],
+  "45745": [
+    [16, "Game", "Дичь"]
+  ],
+  "45746": [
+    [20, "Wood & Fiber", "Дерево и волокно"]
+  ],
+  "45747": [
+    [19, "Tree shadows and undergrowth hide the truth of the land.", "Тени деревьев и подлеска скрывают правду о земле."]
+  ],
+  "45748": [
+    [22, "Tracks might be plentiful… or absent.", "Треки могут быть многочисленными… или отсутствовать."]
+  ],
+  "45749": [
+    [26, "You can’t judge the best gathering without scouting.", "Ты не можешь судить о лучшем собрании без разведки."]
+  ],
+  "45751": [
+    [17, "Dense trees and tangled undergrowth choke the light.", "Плотные деревья и запутанный подлесок душит свет."]
+  ],
+  "45752": [
+    [17, "Shade, moss, and a steady rustle of life.", "Тень, мох и устойчивый шоршат жизни."]
+  ],
+  "45753": [
+    [17, "The woods feel watched, but quiet.", "Леса чувствуют, что за ними наблюдают, но тихо."]
+  ],
+  "45754": [
+    [17, "Old trees stand still. Little moves.", "Старые деревья стоят на месте. Маленькие движения."]
+  ],
+  "45757": [
+    [17, "Tracks are everywhere. Hunting here could feed many.", "Дорожки повсюду. Охота здесь может накормить многих."]
+  ],
+  "45758": [
+    [17, "Signs of animals are common enough to hunt.", "Признаки животных достаточно распространены для охоты."]
+  ],
+  "45759": [
+    [17, "Sparse tracks. You might get lucky, but don’t count on it.", "Редкие следы. Тебе может повезти, но не рассчитывай на это."]
+  ],
+  "45760": [
+    [17, "No fresh tracks. Hunting would be wasted effort.", "Никаких свежих следов. Охота будет потрачена впустую."]
+  ],
+  "45763": [
+    [17, "Straight branches, dry wood, and tough fibers—good for tools, shelters, and cord.", "Прямые ветви, сухая древесина и жесткие волокна — хороши для инструментов, укрытий и шнура."]
+  ],
+  "45764": [
+    [17, "Enough usable wood and fiber to gather without ranging too far.", "Достаточно полезного дерева и волокна, чтобы собраться, не варьируясь слишком далеко."]
+  ],
+  "45765": [
+    [17, "Some wood and fiber, but you’ll have to search.", "Немного дерева и волокна, но тебе придется искать."]
+  ],
+  "45766": [
+    [17, "Rot and damp—little usable wood or fiber here.", "Гниение и сырость — малопригодная для использования древесина или волокно здесь."]
+  ],
+  "45770": [
+    [14, "Mountains", "Горы"]
+  ],
+  "45771": [
+    [16, "Game", "Дичь"]
+  ],
+  "45772": [
+    [20, "Stone & Flint", "Камень и кремень"]
+  ],
+  "45773": [
+    [19, "Stone ridges and cold air—beautiful, but deceptive.", "Каменные хребты и холодный воздух — красивые, но обманчивые."]
+  ],
+  "45774": [
+    [22, "Any wildlife here would be hard to spot from afar.", "Любую дикую природу здесь будет трудно обнаружить издалека."]
+  ],
+  "45775": [
+    [26, "The slopes might offer good toolstone… or only scree.", "Наклоны могут предложить хороший инструментальный камень… или только скрип."]
+  ],
+  "45777": [
+    [17, "Sharp ridgelines and cold winds dominate the horizon.", "Резкие хребты и холодные ветры доминируют на горизонте."]
+  ],
+  "45778": [
+    [17, "Stone, scree, and narrow paths.", "Камень, скрип и узкие пути."]
+  ],
+  "45779": [
+    [17, "Thin air and exposed rock.", "Тонкий воздух и обнаженная скала."]
+  ],
+  "45780": [
+    [17, "Bleak slopes and hard ground.", "Мрачные склоны и твердая земля."]
+  ],
+  "45783": [
+    [17, "Goats and hardy beasts cling to these slopes in numbers.", "Козы и выносливые звери цепляются за эти склоны в цифрах."]
+  ],
+  "45784": [
+    [17, "Some wildlife up here, but you’ll have to climb for it.", "Немного дикой природы здесь, но тебе придется подняться на нее."]
+  ],
+  "45785": [
+    [17, "Occasional signs of life, nothing dependable.", "Случайные признаки жизни, ничего надежного."]
+  ],
+  "45786": [
+    [17, "You spot no tracks worth following.", "Ты не замечаешь следов, на которые стоит следовать."]
+  ],
+  "45789": [
+    [17, "Loose stone and sharp flint are common—good for cutting edges and hard tools.", "Свободный камень и острый кремень распространены — хороши для передовых краев и жестких инструментов."]
+  ],
+  "45790": [
+    [17, "Some workable stone can be pried from the slopes.", "Некоторый работоспособный камень можно получить со склонов."]
+  ],
+  "45791": [
+    [17, "A few usable stones, but not much worth carrying far.", "Несколько удобных камней, но далеко не стоит."]
+  ],
+  "45792": [
+    [17, "Mostly broken scree—nothing good for tools.", "В основном сломанный скрип — ничего хорошего для инструментов."]
+  ],
+  "45808": [
+    [61, "? Unknown", "? Неизвестно"]
+  ],
+  "45922": [
+    [37, "Regen", "Прирост"]
+  ],
+  "45923": [
+    [37, "Paused — the land does not rest while you camp here.", "Пауза — земля не отдыхает, пока ты здесь разбиваешь лагерь."]
+  ],
+  "45929": [
+    [37, "Regen", "Прирост"]
+  ],
+  "45930": [
+    [37, "Paused — another camp is working this land.", "Приостановка — ещё один лагерь работает на этой земле."]
+  ],
+  "45936": [
+    [37, "Regen", "Прирост"]
+  ],
+  "45937": [
+    [37, "At peak — as rich as this land allows.", "На пике — настолько богатая, насколько позволяет эта земля."]
+  ],
+  "45951": [
+    [49, "- season stretches recovery", "- сезон растягивает восстановление"]
+  ],
+  "45957": [
+    [35, "Regen", "Прирост"]
+  ],
+  "45991": [
+    [33, "Paused while camped here", "Приостановлено, пока здесь лагерь"]
+  ],
+  "45992": [
+    [47, "Paused: another camp here", "Пауз: ещё один лагерь здесь"]
+  ],
+  "45993": [
+    [26, "At peak", "На пике"]
+  ],
+  "45998": [
+    [35, "to", "к"]
+  ],
+  "46001": [
+    [14, "- slowed by season", "- замедление по сезону"]
+  ],
+  "46015": [
+    [116, "Feature", "Особенность"]
+  ],
+  "46031": [
+    [42, "Regen", "Прирост"]
+  ],
+  "46039": [
+    [122, "Ground", "Наземная земля"]
+  ],
+  "46043": [
+    [88, "Surveyed", "Разведано"],
+    [101, "Unscouted", "Не разведано"]
+  ],
+  "46044": [
+    [19, "Game", "Дичь"],
+    [46, "Game", "Дичь"]
+  ],
+  "46045": [
+    [23, "Resources", "Материалы"],
+    [59, "Resources", "Материалы"]
+  ],
+  "46057": [
+    [126, "You can’t judge this land’s bounty from here.", "Ты не можешь судить о щедрости этой земли отсюда."],
+    [260, "Game", "Дичь"],
+    [268, "Scout to learn more.", "Разведчик, чтобы узнать больше."],
+    [357, "Resources", "Материалы"],
+    [370, "Scout to learn more.", "Разведчик, чтобы узнать больше."]
+  ],
+  "46068": [
+    [42, "This land is unknown. You have not yet explored this area.", "Эта земля неизвестна. Ты ещё не исследовал этот район."]
+  ],
+  "46078": [
+    [51, "This land defies easy description.", "Эта земля не поддается легкому описанию."]
+  ],
+  "46109": [
+    [14, "Your camp", "Твой лагерь"]
+  ],
+  "46142": [
+    [12, "Your camp", "Твой лагерь"]
+  ],
+  "46695": [
+    [14, "Unknown camp", "Неизвестный лагерь"]
+  ],
+  "46706": [
+    [14, "Unknown camp", "Неизвестный лагерь"]
+  ],
+  "46717": [
+    [14, "Unknown camp", "Неизвестный лагерь"]
+  ],
+  "46728": [
+    [14, "Unknown camp", "Неизвестный лагерь"]
+  ],
+  "46839": [
+    [14, "Unknown camp", "Неизвестный лагерь"]
+  ],
+  "46881": [
+    [20, "Long March unavailable", "Долгий переход недоступен"]
+  ],
+  "46883": [
+    [11, "Sedentary custom makes Long March unavailable.", "Сидячий обычай делает Долгий переход недоступным."]
+  ],
+  "46884": [
+    [11, "Long March requires", "Долгий переход требует"],
+    [58, "Food and", "Пища и"],
+    [99, "Resources.", "Материалы."]
+  ],
+  "46927": [
+    [18, "Relocation blocked", "Переезд заблокирован"]
+  ],
+  "46928": [
+    [17, "That destination is beyond the chosen migration range.", "Это место дальше, чем ты можешь пройти при выбранном способе переселения."]
+  ],
+  "46935": [
+    [18, "Relocation blocked", "Переезд заблокирован"]
+  ],
+  "46936": [
+    [17, "That tile is already occupied.", "Эта клетка уже занята."]
+  ],
+  "46943": [
+    [18, "Relocation blocked", "Переезд заблокирован"]
+  ],
+  "46944": [
+    [106, "That is deep, open water. No tribe can camp there.", "Это глубокая, открытая вода. Ни одно племя не может там разбить лагерь."],
+    [161, "Something about that place forbids settlement.", "Что-то в этом месте запрещает поселение."]
+  ],
+  "46952": [
+    [20, "Long March unavailable", "Долгий переход недоступен"]
+  ],
+  "46953": [
+    [19, "Sedentary custom makes Long March unavailable.", "При оседлом укладе дальний переход недоступен."]
+  ],
+  "46963": [
+    [20, "Long March unavailable", "Долгий переход недоступен"]
+  ],
+  "46964": [
+    [19, "Long March requires", "Для дальнего перехода нужно"],
+    [51, "Food and", "еды и"],
+    [71, "Resources.", "материалов."]
+  ],
+  "47000": [
+    [12, "Your camp", "Твой лагерь"]
+  ],
+  "47021": [
+    [96, "Long March", "Дальний переход"]
+  ],
+  "47049": [
+    [23, "Migration Pace", "Темп перехода"]
+  ],
+  "47053": [
+    [23, "Long March:", "Долгий марш:"],
+    [47, "Food,", "Еда,"],
+    [64, "Resources", "Материалы"]
+  ],
+  "47064": [
+    [29, "Standard", "Обычный"]
+  ],
+  "47073": [
+    [47, "Long March", "Дальний переход"]
+  ],
+  "47078": [
+    [50, "Long March", "Дальний переход"],
+    [109, "Cost:", "Цена:"],
+    [127, "Food,", "Еда,"],
+    [144, "Resources", "Материалы"],
+    [204, "Reach extends by +", "Достижение расширяется по +"],
+    [280, ". Forbidden and occupied land remains blocked.", "Запрещенная и оккупированная земля остаётся заблокированной."]
+  ],
+  "47080": [
+    [52, "Long March", "Дальний переход"],
+    [111, "Unavailable by custom", "Запрещено обычаем"],
+    [183, "Sedentary camp custom refuses forced migration.", "Обычай Сидячего лагеря отказывается от вынужденной миграции."]
+  ],
+  "47081": [
+    [52, "Long March", "Дальний переход"],
+    [111, "Requires:", "Требуется:"],
+    [133, "Food,", "Еда,"],
+    [150, "Resources", "Материалы"],
+    [210, "Gather enough supplies to force a longer migration.", "Соберите достаточно запасов, чтобы форсировать более длительную миграцию."]
+  ],
+  "47093": [
+    [7, "Long March extends the reachable ring by +", "Долгий переход расширяет достижимое кольцо на +"],
+    [67, "while keeping all settlement limits.", "при сохранении всех пределов урегулирования."]
+  ],
+  "47095": [
+    [9, "Long March locked: Sedentary custom refuses forced migration.", "Лонг Марш заперт: Сидячий обычай отказывается от вынужденной миграции."]
+  ],
+  "47096": [
+    [9, "Long March locked: keep at least", "Длинный марш заперт: держите, по крайней мере,"],
+    [54, "Food and", "Пища и"],
+    [74, "Resources ready.", "Материалы готовы."]
+  ],
+  "47131": [
+    [37, "Task", "Задание"],
+    [46, "Tasks", "Задания"]
+  ],
+  "47170": [
+    [9, "Unfamiliar Tribe", "Незнакомое племя"]
+  ],
+  "47181": [
+    [41, "Mishan outpost on this tile", "Мишан форпост на этой клетке"]
+  ],
+  "47184": [
+    [43, "Mishan Extraction Outpost", "Мишан Экстракционный форпост"]
+  ],
+  "47185": [
+    [43, "Mishan workers and guards occupy this ground, extracting local resources.", "Рабочие и охранники Мишана занимают эту землю, добывая местные материалы."]
+  ],
+  "47193": [
+    [37, "Tribe camp on this tile", "Лагерь племени на этой клетке"],
+    [65, "Tribe camps on this tile", "Лагеря племен на этой клетке"]
+  ],
+  "47198": [
+    [39, "A foreign camp occupies this ground.", "Иностранный лагерь занимает эту почву."]
+  ],
+  "47224": [
+    [40, "Unusual Signs: ???", "Необычные Признаки: ???"]
+  ],
+  "47229": [
+    [40, "Effect:", "Эффект:"]
+  ],
+  "47233": [
+    [37, "Tile feature", "Функция клетки"]
+  ],
+  "47251": [
+    [46, "You can see the bounty available in this land for", "Ты можешь увидеть награду, доступную в этой стране для"]
+  ],
+  "47273": [
+    [7, "Migration Survey", "Обследование миграции"]
+  ],
+  "47274": [
+    [29, "Debug Relocation", "Отладка переселения"],
+    [64, "Expedition Survey", "Экспедиционное обследование"],
+    [86, "Field Notes", "Полевые примечания"]
+  ],
+  "47277": [
+    [45, "Tile", "Клетка"]
+  ],
+  "47278": [
+    [89, "Surveyed", "Разведано"],
+    [102, "Unscouted", "Не разведано"]
+  ],
+  "47280": [
+    [138, "Impassable Water", "Водная преграда"]
+  ],
+  "47282": [
+    [76, "Current Camp", "Твой лагерь"]
+  ],
+  "47283": [
+    [76, "Cannot Settle Here", "Нельзя селиться"]
+  ],
+  "47284": [
+    [83, "Chosen Destination", "Новая стоянка"]
+  ],
+  "47285": [
+    [75, "Reachable This Move", "В пределах перехода"]
+  ],
+  "47286": [
+    [61, "Too Far This Move", "Слишком далеко"]
+  ],
+  "47288": [
+    [58, "Debug Relocation", "Отладка переселения"]
+  ],
+  "47289": [
+    [76, "Current Camp", "Твой лагерь"]
+  ],
+  "47290": [
+    [77, "Valid Destination", "Место подходит"]
+  ],
+  "47291": [
+    [76, "Cannot Settle Here", "Нельзя селиться"]
+  ],
+  "47293": [
+    [90, "No Expedition Here", "Здесь нет цели похода"]
+  ],
+  "47294": [
+    [92, "Route Unknown", "Путь неизвестен"]
+  ],
+  "47295": [
+    [91, "Expedition Reachable", "Поход возможен"]
+  ],
+  "47296": [
+    [61, "Expedition Locked", "Поход недоступен"]
+  ],
+  "47305": [
+    [34, "Debug Relocation", "Отладка переселения"],
+    [83, "Long March", "Дальний переход"],
+    [98, "Standard Migration", "Обычный переход"]
+  ],
+  "47310": [
+    [42, "This is your current camp.", "Это твой нынешний лагерь."]
+  ],
+  "47311": [
+    [46, "A Mishan Extraction Outpost occupies this ground.", "Экстракционный форпост Мишана занимает эту землю."]
+  ],
+  "47312": [
+    [48, "This ground is occupied by another tribe and cannot be settled.", "Эта земля занята другим племенем и не может быть урегулирована."]
+  ],
+  "47313": [
+    [89, "Something about this place forbids settlement.", "Что-то в этом месте запрещает поселение."]
+  ],
+  "47314": [
+    [69, "This tile is beyond the current migration range.", "Эта клетка выходит за рамки нынешнего диапазона миграции."]
+  ],
+  "47320": [
+    [46, "Food", "Еда"],
+    [99, "Resources", "Материалы"]
+  ],
+  "47323": [
+    [38, "Move camp here", "Переезд в лагерь здесь"],
+    [57, "Migrate here", "Миграция здесь"]
+  ],
+  "47325": [
+    [9, "This is your chosen destination. Press Continue to move the camp here.", "Это выбранный тобой пункт назначения. Пресса продолжать переезжать в лагерь здесь."]
+  ],
+  "47326": [
+    [20, "Click this tile on the map to make it your destination.", "Нажмите на эту клетку на карте, чтобы сделать её пунктом назначения."]
+  ],
+  "47329": [
+    [43, "Migration", "Переезд"]
+  ],
+  "47331": [
+    [127, "from camp", "из лагеря"]
+  ],
+  "47335": [
+    [195, "Food ·", "Пища ·"],
+    [238, "Resources", "Материалы"]
+  ],
+  "47343": [
+    [45, "Route Unknown — scout the surrounding lands before setting out this far from camp.", "Маршрут Неизвестный — разведайте окружающие земли, прежде чем отправиться вдали от лагеря."]
+  ],
+  "47344": [
+    [82, "This quest cannot be started through Set Out.", "Этот задание не может быть начат через В путь."]
+  ],
+  "47345": [
+    [48, "Requires at least 1 Action Point.", "Требуется как минимум 1 точка действия."]
+  ],
+  "47346": [
+    [66, "Requires", "Требуется"],
+    [100, "Food; only", "Продовольствие; только"],
+    [144, "is available.", "он доступен."]
+  ],
+  "47349": [
+    [121, "Expedition", "Экспедиция"]
+  ],
+  "47354": [
+    [51, "Expeditions Available —", "Экспедиции Доступные —"],
+    [102, "Expedition", "Экспедиция"]
+  ],
+  "47359": [
+    [119, "from camp", "из лагеря"],
+    [166, "Food", "Еда"],
+    [183, "1 AP", "1 ОД"]
+  ],
+  "47362": [
+    [120, "Travel Here", "Отправиться сюда"],
+    [145, "1 AP ·", "1 ОД ·"],
+    [177, "Food", "Еда"]
+  ],
+  "47371": [
+    [98, "Notable on this ground", "Примечательно на этой почве"]
+  ],
+  "47373": [
+    [120, "Local Conditions", "Местные условия"]
+  ],
+  "47377": [
+    [112, "Ground", "Наземная земля"]
+  ],
+  "47554": [
+    [12, "Unknown camp", "Неизвестный лагерь"]
+  ],
+  "47711": [
+    [16, "Unfamiliar Faces", "Незнакомые лица"]
+  ],
+  "47714": [
+    [65, "Unknown", "Неизвестно"]
+  ],
+  "47715": [
+    [15, "Hunters drag a struggling stranger into camp, and their words are gibberish to your people. To you, they are perfectly clear.", "Охотники тянут борющегося незнакомца в лагерь, и их слова тарабарщины для твоего народа. Для тебя они совершенно ясны."]
+  ],
+  "47745": [
+    [16, "A Demand for Tribute", "Спрос на трибьют"]
+  ],
+  "47748": [
+    [65, "Unknown", "Неизвестно"]
+  ],
+  "47749": [
+    [15, "A hard-eyed envoy approaches under a watchful guard and names a price for peace.", "Жесткоглазый посланник приближается под бдительным охранником и называет цену за мир."]
+  ],
+  "47789": [
+    [16, "Raiders at the Edge", "Налётчики на краю"]
+  ],
+  "47792": [
+    [65, "Unknown", "Неизвестно"]
+  ],
+  "47793": [
+    [15, "Figures move at the edge of sight. By the time the camp reacts, bundles are gone and tempers are raw.", "Цифры движутся на краю зрения. К тому времени, когда лагерь реагирует, связки исчезают, а темпераменты сырые."]
+  ],
+  "47837": [
+    [16, "Peace Oath", "Клятва мира"]
+  ],
+  "47840": [
+    [65, "Unknown", "Неизвестно"]
+  ],
+  "47841": [
+    [15, "Messengers arrive with open palms and witnessed words, asking for an oath of peace between your fires.", "Посланники прибывают с открытыми ладонями и стали свидетелями слов, прося клятвы мира между твоими кострами."]
+  ],
+  "47871": [
+    [16, "A Cautious Exchange", "Осторожный обмен"]
+  ],
+  "47874": [
+    [65, "Unknown", "Неизвестно"]
+  ],
+  "47875": [
+    [15, "Traders from another tribe have arrived with goods to exchange.", "Торговцы из другого племени прибыли с товарами для обмена."]
+  ],
+  "47884": [
+    [25, "Meet the traders while they remain near camp.", "Познакомьтесь с торговцами, пока они остаются рядом с лагерем."]
+  ],
+  "48108": [
+    [33, "Tutorial tribe is protected from early movement", "Учебное племя защищено от раннего движения"]
+  ],
+  "48121": [
+    [40, "Camp icon not found", "Икона лагеря не найдена"]
+  ],
+  "48220": [
+    [33, "No valid relocation tile found", "Не найдено действительной клетки для переезда"]
+  ],
+  "48366": [
+    [50, "Camp icon or configuration not found", "Значок лагеря или конфигурация не найдены"]
+  ],
+  "48371": [
+    [89, "Starting location is invalid", "Стартовое местоположение является недействительным"]
+  ],
+  "48372": [
+    [121, "Destination does not change the camp location", "Назначение не меняет местоположение лагеря"]
+  ],
+  "48373": [
+    [121, "Destination is no longer legal", "Назначение больше не является законным"]
+  ],
+  "48396": [
+    [33, "Tutorial tribe is protected from early movement", "Учебное племя защищено от раннего движения"]
+  ],
+  "48399": [
+    [33, "Quest-linked tribe cannot migrate", "Племя, связанное с квестом, не может мигрировать"]
+  ],
+  "48402": [
+    [55, "No valid voluntary migration destination", "Нет действующего добровольного назначения миграции"]
+  ],
+  "48491": [
+    [33, "Player camp position is not set", "Позиция лагеря игроков не установлена"]
+  ],
+  "48497": [
+    [53, "No terrain requested", "Ни одна местность не востребована"]
+  ],
+  "48557": [
+    [42, "No matching tile found", "Никакой соответствующей клетки не найдено"]
+  ],
+  "48637": [
+    [36, "Spring", "Весна"]
+  ],
+  "48638": [
+    [50, "Mild", "Мягкий"]
+  ],
+  "48639": [
+    [44, "Spring (Mild)", "Весна (мягокость)"]
+  ],
+  "48839": [
+    [15, "Turn", "Ход"]
+  ],
+  "48842": [
+    [108, "Ready to conclude the season.", "Готов завершить сезон."]
+  ],
+  "48843": [
+    [14, "End Turn", "Завершить ход"]
+  ],
+  "48869": [
+    [15, "Council Fire", "Совет племени"]
+  ],
+  "48871": [
+    [80, "A matter remains unresolved.", "Вопрос остаётся нерешенным."],
+    [113, "The camp's matters have been heard.", "Вопросы лагеря были услышаны."]
+  ],
+  "48872": [
+    [14, "Next Turn", "Следующий ход"]
+  ],
+  "48874": [
+    [80, "Resolve the pending matter first.", "Сначала решите начинающиеся дела."]
+  ],
+  "48879": [
+    [15, "Turn Complete", "Ход завершён"]
+  ],
+  "48881": [
+    [13, "Season resolved. Review the results", "Сезон решен. Просмотреть результаты"]
+  ],
+  "48882": [
+    [14, "Next Turn", "Следующий ход"]
+  ],
+  "48937": [
+    [21, "Continue", "Продолжить"]
+  ],
+  "49015": [
+    [28, "Overview", "Обзор"],
+    [47, "Overview", "Обзор"]
+  ],
+  "49016": [
+    [23, "Hub & Turns", "Лагерь и ходы"],
+    [45, "Hub & Turns", "Лагерь и ходы"]
+  ],
+  "49017": [
+    [25, "Stats & Checks", "Навыки и проверки"],
+    [50, "Stats & Checks", "Навыки и проверки"]
+  ],
+  "49018": [
+    [25, "Tribe & Economy", "Племя и хозяйство"],
+    [51, "Tribe & Economy", "Племя и хозяйство"]
+  ],
+  "49019": [
+    [26, "Season Plans & Action Points", "Сезонные планы и точки действия"],
+    [65, "Season Plans & Action Points", "Сезонные планы и точки действия"]
+  ],
+  "49020": [
+    [30, "Camp Works & Crafting", "Строительство и ремесло"],
+    [62, "Camp Works & Crafting", "Строительство и ремесло"]
+  ],
+  "49021": [
+    [26, "Belief, Aspects & Powers", "Вера, Облики и силы"],
+    [61, "Belief, Aspects & Powers", "Вера, Облики и силы"]
+  ],
+  "49022": [
+    [30, "Traditions", "Обычаи"],
+    [51, "Traditions", "Обычаи"]
+  ],
+  "49023": [
+    [23, "Map & Migration", "Карта и переселение"],
+    [49, "Map & Migration", "Карта и переселение"]
+  ],
+  "49024": [
+    [26, "Quests & Expeditions", "Задания и походы"],
+    [57, "Quests & Expeditions", "Задания и походы"]
+  ],
+  "49025": [
+    [32, "Other Tribes & Federation", "Соседи и союз"],
+    [68, "Other Tribes & Federation", "Соседи и союз"]
+  ],
+  "49026": [
+    [28, "Military & Raids", "Войско и набеги"],
+    [55, "Military & Raids", "Войско и набеги"]
+  ],
+  "49027": [
+    [26, "Events", "События"],
+    [43, "Events", "События"]
+  ],
+  "49084": [
+    [29, "Help content is unavailable.", "Помощь контенту недоступен."]
+  ],
+  "49096": [
+    [20, "go back", "назад"],
+    [42, "back to help", "к справке"],
+    [69, "return to help", "вернуться к справке"]
+  ],
+  "49106": [
+    [40, "Choose a topic from the left to read about a system.", "Выберите тему слева, чтобы прочитать о системе."]
+  ],
+  "49121": [
+    [41, "System", "Система"]
+  ],
+  "49122": [
+    [39, "Help", "Справка"]
+  ],
+  "49123": [
+    [41, "Your field manual for the systems of the first age.", "Справочник по правилам первой эпохи."]
+  ],
+  "49125": [
+    [82, "Return", "Назад"]
+  ],
+  "49129": [
+    [53, "Help topics", "Помогите темам"]
+  ],
+  "49132": [
+    [51, "Reference", "Справочник"]
+  ],
+  "49323": [
+    [51, "Actions Paused", "Пауза"],
+    [84, "Core Actions", "Главные действия"],
+    [101, "World Actions", "Дела мира"]
+  ],
+  "49324": [
+    [51, "Turn Resolution", "Итоги хода"]
+  ],
+  "49640": [
+    [12, "Your connection with the Aspect grows", "Твоя связь с Аспектом растет"]
+  ],
+  "49641": [
+    [11, "Through your actions, your connection with an Aspect grows.", "Благодаря своим действиям твоя связь с Аспектом растет."]
+  ],
+  "49651": [
+    [12, "Your connection with the Aspect weakens", "Связь с Аспектом ослабевает"]
+  ],
+  "49652": [
+    [11, "Your connection to an Aspect weakens because of your actions.", "Твоя связь с Аспектом ослабевает из-за твоих действий."]
+  ],
+  "49663": [
+    [12, "Starvation", "Голодание"]
+  ],
+  "49664": [
+    [11, "The tribe is starving! Hunger hollows faces and tempers snap as the weakest begin to fall behind.", "Племя голодает! Голод впадает в лица и темпераменты, когда самые слабые начинают отставать."]
+  ],
+  "49691": [
+    [12, "Member Leaves Federation", "Участник покидает союз"]
+  ],
+  "49692": [
+    [11, "One of the member fires has gone cold to the shared oath.", "Один из пожаров-членов остыл на общей клятве."]
+  ],
+  "49707": [
+    [75, "A member tribe", "Племя членов"]
+  ],
+  "49724": [
+    [32, "leaves the federation. Federation Tension (", "Покидает союз. Напряжение Союза ("],
+    [102, "%) and their base relations (", "%) и их базовые отношения ("]
+  ],
+  "49725": [
+    [23, ") created enough departure pressure for their speakers to walk away. They can be invited again later from Tribe Info.", ") создал достаточное давление отъезда для своих спикеров, чтобы уйти. Они могут быть приглашены снова позже от Племя Сведения."]
+  ],
+  "49728": [
+    [97, "the federation", "союза"]
+  ],
+  "49741": [
+    [12, "Federation Disbanded!", "Союз расформирована!"]
+  ],
+  "49742": [
+    [11, "The federation has no member fires left. The shared oath collapses back into memory.", "У союза не осталось пожаров. Общая клятва возвращается в память."]
+  ],
+  "49753": [
+    [75, "the federation", "союза"]
+  ],
+  "49764": [
+    [30, "has disbanded. With no AI member tribes remaining, the Federation button closes and all reform effects are reset. A future federation will begin from zero.", "Расформирован. Поскольку не осталось племен-членов ИИ, кнопка Союза закрывается, и все эффекты реформ сбрасываются. Будущая союз начнется с нуля."]
+  ],
+  "49770": [
+    [12, "Federation Dispute", "Спор Союза"]
+  ],
+  "49771": [
+    [11, "Two member tribes bring a quarrel to your fire and ask your people to judge it.", "Два племена-члена приносят ссору к твоему костру и просят свой народ судить об этом."]
+  ],
+  "49787": [
+    [12, "A Friend In Need", "Друг В Нужде"]
+  ],
+  "49788": [
+    [11, "A federation member asks for aid, trusting the shared oath to mean more than words.", "Член союза просит помощи, доверяя общей клятве, чтобы она значила больше, чем слова."]
+  ],
+  "49804": [
+    [12, "Good Relations", "Хорошие отношения"]
+  ],
+  "49805": [
+    [11, "A federation member sends emissaries bearing gifts for your camp.", "Член союза отправляет эмиссаров с подарками для лагеря."]
+  ],
+  "49820": [
+    [12, "The Weak Link", "Слабая связь"]
+  ],
+  "49821": [
+    [11, "A stronger, harsher federation member presses a weaker ally to prove their worth.", "Более сильный, более суровый член союза давит на более слабого союзника, чтобы доказать свою ценность."]
+  ],
+  "49837": [
+    [12, "The Raid", "Набег"]
+  ],
+  "49838": [
+    [11, "A federation member asks your blessing for a strike against an outside tribe.", "Член союза просит твоего благословения на забастовку против внешнего племени."]
+  ],
+  "49853": [
+    [12, "Guard the Deal", "Охрана сделки"]
+  ],
+  "49854": [
+    [11, "A federation member asks you to stand near a trade meeting with an outside tribe.", "Член союза просит тебя стоять возле торговой встречи с внешним племенем."]
+  ],
+  "49869": [
+    [12, "Plea For Aid", "Просьба О Помощи"]
+  ],
+  "49870": [
+    [11, "A federation member sends breathless messengers: hostile fires are moving toward their camp.", "Член союза посылает бездыханных посланников: враждебные пожары движутся к их лагерю."]
+  ],
+  "49885": [
+    [12, "Full bellies", "Полные брюки"]
+  ],
+  "49886": [
+    [11, "Following the tribe's fervent breeding push, the camp radiates a warm, carnal satisfaction. The fires burn late, casting a golden glow on the heavy, ripe curves of the women who rest near the hearths. Laughter mingles with the soft, slick sounds of continued coupling in the shadows, the air thick with the musk as they ensure the seed planted deep within them takes root.", "После пылкого размножения племени лагерь излучает теплое, плотское удовлетворение. Костры горят поздно, бросая золотое свечение на тяжелые, спелые изгибы женщин, которые отдыхают рядом с очагами. Смех смешивается с мягкими, гладкими звуками продолжающейся связи в тени, воздух густой с мускусом, поскольку они гарантируют, что семя, посаженное глубоко внутри них, укоренится."]
+  ],
+  "49904": [
+    [12, "Potion Heat", "Зельеная жара"]
+  ],
+  "49905": [
+    [11, "The potion's heat pulses through your loins, a constant throb in your member that demands attention. Across the camp, soft moans drift from the mating furs as another tribesman mounts his chosen partner, the wet sounds of fucking as common as birdsong.", "Тепло зелья пульсирует через черты, постоянный пульс в твоём члене, который требует внимания. Через лагерь мягкие стоны дрейфуют от спаривающихся мехов, когда другой соплеменник монтирует своего избранного партнера, мокрые звуки гребаных, таких же распространенных, как пение птиц."]
+  ],
+  "49922": [
+    [12, "Spring Heat", "Весенняя жара"]
+  ],
+  "49923": [
+    [11, "Warm water streams down the wild girl's back as you work the herbal paste across her scarred skin, your hands sliding lower over the soft swell of her ass before slipping between her thighs. She spreads her legs wider without being asked, a low sound escaping her throat when your fingers press where the grime clings thickest.", "Теплая вода течет по спине дикой девушки, когда ты работаешь с травяной пастой на её рубцовой коже, твои руки скользят ниже по мягкой волне её задницы, прежде чем поскользнуться между её бедрами. Она раскидывает ноги шире, не спрашивая, низкий звук, избегающий её горла, когда пальцы нажимают там, где грязь цепляется гуще."]
+  ],
+  "49945": [
+    [12, "Eyes in the Dark", "Глаза в темноте"]
+  ],
+  "49946": [
+    [11, "During the quiet, somber nights, when your hunters lie with their families, you sometimes can't help but feel like you are being watched…With eyes just far enough away to remain unseen.", "Во время тихих, мрачных ночей, когда твои охотники лежат со своими семьями, ты иногда не можешь не чувствовать, что за тобой наблюдают… С глазами, достаточно далекими, чтобы оставаться невидимыми."]
+  ],
+  "49957": [
+    [12, "Short on materials", "Нехватка материалов"]
+  ],
+  "49958": [
+    [11, "Supplies run thin. Tools break, repairs get skipped, and every task takes twice the effort. Frustration spreads through the camp.", "Поставки тонкие. Инструменты ломаются, ремонт пропускается, и каждая задача требует в два раза больше усилий. Разочарование распространяется по лагерю."]
+  ],
+  "49976": [
+    [10, "Spoiled Provisions", "Еда испорчена"]
+  ],
+  "49977": [
+    [9, "Heat and damp creep into the stores. By the time the baskets are checked, some of the provisions have already spoiled.", "Тепло и сырость заползают в припасы. К тому времени, когда корзины проверяются, некоторые из положений уже испорчены."]
+  ],
+  "49990": [
+    [12, "Dead Hunter", "Мертвый охотник"]
+  ],
+  "49991": [
+    [11, "A hunting party returns one voice short. They found game, but something found them first.", "Охотничья вечеринка возвращает один голос коротко. Они нашли дичь, но что-то нашло их первым."]
+  ]
+}
