@@ -1,0 +1,2957 @@
+{
+  "50005": [
+    [12, "Injured Hunter", "Раненый Хантер"]
+  ],
+  "50006": [
+    [11, "Hunters stagger back from the tree line bloodied and empty-handed. The meat they carried had to be dropped so they could drag the wounded home.", "Охотники отходят от линии деревьев, окровавленные и с пустыми руками. Мясо, которое они несли, должно было быть сброшено, чтобы они могли перетащить раненых домой."]
+  ],
+  "50022": [
+    [12, "Dreamless Sleep", "Безмечательный сон"]
+  ],
+  "50023": [
+    [11, "For one night the camp sleeps without dreams. People wake more well rested, but a feeling of unease spreads throught the camp", "В течение одной ночи лагерь спит без снов. Люди просыпаются более хорошо отдохнувшими, но чувство беспокойства распространяется по лагерю"]
+  ],
+  "50036": [
+    [12, "Deep Sleep", "Глубокий сон"]
+  ],
+  "50037": [
+    [11, "Sleep settles over the camp like a heavy pelt. Even the restless lie still, and the fires burn down to embers before anyone stirs.", "Сон оседает над лагерем, как тяжелая шкура. Даже беспокойная ложь неподвижна, и костры сгорают до углей, прежде чем кто-либо перемешает."]
+  ],
+  "50049": [
+    [12, "D\\u00E9j\\u00E0 Vu", "Дежа Ву"]
+  ],
+  "50050": [
+    [11, "A gesture, a scent, a half-heard laugh hits the tribe all at once. For a heartbeat, the camp feels like a moment that has already happened and refused to stay buried.", "Жест, запах, полуслышанный смех поражает племя все сразу. Для сердцебиения лагерь ощущается как момент, который уже случился и отказался оставаться похороненным."]
+  ],
+  "50065": [
+    [12, "A New Face", "Новое лицо"]
+  ],
+  "50066": [
+    [11, "A stranger arrives at the edge of camp—broad-shouldered, fair-haired, and watching more than he speaks.", "На краю лагеря появляется незнакомец. Он широкоплеч и светловолос, мало говорит и внимательно следит за происходящим."]
+  ],
+  "50079": [
+    [12, "The Moving Mountain", "Ходячая гора"]
+  ],
+  "50091": [
+    [12, "Echoes", "Отголоски"]
+  ],
+  "50092": [
+    [11, "Your growing presence has become too obvious for the camp to dismiss as luck.", "Твоё растущее присутствие стало слишком очевидным для лагеря, чтобы отклонить как удачу."]
+  ],
+  "50098": [
+    [22, "Requires Power 2", "Требуется мощность 2"]
+  ],
+  "50105": [
+    [12, "Unfinished Pilgrimage", "Незаконченное паломничество"]
+  ],
+  "50106": [
+    [11, "A road from an old memory opens where no road should be.", "Дорога от старой памяти открывается там, где дорога не должна быть."]
+  ],
+  "50112": [
+    [22, "Requires Power 3", "Требуется мощность 3"]
+  ],
+  "50119": [
+    [12, "Unfinished Pilgrimage", "Незаконченное паломничество"]
+  ],
+  "50120": [
+    [11, "The dream waits at the back of your mind, unfinished and calling.", "Сон ждет в глубине души, незаконченный и зовущий."]
+  ],
+  "50133": [
+    [12, "The Unbroken Story", "Непрерывная история"]
+  ],
+  "50147": [
+    [12, "Fraying Bonds", "Изношенные облигации"]
+  ],
+  "50161": [
+    [12, "Food Surplus!", "Пища Проплюс!"]
+  ],
+  "50177": [
+    [12, "The Hidden Tribe", "Скрытое племя"]
+  ],
+  "50190": [
+    [12, "Broken Chain", "Сломанная цепь"]
+  ],
+  "50202": [
+    [12, "Moon Rite", "Лунный обряд"]
+  ],
+  "50213": [
+    [12, "War Offering", "Подношение перед битвой"]
+  ],
+  "50239": [
+    [12, "Female Love", "Женская любовь"]
+  ],
+  "50250": [
+    [12, "Camp Dispute", "Лагерный спор"]
+  ],
+  "50251": [
+    [11, "A public argument breaks out over one of your camp appointments, and the watching crowd waits for your judgment.", "Публичный спор вспыхивает из-за одного из твоих встреч в лагере, и наблюдающая толпа ждет твоего суждения."]
+  ],
+  "50272": [
+    [12, "The Second's Favor", "Вторая Польза"]
+  ],
+  "50273": [
+    [11, "Your Second has appointed one of their close relations to an open camp position without your permission.", "Второй назначил одну из их близких отношений на открытую лагерную должность без твоего разрешения."]
+  ],
+  "50291": [
+    [12, "A Place in the Camp", "Место в лагере"]
+  ],
+  "50292": [
+    [11, "An unassigned follower asks to take up an open position in the camp.", "Неназначенный спутник просит занять открытую позицию в лагере."]
+  ],
+  "50307": [
+    [12, "A Follower's Proposal", "Предложение Спутника"]
+  ],
+  "50308": [
+    [11, "One of your camp officers brings you an ambitious proposal.", "Один из офицеров лагеря приносит тебе амбициозное предложение."]
+  ],
+  "50323": [
+    [12, "A Costly Blunder", "Дорогостоящая ошибка"]
+  ],
+  "50324": [
+    [11, "A serious mistake in camp work wastes precious supplies.", "Серьезная ошибка в работе лагеря тратит драгоценные припасы."]
+  ],
+  "50342": [
+    [12, "Breaking Point", "Переломный момент"]
+  ],
+  "50343": [
+    [11, "A rivalry in camp finally turns violent.", "Соперничество в лагере, наконец, становится жестоким."]
+  ],
+  "50361": [
+    [12, "A Quiet Death", "Тихая смерть"]
+  ],
+  "50362": [
+    [11, "A follower has died. Those closest to them are asking whether you wish to oversee what follows.", "Спутник умер. Ближайшие к ним спрашивают, хочешь ли ты наблюдать за тем, что следует."]
+  ],
+  "50377": [
+    [21, "Choose whether to take responsibility for what follows.", "Выберите, взять ли на себя ответственность за то, что следует."]
+  ],
+  "50384": [
+    [12, "A Quiet Death", "Тихая смерть"]
+  ],
+  "50385": [
+    [11, "You have chosen to oversee a follower's death yourself.", "Ты сам решил наблюдать за смертью спутника."]
+  ],
+  "50410": [
+    [12, "A Quiet Death", "Тихая смерть"]
+  ],
+  "50411": [
+    [11, "One of your camp followers is found dead.", "Один из твоих спутников лагеря найден мертвым."]
+  ],
+  "50429": [
+    [12, "A New Pairing", "Новое спаривание"]
+  ],
+  "50430": [
+    [11, "Two camp followers have grown close enough for the rumors to settle into something real.", "Два спутника лагеря достаточно сблизились, чтобы слухи освоились во что-то реальное."]
+  ],
+  "50448": [
+    [12, "A Deed Rewarded", "Дело, Вознагражденное"]
+  ],
+  "50449": [
+    [11, "One of your male camp followers returns with a useful haul and waits to see how you answer the deed.", "Один из твоих спутников мужского лагеря возвращается с полезным уловом и ждет, как ты ответишь на это дело."]
+  ],
+  "50464": [
+    [12, "Who Sleeps Beside You?", "Кто Спит Рядом С Тобой?"]
+  ],
+  "50465": [
+    [11, "The camp has begun settling by the time you return to your tent.", "Лагерь начал поселяться к тому времени, когда ты вернёшься в свой шатёр."]
+  ],
+  "50480": [
+    [12, "Whispers on the Ridge", "Шепот на хребте"]
+  ],
+  "50493": [
+    [10, "Tribe Destroyed!", "Племя Уничтожено!"]
+  ],
+  "50512": [
+    [12, "Game Grows Scarce", "Дичи всё меньше"]
+  ],
+  "50513": [
+    [11, "The camp has worked the nearby hunting grounds hard enough that the game grows wary and scarce.", "Охотники так часто прочёсывали окрестности лагеря, что дичи стало меньше и звери теперь гораздо осторожнее."]
+  ],
+  "50524": [
+    [28, "BEFORE game-", "ДО: дичь −"]
+  ],
+  "50534": [
+    [28, "AFTER  game-", "ПОСЛЕ: дичь −"]
+  ],
+  "50542": [
+    [12, "Resources Grow Scarce", "Материалы растут скудным"]
+  ],
+  "50543": [
+    [11, "Useful materials become harder to find nearby.", "Полезные материалы становится все труднее найти поблизости."]
+  ],
+  "50567": [
+    [12, "The Outcast", "Изгнанница"]
+  ],
+  "50568": [
+    [11, "A lone woman keeps to the edge of the firelight, ash smeared across her skin, eyes tracking the camp in wary silence.", "Одинокая женщина держится на краю огненного света, пепел размазывается по её коже, глаза отслеживают лагерь в настороженной тишине."]
+  ],
+  "50586": [
+    [12, "Old Bones", "Старые Кости"]
+  ],
+  "50587": [
+    [11, "Gatherers uncover something ancient in the earth.", "Собиратели обнаруживают что-то древнее в земле."]
+  ],
+  "50599": [
+    [12, "Point of Interest", "Точка интереса"]
+  ],
+  "50600": [
+    [11, "Scouts return with a fixed marker along the traveller's likely route.", "Разведчики возвращаются с фиксированным маркером вдоль вероятного маршрута путешественника."]
+  ],
+  "50612": [
+    [12, "Something in the Wilds", "Что-то в дикой природе"]
+  ],
+  "50613": [
+    [11, "While scouting, you find signs that lead deeper than you meant to go.", "Во время разведки ты находишь признаки, которые ведут глубже, чем ты хотел."]
+  ],
+  "50626": [
+    [12, "Its a Trap!", "Это ловушка!"]
+  ],
+  "50627": [
+    [11, "A set of tracks leads your hunters into a choke point—too quiet, too clean. Someone planned this.", "Набор дорожек ведет твоих охотников в точку удушья — слишком тихий, слишком чистый. Кто-то спланировал это."]
+  ],
+  "50639": [
+    [12, "The Day After", "На следующий день"]
+  ],
+  "50640": [
+    [11, "Morning comes, but the weight of what happened in the woods lingers over camp.", "Утро наступает, но тяжесть того, что произошло в лесу, задерживается над лагерем."]
+  ],
+  "50652": [
+    [12, "Wild Heart", "Дикое сердце"]
+  ],
+  "50653": [
+    [11, "The camp stirs around a fiercer, more personal tension than the usual nightly noise.", "Лагерь возбуждается вокруг более ожесточенного, более личного напряжения, чем обычный ночной шум."]
+  ],
+  "50665": [
+    [12, "Fever", "Лихорадка"]
+  ],
+  "50666": [
+    [11, "Days of rough care finally begin to drag the wildling's fever back from the edge.", "Дни грубого ухода, наконец, начинают тянуть лихорадку одичалого обратно с края."]
+  ],
+  "50678": [
+    [12, "She Needs Washing", "Ей Нужно Стирать"]
+  ],
+  "50679": [
+    [11, "Morag quietly informs you that the wildling's recovery has uncovered another problem that cannot be ignored.", "Мораг тихо сообщает тебе, что восстановление одичалого обнаружило ещё одну проблему, которую нельзя игнорировать."]
+  ],
+  "50690": [
+    [12, "Missing Hunters", "Пропавшие охотники"]
+  ],
+  "50691": [
+    [11, "A hunting party should have returned some time ago. Only one of them has made it back, injured and without the others.", "Охотничья группа должна была вернуться некоторое время назад. Только один из них вернулся, ранен и без других."]
+  ],
+  "50702": [
+    [12, "An Empty Place", "Пустое Место"]
+  ],
+  "50703": [
+    [11, "The Wildling is nowhere to be found as evening settles over the camp.", "Одичалых нигде не найти, так как вечер оседает над лагерем."]
+  ],
+  "50714": [
+    [12, "She Returns", "Она Возвращается"]
+  ],
+  "50715": [
+    [11, "A shout rises near the edge of camp as a familiar figure walks out of the wilderness.", "Крик поднимается у края лагеря, когда знакомая фигура выходит из пустыни."]
+  ],
+  "50727": [
+    [12, "Heart to Heart", "Сердце к сердцу"]
+  ],
+  "50728": [
+    [11, "A quieter moment opens when the noise of camp finally dies down.", "Более спокойный момент открывается, когда шум лагеря, наконец, утихает."]
+  ],
+  "50740": [
+    [12, "Cat Fight", "Кошачий бой"]
+  ],
+  "50741": [
+    [11, "Tension snaps into open conflict, and half the camp pretends not to be watching.", "Напряженность перерастает в открытый конфликт, и половина лагеря притворяется, что не наблюдает."]
+  ],
+  "50753": [
+    [12, "Around the Campfire", "Вокруг костра"]
+  ],
+  "50754": [
+    [11, "The fire burns low, and old stories drift between the tents.", "Костёр горит низко, и старые истории дрейфуют между палатками."]
+  ],
+  "50766": [
+    [12, "Scouting Mission", "Скаутская миссия"]
+  ],
+  "50767": [
+    [11, "A planned excursion turns into something more important than routine scouting.", "Запланированная экскурсия превращается во что-то более важное, чем рутинный скаутинг."]
+  ],
+  "50779": [
+    [12, "Mishan Contact", "Мишан Контакт"]
+  ],
+  "50780": [
+    [11, "Several weeks have passed since Kael and the other hunters left.", "Прошло несколько недель с тех пор, как Каэл и другие охотники ушли."]
+  ],
+  "50792": [
+    [12, "Eyes in the Daytime", "Глаза в дневное время"]
+  ],
+  "50793": [
+    [11, "What watched from the dark no longer waits for night.", "То, что смотрели из темноты, больше не ждет ночи."]
+  ],
+  "50805": [
+    [12, "Lines in Charcoal", "Линии в древесном угле"]
+  ],
+  "50806": [
+    [11, "It is well into the night when you notice the light still burning near Kael's shelter.", "Это в ночь, когда ты замечаешь, что свет все ещё горит возле приюта Каэла."]
+  ],
+  "50818": [
+    [12, "A City Remembered", "Город, который запомнился"]
+  ],
+  "50819": [
+    [11, "The last of the funerals are coming to an end as you make your way through camp.", "Последние похороны заканчиваются, когда ты пробираешься через лагерь."]
+  ],
+  "50831": [
+    [12, "Strange Tree", "Странное дерево"]
+  ],
+  "50832": [
+    [11, "Whispers spread of a tree no one remembers seeing before.", "Шепот, разбросанный по дереву, никто не помнит, как видел раньше."]
+  ],
+  "50844": [
+    [12, "Nostalgia", "Ностальгия"]
+  ],
+  "50845": [
+    [11, "The past gathers so close that for a while it feels like another camp has been laid over your own.", "Прошлое собирается так близко, что какое-то время кажется, что другой лагерь был проложен над тобой."]
+  ],
+  "50857": [
+    [12, "Blood on Bark", "Кровь на Барке"]
+  ],
+  "50858": [
+    [11, "A hunt goes wrong in a way that refuses to feel finished.", "Охота идёт не так, как она отказывается чувствовать себя законченной."]
+  ],
+  "50870": [
+    [12, "The Corrupt Tree", "Коррумпированное дерево"]
+  ],
+  "50871": [
+    [11, "A dream drags you back to the place where blood touched old bark.", "Сон возвращает тебя в то место, где кровь коснулась старой коры."]
+  ],
+  "50883": [
+    [12, "The Corrupt Skull Stirs", "Коррумпированный череп перемешивается"]
+  ],
+  "50884": [
+    [11, "The relic's hunger is no longer content to stay hidden.", "Голод реликвии больше не довольствуется тем, чтобы оставаться скрытым."]
+  ],
+  "50896": [
+    [12, "Tradition Event", "Традиционное событие"]
+  ],
+  "50897": [
+    [11, "The tribe's customs press a matter of their own upon the council fire.", "Обычная пресса племени является их собственным вопросом на пожаре в совете."]
+  ],
+  "50910": [
+    [12, "Restless Camp", "Беспокойный лагерь"]
+  ],
+  "50911": [
+    [11, "For a people used to movement, staying too long in one place has begun to feel constraining.", "Для людей, привыкших к движению, пребывание слишком долго в одном месте начало чувствовать себя сдерживающим."]
+  ],
+  "50926": [
+    [12, "Settling In", "Остановиться В"]
+  ],
+  "50927": [
+    [11, "The tribe has grown fond of the land around your camp and wants time to make it truly their own.", "Племя увлеклось землей вокруг лагеря и хочет времени, чтобы сделать её по-настоящему своей."]
+  ],
+  "50942": [
+    [12, "Scattered Stores", "Рассеянные магазины"]
+  ],
+  "50943": [
+    [11, "Supplies are lost during the move.", "Поставки теряются во время переезда."]
+  ],
+  "50956": [
+    [12, "The Yearly Feast", "Годовой праздник"]
+  ],
+  "50957": [
+    [11, "The camp dreams of marking its prosperity with a feast great enough to be remembered.", "Лагерь мечтает отметить своё процветание праздником, достаточно большим, чтобы его можно было запомнить."]
+  ],
+  "50972": [
+    [12, "A Favor Returned", "Одолжение Возвращено"]
+  ],
+  "50973": [
+    [11, "A group of volunteers asks for a shared bundle of tools before its willing hands disperse.", "Группа добровольцев просит общий пакет инструментов, прежде чем её готовые руки разойдутся."]
+  ],
+  "50988": [
+    [12, "The Morning Count", "Утренний граф"]
+  ],
+  "50989": [
+    [11, "A missing follower and an incomplete count leave part of the camp's stores unaccounted for.", "Пропавший спутник и неполный подсчет оставляют часть магазинов лагеря пропавшими без вести."]
+  ],
+  "51004": [
+    [12, "Where the Blessing Falls", "Где выпадает Благословение"]
+  ],
+  "51005": [
+    [11, "A departing group waits to learn whether its blessing will come from the chieftain, the Rite Keeper, or the spirits.", "Уходящая группа ждет, чтобы узнать, будет ли её благословение исходить от вождя, Хранителя обряда или духов."]
+  ],
+  "51020": [
+    [12, "A Voice in the Night", "Голос в ночи"]
+  ],
+  "51021": [
+    [11, "A tribesperson's vivid dream draws the camp into debate over ancestors, spirits, and where sacred meaning belongs.", "Яркий сон соплеменника втягивает лагерь в спор о предках, духах и о том, где должен быть священный смысл."]
+  ],
+  "51036": [
+    [12, "Unbidden Spoils", "Незаявленные Трофеи"]
+  ],
+  "51037": [
+    [11, "Hunters return carrying stolen goods and wait to learn whether their initiative will be rewarded or punished.", "Охотники возвращаются с украденными товарами и ждут, чтобы узнать, будет ли их инициатива вознаграждена или наказана."]
+  ],
+  "51052": [
+    [12, "A Claim Challenged", "Претензия Оспорена"]
+  ],
+  "51053": [
+    [11, "A furious claim of betrayed union draws the camp's eyes toward your judgment.", "Яростное заявление о преданном союзе обращает внимание лагеря к твоему суждению."]
+  ],
+  "51068": [
+    [12, "After Dark", "После Наступления Темноты"]
+  ],
+  "51069": [
+    [11, "The camp's desire spills openly into the night.", "Желание лагеря открыто распространяется на ночь."]
+  ],
+  "51084": [
+    [12, "A Rite Requested", "Обряд, запрошенный"]
+  ],
+  "51085": [
+    [11, "The tribe asks that a ritual be performed before its patience wears thin.", "Племя просит, чтобы был проведен ритуал, прежде чем его терпение истощается."]
+  ],
+  "51100": [
+    [12, "Warm Furs", "Теплые Мехи"]
+  ],
+  "51101": [
+    [11, "A concubine waits in your tent with warmth and comfort.", "Наложница ждет в твоей шатре с теплотой и комфортом."]
+  ],
+  "51116": [
+    [12, "Sprouting Seeds", "Прорастание семян"]
+  ],
+  "51117": [
+    [11, "A child raised beneath a proper union comes of age and asks to serve the tribe as an adult.", "Ребёнок, выросший под надлежащим союзом, достиг совершеннолетия и просит служить племени как взрослый."]
+  ],
+  "51132": [
+    [12, "Nothing to Hide", "Нечего скрывать"]
+  ],
+  "51133": [
+    [11, "Warmer days have loosened the camp's furs, and a young couple has found something more interesting than their work.", "Более теплые дни ослабили меха лагеря, и молодая пара нашла что-то более интересное, чем их работа."]
+  ],
+  "51148": [
+    [12, "A Sacred Remedy", "Священное Средству"]
+  ],
+  "51149": [
+    [11, "A weary tribeswoman believes her chieftain holds the cure for what ails her.", "Усталая племенная женщина считает, что её вождь держит лекарство от того, что её беспокоит."]
+  ],
+  "51164": [
+    [12, "Many Hands, No Master", "Много Рук, Нет Мастера"]
+  ],
+  "51179": [
+    [12, "When the Firelight Blinks", "Когда огненный свет моргает"]
+  ],
+  "51180": [
+    [11, "The eyes you felt beyond the dark do not fade with dawn. Each night the circle of fire feels smaller, and the silence beyond it feels… attentive.", "Глаза, которые ты чувствовал за пределами темноты, не исчезают с рассветом. Каждую ночь круг огня чувствует себя меньше, и тишина за его пределами кажется… внимательной."]
+  ],
+  "51200": [
+    [61, "Disabled threshold placeholder; passage is intentionally absent.", "Инвалидный пороговый заполнитель; проход намеренно отсутствует."]
+  ],
+  "51201": [
+    [65, "Definition and scheduler are explicitly disabled; passage is intentionally absent.", "Определение и планировщик явно отключены; проход преднамеренно отсутствует."]
+  ],
+  "51202": [
+    [59, "No active trigger is currently registered; passage is absent.", "В настоящее время нет активного триггера; проход отсутствует."]
+  ],
+  "51203": [
+    [62, "Weighted-category helper resolved to a concrete tradition event before queueing.", "Взвешенный помощник категории решился на конкретное традиционное событие перед очередью."]
+  ],
+  "51218": [
+    [64, "Registry entry is not an object.", "Вход в реестр не является объектом."]
+  ],
+  "51521": [
+    [90, "This response has an invalid resource cost.", "Этот ответ имеет недействительные затраты на материалы."]
+  ],
+  "51525": [
+    [85, "This response has an invalid resource cost.", "Этот ответ имеет недействительные затраты на материалы."]
+  ],
+  "51533": [
+    [43, "This event occurrence is no longer available.", "Это событие больше не доступно."]
+  ],
+  "51535": [
+    [80, "This legacy occurrence cannot use inline responses safely.", "Это наследие не может безопасно использовать встроенные ответы."]
+  ],
+  "51536": [
+    [82, "This event is informational and has no player response.", "Это событие является информационным и не имеет ответа игрока."]
+  ],
+  "51537": [
+    [93, "This response is already closed.", "Этот ответ уже закрыт."]
+  ],
+  "51539": [
+    [71, "This response does not belong to the event.", "Этот ответ не относится к этому событию."]
+  ],
+  "51541": [
+    [89, "This response has already been completed.", "Этот ответ уже завершен."]
+  ],
+  "51543": [
+    [79, "This response failed and cannot be retried safely.", "Этот ответ не удался и не может быть перепроверен безопасно."]
+  ],
+  "51546": [
+    [48, "This response is unavailable in the current game version.", "Этот ответ недоступен в текущей версии игры."]
+  ],
+  "51552": [
+    [35, "This response could not be checked safely.", "Этот ответ невозможно было проверить безопасно."]
+  ],
+  "51554": [
+    [114, "This response is not currently available.", "Этот ответ в настоящее время недоступен."]
+  ],
+  "51556": [
+    [174, "This response is not currently available.", "Этот ответ в настоящее время недоступен."]
+  ],
+  "51561": [
+    [141, "Requires", "Требуется"]
+  ],
+  "51580": [
+    [80, "This response is already being applied.", "Этот ответ уже применяется."]
+  ],
+  "51581": [
+    [90, "A previous attempt failed after it began. Reload or seek a safe recovery before retrying.", "Предыдущая попытка потерпела неудачу после того, как она началась. Перезагрузите или ищите безопасное восстановление перед повторным испытанием."]
+  ],
+  "51599": [
+    [70, "The response failed after execution began and will not be retried automatically.", "Ответ не удался после начала казни и не будет повторно опробован автоматически."]
+  ],
+  "51605": [
+    [105, "The response could not be completed.", "Ответ не удалось завершить."]
+  ],
+  "51617": [
+    [75, "Your response has been recorded.", "Твой ответ был записан."]
+  ],
+  "51709": [
+    [82, "You leave the matter unanswered.", "Ты оставляешь дело без ответа."]
+  ],
+  "51733": [
+    [125, "The opportunity has passed.", "Возможность прошла."]
+  ],
+  "51783": [
+    [61, "This trading opportunity is no longer available.", "Эта торговая возможность больше недоступна."]
+  ],
+  "51785": [
+    [33, "Another dedicated event is already in progress.", "Ещё одно самоотверженное мероприятие уже продолжается."]
+  ],
+  "51802": [
+    [31, "No trade occurred.", "Никакой торговли не было."]
+  ],
+  "51812": [
+    [31, "Tomaso's caravan departed without trade.", "Караван Томазо ушел без торговли."]
+  ],
+  "51822": [
+    [31, "Tomaso's visit is complete.", "Визит Томазо завершен."]
+  ],
+  "51826": [
+    [10, "Meet the traders", "Познакомьтесь с трейдерами"]
+  ],
+  "51829": [
+    [93, "You go to meet the visiting traders.", "Ты идёшь на встречу с приезжими торговцами."]
+  ],
+  "51834": [
+    [10, "Let the traders depart", "Пусть трейдеры уходят"]
+  ],
+  "51837": [
+    [16, "No trade occurred.", "Никакой торговли не было."]
+  ],
+  "51841": [
+    [10, "Meet Tomaso", "Встретиться с Томазо"]
+  ],
+  "51844": [
+    [89, "You go to meet Tomaso and his caravan.", "Ты идёшь познакомиться с Томазо и его караваном."]
+  ],
+  "51849": [
+    [10, "Let the caravan depart", "Пусть караван уйдет"]
+  ],
+  "51852": [
+    [16, "Tomaso's caravan departed without trade.", "Караван Томазо ушел без торговли."]
+  ],
+  "51856": [
+    [10, "Conclude Tomaso's visit", "Завершить визит Томазо"]
+  ],
+  "51862": [
+    [10, "Expire death aftermath", "Последствия смерти истекают"]
+  ],
+  "51868": [
+    [10, "Dismiss death aftermath", "Отклонить последствия смерти"]
+  ],
+  "51874": [
+    [10, "Conclude death aftermath", "Заключить последствия смерти"]
+  ],
+  "51880": [
+    [10, "Handle It Yourself", "Заняться прощанием самому"]
+  ],
+  "51886": [
+    [10, "Let the Family Handle It", "Пусть семья справится с этим"]
+  ],
+  "51892": [
+    [10, "Investigate the death", "Расследовать смерть"]
+  ],
+  "51900": [
+    [9, "Nothing currently justifies a murder investigation.", "В настоящее время ничто не оправдывает расследование убийства."]
+  ],
+  "51906": [
+    [10, "Reach into what remains (15 Belief)", "Перейдите в то, что осталось (15 вера)"]
+  ],
+  "51910": [
+    [21, "Requires 15 Belief.", "Требуется 15 вера."]
+  ],
+  "51913": [
+    [27, "The death record is unavailable.", "Запись о смерти недоступна."]
+  ],
+  "51915": [
+    [35, "Lingering Echoes has already been used for this death.", "Затяжные Отголоски уже использовались для этой смерти."]
+  ],
+  "51923": [
+    [10, "Imprison the murderer", "Заключите в тюрьму убийцу"]
+  ],
+  "51930": [
+    [14, "Justice is not currently available.", "Правосудие в настоящее время недоступно."]
+  ],
+  "51939": [
+    [10, "Blood for Blood", "Кровь для крови"]
+  ],
+  "51946": [
+    [14, "Justice is not currently available.", "Правосудие в настоящее время недоступно."]
+  ],
+  "51955": [
+    [10, "Arrange a proper sendoff (10 Goods)", "Устройте надлежащую отправку (10 товаров)"]
+  ],
+  "51958": [
+    [21, "Requires 10 Goods.", "Требуется 10 Товаров."]
+  ],
+  "51963": [
+    [10, "Arrange a modest sendoff (5 Goods)", "Устройте скромное отправление (5 товаров)"]
+  ],
+  "51966": [
+    [21, "Requires 5 Goods.", "Требуется 5 товаров."]
+  ],
+  "51971": [
+    [10, "Leave the arrangements to others", "Оставьте договоренности другим"]
+  ],
+  "51977": [
+    [10, "Clear the body", "Очистить тело"]
+  ],
+  "52013": [
+    [10, "Requires Power", "Требуется Власть"]
+  ],
+  "52218": [
+    [12, "Nothing", "Ничего"]
+  ],
+  "52224": [
+    [12, "Camp", "Лагерь"]
+  ],
+  "52242": [
+    [12, "Traditions", "Обычаи"]
+  ],
+  "52249": [
+    [12, "World", "Мир"]
+  ],
+  "52258": [
+    [12, "Misc", "Разное"]
+  ],
+  "52658": [
+    [24, "Effect:", "Эффект:"]
+  ],
+  "52799": [
+    [28, "Effect:", "Эффект:"]
+  ],
+  "52858": [
+    [24, "Effect:", "Эффект:"]
+  ],
+  "52935": [
+    [16, "Effect:", "Эффект:"]
+  ],
+  "53196": [
+    [85, "another tribe", "другое племя"],
+    [116, "another tribe", "другое племя"]
+  ],
+  "53197": [
+    [20, "another tribe", "другое племя"]
+  ],
+  "53204": [
+    [59, "another tribe", "другое племя"]
+  ],
+  "53211": [
+    [18, "One camp goes dark:", "Один лагерь становится темным:"],
+    [44, "is wiped out.", "она уничтожена."]
+  ],
+  "53225": [
+    [102, "food", "еда"]
+  ],
+  "53229": [
+    [43, ": SUCCESS", ": УСПЕХ"]
+  ],
+  "53235": [
+    [43, ": REPELLED", ": ОТТОЛКНУТ"]
+  ],
+  "53250": [
+    [18, "Raids:", "Набеги:"]
+  ],
+  "53258": [
+    [50, "reinforced their camp.", "укрепил их лагерь."]
+  ],
+  "53259": [
+    [55, "shifted their camp.", "перенесли свой лагерь."]
+  ],
+  "53261": [
+    [57, "sent traders toward your camp.", "Послали торговцев в твой лагерь."]
+  ],
+  "53262": [
+    [50, "sought your camp for trade, but the chance slipped into rumor.", "искала свой лагерь для торговли, но шанс соскользнул в слухи."]
+  ],
+  "53263": [
+    [32, "opened trade paths.", "открытые торговые пути."]
+  ],
+  "53265": [
+    [54, "held a ritual gathering. Their mood shifts", "провести ритуальный сбор. Их настроение смещается"]
+  ],
+  "53266": [
+    [52, "returned from a good hunt.", "вернулся с хорошей охоты."]
+  ],
+  "53268": [
+    [75, "a federation member", "член союза"]
+  ],
+  "53269": [
+    [27, "attempted to raid", "попытка совершить набег"],
+    [54, "this turn.", "в этот ход."]
+  ],
+  "53272": [
+    [57, "chose a raiding season and turned toward your camp.", "Выбрали рейдерский сезон и повернулись к своему лагерю."]
+  ],
+  "53273": [
+    [50, "looked toward your camp for a raid, but the pressure remained only rumor.", "Заглянул в сторону своего лагеря для набега, но давление оставалось только слухами."]
+  ],
+  "53277": [
+    [57, "sent a tribute demand toward your camp.", "Послал дань уважения к твоему лагерю."]
+  ],
+  "53278": [
+    [50, "weighed tribute from your camp, but no envoy reached you this season.", "Взвесил дань из своего лагеря, но ни один посланник не дошел до тебя в этом сезоне."]
+  ],
+  "53280": [
+    [20, "forced offerings from", "принудительные подношения от"]
+  ],
+  "53281": [
+    [20, "tried to force offerings from", "пытался заставить подношения от"],
+    [58, ", but lost face.", ", но потерял лицо."]
+  ],
+  "53285": [
+    [57, "sent messengers toward your camp with words of peace.", "послали посланников в твой лагерь со словами мира."]
+  ],
+  "53286": [
+    [50, "considered sending messengers toward your camp, but the road swallowed the opportunity.", "Подумывали о том, чтобы послать посланников в твой лагерь, но дорога проглотила эту возможность."]
+  ],
+  "53288": [
+    [13, "Messengers from", "Посланники из"],
+    [36, "returned from", "вернулся из"],
+    [58, "'s camp. Their gifts were accepted, and both chieftains swore to keep their warriors apart for a time.", "Лагерь. Их подарки были приняты, и оба вождя поклялись держать своих воинов порознь на некоторое время."]
+  ],
+  "53289": [
+    [20, "sent messengers bearing gifts and an offer of peace to", "послали посланников с дарами и предложением мира в"],
+    [83, ". Their chieftain would hear none of it, and the gifts returned untouched.", "Их вождь племени не слышал ничего из этого, и дары возвращались нетронутыми."]
+  ],
+  "53291": [
+    [62, "gathered its warriors and sharpened its will. They are planning something...", "собрал своих воинов и обострил свою волю. Они что-то планируют…"]
+  ],
+  "53292": [
+    [54, "kept low fires and gave the season little shape.", "держали низкие костры и придавали сезону малой формы."]
+  ],
+  "53314": [
+    [41, "Effect: NPC —", "Эффект: персонаж —"]
+  ],
+  "53317": [
+    [73, "• ...and other distant rumors.", "• …и другие далекие слухи."]
+  ],
+  "53321": [
+    [16, "Distant Rumors", "Слухи издалека"]
+  ],
+  "53547": [
+    [15, "Halona", "Халона"]
+  ],
+  "53548": [
+    [22, "Memories connected to the proud outcast.", "Воспоминания связаны с гордым изгоем."]
+  ],
+  "53553": [
+    [15, "Wildling", "Дикарка"]
+  ],
+  "53554": [
+    [22, "Memories shared with the wild woman who joined your camp.", "Воспоминания разделили с дикой женщиной, которая присоединилась к твоему лагерю."]
+  ],
+  "53562": [
+    [16, "Heart to Heart", "Сердце к сердцу"]
+  ],
+  "53563": [
+    [22, "A quiet conversation beneath the stars that may decide whether Halona stays.", "Тихий разговор под звездами, который может решить, останется ли Халона."]
+  ],
+  "53564": [
+    [19, "Major Event", "Крупное событие"]
+  ],
+  "53575": [
+    [75, "Look for Halona", "Найти Халону"]
+  ],
+  "53577": [
+    [22, "The stars are beautiful", "Звёзды прекрасны"]
+  ],
+  "53578": [
+    [22, "The stars are only lights", "Звезды – это всего лишь свет"]
+  ],
+  "53581": [
+    [22, "Sit with her", "Присесть рядом"]
+  ],
+  "53582": [
+    [22, "Go back to camp", "Вернуться в лагерь"]
+  ],
+  "53585": [
+    [22, "Sit with her", "Присесть рядом"]
+  ],
+  "53586": [
+    [22, "Go back to camp", "Вернуться в лагерь"]
+  ],
+  "53588": [
+    [86, "Leave her to the stars.", "Оставьте её звездам."]
+  ],
+  "53590": [
+    [22, "Urge her to stay", "Уговорить её остаться"]
+  ],
+  "53591": [
+    [22, "Say nothing", "Промолчать"]
+  ],
+  "53593": [
+    [83, "Return her kiss", "Ответить на поцелуй"]
+  ],
+  "53594": [
+    [85, "Leave her with the night.", "Оставьте её с ночью."]
+  ],
+  "53595": [
+    [95, "Continue", "Продолжить"]
+  ],
+  "53596": [
+    [92, "Stay a little longer.", "Оставайся немного дольше."]
+  ],
+  "53599": [
+    [108, "Halona beneath the night sky", "Халона под ночным небом"],
+    [147, "Heart to Heart — Beneath the Stars", "Сердце к сердцу — под звездами"]
+  ],
+  "53600": [
+    [107, "Halona — Heart to Heart", "Халона — Сердце к сердцу"],
+    [141, "Heart to Heart — Stay", "Сердце к сердцу — Оставайтесь"]
+  ],
+  "53606": [
+    [16, "Night at the Ruins", "Ночь в руинах"]
+  ],
+  "53607": [
+    [22, "A quiet night at an abandoned camp while the hunting party rests.", "Тихая ночь в заброшенном лагере, пока отдыхает охотничья вечеринка."]
+  ],
+  "53619": [
+    [80, "Continue", "Продолжить"]
+  ],
+  "53620": [
+    [90, "Continue", "Продолжить"]
+  ],
+  "53621": [
+    [86, "Continue", "Продолжить"]
+  ],
+  "53624": [
+    [110, "Wildling — Night at the Ruins, Love I", "Дикарка — ночь в руинах, любовь I"],
+    [158, "Night at the Ruins — Love I", "Ночь в руинах — любовь я"]
+  ],
+  "53625": [
+    [110, "Wildling — Night at the Ruins, Love II", "Дикарка — ночь в руинах, любовь II"],
+    [159, "Night at the Ruins — Love II", "Ночь в руинах — любовь II"]
+  ],
+  "53626": [
+    [120, "Wildling — Night at the Ruins, Obedience I", "Одикая природа — Ночь в руинах, послушание I"],
+    [173, "Night at the Ruins — Obedience I", "Ночь в руинах — Послушание I"]
+  ],
+  "53627": [
+    [120, "Wildling — Night at the Ruins, Obedience II", "Одикая природа — Ночь в руинах, послушание II"],
+    [174, "Night at the Ruins — Obedience II", "Ночь в руинах — Послушание II"]
+  ],
+  "53633": [
+    [16, "The Bath", "Ванна"]
+  ],
+  "53634": [
+    [22, "A tense attempt to coax the recovering wildling into the spring.", "Напряженная попытка уговорить восстанавливающегося одичалого до весны."]
+  ],
+  "53635": [
+    [19, "Major Event", "Крупное событие"]
+  ],
+  "53647": [
+    [22, "Force the issue", "Настоять на своём"]
+  ],
+  "53648": [
+    [22, "Try being patient", "Проявить терпение"]
+  ],
+  "53650": [
+    [83, "Leave her to cool off", "Оставьте её остыть"]
+  ],
+  "53651": [
+    [96, "Carry her to the spring", "Перенести её на весну"]
+  ],
+  "53652": [
+    [100, "Wait and let her watch", "Подожди и дай ей посмотреть"]
+  ],
+  "53653": [
+    [100, "Open your eyes", "Открыть глаза"]
+  ],
+  "53654": [
+    [100, "Splash!", "Всплеск!"]
+  ],
+  "53656": [
+    [22, "Let her do as she pleases", "Пусть она делает то, что ей заблагорассудится"]
+  ],
+  "53657": [
+    [22, "Get out of the water", "Выйти из воды"]
+  ],
+  "53659": [
+    [91, "Head back to camp.", "Возвращайтесь в лагерь."]
+  ],
+  "53660": [
+    [100, "Back to being chieftain.", "Вернемся к тому, чтобы быть вождём племени."]
+  ],
+  "53663": [
+    [101, "The forced bath begins", "Начинается принудительная ванна"],
+    [134, "The Bath — Force I", "Баня — Сила I"]
+  ],
+  "53664": [
+    [101, "The wildling is carried into the spring", "Одичальник переносится на весну"],
+    [151, "The Bath — Force II", "Баня — Сила II"]
+  ],
+  "53665": [
+    [101, "The wildling is washed in the spring", "Одичальник умывается весной"],
+    [148, "The Bath — Force III", "Баня — Сила III"]
+  ],
+  "53666": [
+    [101, "The Wildling studies you from the spring's edge", "Дикарка изучает тебя с края весны"],
+    [159, "The Bath — At the Water's Edge", "Ванна — на краю воды"]
+  ],
+  "53667": [
+    [105, "The wildling settles into the spring", "Одичальник оседает до весны"],
+    [152, "The Bath — Patient I", "Ванна — пациент I"]
+  ],
+  "53668": [
+    [105, "The wildling relaxes during the bath", "Одичалие расслабляется во время ванны"],
+    [152, "The Bath — Patient II", "Ванна — пациент II"]
+  ],
+  "53669": [
+    [108, "The wildling explores a new intimacy", "Одичавший исследует новую близость"],
+    [155, "The Bath — Patient Conclusion", "Ванна — Заключение Пациента"]
+  ],
+  "53675": [
+    [16, "The Day After", "На следующий день"]
+  ],
+  "53676": [
+    [22, "A private conversation with Halona after the pursuit ends.", "Частный разговор с Халоной после окончания преследования."]
+  ],
+  "53677": [
+    [19, "Major Event", "Крупное событие"]
+  ],
+  "53702": [
+    [125, "Continue", "Продолжить"]
+  ],
+  "53703": [
+    [120, "Continue", "Продолжить"]
+  ],
+  "53705": [
+    [89, "Let her have the last word.", "Пусть у нее будет последнее слово."]
+  ],
+  "53706": [
+    [92, "Continue", "Продолжить"]
+  ],
+  "53707": [
+    [87, "Keep the carving.", "Сохраняй резьба."]
+  ],
+  "53709": [
+    [86, "Best not start another argument.", "Лучше не начинать ещё один аргумент."]
+  ],
+  "53710": [
+    [83, "Continue", "Продолжить"]
+  ],
+  "53711": [
+    [87, "Continue", "Продолжить"]
+  ],
+  "53712": [
+    [82, "Give her some privacy.", "Дайте ей немного уединения."]
+  ],
+  "53715": [
+    [111, "Halona — The Day After I", "Халона — На следующий день после меня"],
+    [146, "The Day After — Tiksi Lost I", "На следующий день — Тикси потерял меня"]
+  ],
+  "53716": [
+    [111, "Halona — The Day After II", "Халона — День После II"],
+    [147, "The Day After — Tiksi Lost II", "На следующий день — Тикси потеряна II"]
+  ],
+  "53717": [
+    [115, "Halona — The Day After III", "Халона — День После III"],
+    [152, "The Day After — Tiksi Safe I", "На следующий день — Тикси в безопасности I"]
+  ],
+  "53718": [
+    [115, "Halona — The Day After IV", "Халона — День После IV"],
+    [151, "The Day After — Tiksi Safe II", "На следующий день — Тикси в безопасности II"]
+  ],
+  "53719": [
+    [116, "Halona — The Day After, legacy illustration", "Халона — День После, наследная иллюстрация"],
+    [170, "The Day After — Legacy Massage", "День После — Наследственный массаж"]
+  ],
+  "53725": [
+    [16, "A Valued Item", "Ценный предмет"]
+  ],
+  "53726": [
+    [22, "A search for Halona's missing totem and the choice of what to suggest afterward.", "Поиск отсутствующего тотема Халоны и выбор того, что предложить после этого."]
+  ],
+  "53733": [
+    [22, "Suggest something fun", "Предложить забаву"]
+  ],
+  "53734": [
+    [22, "Let it go", "Не настаивать"]
+  ],
+  "53736": [
+    [119, "Return to camp", "В лагерь"]
+  ],
+  "53737": [
+    [111, "Return to camp", "В лагерь"]
+  ],
+  "53738": [
+    [83, "Continue", "Продолжить"]
+  ],
+  "53741": [
+    [117, "Halona walking with you through the undergrowth", "Халона, идущая с тобой через подлесок"],
+    [175, "A Valued Item — The Search I", "Ценный Товар — Поиск I"]
+  ],
+  "53742": [
+    [118, "Halona pulling the lost item free from the bushes", "Халона вытаскивает потерянный предмет из кустов"],
+    [178, "A Valued Item — The Search II", "Ценный Элемент — Поиск II"]
+  ],
+  "53743": [
+    [123, "Halona — A Valued Item I", "Халона — Ценный Предмет I"],
+    [158, "A Valued Item — Secret I", "Ценный Предмет — Секрет I"]
+  ],
+  "53744": [
+    [123, "Halona — A Valued Item II", "Халона — ценный элемент II"],
+    [159, "A Valued Item — Secret II", "Ценная вещь — тайна II"]
+  ],
+  "53745": [
+    [123, "Halona — A Valued Item III", "Халона — Ценный Предмет III"],
+    [160, "A Valued Item — Secret III", "Ценная вещь — тайна III"]
+  ],
+  "53751": [
+    [16, "Waiting at the Cove", "В ожидании в бухте"]
+  ],
+  "53752": [
+    [22, "A quiet stretch beside the lake while waiting for Ruvan's boat.", "Тихий участок рядом с озером в ожидании лодки Рувана."]
+  ],
+  "53753": [
+    [19, "Mishan Infiltration", "Проникновение в Мишан"]
+  ],
+  "53757": [
+    [88, "Return to Gallery", "К галерее"]
+  ],
+  "53759": [
+    [136, "Halona relaxing beside the campfire at sunset", "Халона отдыхает у костра на закате"],
+    [192, "Waiting at the Cove — Sunset", "Ожидание у бухты — закат"]
+  ],
+  "53760": [
+    [145, "Halona at the lakeside cove — first intimate illustration", "Халона в бухте на берегу озера — первая интимная иллюстрация"],
+    [213, "Waiting at the Cove — Intimacy I", "Ожидание в бухте — Близость I"]
+  ],
+  "53761": [
+    [145, "Halona at the lakeside cove — second intimate illustration", "Халона в бухте на берегу озера — вторая интимная иллюстрация"],
+    [214, "Waiting at the Cove — Intimacy II", "Ожидание в бухте — Близость II"]
+  ],
+  "53919": [
+    [78, "Unlocked", "Открыто"]
+  ],
+  "53920": [
+    [68, "Partially unlocked", "Частично разблокировано"]
+  ],
+  "53921": [
+    [38, "Locked", "Закрыто"]
+  ],
+  "53926": [
+    [65, "Unlocked", "Открыто"]
+  ],
+  "53963": [
+    [189, "Scene Unlocker", "Открыть все сцены"],
+    [210, "— Tier 3", "— Уровень 3"],
+    [323, "Available in the Tier 3 patron build", "Доступно в постройке Уровень 3"]
+  ],
+  "53966": [
+    [179, "Scene Unlocker", "Открыть все сцены"],
+    [231, "OFF", "ВЫКЛ."]
+  ],
+  "53970": [
+    [89, "Gallery &amp; Memories", "Галерея и воспоминания"],
+    [402, "Back", "Назад"]
+  ],
+  "53983": [
+    [288, "Character archive", "Архив персонажей"],
+    [486, "scenes", "сцены"],
+    [566, "images", "изображения"],
+    [633, "Open collection", "Открытая коллекция"]
+  ],
+  "53985": [
+    [22, "Scenes and illustrations collected during this journey.", "Сцены и иллюстрации, собранные во время этого путешествия."]
+  ],
+  "53986": [
+    [177, "Gallery & Memories", "Галерея и воспоминания"]
+  ],
+  "53993": [
+    [233, "Scenes (", "Сцены ("],
+    [489, "Images (", "Изображения ("]
+  ],
+  "54000": [
+    [194, "Undiscovered memory", "Неоткрытая память"],
+    [259, "Continue your journey to discover this scene.", "Продолжишь своё путешествие, чтобы обнаружить эту сцену."]
+  ],
+  "54001": [
+    [52, "Locked", "Закрыто"],
+    [181, "View", "Смотреть"]
+  ],
+  "54012": [
+    [35, "Unlocked", "Открыто"],
+    [61, "Hidden", "Скрыто"],
+    [72, "Locked", "Закрыто"]
+  ],
+  "54016": [
+    [78, "Illustration hidden", "Иллюстрация скрыта"],
+    [102, "Undiscovered illustration", "Неоткрытая иллюстрация"]
+  ],
+  "54017": [
+    [69, "Enable the relevant content setting to view this illustration.", "Вкладывайте соответствующую настройку контента для просмотра этой иллюстрации."],
+    [136, "This illustration has not been viewed during this journey.", "Эта иллюстрация не была просмотрена во время этого путешествия."]
+  ],
+  "54019": [
+    [132, "Open", "Открыть"],
+    [199, "Hidden", "Скрыто"],
+    [210, "Locked", "Закрыто"]
+  ],
+  "54021": [
+    [56, "No illustrations are registered for this character yet.", "Никаких иллюстраций для этого персонажа пока не зарегистрировано."]
+  ],
+  "54031": [
+    [59, "Memory locked", "Память заперта"],
+    [80, "Experience this scene during the current journey to replay it here.", "Испытайте эту сцену во время текущего путешествия, чтобы переиграть её здесь."],
+    [161, "Undiscovered memory", "Неоткрытая память"],
+    [184, "This scene has not been encountered.", "Эта сцена не была встречена."],
+    [242, "Back", "Назад"]
+  ],
+  "54036": [
+    [15, "Wait — Love", "Ждать — Любовь"]
+  ],
+  "54037": [
+    [20, "Order her to come — Obedience", "Прикажите ей прийти — Послушание"]
+  ],
+  "54038": [
+    [18, "Leave things as they are — Neutral", "Оставляйте вещи такими, какие они есть — Нейтральные"]
+  ],
+  "54039": [
+    [30, "Tiksi lost — Let the situation continue", "Тики проиграл — пусть ситуация продолжается"]
+  ],
+  "54040": [
+    [31, "Tiksi lost — No reward", "Тикси проиграл — без награды"]
+  ],
+  "54041": [
+    [28, "Tiksi lost — Reject her advance", "Тикси проиграла — отвергает свой аванс"]
+  ],
+  "54042": [
+    [30, "Tiksi safe — Ask for nothing", "Тикси сейф — просите ничего"]
+  ],
+  "54043": [
+    [26, "Tiksi safe — Ask for her", "Тикси сейф — Спросите её"]
+  ],
+  "54044": [
+    [26, "The stars are beautiful", "Звёзды прекрасны"]
+  ],
+  "54045": [
+    [23, "The stars are only lights", "Звезды – это всего лишь свет"]
+  ],
+  "54046": [
+    [18, "Return to camp", "В лагерь"]
+  ],
+  "54047": [
+    [15, "Urge Halona to stay", "Призывай Халону остаться"]
+  ],
+  "54048": [
+    [17, "Say nothing", "Промолчать"]
+  ],
+  "54049": [
+    [18, "Suggest something fun", "Предложить забаву"]
+  ],
+  "54050": [
+    [17, "Let it go", "Не настаивать"]
+  ],
+  "54051": [
+    [23, "Wait together — Relationship", "Подождите вместе — Отношения"]
+  ],
+  "54052": [
+    [16, "Force the issue", "Настоять на своём"]
+  ],
+  "54053": [
+    [18, "Try being patient", "Проявить терпение"]
+  ],
+  "54054": [
+    [27, "Let her continue", "Пусть она продолжит"]
+  ],
+  "54055": [
+    [23, "Get out of the water", "Выйти из воды"]
+  ],
+  "54057": [
+    [60, "Wait together — Neutral", "Подождите вместе — Нейтрально"]
+  ],
+  "54059": [
+    [117, "Undiscovered outcome", "Неоткрытый результат"],
+    [176, "Unlocked", "Открыто"],
+    [189, "Locked", "Закрыто"]
+  ],
+  "54063": [
+    [175, "Replay: Relationship", "Воспоминание: отношения"]
+  ],
+  "54064": [
+    [165, "Replay: Neutral", "Повтор: Нейтральный"]
+  ],
+  "54066": [
+    [113, "Replay: Tiksi survived", "Воспроизведение: Тикси выжил"],
+    [239, "Replay: Tiksi was lost", "Повтор: Тикси потерялся"]
+  ],
+  "54068": [
+    [92, "Replay Scene", "Сцена Воспроизведения"]
+  ],
+  "54070": [
+    [227, "Discovered outcomes", "Обнаружены результаты"],
+    [387, "Replay is read-only. Choices here cannot change your journey.", "Воспроизведение только для чтения. Выбор здесь не может изменить твоё путешествие."],
+    [513, "Back", "Назад"]
+  ],
+  "54177": [
+    [75, "Replay source unavailable.", "Источник повтора недоступен."]
+  ],
+  "54196": [
+    [81, "Wildling", "Дикарка"]
+  ],
+  "54208": [
+    [42, "This memory cannot be replayed safely yet.", "Эта память пока не может быть воспроизведена безопасно."]
+  ],
+  "54218": [
+    [18, "Wait.", "Подождать."],
+    [33, "60 Love", "60 Любовь"]
+  ],
+  "54219": [
+    [18, "Order her to come to you.", "Прикажите ей прийти к тебе."],
+    [53, "25 Obedience", "25 Послушание"]
+  ],
+  "54220": [
+    [18, "Leave things as they are.", "Оставляйте вещи такими, какие они есть."]
+  ],
+  "54226": [
+    [21, "Continue", "Продолжить"]
+  ],
+  "54228": [
+    [22, "Let the situation continue", "Не вмешиваться"]
+  ],
+  "54229": [
+    [22, "Stop her", "Остановить её"]
+  ],
+  "54234": [
+    [18, "You don’t need a reward", "Тебе не нужна награда"]
+  ],
+  "54235": [
+    [18, "You don’t want her", "Ты её не хочешь"]
+  ],
+  "54240": [
+    [18, "Nothing", "Ничего"]
+  ],
+  "54241": [
+    [18, "You", "Ты"]
+  ],
+  "54265": [
+    [53, "[Locked]", "[Заблокировано]"]
+  ],
+  "54268": [
+    [125, "This outcome has not been experienced", "Этот результат не был испытан"]
+  ],
+  "54271": [
+    [135, "Continue", "Продолжить"]
+  ],
+  "54273": [
+    [101, "Continue", "Продолжить"]
+  ],
+  "54275": [
+    [97, "← Return to Gallery", "← Вернуться в Галерею"]
+  ],
+  "54336": [
+    [83, "Illustration hidden", "Иллюстрация скрыта"],
+    [107, "Illustration locked", "Иллюстрация заперта"],
+    [164, "Enable the relevant content setting to view this illustration.", "Вкладывайте соответствующую настройку контента для просмотра этой иллюстрации."],
+    [231, "View this illustration during normal play to add it to this save’s Gallery.", "Посмотрите эту иллюстрацию во время обычной игры, чтобы добавить её в галерею этого сохранения."],
+    [344, "Illustration hidden", "Иллюстрация скрыта"],
+    [368, "Undiscovered illustration", "Неоткрытая иллюстрация"],
+    [397, "This illustration is not currently available.", "В настоящее время эта иллюстрация недоступна."],
+    [464, "Back", "Назад"]
+  ],
+  "54343": [
+    [62, "Full-size illustration viewer", "Полноразмерный просмотр иллюстрации"],
+    [190, "← Back", "← Сзади"],
+    [517, "Previous illustration", "Предыдущая иллюстрация"],
+    [1104, "Next illustration", "Следующая иллюстрация"]
+  ],
+  "54392": [
+    [70, "Illustration hidden", "Иллюстрация скрыта"],
+    [126, "Enable Legacy NSFW Art to view this illustration.", "Включите Старые иллюстрации 18+ для просмотра этой иллюстрации."],
+    [180, "Enable NSFW content to view this illustration.", "Включите контент 18+ для просмотра этой иллюстрации."]
+  ],
+  "54586": [
+    [13, "Characters", "Персонажи"]
+  ],
+  "54587": [
+    [20, "Personal stories and relationships.", "Личные истории и отношения."]
+  ],
+  "54592": [
+    [13, "Events", "События"]
+  ],
+  "54593": [
+    [20, "Memorable encounters, rituals, and moments of tribal life.", "Памятные встречи, ритуалы и моменты племенной жизни."]
+  ],
+  "54599": [
+    [13, "Expeditions", "Экспедиции"]
+  ],
+  "54600": [
+    [20, "Encounters and discoveries beyond the settlement.", "Встречи и открытия за пределами поселения."]
+  ],
+  "54606": [
+    [13, "Diplomacy", "Дипломатия"]
+  ],
+  "54607": [
+    [20, "Encounters and interactions with neighboring tribes.", "Встречи и взаимодействие с соседними племенами."]
+  ],
+  "54622": [
+    [14, "Female Love", "Женская любовь"]
+  ],
+  "54623": [
+    [20, "A moonlit visit to the sulfur spring, and the choice to watch or join.", "Лунный визит в серную весну и выбор смотреть или присоединяться."]
+  ],
+  "54624": [
+    [17, "Major Event", "Крупное событие"]
+  ],
+  "54630": [
+    [20, "Get a closer look", "Подойти ближе"]
+  ],
+  "54631": [
+    [20, "Let them have their fun", "Пусть они развлекаются"]
+  ],
+  "54633": [
+    [72, "Leave them to their fun.", "Оставьте их на веселье."]
+  ],
+  "54634": [
+    [88, "Let the night run its course.", "Пусть ночь иссякнет."]
+  ],
+  "54637": [
+    [115, "Two women together at the sulfur spring", "Две женщины вместе на серной весне"],
+    [165, "Female Love — At the Spring", "Женская любовь — на весне"]
+  ],
+  "54638": [
+    [114, "The women continue together", "Женщины продолжают вместе"],
+    [152, "Female Love — Their Fun", "Женская любовь — их веселье"]
+  ],
+  "54639": [
+    [132, "Joining the women at the spring", "Присоединиться к женщинам весной"],
+    [174, "Female Love — A Closer Look I", "Женская любовь — более пристальный взгляд"]
+  ],
+  "54640": [
+    [132, "The encounter continues", "Встреча продолжается"],
+    [166, "Female Love — A Closer Look II", "Женская любовь — более пристальный взгляд II"]
+  ],
+  "54646": [
+    [14, "Moon Rite", "Лунный обряд"]
+  ],
+  "54647": [
+    [20, "A family's enthusiastic request for a blessing beneath the moon.", "Восторженная просьба семьи о благословении под луной."]
+  ],
+  "54648": [
+    [17, "Major Event", "Крупное событие"]
+  ],
+  "54661": [
+    [87, "Call the rite incomplete.", "Назовите обряд неполным."]
+  ],
+  "54663": [
+    [87, "Let the rite stand.", "Пусть обряд встанет."]
+  ],
+  "54664": [
+    [87, "Let the rite stand.", "Пусть обряд встанет."]
+  ],
+  "54667": [
+    [108, "The Moon Rite begins", "Лунный обряд начинается"],
+    [139, "Moon Rite — The Ritual Begins", "Лунный обряд — Начало ритуала"]
+  ],
+  "54668": [
+    [121, "The first test succeeds", "Первый тест увенчался успехом"],
+    [155, "Moon Rite — Endurance Holds", "Лунный обряд — выносливости хватило"]
+  ],
+  "54669": [
+    [109, "The Moon Rite continues", "Лунный обряд продолжается"],
+    [143, "Moon Rite — The Final Blessing", "Лунный обряд — окончательное благословение"]
+  ],
+  "54670": [
+    [110, "The final test succeeds", "Окончательный тест увенчался успехом"],
+    [144, "Moon Rite — Divine Endurance", "Лунный обряд — Божественная выносливость"]
+  ],
+  "54671": [
+    [114, "The blessing is completed", "Благословение завершено"],
+    [150, "Moon Rite — Blessing Complete", "Лунный обряд — благословение получено"]
+  ],
+  "54677": [
+    [14, "Missing Scouts — Cave Encounter", "Пропавшие разведчики — встреча в пещере"]
+  ],
+  "54678": [
+    [20, "The immediate approach to a strange cave and the revels hidden within.", "Непосредственный подход к странной пещере и упивается скрытым внутри."]
+  ],
+  "54679": [
+    [17, "Quest Expedition", "Экспедиция по заданию"]
+  ],
+  "54701": [
+    [109, "Continue", "Продолжить"]
+  ],
+  "54703": [
+    [100, "Return to the Gallery", "Вернуться в Галерею"]
+  ],
+  "54704": [
+    [102, "Return to the Gallery", "Вернуться в Галерею"]
+  ],
+  "54705": [
+    [98, "Continue", "Продолжить"]
+  ],
+  "54706": [
+    [105, "See it", "Посмотреть"]
+  ],
+  "54707": [
+    [94, "Pull back for now", "Пока отступить"]
+  ],
+  "54710": [
+    [126, "The revel inside the cave", "Упиваться внутри пещеры"],
+    [162, "Missing Scouts — Cave Revel", "Пропавшие разведчики — пир в пещере"]
+  ],
+  "54711": [
+    [138, "Indulging in the cave festivities", "Потворствовать пещерным празднествам"],
+    [182, "Missing Scouts — Indulge", "Пропавшие разведчики — поддаться желанию"]
+  ],
+  "54717": [
+    [129, "The late years — bloodline", "Поздние годы — родословная"],
+    [166, "The Late Years — Bloodline", "Поздние годы — потомство"],
+    [283, "Prologue", "Пролог"]
+  ],
+  "54718": [
+    [142, "Hidden Tribe — Take", "Скрытое племя — забрать"],
+    [172, "Hidden Tribe — Take", "Скрытое племя — забрать"]
+  ],
+  "54719": [
+    [142, "Hidden Tribe — Sway", "Скрытое племя — Внушение"],
+    [172, "Hidden Tribe — Sway", "Скрытое племя — Внушение"]
+  ],
+  "54720": [
+    [124, "Tribute celebration illustration 1", "Иллюстрация празднования дани 1"],
+    [169, "Tribute — Illustration 1", "Трибьют — Иллюстрация 1"]
+  ],
+  "54721": [
+    [124, "Tribute celebration illustration 2", "Иллюстрация празднования дани 2"],
+    [169, "Tribute — Illustration 2", "Трибьют — Иллюстрация 2"]
+  ],
+  "54722": [
+    [124, "Tribute celebration illustration 3", "Иллюстрация празднования дани 3"],
+    [169, "Tribute — Illustration 3", "Трибьют — Иллюстрацию 3"]
+  ],
+  "54723": [
+    [124, "Tribute celebration illustration 4", "Иллюстрация празднования празднования 4"],
+    [169, "Tribute — Illustration 4", "Трибьют — Иллюстрация 4"]
+  ],
+  "54724": [
+    [124, "Tribute celebration illustration 5", "Иллюстрация празднования празднования 5"],
+    [169, "Tribute — Illustration 5", "Трибьют — Иллюстрация 5"]
+  ],
+  "54725": [
+    [124, "Tribute celebration illustration 6", "Иллюстрация празднования празднования 6"],
+    [169, "Tribute — Illustration 6", "Трибьют — Иллюстрация 6"]
+  ],
+  "54726": [
+    [144, "Friendly Visit — Large Gift", "Дружелюбный визит — Большой подарок"],
+    [182, "Friendly Visit — Large Gift", "Дружелюбный визит — Большой подарок"]
+  ],
+  "54727": [
+    [138, "Friendly Visit — Charisma", "Дружеский визит — Обаяние"],
+    [174, "Friendly Visit — Charisma", "Дружеский визит — Обаяние"]
+  ],
+  "54873": [
+    [116, "scenes", "сцены"]
+  ],
+  "54874": [
+    [316, "Collection", "Коллекция"],
+    [526, "images", "изображения"],
+    [593, "Open collection", "Открытая коллекция"]
+  ],
+  "54876": [
+    [22, "Scenes and illustrations collected during this journey.", "Сцены и иллюстрации, собранные во время этого путешествия."]
+  ],
+  "54877": [
+    [201, "Gallery & Memories", "Галерея и воспоминания"]
+  ],
+  "54887": [
+    [33, "Unlocked", "Открыто"],
+    [59, "Hidden", "Скрыто"],
+    [70, "Locked", "Закрыто"]
+  ],
+  "54891": [
+    [66, "Illustration", "Иллюстрация"]
+  ],
+  "54892": [
+    [78, "Illustration hidden", "Иллюстрация скрыта"],
+    [102, "Undiscovered illustration", "Неоткрытая иллюстрация"]
+  ],
+  "54893": [
+    [67, "Enable the relevant content setting to view this illustration.", "Вкладывайте соответствующую настройку контента для просмотра этой иллюстрации."],
+    [134, "This illustration has not been viewed during this journey.", "Эта иллюстрация не была просмотрена во время этого путешествия."]
+  ],
+  "54895": [
+    [130, "Open", "Открыть"],
+    [197, "Hidden", "Скрыто"],
+    [208, "Locked", "Закрыто"]
+  ],
+  "54897": [
+    [54, "No illustrations are registered here yet.", "Иллюстрации здесь пока не зарегистрированы."]
+  ],
+  "54905": [
+    [192, "Undiscovered memory", "Неоткрытая память"],
+    [257, "Continue your journey to discover this scene.", "Продолжишь своё путешествие, чтобы обнаружить эту сцену."]
+  ],
+  "54906": [
+    [50, "Locked", "Закрыто"],
+    [179, "View", "Смотреть"]
+  ],
+  "54908": [
+    [54, "No scenes are registered here yet.", "Сцен здесь пока не зарегистрировано."]
+  ],
+  "54914": [
+    [227, "Scenes (", "Сцены ("],
+    [479, "Images (", "Изображения ("]
+  ],
+  "54923": [
+    [432, "scenes", "сцены"],
+    [512, "images", "изображения"],
+    [579, "Open collection", "Открытая коллекция"]
+  ],
+  "54943": [
+    [177, "Characters", "Персонажи"]
+  ],
+  "54948": [
+    [13, "Wait — Love", "Ждать — Любовь"],
+    [39, "Order her to come — Obedience", "Прикажите ей прийти — Послушание"],
+    [81, "Leave things as they are — Neutral", "Оставляйте вещи такими, какие они есть — Нейтральные"]
+  ],
+  "54949": [
+    [28, "Tiksi lost — Let the situation continue", "Тики проиграл — пусть ситуация продолжается"],
+    [93, "Tiksi lost — No reward", "Тикси проиграл — без награды"],
+    [138, "Tiksi lost — Reject her advance", "Тикси проиграла — отвергает свой аванс"]
+  ],
+  "54950": [
+    [28, "Tiksi safe — Ask for nothing", "Тикси сейф — просите ничего"],
+    [77, "Tiksi safe — Ask for her", "Тикси сейф — Спросите её"]
+  ],
+  "54951": [
+    [24, "The stars are beautiful", "Звёзды прекрасны"],
+    [65, "The stars are only lights", "Звезды – это всего лишь свет"],
+    [103, "Return to camp", "В лагерь"],
+    [127, "Urge Halona to stay", "Призывай Халону остаться"],
+    [158, "Say nothing", "Промолчать"]
+  ],
+  "54952": [
+    [16, "Suggest something fun", "Предложить забаву"],
+    [49, "Let it go", "Не настаивать"],
+    [76, "Wait together — Relationship", "Подождите вместе — Отношения"]
+  ],
+  "54953": [
+    [14, "Force the issue", "Настоять на своём"],
+    [42, "Try being patient", "Проявить терпение"],
+    [81, "Let her continue", "Пусть она продолжит"],
+    [115, "Get out of the water", "Выйти из воды"]
+  ],
+  "54954": [
+    [13, "Let them have their fun", "Пусть они развлекаются"],
+    [51, "Get a closer look", "Подойти ближе"]
+  ],
+  "54955": [
+    [15, "Refuse the rite", "Откажись от обряда"],
+    [46, "First Endurance check failed", "Первая проверка на выносливость не удалась"],
+    [90, "First Endurance check passed", "Первая проверка на выносливость прошла"],
+    [134, "Final Endurance check failed", "Окончательная проверка на выносливость провалилась"],
+    [178, "Final Endurance check passed", "Окончательная проверка на выносливость прошла"]
+  ],
+  "54956": [
+    [20, "Ghost Walk — Focus", "Призрачная прогулка — Сосредоточение"],
+    [57, "Ghost Walk — Indulge", "Призрачный шаг — поддаться желанию"],
+    [103, "Sneak with Kael — Endurance failed", "Прокрасться с Каэлом — не хватило выносливости"],
+    [160, "Sneak with Kael — Wisdom failed", "Прокрасться с Каэлом — не хватило мудрости"],
+    [214, "Sneak with Kael — Wisdom passed", "Прокрасться с Каэлом — проверка мудрости пройдена"]
+  ],
+  "54958": [
+    [77, "Wait together — Neutral", "Подождите вместе — Нейтрально"]
+  ],
+  "54972": [
+    [59, "Memory locked", "Память заперта"],
+    [80, "Experience this scene during the current journey to replay it here.", "Испытайте эту сцену во время текущего путешествия, чтобы переиграть её здесь."],
+    [161, "Undiscovered memory", "Неоткрытая память"],
+    [184, "This scene has not been encountered.", "Эта сцена не была встречена."],
+    [242, "Back", "Назад"]
+  ],
+  "54976": [
+    [145, "Undiscovered outcome", "Неоткрытый результат"],
+    [204, "Unlocked", "Открыто"],
+    [217, "Locked", "Закрыто"]
+  ],
+  "54980": [
+    [175, "Replay: Relationship", "Воспоминание: отношения"]
+  ],
+  "54981": [
+    [165, "Replay: Neutral", "Повтор: Нейтральный"]
+  ],
+  "54983": [
+    [113, "Replay: Tiksi survived", "Воспроизведение: Тикси выжил"],
+    [239, "Replay: Tiksi was lost", "Повтор: Тикси потерялся"]
+  ],
+  "54985": [
+    [92, "Replay Scene", "Сцена Воспроизведения"]
+  ],
+  "54987": [
+    [227, "Discovered outcomes", "Обнаружены результаты"],
+    [387, "Replay is read-only. Choices here cannot change your journey.", "Воспроизведение только для чтения. Выбор здесь не может изменить твоё путешествие."],
+    [513, "Back", "Назад"]
+  ],
+  "55018": [
+    [75, "Replay source unavailable.", "Источник повтора недоступен."]
+  ],
+  "55051": [
+    [81, "Wildling", "Дикарка"]
+  ],
+  "55063": [
+    [42, "This memory cannot be replayed safely yet.", "Эта память пока не может быть воспроизведена безопасно."]
+  ],
+  "55073": [
+    [20, "Refuse", "Отказаться"]
+  ],
+  "55074": [
+    [20, "Agree to it", "Согласиться"],
+    [41, "First check failed", "Первая проверка не удалась"]
+  ],
+  "55075": [
+    [20, "Agree to it", "Согласиться"],
+    [41, "First check passed", "Первая проверка прошла"]
+  ],
+  "55080": [
+    [20, "Continue the rite", "Продолжить обряд"],
+    [47, "Final check failed", "Окончательная проверка провалилась"]
+  ],
+  "55081": [
+    [20, "Continue the rite", "Продолжить обряд"],
+    [47, "Final check passed", "Окончательная проверка прошла"]
+  ],
+  "55088": [
+    [20, "Sneak in by yourself", "Пойти одному"],
+    [50, "Ghost Walk", "Призрачный шаг"]
+  ],
+  "55089": [
+    [20, "Sneak closer with Kael", "Подойти вместе с Каэлом"],
+    [52, "Endurance failed", "Выносливость не удалась"]
+  ],
+  "55090": [
+    [20, "Sneak closer with Kael", "Подойти вместе с Каэлом"],
+    [52, "Wisdom failed", "Мудрость провалилась"]
+  ],
+  "55091": [
+    [20, "Sneak closer with Kael", "Подойти вместе с Каэлом"],
+    [52, "Wisdom passed", "Мудрость прошла"]
+  ],
+  "55096": [
+    [20, "Focus", "Сосредоточение"]
+  ],
+  "55097": [
+    [20, "Indulge yourself", "Поддаться желанию"]
+  ],
+  "55122": [
+    [53, "[Locked]", "[Заблокировано]"]
+  ],
+  "55125": [
+    [125, "This outcome has not been experienced", "Этот результат не был испытан"]
+  ],
+  "55128": [
+    [135, "Continue", "Продолжить"]
+  ],
+  "55130": [
+    [101, "Continue", "Продолжить"]
+  ],
+  "55132": [
+    [101, "← Return to Gallery", "← Вернуться в Галерею"]
+  ],
+  "55191": [
+    [83, "Illustration hidden", "Иллюстрация скрыта"],
+    [107, "Illustration locked", "Иллюстрация заперта"],
+    [164, "Enable the relevant content setting to view this illustration.", "Вкладывайте соответствующую настройку контента для просмотра этой иллюстрации."],
+    [231, "View this illustration during normal play to add it to this save’s Gallery.", "Посмотрите эту иллюстрацию во время обычной игры, чтобы добавить её в галерею этого сохранения."],
+    [344, "Illustration hidden", "Иллюстрация скрыта"],
+    [368, "Undiscovered illustration", "Неоткрытая иллюстрация"],
+    [397, "This illustration is not currently available.", "В настоящее время эта иллюстрация недоступна."],
+    [464, "Back", "Назад"]
+  ],
+  "55199": [
+    [62, "Full-size illustration viewer", "Полноразмерный просмотр иллюстрации"],
+    [186, "← Back", "← Сзади"],
+    [501, "Previous illustration", "Предыдущая иллюстрация"],
+    [1088, "Next illustration", "Следующая иллюстрация"]
+  ],
+  "55348": [
+    [11, "Vela", "Вела"]
+  ],
+  "55349": [
+    [18, "Encounters with Vela in Mishan's Gathering House.", "Встреча с Велой в Сборном доме Мишана."]
+  ],
+  "55359": [
+    [12, "An Evening with Vela", "Вечер с Велой"]
+  ],
+  "55360": [
+    [18, "Encounters with Vela in Mishan's Gathering House.", "Встреча с Велой в Сборном доме Мишана."]
+  ],
+  "55361": [
+    [15, "Mishan Infiltration", "Проникновение в Мишан"]
+  ],
+  "55370": [
+    [65, "Get up and leave.", "Вставай и уходи."]
+  ],
+  "55371": [
+    [62, "Continue", "Продолжить"]
+  ],
+  "55374": [
+    [106, "Vela approaching you inside the Gathering House", "Вела приближается к тебе внутри Собрательного дома"],
+    [164, "An Evening with Vela — Approach", "Вечер с Велой — Подход"]
+  ],
+  "55375": [
+    [101, "Vela encounter — oral route", "Встреча Вела — устный маршрут"],
+    [139, "An Evening with Vela — Oral", "Вечер с Велой — Оральный"]
+  ],
+  "55376": [
+    [107, "Vela encounter — vaginal route", "Встреча Вела — вагинальный маршрут"],
+    [148, "An Evening with Vela — Vaginal", "Вечер с Велой — Вагинал"]
+  ],
+  "55377": [
+    [98, "Vela encounter — anal route", "Встреча Вела — анальный маршрут"],
+    [136, "An Evening with Vela — Anal", "Вечер с Вела — Анал"]
+  ],
+  "55515": [
+    [27, "Oral encounter", "Устная встреча"],
+    [53, "Vaginal encounter", "Вагинальная встреча"],
+    [79, "Anal encounter", "Анальная встреча"],
+    [105, "Decline / Leave", "Снижение / Отпуск"]
+  ],
+  "55516": [
+    [38, "Encounter", "Встреча"]
+  ],
+  "55523": [
+    [14, "Oral encounter", "Устная встреча"],
+    [40, "Vaginal encounter", "Вагинальная встреча"],
+    [66, "Anal encounter", "Анальная встреча"],
+    [92, "Decline / Leave", "Снижение / Отпуск"]
+  ],
+  "55538": [
+    [167, "Unlocked", "Открыто"],
+    [180, "Locked", "Закрыто"]
+  ],
+  "55541": [
+    [141, "Replay:", "Повтор:"]
+  ],
+  "55543": [
+    [227, "Discovered outcomes", "Обнаружены результаты"],
+    [387, "Replay is read-only. Choices here cannot change your journey.", "Воспроизведение только для чтения. Выбор здесь не может изменить твоё путешествие."],
+    [513, "Back", "Назад"]
+  ],
+  "55569": [
+    [46, "This memory cannot be replayed safely yet.", "Эта память пока не может быть воспроизведена безопасно."]
+  ],
+  "55590": [
+    [181, "Charisma Check", "Проверка обаяния"],
+    [245, "PASSED", "УСПЕХ"],
+    [256, "FAILED", "НЕУДАЧА"],
+    [326, "Roll", "Бросок"],
+    [445, "Charisma + d20 vs DC", "Обаяние + d20 против СЛ"]
+  ],
+  "55625": [
+    [76, "Continue", "Продолжить"]
+  ],
+  "55628": [
+    [70, "Not interested.", "Не заинтересован."],
+    [90, "Not tonight.", "Не сегодня."],
+    [139, "You probably don’t need to pay.", "Возможно, тебе не нужно платить."],
+    [204, "Return to Gallery", "К галерее"],
+    [257, "Make it worth her time.", "Сделай так, чтобы это стоило её времени."],
+    [285, "Convince her your offer is worth it.", "Убедишь её, что твоё предложение того стоит."]
+  ],
+  "55632": [
+    [60, "Leave it.", "Оставь это."],
+    [106, "Add enough to satisfy her.", "Добавьте достаточно, чтобы удовлетворить её."],
+    [137, "Continue", "Продолжить"]
+  ],
+  "55635": [
+    [92, "Go with her.", "Иди с ней."]
+  ],
+  "55637": [
+    [129, "I want your mouth.", "Я хочу твой рот."],
+    [178, "I want your ass", "Хочу тебя сзади"],
+    [198, "I want to fuck you", "Я хочу тебя трахнуть."]
+  ],
+  "55639": [
+    [74, "Get up and leave.", "Вставай и уходи."]
+  ],
+  "55641": [
+    [101, "← Return to Gallery", "← Вернуться в Галерею"]
+  ],
+  "55870": [
+    [65, "Situational", "Прочее"]
+  ],
+  "55876": [
+    [84, "Unknown", "Неизвестно"]
+  ],
+  "55877": [
+    [65, "Unknown Season", "Сезон неизвестен"]
+  ],
+  "55935": [
+    [22, "Food", "Еда"]
+  ],
+  "55936": [
+    [7, "Food was shaped by passive gathering, hunting, upkeep, and any turn events that altered stores.", "На запасы еды влияют пассивный сбор, охота, расход на содержание и события хода."]
+  ],
+  "55937": [
+    [14, "Passive", "Приток"],
+    [25, "Passive Food", "Пассивный приток еды"],
+    [54, "Season:", "Сезон:"],
+    [76, "| Tile:", "· Клетка:"],
+    [97, "Game", "Дичь"]
+  ],
+  "55938": [
+    [14, "Situational", "Прочее"],
+    [29, "Hunt Game Bonus", "Прибавка за охоту"],
+    [61, "Extra food pushed on top of passive generation this turn.", "Дополнительная добыча сверх пассивного притока за этот ход."]
+  ],
+  "55939": [
+    [14, "Upkeep", "Расход"],
+    [24, "Food Upkeep", "Питание жителей"],
+    [85, "Population consumption paid this turn.", "Еда, потраченная на жителей в этот ход."]
+  ],
+  "55940": [
+    [14, "Upkeep", "Расход"],
+    [24, "Followers", "Спутники"],
+    [85, "Camp follower upkeep paid this turn.", "Еда, потраченная на спутников в этот ход."]
+  ],
+  "55941": [
+    [14, "Upkeep", "Расход"],
+    [24, "Prisoners", "Пленники"],
+    [85, "Prisoner rations paid this turn.", "Еда, потраченная на пленников в этот ход."]
+  ],
+  "55942": [
+    [14, "Upkeep", "Расход"],
+    [24, "Spoilage", "Порча"],
+    [80, "Unpreserved Food that rotted after everyone had eaten.", "Свежая еда, испортившаяся после того, как все поели."]
+  ],
+  "55943": [
+    [14, "Situational", "Прочее"],
+    [29, "Preservation Loss", "Потери при заготовке"],
+    [104, "Food lost while drying and smoking stores into Preserved Food.", "Потери еды при сушке и копчении запасов."]
+  ],
+  "55944": [
+    [20, "Preserved by Preserve Food", "Заготовлено по плану «Запасти еду»"],
+    [69, "Unpreserved Food dried and smoked into Preserved Food this turn. Moved between stores; the total is unchanged.", "Еда, высушенная и закопчённая за ход. Переведена из свежих запасов в заготовленные. Общий запас не изменился."]
+  ],
+  "55945": [
+    [20, "Preserved by Shared Provisions", "Заготовлено благодаря общим припасам"],
+    [73, "Unpreserved Food set aside by the Federation's shared stores before spoilage. Moved between stores; the total is unchanged.", "Часть свежей еды, отложенная союзом до порчи. Переведена из свежих запасов в заготовленные. Общий запас не изменился."]
+  ],
+  "55946": [
+    [14, "Situational", "Прочее"],
+    [29, "Other Food Changes", "Другие изменения запасов еды"],
+    [62, "Events, raids, trades, and other food shifts.", "События, набеги, торговля и прочие изменения."]
+  ],
+  "55948": [
+    [27, "Resources", "Материалы"]
+  ],
+  "55949": [
+    [7, "Resources mostly reflect gathering work, scouting salvage, and any incidental gains or losses.", "Количество материалов зависит в основном от сбора, находок разведчиков, случайных приобретений и потерь."]
+  ],
+  "55950": [
+    [14, "Passive", "Приток"],
+    [25, "Passive Gathering", "Пассивный сбор"],
+    [63, "Materials gathered by the camp over the turn.", "Материалы, собранные в лагере за этот ход."]
+  ],
+  "55951": [
+    [14, "Plans", "Планы"],
+    [23, "Gathering Plans", "Сбор по плану"],
+    [61, "Resources brought in through direct gathering work.", "Материалы, полученные при целенаправленном сборе."]
+  ],
+  "55952": [
+    [14, "Situational", "Прочее"],
+    [29, "Scout Salvage", "Находки разведчиков"],
+    [64, "Small resource gains recovered through scouting and salvage.", "Немного материалов, найденных во время разведки и поиска полезных вещей."]
+  ],
+  "55953": [
+    [14, "Upkeep", "Расход"],
+    [24, "Position Upkeep", "Содержание должностей"],
+    [91, "Resources consumed by staffed camp positions.", "Материалы, потраченные на занятые должности в лагере."]
+  ],
+  "55954": [
+    [14, "Situational", "Прочее"],
+    [29, "Other Resource Changes", "Другие изменения запасов материалов"],
+    [70, "Events and edge-case shifts not covered by your plans.", "События и особые обстоятельства, не учтённые в планах."]
+  ],
+  "55956": [
+    [23, "Goods", "Товары"]
+  ],
+  "55957": [
+    [7, "Goods track finished crafting output and any unusual spending or loss to the stockpile.", "Здесь учитываются готовые изделия, а также необычные расходы и потери товаров."]
+  ],
+  "55958": [
+    [14, "Plans", "Планы"],
+    [23, "Crafted Goods", "Изготовленные товары"],
+    [54, "Finished goods produced through crafting this turn.", "Готовые изделия, созданные за этот ход."]
+  ],
+  "55959": [
+    [14, "Loss", "Убыль"],
+    [22, "Goods Spent", "Израсходованные товары"],
+    [79, "Goods consumed, traded, or otherwise spent.", "Товары, которые использовали, обменяли или потратили иным способом."]
+  ],
+  "55960": [
+    [14, "Situational", "Прочее"],
+    [29, "Other Goods Changes", "Другие изменения запасов товаров"],
+    [64, "Events and edge-case changes to your stockpile.", "События и особые обстоятельства, повлиявшие на запасы."]
+  ],
+  "55962": [
+    [27, "Stability", "Порядок"]
+  ],
+  "55963": [
+    [7, "Stability reflects how well your plans and events held the camp together this turn.", "Порядок отражает, насколько твои решения и события этого хода сплотили людей в лагере."]
+  ],
+  "55964": [
+    [14, "Plans", "Планы"],
+    [23, "Train Hunters", "Учения охотников"],
+    [59, "Training sharpened discipline and camp readiness.", "Обучение укрепило дисциплину и повысило боеготовность лагеря."]
+  ],
+  "55965": [
+    [14, "Plans", "Планы"],
+    [23, "Hold Council", "Созвать совет"],
+    [57, "Council work steadied your people and reduced strain.", "Совет успокоил людей и снял напряжение."]
+  ],
+  "55966": [
+    [14, "Plans", "Планы"],
+    [23, "Fortify Camp", "Укрепить лагерь"],
+    [57, "Camp defenses improved order and confidence.", "Укрепления помогли поддержать порядок и придали людям уверенности."]
+  ],
+  "55967": [
+    [14, "Plans", "Планы"],
+    [23, "Relocate Camp", "Перенести лагерь"],
+    [59, "Migration work changed how secure the camp felt.", "Подготовка к переселению повлияла на чувство безопасности в лагере."]
+  ],
+  "55968": [
+    [14, "Situational", "Прочее"],
+    [29, "Other Stability Changes", "Другие изменения порядка"],
+    [72, "Events, shocks, and side effects that touched stability.", "События, потрясения и побочные последствия, повлиявшие на порядок."]
+  ],
+  "55970": [
+    [22, "Zeal", "Рвение"]
+  ],
+  "55971": [
+    [7, "Zeal rose or fell through omens, ritual work, and whatever stirred your people this turn.", "На рвение повлияли знамения, обряды и всё, что волновало людей в этот ход."]
+  ],
+  "55972": [
+    [14, "Plans", "Планы"],
+    [23, "Interpret Omens", "Толковать знамения"],
+    [53, "Ritual and omen-reading changed the tribe's fervor.", "Обряды и толкование знамений изменили рвение племени."]
+  ],
+  "55973": [
+    [14, "Situational", "Прочее"],
+    [29, "Other Zeal Changes", "Другие изменения рвения"],
+    [62, "Events and outcomes that stirred fervor or doubt.", "События и решения, которые пробудили в людях пыл или сомнения."]
+  ],
+  "55975": [
+    [22, "Population", "Население"]
+  ],
+  "55976": [
+    [7, "Population tracks growth, deaths, and any unusual shifts in tribe size.", "Здесь учитываются прирост населения, смерти и необычные изменения численности племени."]
+  ],
+  "55977": [
+    [14, "Plans", "Планы"],
+    [23, "Procreation", "Размножение"],
+    [54, "Population added through deliberate family effort.", "Прирост населения благодаря усилиям семей."]
+  ],
+  "55978": [
+    [14, "Situational", "Прочее"],
+    [29, "Other Population Changes", "Другие изменения населения"],
+    [67, "Events and edge-case shifts that changed tribe size.", "События и особые обстоятельства, повлиявшие на численность племени."]
+  ],
+  "55980": [
+    [24, "Belief", "Вера"]
+  ],
+  "55981": [
+    [7, "Belief captures the spiritual momentum left behind by the turn's outcomes.", "Вера отражает духовный подъём племени по итогам хода."]
+  ],
+  "55982": [
+    [14, "Passive", "Приток"],
+    [25, "Population", "Население"],
+    [57, "Belief generated by your own population and Zeal.", "Вера, которую дают численность и рвение племени."]
+  ],
+  "55983": [
+    [14, "Passive", "Приток"],
+    [25, "Hidden Faith", "Тайная вера"],
+    [55, "Belief carried to you by the Strange Cult within Mishan.", "Вера, которую приносит тебе странный культ в Мишане."]
+  ],
+  "55984": [
+    [60, "Belief contributed through the federation.", "Вклад союза в твою веру."]
+  ],
+  "55985": [
+    [14, "Situational", "Прочее"],
+    [29, "Other Belief Changes", "Другие изменения веры"],
+    [66, "Additional spiritual shifts not covered by the main gain line.", "Дополнительные изменения веры помимо основного прироста."]
+  ],
+  "55995": [
+    [21, "The season passed with little change, and the tribe held its ground.", "Сезон прошёл без особых перемен. Племя сохранило свои позиции."]
+  ],
+  "55997": [
+    [19, "The tribe's greatest rise came in", "Наибольший прирост у племени за сезон —"],
+    [89, ", while the hardest strain fell on", ", а наибольшая убыль —"]
+  ],
+  "55999": [
+    [19, "The tribe gathered strength above all in", "Больше всего вырос показатель"],
+    [97, "this turn.", "за этот ход."]
+  ],
+  "56001": [
+    [19, "The season pressed hardest against your", "Больше всего за сезон пострадал показатель"]
+  ],
+  "56005": [
+    [41, "Food is slipping", "Запасы еды убывают"],
+    [67, "Upkeep and other pressures beat your incoming food by", "Расходы на содержание и прочие потери превысили поступления на"],
+    [142, "this turn.", "за этот ход."]
+  ],
+  "56006": [
+    [45, "Resources tightened", "Материалов стало меньше"],
+    [74, "You lost or spent more resources than you brought in this turn.", "За этот ход ты потерял или потратил больше материалов, чем получил."]
+  ],
+  "56007": [
+    [46, "Camp order weakened", "В лагере неспокойно"],
+    [75, "Stability fell by", "Порядок снизился на"],
+    [118, ", which can make later pressure harder to absorb.", ". Теперь племени будет труднее справиться с новыми испытаниями."]
+  ],
+  "56008": [
+    [40, "Population fell", "Убыль населения"],
+    [65, "Your tribe ended the turn smaller than it began.", "К концу хода в племени осталось меньше людей, чем было в начале."]
+  ],
+  "56009": [
+    [60, "No immediate crisis", "Срочных проблем нет"],
+    [111, "took the sharpest hit, but no category demands emergency action.", "— здесь потери заметнее всего, но ни один показатель не требует срочных мер."]
+  ],
+  "56010": [
+    [44, "Steady turn", "Спокойный ход"],
+    [65, "Nothing swung hard enough to demand urgent action next turn.", "Ни одно изменение не требует срочных действий на следующем ходу."]
+  ],
+  "56018": [
+    [61, "Season complete", "Сезон завершён"]
+  ],
+  "56043": [
+    [24, "Season Ledger", "Итоги сезона"]
+  ],
+  "56049": [
+    [67, "No completed ledger is available for this older turn.", "Для этого старого хода нет подробного отчёта."]
+  ],
+  "56057": [
+    [63, "View details", "Подробнее"]
+  ],
+  "56077": [
+    [31, "No comparable seasonal changes were recorded.", "Нет данных для сравнения изменений за сезон."]
+  ],
+  "56101": [
+    [27, "Why it changed", "Причины перемен"]
+  ],
+  "56105": [
+    [66, "This older report does not contain this category.", "Этот более старый отчет не содержит этой категории."]
+  ],
+  "56137": [
+    [27, "No detailed contributions were recorded for this category.", "Никаких подробных взносов по этой категории не было зарегистрировано."]
+  ],
+  "56144": [
+    [32, "Start", "Начать"],
+    [79, "Final total", "Итог"]
+  ],
+  "56163": [
+    [52, "Not recorded", "Нет данных"],
+    [69, "Total", "Итого"]
+  ],
+  "56176": [
+    [60, "Largest changes", "Главные изменения"]
+  ],
+  "56186": [
+    [31, "No category dominated the turn.", "Ни один показатель не выделялся на этом ходу."]
+  ],
+  "56192": [
+    [62, "Next turn", "Следующий ход"]
+  ],
+  "56215": [
+    [82, "Hide details", "Свернуть"],
+    [99, "View details", "Подробнее"]
+  ],
+  "56240": [
+    [11, "Food", "Еда"]
+  ],
+  "56241": [
+    [16, "Resources", "Материалы"]
+  ],
+  "56242": [
+    [12, "Goods", "Товары"]
+  ],
+  "56243": [
+    [11, "Population", "Население"]
+  ],
+  "56244": [
+    [13, "Belief", "Вера"]
+  ],
+  "56245": [
+    [11, "Zeal", "Рвение"]
+  ],
+  "56246": [
+    [16, "Stability", "Порядок"]
+  ],
+  "56326": [
+    [69, "Major Event", "Важное событие"],
+    [85, "Event", "Событие"]
+  ],
+  "56389": [
+    [44, "Council matter counts", "Подсчеты вопросов Совета"]
+  ],
+  "56408": [
+    [29, "Decisions", "Решения"]
+  ],
+  "56409": [
+    [29, "Opportunities", "Возможности"]
+  ],
+  "56410": [
+    [29, "Camp Reports", "В лагере"]
+  ],
+  "56411": [
+    [29, "Foreign Reports", "За границей"]
+  ],
+  "56433": [
+    [27, "Decisions Before the Fire", "Решения у костра"]
+  ],
+  "56434": [
+    [27, "Matters of Weight", "Важные дела"]
+  ],
+  "56435": [
+    [27, "Camp Chronicle", "Летопись лагеря"]
+  ],
+  "56465": [
+    [27, "A matter of weight waits for your judgment.", "Важное дело ждёт твоего решения."]
+  ],
+  "56466": [
+    [27, "A quieter matter stirs at the edge of camp.", "На краю лагеря происходит кое-что менее заметное."]
+  ],
+  "56486": [
+    [47, "Major Event", "Крупное событие"],
+    [63, "Minor Event", "Малое событие"]
+  ],
+  "56490": [
+    [56, "Response Required", "Нужно решение"],
+    [92, "Optional Response", "Решение по желанию"],
+    [114, "Informational", "Для сведения"]
+  ],
+  "56500": [
+    [47, "Moonlit", "Лунный свет"]
+  ],
+  "56504": [
+    [47, "Cursed", "Проклятый"]
+  ],
+  "56510": [
+    [62, "Still Available", "Ещё доступно"],
+    [82, "Closed", "Закрыто"]
+  ],
+  "56511": [
+    [23, "This Turn", "В этот ход"]
+  ],
+  "56520": [
+    [74, "Major Event", "Крупное событие"],
+    [90, "Event", "Событие"]
+  ],
+  "56536": [
+    [47, "Action available", "Можно ответить"]
+  ],
+  "56551": [
+    [59, "Resolved", "Решено"],
+    [72, "Face Event", "Рассмотреть"]
+  ],
+  "56567": [
+    [155, "Hide Details", "Свернуть"],
+    [172, "Read Details", "Подробнее"]
+  ],
+  "56576": [
+    [101, "Hide Details", "Свернуть"],
+    [118, "Read Details", "Подробнее"]
+  ],
+  "56614": [
+    [56, "Event image", "Образ событий"]
+  ],
+  "56634": [
+    [56, "This event passed without fanfare, but it still leaves its mark.", "Это событие прошло почти незаметно, но всё же оставило след."]
+  ],
+  "56663": [
+    [71, "Response closed", "Дело закрыто"],
+    [91, "Your response", "Твой ответ"]
+  ],
+  "56666": [
+    [84, "This matter is no longer actionable.", "Этот вопрос больше не является действенным."]
+  ],
+  "56667": [
+    [59, "Choose deliberately. Costs are checked again when selected.", "Выбор намеренно. Расходы проверяются повторно при выборе."]
+  ],
+  "56697": [
+    [132, "— Completed", "— Завершено"]
+  ],
+  "56699": [
+    [93, "Unavailable", "Недоступно"]
+  ],
+  "56716": [
+    [107, "The response could not be applied.", "Не удалось применить решение."]
+  ],
+  "56734": [
+    [63, "Response recorded", "Решение принято"]
+  ],
+  "56739": [
+    [63, "Response in progress", "Решение в процессе"]
+  ],
+  "56755": [
+    [77, "Leave this matter", "Оставить это дело"]
+  ],
+  "56758": [
+    [90, "This matter could not be dismissed.", "Не удалось отложить дело."]
+  ],
+  "56761": [
+    [63, "Response closed", "Дело закрыто"]
+  ],
+  "56785": [
+    [13, "Decisions Before the Fire", "Решения у костра"]
+  ],
+  "56786": [
+    [13, "These matters require judgment before the season can close.", "Прежде чем сезон закончится, тебе нужно решить эти вопросы."]
+  ],
+  "56790": [
+    [13, "Matters of Weight", "Важные дела"]
+  ],
+  "56791": [
+    [13, "Important memories and opportunities that may be faced later.", "Важные воспоминания и возможности, к которым можно вернуться позже."]
+  ],
+  "56795": [
+    [13, "Camp Chronicle", "Летопись лагеря"]
+  ],
+  "56796": [
+    [13, "The season's quieter happenings, preserved by the fire.", "Здесь, у костра, хранят память о менее заметных событиях сезона."]
+  ],
+  "56848": [
+    [61, "Unknown Camp", "Неизвестный лагерь"]
+  ],
+  "56855": [
+    [58, "Rumor", "Слухи"]
+  ],
+  "56859": [
+    [64, "Vague Rumor", "Слух"]
+  ],
+  "56867": [
+    [61, "The rumor reaches the fire without enough shape to trust.", "До костра дошёл лишь смутный слух. Доверять ему пока рано."]
+  ],
+  "56929": [
+    [19, "No direct matters press on camp tonight. Only the wider world stirs.", "Нет прямой прессы в лагере сегодня вечером. Только более широкий мир вспыхивает."]
+  ],
+  "56930": [
+    [19, "No new omens or disputes trouble the camp this turn.", "Никакие новые предзнаменования или споры не беспокоят лагерь в этот ход."]
+  ],
+  "56943": [
+    [33, "No scouts bring back anything solid enough to pass into rumor tonight.", "Ни один разведчик не возвращает ничего достаточно солидного, чтобы перейти в слухи сегодня вечером."]
+  ],
+  "56974": [
+    [58, "New World Event", "Событие Нового Света"]
+  ],
+  "56975": [
+    [39, "A World Event is reported in the Region", "Сообщается о мировом событии в регионе"]
+  ],
+  "56998": [
+    [35, "Camp Matters", "Дела лагеря"]
+  ],
+  "56999": [
+    [35, "Region", "Регион"]
+  ],
+  "57025": [
+    [12, "God", "Бог"]
+  ],
+  "57038": [
+    [12, "Godling", "Полубог"]
+  ],
+  "57049": [
+    [12, "Mortal", "Смертный"]
+  ],
+  "57205": [
+    [11, "Maker's Yard", "Двор мастеров"]
+  ],
+  "57207": [
+    [18, "A shared work yard where steady hands turn common materials into useful trade goods.", "Общий рабочий двор, где твердые руки превращают обычные материалы в полезные торговые товары."]
+  ],
+  "57217": [
+    [11, "Warrior's Ground", "Площадка воинов"]
+  ],
+  "57219": [
+    [18, "A cleared ground of posts, stones, weapon racks, and marked fighting space where the camp's warriors drill.", "Очищенная земля из столбов, камней, оружейных стеллажей и отмеченного боевого пространства, где тренируются воины лагеря."]
+  ],
+  "57228": [
+    [11, "Red Altar", "Красный алтарь"]
+  ],
+  "57230": [
+    [18, "A blood-marked ritual place where sacrifice is offered as proof of devotion to the power behind the Red Sign.", "Кровавое ритуальное место, где жертвоприношение предлагается в качестве доказательства преданности власти, стоящей за Красным Знаком."]
+  ],
+  "57233": [
+    [94, "Blood Aspect Level 1+", "Уровень Аспекта Крови 1+"]
+  ],
+  "57235": [
+    [68, "Sacrifice", "Жертвоприношение"]
+  ],
+  "57240": [
+    [11, "Hearth Stores", "Запасы очага"]
+  ],
+  "57242": [
+    [18, "Raised racks, lined pits, and sheltered stores keep food and useful materials from going to waste.", "Поднятые стеллажи, облицованные ямы и защищенные магазины удерживают еду и полезные материалы от отходов."]
+  ],
+  "57251": [
+    [11, "Stake Barricades", "Ставки Баррикады"]
+  ],
+  "57253": [
+    [18, "Sharpened stakes, tangled branches, and rough barriers are raised around the camp's vulnerable approaches.", "Заостренные ставки, запутанные ветви и грубые барьеры поднимаются вокруг уязвимых подходов лагеря."]
+  ],
+  "57262": [
+    [11, "Spirit Circle", "Духовный круг"]
+  ],
+  "57264": [
+    [18, "A marked circle of stones, clay figures, ash, and offerings gives the camp a place to heed the unseen.", "Помеченный круг камней, глиняных фигур, пепла и подношения даёт лагерю место, чтобы прислушаться к невидимому."]
+  ],
+  "57273": [
+    [11, "Sacred Seat", "Священное Сиденье"]
+  ],
+  "57275": [
+    [18, "A raised and marked place gives the chieftain a visible seat for sacred judgment, offerings, and ceremony.", "Выращенное и обозначенное место даёт племенному вождю видимое место для священного суда, подношения и церемонии."]
+  ],
+  "57284": [
+    [11, "Gathering Fire", "Сбор огня"]
+  ],
+  "57286": [
+    [18, "A welcoming common fire and sheltered meeting place gives strangers, drifters, and useful hands reason to linger.", "Приветственный обыкновенный огонь и защищенное место встречи дают незнакомцам, бродягам и полезным поводам для задержания."]
+  ],
+  "57295": [
+    [11, "Federation Tent", "Шатёр союза"]
+  ],
+  "57297": [
+    [18, "A dedicated shelter gives allied speakers, envoys, and visiting delegations a place within the camp.", "Специальное убежище предоставляет союзным ораторам, посланникам и посещающим делегациям место в лагере."]
+  ],
+  "57302": [
+    [52, "Active Federation", "Активная Союз"]
+  ],
+  "57351": [
+    [73, "Unknown", "Неизвестно"],
+    [85, "None", "Нет"]
+  ],
+  "57448": [
+    [83, "Seasonal Camp", "Сезонная стоянка"]
+  ],
+  "57488": [
+    [56, "Unknown item", "Неизвестный элемент"],
+    [90, "Unknown construction item:", "Неизвестный элемент строительства:"],
+    [129, "(missing id)", "(отсутствующий id)"]
+  ],
+  "57489": [
+    [115, "is not a supported stackable construction material", "не является поддерживаемым штабелируемым строительным материалом"]
+  ],
+  "57502": [
+    [96, "Unknown Camp Structure", "Неизвестная структура лагеря"]
+  ],
+  "57520": [
+    [39, "Invalid construction quantity for", "Недействительное количество строительства для"],
+    [98, "unknown item", "неизвестный предмет"]
+  ],
+  "57569": [
+    [103, "None", "Нет"]
+  ],
+  "57602": [
+    [66, "or", "или"],
+    [75, "None", "Нет"]
+  ],
+  "57608": [
+    [46, "None", "Нет"]
+  ],
+  "57619": [
+    [84, "Aspect Level", "Уровень Аспекта"],
+    [124, "required Aspect is not active", "Требуемый Аспект не активен"]
+  ],
+  "57624": [
+    [73, "Active Federation", "Активная Союз"],
+    [102, "no Federation is active", "Ни одна Союз не активна"]
+  ],
+  "57626": [
+    [78, "Unknown special requirement", "Неизвестное особое требование"],
+    [117, "unknown special requirement", "неизвестное специальное требование"]
+  ],
+  "57631": [
+    [69, "Unknown Camp Structure", "Неизвестная структура лагеря"],
+    [103, "unknown structure", "неизвестная структура"]
+  ],
+  "57657": [
+    [47, "Need", "Нужно"],
+    [70, "Resources — Have", "Материалы — Иметь"]
+  ],
+  "57659": [
+    [58, "Need", "Нужно"],
+    [98, "— Have", "— Иметь"]
+  ],
+  "57681": [
+    [35, "Construction material payment failed for", "Оплата строительных материалов не удалась"]
+  ],
+  "57692": [
+    [42, "Unknown Camp Work site", "Неизвестное место для стройки"]
+  ],
+  "57693": [
+    [41, "Unknown Camp Structure", "Неизвестная структура лагеря"]
+  ],
+  "57694": [
+    [87, "Site unavailable under current Camp Way", "Сайт недоступен в рамках текущего Уклад лагеря"]
+  ],
+  "57695": [
+    [53, "Site is already occupied", "Сайт уже занят"]
+  ],
+  "57697": [
+    [53, "Requires", "Требуется"]
+  ],
+  "57699": [
+    [97, "Already established elsewhere", "Уже созданные в других местах"]
+  ],
+  "57726": [
+    [42, "Unknown Camp Work site", "Неизвестное место для стройки"]
+  ],
+  "57727": [
+    [48, "No Camp Work is established here", "Лагерная работа здесь не установлена"]
+  ],
+  "57728": [
+    [41, "Unknown Camp Structure", "Неизвестная структура лагеря"]
+  ],
+  "57729": [
+    [68, "Site unavailable under current Camp Way", "Сайт недоступен в рамках текущего Уклад лагеря"]
+  ],
+  "57730": [
+    [60, "Construction is still underway", "Строительство все ещё идёт"]
+  ],
+  "57731": [
+    [66, "Re-establishment is still underway", "Восстановление все ещё идёт"]
+  ],
+  "57732": [
+    [61, "Already established here", "Уже созданный здесь"]
+  ],
+  "57734": [
+    [53, "Requires", "Требуется"]
+  ],
+  "57736": [
+    [86, "Already established elsewhere", "Уже созданные в других местах"]
+  ],
+  "57763": [
+    [42, "Unknown Camp Work site", "Неизвестное место для стройки"]
+  ],
+  "57764": [
+    [62, "No Camp Work is established here", "Лагерная работа здесь не установлена"]
+  ],
+  "57765": [
+    [60, "Initial construction cannot be cancelled", "Первоначальное строительство не может быть отменено"]
+  ],
+  "57778": [
+    [45, "INVALID SITE", "НЕДВИЖИМАЯ САЙТ"]
+  ],
+  "57783": [
+    [31, "EMPTY", "ПУСТОЙ"]
+  ],
+  "57784": [
+    [42, "SITE UNAVAILABLE — CAMP WAY", "НЕДОСТУПНОЕ МЕСТО — ЛАГЕРЬ"],
+    [98, "This fixed site is closed under", "Эта фиксированная площадка закрыта под"]
+  ],
+  "57788": [
+    [38, "CONSTRUCTING —", "КОНСТРУКЦИЯ —"]
+  ],
+  "57789": [
+    [45, "CONSTRUCTION PAUSED — SITE UNAVAILABLE", "СТРОИТЕЛЬСТВО ПРИОСТАНОВЛЕНО — САЙТ НЕДОСТУПЕН"],
+    [190, "remaining; progress is retained.", "Остаться; прогресс сохраняется."]
+  ],
+  "57793": [
+    [40, "RE-ESTABLISHING —", "ВОССТАНОВЛЕНИЕ —"]
+  ],
+  "57794": [
+    [44, "RE-ESTABLISHMENT PAUSED — SITE UNAVAILABLE", "ВОССТАНОВЛЕНИЕ ПРИОСТАНОВЛЕНО — САЙТ НЕДОСТУПЕН"],
+    [205, "remaining; progress is retained.", "Остаться; прогресс сохраняется."]
+  ],
+  "57796": [
+    [59, "SITE UNAVAILABLE — CAMP WAY", "НЕДОСТУПНОЕ МЕСТО — ЛАГЕРЬ"],
+    [139, "remains stored in this fixed site.", "Оставшиеся хранится на этом фиксированном сайте."],
+    [178, "The structure remains stored here.", "Структура хранится здесь."]
+  ],
+  "57798": [
+    [69, "INACTIVE — REQUIRES", "НЕАКТИВНО — ТРЕБРУЕТ"]
+  ],
+  "57799": [
+    [77, "DORMANT —", "ДОРМАНТ —"],
+    [208, "Operating cost is due.", "Эксплуатационные расходы причитаются."]
+  ],
+  "57800": [
+    [33, "ACTIVE", "АКТИВНЫЙ"]
+  ],
+  "57840": [
+    [113, "Resources due", "Причитающиеся материалы"]
+  ],
+  "57841": [
+    [98, "Population sacrifice due", "Народные жертвоприношения причитаются"]
+  ],
+  "57885": [
+    [89, "due", "причитая"],
+    [97, "Operating cost due", "Причитающиеся эксплуатационные расходы"]
+  ],
+  "57967": [
+    [59, "Converts 5 Resources into 1 Goods each active turn", "Конвертирует 5 Материалов в 1 Товары каждый активный ход"]
+  ],
+  "57968": [
+    [109, "final Military Strength", "Окончательная военная мощь"]
+  ],
+  "57970": [
+    [64, "Belief each active turn", "веры за каждый ход работы"]
+  ],
+  "57974": [
+    [17, "; consumes", "; потребляет"],
+    [51, "Population every", "Население все"]
+  ],
+  "57977": [
+    [122, "+10% population-derived Passive Food and Resources", "+10% Пассивные продукты питания и материалы, полученные из населения"]
+  ],
+  "57978": [
+    [132, "% population-derived Passive Food", "Процентная популяционная пассивная еда"]
+  ],
+  "57979": [
+    [140, "% population-derived Passive Resources", "Процентные пассивные материалы, полученные из населения"]
+  ],
+  "57980": [
+    [55, "+2 DEF and +3 Morale when defending this camp", "+2 ЗАЩ и +3 Мораль при защите этого лагеря"]
+  ],
+  "57981": [
+    [56, "+5 Zeal equilibrium", "+5 равновесие зеала"]
+  ],
+  "57982": [
+    [61, "+5 Stability equilibrium", "+5 равновесие устойчивости"]
+  ],
+  "57983": [
+    [60, "Improves the Followers you can recruit", "Улучшает спутников, которых ты можешь набрать"]
+  ],
+  "57984": [
+    [67, "+2 relations per turn with each Federation member", "+2 отношения в обороте с каждым членом Союза"]
+  ],
+  "57985": [
+    [10, "No current effect", "Никакого текущего эффекта"]
+  ],
+  "57990": [
+    [26, "None", "Нет"]
+  ],
+  "57992": [
+    [98, "Resources", "Материалы"]
+  ],
+  "57993": [
+    [88, "Population", "Население"]
+  ],
+  "58001": [
+    [26, "None", "Нет"]
+  ],
+  "58004": [
+    [69, "Sacrifice due", "Жертвоприношение причитается"],
+    [134, "— due now", "— должен быть сейчас"]
+  ],
+  "58006": [
+    [38, "1 Population every 4 active turns — next sacrifice in", "1 Население каждые 4 активных хода — следующая жертва в"]
+  ],
+  "58012": [
+    [74, "Resources", "Материалы"]
+  ],
+  "58017": [
+    [23, "Stewardship: −", "Управление: −"]
+  ],
+  "58025": [
+    [36, "None", "Нет"]
+  ],
+  "58070": [
+    [118, "Tradition", "Традиция"]
+  ],
+  "58076": [
+    [52, "Aspect", "Облик"]
+  ],
+  "58077": [
+    [113, "Aspect", "Облик"]
+  ],
+  "58082": [
+    [79, "Requirements", "Требуется"]
+  ],
+  "58089": [
+    [16, "Confirm Camp Work Replacement", "Подтвердить Замену Работы В Лагере"]
+  ],
+  "58090": [
+    [59, "Replace", "Заменить"],
+    [112, "with", "с"]
+  ],
+  "58091": [
+    [53, "Cost:", "Цена:"],
+    [121, "Build Time:", "Построить время:"]
+  ],
+  "58092": [
+    [8, "The existing Camp Work will be removed.", "Существующий лагерь будет удален."],
+    [59, "No materials will be recovered.", "Материалы не будут найдены."]
+  ],
+  "58093": [
+    [125, "REPLACE", "ЗАМЕНА"],
+    [188, "CANCEL", "ОТКЛОНИТЬ"]
+  ],
+  "58111": [
+    [16, "Dismantle Camp Work", "Демонтация стройки"]
+  ],
+  "58112": [
+    [61, "Dismantle", "Демонтаж"]
+  ],
+  "58113": [
+    [8, "The Camp Work will be removed and the site will become empty.", "Лагерная работа будет удалена, и сайт станет пустым."]
+  ],
+  "58114": [
+    [16, "No materials will be recovered.", "Материалы не будут найдены."]
+  ],
+  "58115": [
+    [132, "DISMANTLE", "ДИСМАНТ"],
+    [199, "CANCEL", "ОТКЛОНИТЬ"]
+  ],
+  "58134": [
+    [27, "REPLACE CAMP WORK — SITE", "ЗАМЕНИТЬ ПОСТРОЙКУ — МЕСТО"],
+    [57, "BUILD AT SITE", "СТРОИТЬ НА МЕСТЕ"]
+  ],
+  "58135": [
+    [98, "Camp Work filters", "Лагерные рабочие фильтры"],
+    [183, "Category", "Категория"]
+  ],
+  "58136": [
+    [115, "ALL", "ВСЕ"]
+  ],
+  "58137": [
+    [112, "TRADITION", "ТРАДИЦИЯ"]
+  ],
+  "58138": [
+    [109, "ASPECT", "АСПЕКТ"]
+  ],
+  "58139": [
+    [134, "BUILDABLE ONLY", "СТРОИТЕЛЬНЫЙ ТОЛЬКО"]
+  ],
+  "58140": [
+    [51, "Replacing this Camp Work removes the existing structure.", "Замена этого лагеря убирает существующую структуру."],
+    [119, "No materials will be recovered.", "Материалы не будут найдены."]
+  ],
+  "58151": [
+    [20, "Cost", "Стоимость"]
+  ],
+  "58152": [
+    [16, "Build", "Сборка"]
+  ],
+  "58153": [
+    [16, "Effect", "Эффект"]
+  ],
+  "58154": [
+    [173, "REPLACE", "ЗАМЕНА"],
+    [185, "BUILD", "СТРОИТ"]
+  ],
+  "58157": [
+    [76, "No Camp Works match this filter.", "Ни один Стройки не соответствует этому фильтру."]
+  ],
+  "58209": [
+    [24, "Requires Sedentary Camp Way", "Требуется Сидячий Лагерь Путь"]
+  ],
+  "58210": [
+    [24, "Requires Migratory Camp Way or a more rooted custom", "Требуется Кочевники Уклад лагеря или более укоренившийся обычай"]
+  ],
+  "58211": [
+    [10, "Always available", "Всегда доступен"]
+  ],
+  "58221": [
+    [70, "remaining", "осталось"]
+  ],
+  "58222": [
+    [32, "Empty site", "Пустой сайт"]
+  ],
+  "58228": [
+    [17, "Empty site", "Пустой сайт"]
+  ],
+  "58229": [
+    [18, "Choose Camp Work", "Выберите стройки"]
+  ],
+  "58230": [
+    [20, "Open site", "Выбрать место"]
+  ],
+  "58231": [
+    [18, "Choose a Camp Work to establish here.", "Выбери, что построить на этом месте."]
+  ],
+  "58233": [
+    [17, "Potential site", "Потенциальный сайт"]
+  ],
+  "58234": [
+    [18, "Unavailable", "Недоступно"]
+  ],
+  "58235": [
+    [20, "Site unavailable", "Место недоступно"]
+  ],
+  "58239": [
+    [18, "Active", "Активно"]
+  ],
+  "58240": [
+    [20, "Active", "Активно"]
+  ],
+  "58242": [
+    [17, "Work in progress", "Работа в процессе осуществления"]
+  ],
+  "58244": [
+    [20, "Constructing", "Конструкция"]
+  ],
+  "58247": [
+    [17, "Work paused", "Работа приостановлена"]
+  ],
+  "58249": [
+    [20, "Construction paused", "Строительство приостановлено"]
+  ],
+  "58250": [
+    [18, "This site cannot currently be maintained.", "Этот сайт в настоящее время не может быть сохранен."]
+  ],
+  "58252": [
+    [17, "Re-establishing", "Восстановление"]
+  ],
+  "58254": [
+    [20, "Re-establishing", "Восстановление"]
+  ],
+  "58257": [
+    [17, "Setup paused", "Настройка приостановлена"]
+  ],
+  "58259": [
+    [20, "Re-establishment paused", "Восстановление приостановлено"]
+  ],
+  "58260": [
+    [18, "This site cannot currently be maintained.", "Этот сайт в настоящее время не может быть сохранен."]
+  ],
+  "58263": [
+    [18, "Inactive", "Неактивно"]
+  ],
+  "58264": [
+    [20, "Inactive", "Неактивно"]
+  ],
+  "58265": [
+    [18, "Requires", "Требуется"]
+  ],
+  "58268": [
+    [18, "Dormant", "Неактивно"]
+  ],
+  "58269": [
+    [20, "Dormant", "Неактивно"]
+  ],
+  "58273": [
+    [18, "Site dormant", "Сайт бездействует"]
+  ],
+  "58274": [
+    [20, "Site dormant", "Сайт бездействует"]
+  ],
+  "58275": [
+    [18, "Camp Way cannot maintain this fixed site.", "Уклад лагеря не может поддерживать этот фиксированный сайт."]
+  ],
+  "58286": [
+    [63, "Build a Camp Work at Site", "Начать стройку на месте"],
+    [111, "Build a Camp Work at Site", "Начать стройку на месте"]
+  ],
+  "58287": [
+    [106, "This site is unavailable under the current Camp Way", "Этот сайт недоступен в рамках текущего Уклад лагеря"]
+  ],
+  "58290": [
+    [111, "Construction paused", "Строительство приостановлено"],
+    [135, "Construction in progress", "Строительство в процессе разработки"],
+    [215, "Construction is paused", "Строительство приостановлено"],
+    [242, "Construction is in progress", "Строительство продолжается"]
+  ],
+  "58294": [
+    [104, "Re-establishment paused", "Восстановление приостановлено"],
+    [132, "Re-establishment in progress", "Восстановление в процессе осуществления"],
+    [215, "Re-establishment is paused", "Восстановление приостановлено"],
+    [246, "Re-establishment is in progress", "Восстановление продолжается"]
+  ],
+  "58295": [
+    [64, "Dismantle", "Демонтаж"],
+    [103, "Dismantle this Camp Work", "Демонтировать этот стройки"]
+  ],
+  "58299": [
+    [101, "This site is unavailable under the current Camp Way", "Этот сайт недоступен в рамках текущего Уклад лагеря"]
+  ],
+  "58300": [
+    [62, "Dismantle", "Демонтаж"],
+    [101, "Dismantle this Camp Work", "Демонтировать этот стройки"]
+  ],
+  "58303": [
+    [60, "Replace", "Заменить"],
+    [97, "Replace this Camp Work", "Замените этот стройки"]
+  ],
+  "58304": [
+    [62, "Dismantle", "Демонтаж"],
+    [101, "Dismantle this Camp Work", "Демонтировать этот стройки"]
+  ],
+  "58316": [
+    [53, "Empty", "Пусто"],
+    [63, "Unavailable", "Недоступно"]
+  ],
+  "58336": [
+    [17, "Site", "Место"],
+    [81, "Empty", "Пусто"],
+    [91, "Unavailable", "Недоступно"]
+  ],
+  "58337": [
+    [66, "An open place in camp.", "Свободное место в лагере."],
+    [93, "A potential place the current Camp Way cannot maintain.", "Потенциальное место, которое не может сохранить нынешний Лагерный Путь."]
+  ],
+  "58340": [
+    [26, "Effect:", "Эффект:"]
+  ],
+  "58341": [
+    [78, "Sacrifice", "Жертвоприношение"],
+    [92, "Operating Cost", "Эксплуатационные расходы"]
+  ],
+  "58342": [
+    [57, "Federation:", "Союз:"],
+    [137, "Active", "Активно"],
+    [148, "Inactive", "Неактивно"]
+  ],
+  "58343": [
+    [20, "Requires:", "Требуется:"]
+  ],
+  "58345": [
+    [26, "Availability:", "Наличие:"]
+  ],
+  "58357": [
+    [26, "Auto", "Авто Авто"]
+  ],
+  "58358": [
+    [25, "Low", "Низкий"]
+  ],
+  "58359": [
+    [28, "Normal", "Обычно"]
+  ],
+  "58360": [
+    [26, "High", "Высокий"]
+  ],
+  "58366": [
+    [17, "Site", "Место"],
+    [36, ": center", ": центр"],
+    [70, "% · footprint", "% · след"],
+    [170, "pixel rect pending", "пиксельный рект на ожидании"]
+  ],
+  "58374": [
+    [99, "required /", "Требуется /"],
+    [129, "owned", "принадлежащий"]
+  ],
+  "58375": [
+    [13, "None", "Нет"]
+  ],
+  "58376": [
+    [146, "PASS", "ПАСС"],
+    [155, "FAIL", "НЕУДАЧА"],
+    [182, "None", "Нет"]
+  ],
+  "58379": [
+    [89, "/ Works Keeper", "/ Смотритель строек"],
+    [192, "inactive -0", "неактивный -0"]
+  ],
+  "58381": [
+    [14, "Site", "Место"]
+  ],
+  "58382": [
+    [24, "Not installed", "Не установлено"]
+  ],
+  "58384": [
+    [20, "Build time", "Время постройки"],
+    [45, "Base", "Основа"],
+    [68, "· Camp Way", "· Лагерный путь"],
+    [118, "· Other flat", "· Другая квартира"],
+    [172, "· Multiplier ×", "· Мультипликатор ×"],
+    [210, "· Snapshot", "· Снимок"],
+    [248, "· Works Keeper -", "· Работы Хранитель -"],
+    [298, "· Effective", "· Эффективный"]
+  ],
+  "58385": [
+    [20, "Resource cost", "Стоимость материалов"],
+    [48, "Base", "Основа"],
+    [80, "· Stewardship", "· Управление"],
+    [129, "· Discount", "· Скидка"],
+    [216, "% · Other multiplier ×", "% · Другой множитель ×"],
+    [267, "· 30% floor", "· 30% этаж"],
+    [309, "· Final", "· Финал"]
+  ],
+  "58386": [
+    [20, "Requirements", "Требуется"],
+    [93, "Effect", "Эффект"],
+    [187, "Operating", "Операция"],
+    [284, "Installed", "Установлено"]
+  ],
+  "58387": [
+    [20, "Item costs", "Расходы на товары"]
+  ],
+  "58389": [
+    [148, "Debug", "Отмаги"]
+  ],
+  "58390": [
+    [135, "Debug Controls", "Управление отладкой"],
+    [241, "Close debug panel", "Закрыть панель отладки"],
+    [260, "Close", "Закрыть"],
+    [365, "Clear all Camp Structures", "Очистить все структуры лагеря"],
+    [452, "Finish all construction timers", "Завершите все строительные таймеры"],
+    [550, "Finish all re-establishment timers", "Закончите все таймеры восстановления"],
+    [643, "Trigger migration re-establishment", "Триггерное восстановление миграции"],
+    [754, "Show Site Geometry", "Показать сайт Геометрия"],
+    [836, "Background", "Предыстория"]
+  ],
+  "58391": [
+    [43, "Stage:", "Стадия:"],
+    [83, "measurement pending", "измерение в ожидании"],
+    [112, "· aspect 1672:941", "· аспект 1672:941"],
+    [140, "Works Keeper (", "Работы Хранитель ("],
+    [240, "· status", "· статус"],
+    [276, "ACTIVE", "АКТИВНЫЙ"],
+    [287, "INACTIVE", "НЕАКТИВНЫЙ"],
+    [302, "· aptitude", "· способности"],
+    [443, "· effective reduction", "· эффективное сокращение"]
+  ],
+  "58392": [
+    [50, "Construction balance", "Остаток строительного баланса"]
+  ],
+  "58393": [
+    [23, "Raw slot state", "Необработанное состояние слота"]
+  ],
+  "58404": [
+    [208, "The Camp", "Лагерь"],
+    [226, "Camp Works", "Стройки"],
+    [250, "The useful places your people maintain around the camp.", "Постройки, за которыми племя ухаживает в лагере."],
+    [391, "Return", "Назад"]
+  ],
+  "58405": [
+    [50, "Camp Works context", "Стройки контекст"],
+    [76, "Camp Way", "Образ жизни"],
+    [146, "Available Sites", "Места для построек"],
+    [212, "Migration Recovery", "После переезда"]
+  ],
+  "58524": [
+    [49, "Hide Site Geometry", "Скрыть место Геометрия"],
+    [72, "Show Site Geometry", "Показать сайт Геометрия"]
+  ],
+  "59150": [
+    [60, "Local conditions", "Местные условия"]
+  ],
+  "59425": [
+    [72, "Unknown Season", "Сезон неизвестен"]
+  ],
+  "59652": [
+    [88, "Unknown Season", "Сезон неизвестен"]
+  ],
+  "59982": [
+    [44, "Unknown", "Неизвестно"]
+  ]
+}

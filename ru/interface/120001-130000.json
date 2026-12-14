@@ -1,0 +1,2964 @@
+{
+  "120636": [
+    [83, "Iktan is no longer willing to cooperate with you.", "Иктан больше не хочет сотрудничать с тобой."]
+  ],
+  "120637": [
+    [81, "Iktan has already helped draw attention away from you.", "Иктан уже помог отвлечь от тебя внимание."]
+  ],
+  "120638": [
+    [71, "You are not drawing enough attention to need this.", "Ты не привлекаешь достаточного внимания, чтобы нуждаться в этом."]
+  ],
+  "120725": [
+    [104, "Ask Tayan for another meeting", "Попросите Таяна о ещё одной встрече"]
+  ],
+  "120726": [
+    [101, "Meet Tayan at the house", "Познакомьтесь с Таяном в доме"],
+    [153, "Night", "Ночь"]
+  ],
+  "120727": [
+    [93, "Drink with Tovan", "Напиток с Тован"]
+  ],
+  "120728": [
+    [103, "Return after closing", "Возвращение после закрытия"]
+  ],
+  "120729": [
+    [89, "Find Iktan's two warriors", "Найдите двух воинов Иктана"]
+  ],
+  "120730": [
+    [94, "Return to Iktan", "Вернуться к Иктану"]
+  ],
+  "120731": [
+    [104, "Secure contest masks", "Безопасные конкурсные маски"],
+    [153, "Morning only", "Только утро"]
+  ],
+  "120732": [
+    [110, "Stage the supplies", "Сцена припасов"],
+    [157, "Afternoon only", "Только после полудня"]
+  ],
+  "120733": [
+    [113, "Deal with the rear watch", "Разбираться с задними часами"],
+    [166, "Evening / Night", "Вечер / Ночь"]
+  ],
+  "120734": [
+    [88, "Talk to Iktan", "Поговорите с Иктан"]
+  ],
+  "120928": [
+    [40, "the tribe", "племя"]
+  ],
+  "120933": [
+    [62, "the tribe's", "Племя"]
+  ],
+  "120952": [
+    [41, "The", "Этот"]
+  ],
+  "120984": [
+    [67, "Among these people generosity is the measure of respect. A gift will be noticed, and so will its absence.", "Среди этих людей щедрость есть мера уважения. Будет замечен подарок, как и его отсутствие."]
+  ],
+  "120985": [
+    [30, "Their sentries recognize you, and none look particularly pleased. You'll have to work harder than usual to earn a welcome.", "Их часовые узнают тебя, и никто не выглядит особенно довольным. Тебе придется работать усерднее, чем обычно, чтобы заслужить приветствие."]
+  ],
+  "120986": [
+    [29, "The sentries recognize you and send word ahead. By the time you reach the camp, a few familiar faces are already waiting.", "Начальники узнают вас и посылают слово вперёд. К тому времени, когда вы доберетесь до лагеря, несколько знакомых лиц уже ждут."]
+  ],
+  "120995": [
+    [46, "warriors outnumber yours. You are asking them to give up an advantage they could otherwise use against you.", "Воины превосходят по численности свои. Ты просишь их отказаться от преимущества, которое они могли бы использовать против тебя."]
+  ],
+  "120996": [
+    [13, "Their warriors outnumber yours. You are asking them to give up an advantage they could otherwise use against you.", "Их воины превосходят по численности свои. Ты просишь их отказаться от преимущества, которое они могли бы использовать против тебя."]
+  ],
+  "120998": [
+    [62, "Your warriors considerably outnumber theirs. An oath may offer", "Твои воины значительно превосходят своих. Клятва может предложить"],
+    [141, "some welcome security, provided they believe you'll honor it.", "некоторые приветственные меры безопасности, при условии, что они считают, что ты её выполнишь."]
+  ],
+  "121004": [
+    [69, "asks about the tribes already sitting at your council fire and what obligations they have accepted.", "спрашивает о племенах, уже сидящих на пожаре в твоём совете, и о том, какие обязательства они приняли."]
+  ],
+  "121005": [
+    [37, "Several of their speakers are interested in how membership might make travel and trade safer for their people.", "Некоторые из их спикеров заинтересованы в том, как членство может сделать поездки и торговлю более безопасными для своих людей."]
+  ],
+  "121006": [
+    [41, "Their warriors are less enthusiastic. They want to know whether joining the federation would leave them free to settle their own disputes.", "Их воины менее восторженны. Они хотят знать, оставит ли их, чтобы они могли урегулировать свои собственные споры."]
+  ],
+  "121012": [
+    [56, "Their food stores are already running low. Whatever you take now will make the coming season harder for them.", "Их запасы еды уже заканчиваются. Все, что ты принимаешь сейчас, усложнит им предстоящий сезон."]
+  ],
+  "121013": [
+    [61, "They remember your last demand well enough. The sight of your warriors approaching brings little comfort.", "Они достаточно хорошо помнят твоё последнее требование. Вид приближения твоих воинов приносит мало утешения."]
+  ],
+  "121017": [
+    [80, "The thought of defying Kavonok clearly troubles them. They have seen what happens to tribes that refuse his demands.", "Мысль о том, чтобы бросить вызов Кавоноку, явно беспокоит их. Они видели, что происходит с племенами, которые отказываются от его требований."]
+  ],
+  "121033": [
+    [40, "Unavailable", "Недоступно"],
+    [55, "No tribe is selected.", "Племя не выбрано."]
+  ],
+  "121036": [
+    [63, "Unavailable", "Недоступно"],
+    [106, "This direct camp action is not available right now.", "Это прямое лагерное действие сейчас недоступно."]
+  ],
+  "121045": [
+    [27, "Already visited", "Уже побывал"],
+    [46, "You have already sat by this tribe's fires this turn. Another visit now would feel less like diplomacy and more like pressure.", "Ты уже сидел у пожаров этого племени в этот ход. Ещё один визит теперь будет меньше похож на дипломатию и больше похоже на давление."],
+    [191, "One visit per tribe each turn.", "Один визит на каждое племя."]
+  ],
+  "121048": [
+    [71, "Not enough Goods", "Недостаточно Товаров"],
+    [91, "Requires", "Требуется"],
+    [113, "Goods.", "товаров."],
+    [138, "Requires", "Требуется"],
+    [160, "Goods.", "товаров."]
+  ],
+  "121053": [
+    [52, "Federation covers this", "Союз покрывает это"],
+    [78, "The", "Этот"],
+    [95, "already share your federation oath. No separate peace oath is needed; the federation already forbids raids and tribute between your fires.", "Поделишься своей клятвой союза. Отдельная клятва мира не требуется; союз уже запрещает набеги и дань уважения между твоими кострами."]
+  ],
+  "121054": [
+    [56, "Oath already sworn", "Клятва уже приведена к присяге"],
+    [78, "The oath already stands between your fires and theirs. It will hold for", "Клятва уже стоит между твоими кострами и их. Она будет держаться"]
+  ],
+  "121056": [
+    [31, "Already proposed", "Уже предложенный"],
+    [51, "Already proposed peace this turn. They will hear new terms next turn.", "Ты уже предлагал мир в этот ход. Новые условия выслушают на следующем."],
+    [139, "One peace proposal per tribe each turn.", "Одно мирное предложение на каждую очередь племени."]
+  ],
+  "121062": [
+    [52, "Already a member", "Уже один из членов"],
+    [72, "The", "Этот"],
+    [89, "already stand with you beneath the shared fire. Their voice is counted among your federation.", "уже стойте с вами под общим огнём. Их голос засчитывается среди вашей союза."]
+  ],
+  "121064": [
+    [41, "Offer already sent", "Предложение уже отправлено"],
+    [63, "Your offer has already been carried to the", "Твоё предложение уже было доставлено в"],
+    [119, "this turn. Pressing again now would be too much.", "в этот ход. Настаивать сейчас не стоит."],
+    [186, "Try again next turn.", "Попробуйте ещё раз следующий ход."]
+  ],
+  "121067": [
+    [73, "Mishan tributary", "Мишанский приток"],
+    [123, "Break their tribute to Mishan first.", "Сначала сломайте дань уважения Мишану."]
+  ],
+  "121068": [
+    [54, "Federation full", "Союз полна"],
+    [103, "Your council holds at most", "Твой совет держится не более"],
+    [156, "AI member tribes.", "Племена членов ИИ."]
+  ],
+  "121070": [
+    [30, "Relations too low", "Отношения слишком низкие"],
+    [51, "Relations are too low for a serious federation offer.", "Отношения слишком низки для серьезного предложения союза."]
+  ],
+  "121071": [
+    [28, "Relations", "Отношения"],
+    [69, "or higher (they show", "или выше (они показывают"]
+  ],
+  "121072": [
+    [56, "A cowardly tribe may overlook this if your warriors vastly outnumber theirs.", "Трусливое племя может упустить это из виду, если твои воины значительно превосходят своих."]
+  ],
+  "121074": [
+    [52, "Unavailable", "Недоступно"],
+    [84, "This tribe cannot be asked to join now.", "Этому племени нельзя просить присоединиться сейчас."]
+  ],
+  "121080": [
+    [134, "Break Tribute is unavailable.", "Брейк Трибьют недоступен."]
+  ],
+  "121081": [
+    [67, "Unavailable", "Недоступно"],
+    [106, "Break Tribute is unavailable.", "Брейк Трибьют недоступен."]
+  ],
+  "121083": [
+    [71, "Not enough Goods", "Недостаточно Товаров"],
+    [91, "Requires", "Требуется"],
+    [113, "Goods.", "товаров."],
+    [138, "Requires", "Требуется"],
+    [160, "Goods.", "товаров."]
+  ],
+  "121088": [
+    [52, "Federation member", "Член Союза"],
+    [73, "Federation members are protected from hostile actions.", "Члены Союза защищены от враждебных действий."]
+  ],
+  "121090": [
+    [33, "Peace oath", "Мирная клятва"]
+  ],
+  "121091": [
+    [13, "Peace oath forbids tribute demands against this tribe for", "Мирная клятва запрещает требования дани против этого племени за"]
+  ],
+  "121092": [
+    [13, "Peace oath forbids forcing them from their land for", "Мирная клятва запрещает заставлять их покинуть свою землю ради"]
+  ],
+  "121095": [
+    [32, "Cannot be moved yet", "Невозможно переместить ещё"],
+    [55, "This tribe has only just settled within sight of your fires. They cannot be driven from their land before turn", "Это племя только что поселилось в пределах видимости твоих костров. Они не могут быть изгнаны со своей земли до хода"]
+  ],
+  "121096": [
+    [26, "Available from turn", "Доступно с хода"]
+  ],
+  "121100": [
+    [31, "Recently pressed", "В последнее время нажимают"]
+  ],
+  "121101": [
+    [13, "They have only just weathered one demand from you. Another push right now would find them braced for it.", "Они только что выдержали один спрос от тебя. Другой толчок прямо сейчас нашел бы их готовыми к этому."]
+  ],
+  "121102": [
+    [13, "You pressed this tribe recently. They are still watching the tree line and keeping their distance.", "Ты недавно надавили на это племя. Они все ещё наблюдают за линией деревьев и держат дистанцию."],
+    [130, "Available again in", "Доступно снова в"]
+  ],
+  "121109": [
+    [52, "Federation member", "Член Союза"],
+    [73, "Federation members are protected from hostile actions.", "Члены Союза защищены от враждебных действий."]
+  ],
+  "121111": [
+    [30, "Already infiltrated", "Уже проникшие"],
+    [53, "This tribe is already infiltrated. Launch a raid against them first.", "Это племя уже проникло. Сначала начните набег против них."]
+  ],
+  "121113": [
+    [88, "Ghost Walk required", "Требуется призрачная прогулка"],
+    [111, "You have not acquired Ghost Walk.", "Ты не приобрел Призрачный шаг."]
+  ],
+  "121114": [
+    [72, "Not enough Belief", "Недостаточно веры"],
+    [93, "Need", "Нужно"],
+    [122, "Belief.", "Вера."],
+    [148, "Need", "Нужно"],
+    [177, "Belief.", "Вера."]
+  ],
+  "121118": [
+    [26, "Unavailable", "Недоступно"],
+    [41, "This action is not available.", "Это действие недоступно."]
+  ],
+  "121139": [
+    [80, "Unavailable", "Недоступно"],
+    [95, "This action is not available.", "Это действие недоступно."]
+  ],
+  "121142": [
+    [46, "Unavailable", "Недоступно"],
+    [61, "The meeting could not take place.", "Встреча не могла состояться."]
+  ],
+  "121190": [
+    [64, "Not enough Goods", "Недостаточно Товаров"],
+    [84, "Requires", "Требуется"],
+    [110, "Goods.", "товаров."],
+    [135, "Requires", "Требуется"],
+    [161, "Goods.", "товаров."]
+  ],
+  "121295": [
+    [52, "Player Federation", "Союз игроков"]
+  ],
+  "121309": [
+    [105, "Unavailable", "Недоступно"]
+  ],
+  "121328": [
+    [28, "Unavailable", "Недоступно"],
+    [58, "This demand cannot be made right now.", "Это требование не может быть выдвинуто прямо сейчас."]
+  ],
+  "121339": [
+    [104, "Demand Tribute", "Трибьют Спроса"]
+  ],
+  "121396": [
+    [64, "SUCCESS", "УСПЕХ"],
+    [76, "FAIL", "НЕУДАЧА"]
+  ],
+  "121397": [
+    [20, "Roll", "Бросок"]
+  ],
+  "121398": [
+    [33, "+ d20 vs DC", "+ бросок d20, сложность"]
+  ],
+  "121405": [
+    [40, "Requirement", "Требование"]
+  ],
+  "121406": [
+    [24, "Unavailable", "Недоступно"],
+    [50, "Unavailable", "Недоступно"]
+  ],
+  "121413": [
+    [60, "Food", "Еда"]
+  ],
+  "121414": [
+    [62, "Goods", "Товары"]
+  ],
+  "121415": [
+    [70, "Resources", "Материалы"]
+  ],
+  "121416": [
+    [46, "Nothing of value", "Ничего ценного"]
+  ],
+  "121434": [
+    [16, "Modifiers total", "Всего модификаторов"],
+    [83, "acceptance.", "принятие."]
+  ],
+  "121435": [
+    [27, "Modifiers total", "Всего модификаторов"],
+    [71, ", capped at the", ", ограниченный в"],
+    [98, "% maximum:", "Максимальная %:"],
+    [129, "acceptance.", "принятие."]
+  ],
+  "121436": [
+    [32, "Modifiers total", "Всего модификаторов"],
+    [76, ", raised to the", ", поднятый к"],
+    [103, "% minimum:", "Минимум в %:"],
+    [134, "acceptance.", "принятие."]
+  ],
+  "121438": [
+    [91, "Acceptance", "Принятие"]
+  ],
+  "121445": [
+    [34, "d100 at or under acceptance", "d100 на или под приемом"]
+  ],
+  "121455": [
+    [10, "Your warriors", "Твои воины"],
+    [86, "Your military strength counts triple in the contest.", "Твоя военная мощь в конкурсе имеет тройное значение."]
+  ],
+  "121456": [
+    [10, "Your presence", "Твоё присутствие"],
+    [55, "(Charisma", "(обаяние)"],
+    [84, "Your Charisma counts double. A more commanding presence makes the demand land harder.", "Твоя обаяние считается в два раза. Более командное присутствие усложняет землю спроса."]
+  ],
+  "121457": [
+    [10, "Roll adjustment", "Корректировка ролла"],
+    [91, "A d20 is rolled and only nudges your pressure: 17–20 add 2, 13–16 add 1, 9–12 add nothing, 5–8 subtract 1, 1–4 subtract 2.", "d20 свернут и только подталкивает твоё давление: 17–20 добавить 2, 13–16 добавить 1, 9–12 ничего не добавить, 5–8 вычитать 1, 1–4 вычитать 2."]
+  ],
+  "121460": [
+    [10, "Their warriors", "Их воины"],
+    [87, "Their military strength counts triple in the contest.", "Их военная мощь в конкурсе имеет тройное значение."]
+  ],
+  "121461": [
+    [10, "Demand difficulty", "Сложность по запросу"],
+    [84, "Small tribute 7, large tribute 10.", "Маленькая дань 7, большая дань 10."],
+    [123, "Forcing a tribe to move camp: 8.", "Принуждение племени к переезду в лагерь: 8."]
+  ],
+  "121462": [
+    [10, "Their temperament", "Их темперамент"],
+    [118, "Some temperaments resist demands more stubbornly than others.", "Некоторые темпераменты сопротивляются требованиям более упорно, чем другие."]
+  ],
+  "121463": [
+    [10, "Their mood", "Их настроение"],
+    [90, "Their current mood can stiffen or soften their resolve.", "Их нынешнее настроение может ужесточить или смягчить их решимость."]
+  ],
+  "121466": [
+    [56, "Their attachment to the land", "Их привязанность к земле"],
+    [142, "Rooted Households are slow to abandon a familiar place. They resist being driven off their land more than most, more so the stronger they are.", "Укоренившиеся домохозяйства не спешат покидать знакомое место. Они сопротивляются тому, чтобы их отогнали с земли больше, чем большинство, тем сильнее они."]
+  ],
+  "121467": [
+    [47, "Traits & Flaws", "Черты и изъяны"],
+    [99, "Political Instinct:", "Политический инстинкт:"],
+    [152, ". Prideful:", ". Гордый:"]
+  ],
+  "121472": [
+    [41, "They yield", "Они уступают"],
+    [56, "They move", "Они двигаются"]
+  ],
+  "121474": [
+    [91, "Your pressure vs their resistance", "Давление против их сопротивления"],
+    [205, "vs", "против"]
+  ],
+  "121475": [
+    [15, "Your pressure", "Твоё давление"]
+  ],
+  "121476": [
+    [15, "Their resistance", "Их сопротивление"]
+  ],
+  "121477": [
+    [61, "when your pressure is at least their resistance. The roll only shifts your pressure by −2 to +2.", "когда твоё давление — это, по крайней мере, их сопротивление. Рулон только смещает давление на −2 к +2."]
+  ],
+  "121598": [
+    [152, "Food", "Еда"],
+    [178, "Goods", "Товары"],
+    [188, "Resources", "Материалы"],
+    [212, "and", "и"]
+  ],
+  "121622": [
+    [34, "that tribe", "это племя"]
+  ],
+  "121662": [
+    [74, "This tribe cannot be approached for a raid.", "К этому племени нельзя обратиться за набегом."]
+  ],
+  "121664": [
+    [124, "This tribe cannot be reached right now.", "До этого племени сейчас нельзя добраться."]
+  ],
+  "121665": [
+    [64, "Federation members do not take raiding contracts from you.", "Члены союза не берут у тебя рейдерские контракты."]
+  ],
+  "121667": [
+    [79, "They have no leader to make this agreement with right now.", "У них нет лидера, с которым можно было бы заключить это соглашение прямо сейчас."],
+    [142, "There is no leader here to make this agreement with.", "Здесь нет лидера, с которым можно было бы заключить это соглашение."]
+  ],
+  "121669": [
+    [37, "Their warriors are already preparing your raid on", "Их воины уже готовят твой набег на"]
+  ],
+  "121671": [
+    [39, "Their warriors need time before another raid for you. Available in", "Их воинам нужно время, прежде чем ещё один налет для тебя. Доступно в"]
+  ],
+  "121674": [
+    [109, "Return to the terms you were discussing.", "Вернитесь к условиям, которые ты обсуждал."]
+  ],
+  "121675": [
+    [30, "You have already discussed a raid with them this turn.", "В этот ход вы уже обсуждали набег."]
+  ],
+  "121677": [
+    [57, "No tribe you have met lies within their warriors' reach.", "Ни одно племя, которое ты встретил, не находится в пределах досягаемости их воинов."]
+  ],
+  "121678": [
+    [41, "Pay this tribe to raid another tribe on your behalf.", "Заплатишь этому племени, чтобы напасть на другое племя от твоего имени."]
+  ],
+  "121763": [
+    [54, "Food", "Еда"],
+    [80, "Goods", "Товары"],
+    [90, "Resources", "Материалы"]
+  ],
+  "121779": [
+    [29, "Not enough", "Недостаточно"],
+    [70, "or", "или"],
+    [80, "— requires", "— требует"],
+    [227, "and", "и"]
+  ],
+  "122466": [
+    [38, "the tribe", "племя"]
+  ],
+  "122467": [
+    [63, "the tribe's", "Племя"]
+  ],
+  "122473": [
+    [19, "Death of", "Смерть"],
+    [41, "Chieftain", "Вождь"]
+  ],
+  "122476": [
+    [29, ", chieftain of", ", вождь"],
+    [55, ", has passed away.", ", умер."]
+  ],
+  "122477": [
+    [12, "Little is known of", "Мало что известно о"],
+    [44, "final days, though", "последние дни, хотя"],
+    [76, "advanced years suggest the end came naturally.", "Продвинутые годы свидетельствуют о том, что конец наступил естественным образом."]
+  ],
+  "122479": [
+    [14, "For now,", "На данный момент,"],
+    [47, "without a leader. Their elders and prominent warriors have begun discussing who should take", "без лидера. Их старейшины и видные воины начали обсуждать, кого взять"]
+  ],
+  "122482": [
+    [14, "The tribe's elders have already chosen a successor.", "Старейшины племени уже выбрали преемника."],
+    [80, "A new chieftain", "Новый вождь"],
+    [102, "now leads", "теперь ведут"],
+    [123, ", and the transition appears to have been peaceful.", ", и переход, кажется, был мирным."]
+  ],
+  "122485": [
+    [12, "The chieftain of", "вождь"],
+    [41, "has passed away.", "ушел из жизни."]
+  ],
+  "122486": [
+    [12, "Details are scarce, though old age appears to have been the cause.", "Детали скудны, хотя старость, по-видимому, была причиной."]
+  ],
+  "122488": [
+    [11, "Little is known of the former chieftain or who might take their place. For now,", "Мало что известно о бывшем вожде племени или о том, кто может занять их место."],
+    [115, "thought to be without a leader.", "Мы думали, что без лидера."]
+  ],
+  "122489": [
+    [11, "The tribe's elders have already chosen a successor. Little is known of the new chieftain, though the transition appears to have been peaceful.", "Старейшины племени уже выбрали преемника. Мало что известно о новом племенном вожде, хотя переход, похоже, был мирным."]
+  ],
+  "122507": [
+    [9, "Leadership", "Лидерство"],
+    [67, "% Military Strength while", "% Военная сила в то время как"],
+    [109, "this chieftain", "этот вождь"]
+  ],
+  "122508": [
+    [9, "Leadership", "Лидерство"],
+    [40, ": too little command to strengthen the tribe's warriors.", ": слишком мало команд, чтобы укрепить воинов племени."]
+  ],
+  "122510": [
+    [9, "Stewardship", "Хозяйственность"],
+    [70, "% Food and Resource production while", "% производства продуктов питания и материалов, в то время как"],
+    [123, "this chieftain", "этот вождь"],
+    [144, "leads. Goods are unaffected.", "Зацепки. Товары не затронуты."]
+  ],
+  "122511": [
+    [9, "Stewardship", "Хозяйственность"],
+    [42, ": too little to improve the tribe's Food or Resource production.", "Слишком мало, чтобы улучшить производство пищи или материалов племени."]
+  ],
+  "122514": [
+    [123, "Mil +", "Мил +"]
+  ],
+  "122515": [
+    [125, "Food/Res +", "Еда/материалы +"]
+  ],
+  "122519": [
+    [18, "How capable this tribe is in armed conflict.", "Насколько это племя способно в вооруженном конфликте."]
+  ],
+  "122522": [
+    [48, "Without a chieftain the tribe fights at reduced strength, and no leader bonus applies.", "Без племенного вождя племя борется с уменьшенной силой, и ни один бонус лидера не применяется."]
+  ],
+  "122525": [
+    [36, "Includes +", "Включает в себя +"],
+    [70, "% from", "% от"],
+    [93, "its chieftain", "его вождь"],
+    [112, "'s Leadership.", "Лидерство."],
+    [132, "Its chieftain adds no Leadership bonus.", "Его вождь не добавляет никаких бонусов за лидерство."]
+  ],
+  "122530": [
+    [58, "The tribe has no chieftain at present. Its warriors fight at reduced strength and no leader bonus applies until a successor is named.", "В настоящее время у племени нет племенного вождя. Его воины сражаются с уменьшенной силой, и ни один бонус лидера не применяется, пока не будет назван преемник."],
+    [193, "Leaderless", "Нет вождя"]
+  ],
+  "122570": [
+    [26, "Unknown Tribe", "Неизвестное племя"]
+  ],
+  "122571": [
+    [33, "Unknown Tribe", "Неизвестное племя"]
+  ],
+  "122798": [
+    [54, "Famine", "Голод"]
+  ],
+  "122833": [
+    [43, "Raid victory", "Победа в набеге"]
+  ],
+  "122836": [
+    [48, "Raid repelled", "Набег отражен"]
+  ],
+  "122845": [
+    [44, "Raided", "Налет"]
+  ],
+  "122847": [
+    [110, "Raid repelled at home", "Набег отпугнули дома"]
+  ],
+  "122860": [
+    [20, "Raid on your camp succeeded", "Набег в твоём лагере преуспел"],
+    [52, "Held against your raid", "Противопоставлено твоему набегу"]
+  ],
+  "122861": [
+    [20, "Raid on your camp failed", "Набег на твой лагерь провалился"],
+    [49, "Raided by your people", "Совершить налет на свой народ"]
+  ],
+  "122939": [
+    [75, "Strengthened authority", "Укрепление авторитета"]
+  ],
+  "123029": [
+    [39, "the tribe", "племя"]
+  ],
+  "123032": [
+    [58, "Their chieftain", "Их вождь"]
+  ],
+  "123035": [
+    [16, "Strengthen Authority", "Укрепить орган власти"]
+  ],
+  "123036": [
+    [28, "has begun distributing valuable goods among", "начал распределять ценные товары между"],
+    [84, "most loyal supporters, strengthening", "наиболее лояльные сторонники, усиление"],
+    [133, "position. Others among", "Положение. Другие среди"],
+    [169, "take notice, hoping to earn", "обратите внимание, надеясь заработать"]
+  ],
+  "123043": [
+    [14, "Shape Tribal Ways", "Форма Племенные Пути"]
+  ],
+  "123044": [
+    [16, "Under", "Под"],
+    [36, "'s influence,", "Влияние,"],
+    [76, "gradually begun adopting different ways. Once known for their", "постепенно начал принимать различные способы. Когда-то известный своими"],
+    [158, "nature, they are now better described as", "Природа, они теперь лучше описаны как"]
+  ],
+  "123054": [
+    [35, "Fractured", "Раскол"]
+  ],
+  "123055": [
+    [34, "Shaken", "Разлад"]
+  ],
+  "123056": [
+    [32, "Steady", "Спокойствие"]
+  ],
+  "123057": [
+    [33, "Settled", "Спокойны"]
+  ],
+  "123058": [
+    [21, "Unified", "Едины"]
+  ],
+  "123069": [
+    [24, "Tribal Stability", "Порядок в племени"]
+  ],
+  "123070": [
+    [21, "Current Stability:", "Текущая порядок:"],
+    [62, "Equilibrium:", "Равновесие:"]
+  ],
+  "123071": [
+    [47, "Factors affecting equilibrium:", "Факторы, влияющие на равновесие:"]
+  ],
+  "123072": [
+    [11, "Goods stockpile:", "Запасы товаров:"]
+  ],
+  "123075": [
+    [18, "Leader Charisma:", "Лидер Обаяние:"]
+  ],
+  "123076": [
+    [18, "Temperament", "Нрав"]
+  ],
+  "123078": [
+    [18, "No chieftain: no leader influence", "Никакого племенного вождя: никакого влияния лидера"]
+  ],
+  "123085": [
+    [49, "Recent events:", "Последние события:"]
+  ],
+  "123087": [
+    [66, "Stability rests at its equilibrium.", "Порядок опирается на равновесие."],
+    [106, "Stability is gradually moving toward its equilibrium.", "Порядок постепенно движется к равновесию."]
+  ],
+  "123088": [
+    [62, "Tribal Stability", "Порядок в племени"]
+  ],
+  "123089": [
+    [61, "Stability", "Порядок"]
+  ],
+  "123286": [
+    [80, "Overthrow", "Свергните"]
+  ],
+  "123393": [
+    [38, "the tribe", "племя"]
+  ],
+  "123394": [
+    [63, "the tribe's", "Племя"]
+  ],
+  "123401": [
+    [64, "A new chieftain", "Новый вождь"]
+  ],
+  "123403": [
+    [19, "The Overthrow of", "Свержение"],
+    [49, "Chieftain", "Вождь"]
+  ],
+  "123406": [
+    [12, "Violence broke out among", "Насилие вспыхнуло среди"],
+    [48, ". What began as a dispute over their chieftain's rule has ended in bloodshed.", "То, что начиналось как спор о правлении их племенного вождя, закончилось кровопролитием."],
+    [142, "has been driven from power, and another now claims", "был изгнан от власти, и ещё один теперь утверждает"]
+  ],
+  "123407": [
+    [12, "The struggle appears to have been brief, though not without cost.", "Борьба, по-видимому, была короткой, хотя и не без затрат."],
+    [93, "Several members of the tribe were killed or wounded, and part of their stores was lost during the fighting.", "Несколько членов племени были убиты или ранены, а часть их припасов была потеряна во время боевых действий."],
+    [205, "Several members of the tribe were killed or wounded.", "Несколько членов племени были убиты или ранены."]
+  ],
+  "123408": [
+    [23, "has emerged as the new chieftain. For now, those who opposed", "Он стал новым племенным вождём. На данный момент те, кто выступал против"],
+    [100, "have prevailed. Whether the new ruler can hold the tribe together remains to be seen...", "Преобладало. Может ли новый правитель держать племя вместе, ещё предстоит выяснить…"]
+  ],
+  "123410": [
+    [23, "has been removed from power by", "был отстранен от власти"],
+    [67, "fellow elders. A dispute within the council appears to have grown beyond words, with rival supporters eventually coming to blows.", "Другие старейшины. Спор внутри совета, похоже, вырос за пределы слов, и соперничающие сторонники в конечном итоге приходят к ударам."]
+  ],
+  "123411": [
+    [12, "The fighting was contained, but not bloodless.", "Боевые действия были сдержанными, но не бескровными."],
+    [74, "By the time the elders reached an agreement, several among the tribe had suffered for their disagreements, and some of the camp's stores had been lost in the confusion.", "К тому времени, когда старейшины достигли соглашения, некоторые из племени пострадали из-за своих разногласий, и некоторые из магазинов лагеря были потеряны в замешательстве."],
+    [247, "By the time the elders reached an agreement, several among the tribe had suffered for their disagreements.", "К тому времени, когда старейшины достигли соглашения, некоторые из племени пострадали за свои разногласия."]
+  ],
+  "123412": [
+    [23, "has already taken", "уже взял"],
+    [54, "place. The council remains, its authority outwardly intact, though the manner of the transition has undoubtedly left its mark.", "Место. Совет остаётся, его полномочия внешне нетронуты, хотя способ перехода, несомненно, оставил свой след."]
+  ],
+  "123414": [
+    [12, "Fighting broke out among", "Бои вспыхнули среди"],
+    [48, ". Their chieftain appears to have been overthrown, though little is known of the people involved.", "Их вождь, по-видимому, был свергнут, хотя мало что известно о вовлеченных людях."]
+  ],
+  "123415": [
+    [22, "The struggle is said to have claimed several lives and left part of the tribe's stores scattered or destroyed.", "Говорят, что борьба унесла несколько жизней и оставила часть магазинов племени разбросанной или разрушенной."],
+    [137, "The struggle is said to have claimed several lives.", "Говорят, что борьба унесла несколько жизней."],
+    [195, "Whatever grievances led to the fighting, they were evidently serious enough that words alone could no longer settle them.", "Какие бы обиды ни привели к боевым действиям, они, очевидно, были достаточно серьезными, чтобы одни только слова больше не могли их урегулировать."]
+  ],
+  "123416": [
+    [12, "A new chieftain has already taken power. Whether the change will bring peace to the tribe, or merely replace one source of discontent with another, remains uncertain.", "Новый вождь уже взял власть. Принесут ли это изменение мир племени или просто заменит один источник недовольства другим, остаётся неопределенным."]
+  ],
+  "123418": [
+    [23, "no longer speaks for", "больше не говорит за"],
+    [55, ". One clan after another withdrew its support, until", ". Один клан за другим отводил свою поддержку, пока"],
+    [133, "simply set aside.", "просто отложить в сторону."]
+  ],
+  "123419": [
+    [12, "There was little fighting, and the camp itself seems to have come through untouched. The families of", "Было мало борьбы, и сам лагерь, кажется, прошел нетронутым. Семьи"],
+    [125, "are used to quarrels, and this one was settled the way most of theirs are: by refusing to follow a chieftain any longer.", "привыкли к ссорам, и этот был урегулирован так, как большинство из них: отказываясь дольше следовать за племенным вождём."]
+  ],
+  "123420": [
+    [12, "No one has yet taken", "Никто ещё не взял"],
+    [46, "place. For now each clan looks to its own, and it may be some seasons before the tribe agrees on who should lead it.", "Место. На данный момент каждый клан смотрит на свой, и может быть несколько сезонов, прежде чем племя согласится, кто должен его возглавить."]
+  ],
+  "123422": [
+    [12, "The chieftain of", "вождь"],
+    [41, "has been cast aside. Little is known of those involved, beyond the clans' refusal to follow their leader.", "Мало что известно о тех, кто участвовал, помимо отказа кланов следовать за своим лидером."]
+  ],
+  "123423": [
+    [12, "There is no clear sign of bloodshed or plundered stores. Among such scattered families, a chieftain who loses the clans' support is simply left with no one to lead.", "Нет никаких явных признаков кровопролития или разграбления магазинов. Среди таких рассеянных семей вождь племени, который теряет поддержку кланов, просто остаётся, и некому руководить."]
+  ],
+  "123424": [
+    [12, "No new chieftain has been named. For a time, it seems, the tribe will manage without one.", "Ни один новый вождь не был назван. Какое-то время, кажется, племя будет управляться без него."]
+  ],
+  "123426": [
+    [12, "A bitter struggle divided", "Ожесточенная борьба разделена"],
+    [49, ". The clan that has long ruled them turned upon itself, and", ". Клан, который долгое время управлял ими, обратился к себе, и"],
+    [125, "has been torn from power.", "был оторван от власти."]
+  ],
+  "123427": [
+    [21, "The fighting spread far beyond a single household. Many among the tribe were killed or wounded, and a good part of their stores was lost or carried off before it ended.", "Боевые действия распространились далеко за пределы одного домохозяйства. Многие из племени были убиты или ранены, и большая часть их припасов была потеряна или унесена до того, как она закончилась."],
+    [194, "The fighting spread far beyond a single household, and many among the tribe were killed or wounded before it ended.", "Боевые действия распространились далеко за пределы одного домохозяйства, и многие из племени были убиты или ранены до его окончания."]
+  ],
+  "123428": [
+    [23, "now rules in", "теперь правила в"],
+    [49, "place. The ruling clan has kept its seat, but the tribe is badly shaken, and old loyalties will not mend quickly.", "Место. Правящий клан сохранил своё место, но племя сильно потрясено, и старая лояльность не исправится быстро."]
+  ],
+  "123430": [
+    [12, "A violent struggle broke out among", "Ожесточенная борьба вспыхнула среди"],
+    [58, ". Their chieftain has been overthrown, and the fighting appears to have reached far beyond the ruling clan itself.", "Их вождь был свергнут, и боевые действия, по-видимому, вышли далеко за рамки самого правящего клана."]
+  ],
+  "123431": [
+    [22, "Many appear to have died, and much of what the tribe had stored was lost in the chaos.", "Многие, кажется, умерли, и большая часть того, что хранилось племенем, была потеряна в хаосе."],
+    [113, "Many are said to have died in the chaos.", "Говорят, что многие погибли в хаосе."],
+    [160, "Whatever began it, it was not settled quietly.", "Что бы это ни началось, это не было спокойно улажено."]
+  ],
+  "123432": [
+    [12, "A new chieftain has already taken power, though the tribe is said to be deeply divided in the aftermath.", "Новый вождь уже пришел к власти, хотя, как говорят, племя глубоко разделено после этого."]
+  ],
+  "123434": [
+    [12, "A violent dispute broke out among the elders of", "Вспыхнул ожесточенный спор среди старейшин"],
+    [71, ". Their chieftain has been removed, though the circumstances remain unclear.", "Их вождь племени был уволен, хотя обстоятельства остаются неясными."]
+  ],
+  "123435": [
+    [12, "Rival supporters appear to have come to blows, and several members of the tribe suffered in the struggle.", "Сторонники соперника, похоже, пришли к ударам, и несколько членов племени пострадали в борьбе."],
+    [133, "Some of the camp's stores were also lost before order was restored.", "Некоторые магазины лагеря также были потеряны до того, как порядок был восстановлен."]
+  ],
+  "123436": [
+    [12, "The elders have already chosen another to lead them. Whatever divisions brought about the overthrow, the council appears determined to continue its rule.", "Старейшины уже выбрали другого, чтобы возглавить их. Какие бы разногласия ни привели к свержению, совет, похоже, полон решимости продолжать своё правление."]
+  ],
+  "123482": [
+    [29, "High Stability", "Высокая порядок"]
+  ],
+  "123483": [
+    [28, "Low Stability", "Низкая порядок"]
+  ],
+  "123484": [
+    [21, "Order tradition", "Традиция приказа"]
+  ],
+  "123485": [
+    [23, "Anarchy tradition", "Традиция анархии"]
+  ],
+  "123486": [
+    [24, "High Zeal", "Высокий уреал"]
+  ],
+  "123487": [
+    [23, "Low Zeal", "Низкий уреа"]
+  ],
+  "123488": [
+    [23, "Neutral", "Нейтрально"]
+  ],
+  "123633": [
+    [42, "Not all of them recover.", "Не все из них восстанавливаются."]
+  ],
+  "123659": [
+    [31, "The Herds Draw Near", "Стада Рисуют Рядом"]
+  ],
+  "123660": [
+    [7, "The herds come down closer than anyone can remember. For days the hunting parties hardly need to range, and the drying racks sag under the meat.", "Стада подошли ближе, чем кто-либо помнит. В течение нескольких дней охотничьим вечеринкам едва ли нужно варьироваться, а сушильные стеллажи провисают под мясом."]
+  ],
+  "123662": [
+    [31, "A Generous Season", "Щедрый сезон"]
+  ],
+  "123663": [
+    [7, "The land gives freely. Roots swell in the soft ground, berries hang heavy, and small game seems to be everywhere underfoot.", "Земля щедра. В мягкой почве наливаются соком корни, ветви гнутся под тяжестью ягод, а мелкая дичь словно сама бросается под ноги."]
+  ],
+  "123665": [
+    [36, "Well-Kept Provisions", "Ухоженные Положения"]
+  ],
+  "123666": [
+    [7, "The stores are handled with care: meat dried properly, baskets kept off the damp ground, every share measured before it is handed out. The provisions stretch further than expected.", "Припасы обрабатываются с осторожностью: мясо сушится должным образом, корзины держатся подальше от влажной земли, каждая доля измеряется до того, как она будет раздана. Положения тянутся дальше, чем ожидалось."]
+  ],
+  "123668": [
+    [38, "Rich Gathering Grounds", "Богатые Собрания"]
+  ],
+  "123669": [
+    [7, "The country around the camp holds more than it first seemed. Good stone, sound wood, sinew and hide turn up wherever the gatherers look.", "Страна вокруг лагеря держит больше, чем казалось раньше. Хороший камень, звук дерева, сухожилие и спрятаться, появляться везде, куда бы ни посмотрели собиратели."]
+  ],
+  "123671": [
+    [35, "Many Hands, One Task", "Много Рук, Одна Задача"]
+  ],
+  "123672": [
+    [7, "Households set their own work aside and take up the same tasks together. With the effort shared and directed, far more gets done than any family could manage alone.", "Домохозяйства отложили свою работу в сторону и вместе выполняли одни и те же задачи. С помощью усилий, разделяемых и направленных, делается гораздо больше, чем любая семья могла бы справиться в одиночку."]
+  ],
+  "123674": [
+    [36, "Independent Ventures", "Независимые предприятия"]
+  ],
+  "123675": [
+    [7, "Families go off on errands of their own choosing, trusting their own judgment over any common plan. Several come back laden with valuable materials, and each household keeps its own account of what it found.", "Семьи идут по поручениям по своему выбору, доверяя своему собственному суждению над любым общим планом. Некоторые возвращаются с ценными материалами, и каждое домашнее хозяйство ведет свой собственный отчет о том, что оно обнаружило."]
+  ],
+  "123677": [
+    [32, "Fine Workmanship", "Прекрасное мастерство"]
+  ],
+  "123678": [
+    [7, "A steady stretch of days gives the crafters time to work well. Fine tools, ornaments and other valued things gather around the fires.", "Постоянный отрезок дней даёт ремесленникам время, чтобы хорошо работать. Прекрасные инструменты, украшения и другие ценные вещи собираются вокруг костров."]
+  ],
+  "123680": [
+    [35, "Favorable Exchanges", "Благоприятные обмены"]
+  ],
+  "123681": [
+    [7, "A run of small trades, between hearths and with those passing through, keeps turning out in the camp's favour. Little by little, more comes in than goes out.", "Пробег небольших профессий, между очагами и с проходящими, продолжает появляться в пользу лагеря. Мало-помалу приходит больше, чем выходит."]
+  ],
+  "123683": [
+    [35, "Gifts Between Fires", "Подарки Между Пожарами"]
+  ],
+  "123684": [
+    [7, "Gifts pass from hearth to hearth: a carved comb, a bone needle, a well-sewn pouch. Some of the finer pieces find their way into the common stores.", "Подарки переходят от очага к очагу: резной расческе, костной игле, хорошо сшитому мешочку. Некоторые из лучших предметов попадают в обычные магазины."]
+  ],
+  "123686": [
+    [33, "Shared Provisions", "Общие припасы"]
+  ],
+  "123687": [
+    [7, "Households bring part of what they hunt and gather to a common store, and the camp eats from it together. The pooled food goes further, and the habit of sharing settles in.", "Домашние хозяйства приносят часть того, что они охотятся и собираются, в общий магазин, и лагерь ест из него вместе. Объединенная еда идёт дальше, и привычка делиться оседает."]
+  ],
+  "123689": [
+    [36, "Independent Pursuits", "Независимые преследования"]
+  ],
+  "123690": [
+    [7, "Families hunt and forage on their own terms, each going where it judges best. Many return with more than they need, and what they bring back is theirs to share or keep.", "Семьи охотятся и кормятся на своих собственных условиях, каждый идёт туда, где он судит лучше всего. Многие возвращаются с большим, чем им нужно, и то, что они возвращают, принадлежит им, чтобы поделиться или сохранить."]
+  ],
+  "123692": [
+    [30, "Claims Settled", "Претензии Устоялись"]
+  ],
+  "123693": [
+    [7, "Old arguments over who owes what, and whose task is whose, are talked through and settled. Work that had stalled under the disagreements starts moving again.", "Старые споры о том, кто что должен, и чья задача в том, чья, обсуждается и решается. Работа, которая застопорилась в условиях разногласий, снова начинает двигаться."]
+  ],
+  "123695": [
+    [35, "A Season of Offerings", "Сезон подношений"]
+  ],
+  "123696": [
+    [7, "Rites come thick this season. Offerings are laid by the fires, voices rise together at dusk, and the camp's devotion gathers around you.", "Обряды в этом сезоне густые. Подношения возлагаются у костров, голоса поднимаются вместе в сумерках, и преданность лагеря собирается вокруг тебя."]
+  ],
+  "123698": [
+    [39, "Stories of an Extraordinary Chieftain", "Истории о необыкновенном племенном вожде"]
+  ],
+  "123699": [
+    [7, "Stories about you travel from fire to fire: the hunt no one else could have survived, the storm that broke when you spoke, the wound that closed overnight. Some are embellished and a few are invented outright, but every telling makes you larger in the eyes of the camp.", "Истории о том, что ты путешествуешь от огня до огня: охота никто другой не мог выжить, шторм, который сломался, когда ты говорил, рана, которая закрылась на ночь. Некоторые украшены, а некоторые изобретены прямо, но каждый рассказ делает тебя больше в глазах лагеря."]
+  ],
+  "123701": [
+    [40, "Work Beyond Expectations", "Работа за пределами ожиданий"]
+  ],
+  "123702": [
+    [7, "For a while, everything simply works. Tasks are finished early, little is wasted, and supplies pile up faster than anyone planned for.", "Какое-то время все просто работает. Задачи завершены рано, мало что потрачено впустую, и запасы накапливаются быстрее, чем кто-либо планировал."]
+  ],
+  "123706": [
+    [33, "The Game Grows Scarce", "Дичи всё меньше"]
+  ],
+  "123707": [
+    [7, "The herds have moved on, or gone to ground. Hunting parties range farther each day and come back with little to show for it.", "Стада двинулись дальше или пошли на землю. Охотничьи вечеринки варьируются дальше каждый день и возвращаются с небольшим, чтобы показать это."]
+  ],
+  "123709": [
+    [31, "Poor Gatherings", "Бедные сборы"]
+  ],
+  "123710": [
+    [7, "The foraging grounds give less than they should. Baskets come back half-empty, and the camp leans on what it has stored.", "Основания для кормления дают меньше, чем они должны. Корзины возвращаются полупустыми, и лагерь опирается на то, что он хранит."]
+  ],
+  "123712": [
+    [33, "Stores Drawn Down", "Магазины нарисованы"]
+  ],
+  "123713": [
+    [7, "The stores empty faster than anyone counted on. Between generous portions, extra mouths at the fires and food that would not keep, the provisions run lower than they should.", "Запасы пустуют быстрее, чем кто-либо рассчитывал. Между щедрыми порциями, дополнительными ртами у костров и едой, которые не будут храниться, провизия ходят ниже, чем они должны."]
+  ],
+  "123715": [
+    [26, "Worn Tools", "Изношенные инструменты"]
+  ],
+  "123716": [
+    [7, "Spear shafts crack, blades dull, cords fray and baskets split. Across the camp, worn equipment has to be mended or remade, and the materials go into the repairs.", "Кольцевые валы трескаются, лезвия тусклые, шнуры изнашиваются и корзины раскалываются. Через лагерь изношенное оборудование должно быть исправлено или переделано, а материалы поступают в ремонт."]
+  ],
+  "123718": [
+    [28, "Poor Returns", "Плохая Возвращение"]
+  ],
+  "123719": [
+    [7, "Work drags. Gathering parties bring back less, crafts go slowly, and the camp draws on its stores to make up the difference.", "Работа перетаскивает. Сбор вечеринок приносит меньше, ремесла идут медленно, и лагерь опирается на свои магазины, чтобы компенсировать разницу."]
+  ],
+  "123721": [
+    [36, "Work Left Unfinished", "Работа Оставлена Незавершенной"]
+  ],
+  "123722": [
+    [7, "Disagreements over how things should be done leave several undertakings half-finished. Materials gathered for them are left to weather while each household goes its own way.", "Разногласия по поводу того, как все должно быть сделано, оставляют несколько обязательств наполовину законченными. Материалы, собранные для них, остаются в погоде, в то время как каждое домашнее хозяйство идёт своим путем."]
+  ],
+  "123724": [
+    [35, "Wares Below Measure", "Товары Ниже Меры"]
+  ],
+  "123725": [
+    [7, "Some of the camp's crafted goods prove poorer than they looked: cracked, badly finished or simply unwanted. They are broken down or thrown out.", "Некоторые из обработанных товаров лагеря оказываются беднее, чем они выглядели: треснувшие, плохо законченные или просто нежелательные. Они разбиты или выброшены."]
+  ],
+  "123727": [
+    [28, "A Rough Season", "Грубый сезон"]
+  ],
+  "123728": [
+    [7, "Wind, wet and bad footing make every journey longer and every task harder. Gathering falls off, and what work does get done costs more than it should.", "Ветер, влажная и плохая опора делают каждое путешествие длиннее, а каждую задачу сложнее. Сбор падает, и то, какая работа выполняется, стоит больше, чем должно."]
+  ],
+  "123730": [
+    [29, "Departing Kin", "Уходящий Родственник"]
+  ],
+  "123731": [
+    [7, "Some households gather their belongings and leave, drawn by the hope of better lives elsewhere. They take their share of the camp's possessions with them.", "Некоторые домашние хозяйства собирают свои вещи и уезжают, нарисованные надеждой на лучшую жизнь в другом месте. Они берут с собой свою долю имущества лагеря."]
+  ],
+  "123733": [
+    [32, "Unsettled Claims", "Неурегулированные претензии"]
+  ],
+  "123734": [
+    [7, "Quarrels over who owns what, and who owes whom, spread through the camp. Materials are withheld, moved out of sight or simply lost to common use.", "Ссоры по поводу того, кто что владеет и кто кому должен, распространились по лагерю. Материалы удерживаются, удаляются из поля зрения или просто теряются для общего использования."]
+  ],
+  "123736": [
+    [36, "Too Many Obligations", "Слишком много обязательств"]
+  ],
+  "123737": [
+    [7, "The camp's duties have multiplied: shared tasks to keep up, customs to honour, expectations to meet. Keeping it all running consumes materials that might have gone elsewhere.", "Обязанности лагеря умножились: общие задачи, чтобы не отставать, обычаи, чтобы чтить, ожидания, чтобы соответствовать. Поддержание всего этого потребляет материалы, которые могли бы пойти в другое место."]
+  ],
+  "123739": [
+    [32, "Meals Kept Apart", "Блюда, Разлученные"]
+  ],
+  "123740": [
+    [7, "Households keep their food to themselves, each cooking and storing at its own fire. With nothing pooled, more is spoiled or wasted between the separate hearths.", "Домашние хозяйства держат свою пищу при себе, каждый готовит и хранит на своем собственном огне. Не имея ничего объединенного, больше испорчено или потрачено впустую между отдельными очагами."]
+  ],
+  "123742": [
+    [36, "Offerings Fall Short", "Подношения Недостаточны"]
+  ],
+  "123743": [
+    [7, "The rites go on, but fewer come to them. Offerings are thin, and the songs at dusk trail off early.", "Обряды продолжаются, но к ним приходит меньше. Подношения тонкие, а песни в сумерках уходят рано."]
+  ],
+  "123745": [
+    [37, "Friction Around the Fires", "Трения вокруг пожаров"]
+  ],
+  "123746": [
+    [7, "Small disagreements spread through daily life: over firewood, sleeping places, whose turn it is. Cooperation comes harder, and supplies are spent working around one another.", "Небольшие разногласия распространяются через повседневную жизнь: из-за дров, спальных мест, очередь которых. Сотрудничество идёт все труднее, и поставки тратятся на работу друг с другом."]
+  ],
+  "123748": [
+    [36, "Illness Through the Camp", "Болезнь через лагерь"]
+  ],
+  "123749": [
+    [7, "A sickness moves through the shelters. Many are too weak to work for days, and the sick must be fed and tended while they recover.", "Болезнь проходит через приюты. Многие из них слишком слабы, чтобы работать в течение нескольких дней, и больных нужно кормить и ухаживать за ними, пока они выздоравливают."]
+  ],
+  "123794": [
+    [10, "Effect:", "Эффект:"]
+  ],
+  "123950": [
+    [23, "Ground", "Наземная земля"]
+  ],
+  "123978": [
+    [25, "You don't know what sort of game is present here.", "Ты не знаешь, какая здесь водится дичь."]
+  ],
+  "123979": [
+    [29, "You don't know what sort of resources are present here.", "Ты не знаешь, какие именно здесь материалы присутствуют."]
+  ],
+  "123982": [
+    [67, "Something about this place forbids settlement.", "Что-то в этом месте запрещает поселение."]
+  ],
+  "123983": [
+    [40, "Deep, open water. No tribe can camp or migrate here.", "Глубокая, открытая вода. Ни одно племя не может разбить лагерь или мигрировать здесь."]
+  ],
+  "123984": [
+    [72, "Something about this place forbids settlement.", "Что-то в этом месте запрещает поселение."]
+  ],
+  "123992": [
+    [63, "Lakeside", "У озера"]
+  ],
+  "123996": [
+    [16, "Grasslands", "Равнины"]
+  ],
+  "123997": [
+    [20, "Grassland Ground", "Равнинная почва"]
+  ],
+  "123998": [
+    [18, "Game", "Дичь"]
+  ],
+  "123999": [
+    [22, "Fiber & Stone", "Волокно и камень"]
+  ],
+  "124000": [
+    [21, "Open grass rolls toward the horizon. Easy to see across, hard to judge from afar.", "Открытая трава катится к горизонту. Легко видеть через, трудно судить издалека."]
+  ],
+  "124001": [
+    [24, "Herds may graze here, or the grass may stand empty.", "Стада могут пастись здесь, или трава может стоять пустой."]
+  ],
+  "124002": [
+    [28, "Scrub, tough grasses and loose stone might be worth gathering, or might not.", "Скраб, жесткие травы и рыхлый камень могут стоить того, чтобы их собрать, или нет."]
+  ],
+  "124004": [
+    [19, "Tall grass moves like water, and herds dot the open land.", "Высокая трава движется, как вода, и стада усеивает открытую землю."]
+  ],
+  "124005": [
+    [19, "Open grass and scattered thickets roll away in every direction.", "Откройте траву и рассеянные заросли откатываются во всех направлениях."]
+  ],
+  "124006": [
+    [19, "The grass is short, and the open land feels thin.", "Трава короткая, а открытая земля кажется тонкой."]
+  ],
+  "124007": [
+    [19, "Dry, cropped grass stretches out, empty and still.", "Сухая, обрезанная трава растягивается, пуста и неподвижно."]
+  ],
+  "124010": [
+    [19, "Herds graze in the open. Hunting here could feed many.", "Стада пасутся под открытым небом. Охота здесь может накормить многих."]
+  ],
+  "124011": [
+    [19, "Grazing animals pass through often enough to hunt.", "Пастбищные животные проходят достаточно часто, чтобы охотиться."]
+  ],
+  "124012": [
+    [19, "A few grazers, wary and quick to flee.", "Несколько пастухов, настороженные и быстрые, чтобы бежать."]
+  ],
+  "124013": [
+    [19, "No herds in sight. Hunting would be wasted effort.", "Никаких стад в поле зрения. Охота будет потрачена впустую."]
+  ],
+  "124016": [
+    [19, "Thick scrub, tough grasses and loose stone. More to gather than open land usually gives.", "Толстый скраб, жесткие травы и свободный камень. Больше, чтобы собрать, чем открытая земля обычно даёт."]
+  ],
+  "124017": [
+    [19, "Some fiber, brush and stone can be gathered with effort.", "Некоторые волокна, щетка и камень могут быть собраны с усилием."]
+  ],
+  "124018": [
+    [19, "Little grows here worth gathering beyond grass.", "Мало что растет здесь, чего стоит собрать за пределами травы."]
+  ],
+  "124019": [
+    [19, "Bare, open ground. Almost nothing to gather.", "Голый, открытый грунт. Почти ничего не нужно собирать."]
+  ],
+  "124023": [
+    [16, "Deep Lake", "Глубокое озеро"]
+  ],
+  "124024": [
+    [20, "Deep Lake", "Глубокое озеро"]
+  ],
+  "124025": [
+    [18, "Fish", "Рыба"]
+  ],
+  "124026": [
+    [22, "Shore", "Берег"]
+  ],
+  "124027": [
+    [21, "Open water, too deep to wade.", "Открытая вода, слишком глубокая, чтобы пробираться."]
+  ],
+  "124028": [
+    [24, "Open water.", "Открытая вода."]
+  ],
+  "124029": [
+    [28, "Open water.", "Открытая вода."]
+  ],
+  "124030": [
+    [23, "Deep, open water.", "Глубокая, открытая вода."],
+    [54, "Deep, open water.", "Глубокая, открытая вода."],
+    [81, "Deep, open water.", "Глубокая, открытая вода."],
+    [108, "Deep, open water.", "Глубокая, открытая вода."]
+  ],
+  "124037": [
+    [78, "Deep Lake", "Глубокое озеро"]
+  ],
+  "124038": [
+    [39, "Open water, too deep to wade and too wide to live on. Only its shores can be settled.", "Открытая вода, слишком глубокая, чтобы пробираться, и слишком широкая, чтобы жить. Только её берега могут быть поселены."]
+  ],
+  "124039": [
+    [45, "Impassable.", "Непроходимо."],
+    [61, "No tribe can camp or migrate here, and nothing can be hunted or gathered from it as a camp.", "Ни одно племя не может разбить лагерь или мигрировать сюда, и ни на что нельзя охотиться или собираться из него как на лагерь."]
+  ],
+  "124044": [
+    [39, "This land lies beyond your sight.", "Эта земля находится за пределами твоего зрения."]
+  ],
+  "124046": [
+    [49, "Game", "Дичь"]
+  ],
+  "124047": [
+    [53, "Resources", "Материалы"]
+  ],
+  "124060": [
+    [42, "Regen", "Прирост"]
+  ],
+  "124071": [
+    [43, "Unscouted", "Не разведано"]
+  ],
+  "124072": [
+    [11, "Game", "Дичь"]
+  ],
+  "124073": [
+    [11, "Resources", "Материалы"]
+  ],
+  "124097": [
+    [34, "Deep Lake", "Глубокое озеро"]
+  ],
+  "124101": [
+    [43, "Impassable water", "Непреодолимая вода"]
+  ],
+  "124102": [
+    [83, "No camp can be made here", "Лагерь здесь не может быть сделан"]
+  ],
+  "124351": [
+    [64, "Temperament", "Нрав"]
+  ],
+  "124476": [
+    [85, "game already started", "игра уже началась"]
+  ],
+  "124505": [
+    [76, "The Western Reeds", "Западные камыши"],
+    [110, "The western lakeshore and surrounding river-fed wetlands and woodland.", "Западный берег озера и окружающие речные водно-болотные угодья и лесные массивы."]
+  ],
+  "124506": [
+    [76, "Sunward Shore", "Солнечный берег"],
+    [106, "The eastern lakeshore and its surrounding foothills, woodland, and open ground.", "Восточное озеро и окружающие его предгорья, лесные массивы и открытая земля."]
+  ],
+  "124507": [
+    [70, "The High Teeth", "Высокие Зубцы"],
+    [101, "The great northern and northeastern mountain range, including its rugged approaches.", "Великий северный и северо-восточный горный хребет, включая его прочные подходы."]
+  ],
+  "124508": [
+    [80, "Windward Plains", "Наветренные равнины"],
+    [112, "The broad southeastern grasslands and their scattered woodland.", "Широкие юго-восточные луга и их разбросанные леса."]
+  ],
+  "124509": [
+    [64, "The Oldwood", "Старолесье"],
+    [92, "The southeastern stretch of southern woodland, beyond the river's dividing course.", "Юго-восточный участок южного леса, за разделяющим руслом реки."]
+  ],
+  "124510": [
+    [68, "The Greenwood", "Зелёный бор"],
+    [98, "The southwestern forests, separated from the Oldwood by the great river.", "Юго-западные леса, отделенные от Олдвуда великой рекой."]
+  ],
+  "124613": [
+    [33, "layout has", "компоновка имеет"]
+  ],
+  "124615": [
+    [58, "has", "имеет"]
+  ],
+  "124616": [
+    [84, "has no region", "не имеет региона"]
+  ],
+  "124620": [
+    [94, "tiles, expected", "клетка, ожидаемая"]
+  ],
+  "124632": [
+    [67, "Region ·", "Регион ·"]
+  ],
+  "124701": [
+    [120, "Ground", "Наземная земля"]
+  ],
+  "124833": [
+    [44, ", tile", ", клетка"]
+  ],
+  "124834": [
+    [63, "your camp", "твой лагерь"]
+  ],
+  "124835": [
+    [73, "tracked sign", "слеженный знак"]
+  ],
+  "124837": [
+    [71, "chosen destination", "выбранный пункт назначения"]
+  ],
+  "124840": [
+    [18, "expedition here", "экспедиция здесь"]
+  ],
+  "124849": [
+    [61, "Migration map. Use arrow keys to move between tiles.", "Миграционная карта. Используйте клавиши со стрелками для перемещения между клетками."],
+    [118, "World map. Use arrow keys to move between tiles.", "Карта мира. Используйте клавиши со стрелками для перемещения между клетками."]
+  ],
+  "125058": [
+    [24, "Your camp: its bounty is always known.", "Лагерь: его щедрость всегда известна."]
+  ],
+  "125059": [
+    [28, "Unscouted: scout this land to learn its Game and Resources.", "Не разведано. Разведай местность, чтобы узнать запасы дичи и материалов."]
+  ],
+  "125062": [
+    [26, "Scouted: its bounty stays visible for", "Разведано. Сведения о запасах ещё будут видны"]
+  ],
+  "125063": [
+    [28, "Scouted: its bounty stays visible this turn.", "Разведано. Запасы видны до конца хода."]
+  ],
+  "125080": [
+    [28, "Unfamiliar Tribe", "Незнакомое племя"]
+  ],
+  "125088": [
+    [111, "Tribe camp on this tile", "Лагерь племени на этой клетке"],
+    [139, "Tribe camps on this tile", "Лагеря племен на этой клетке"]
+  ],
+  "125091": [
+    [105, "Mishan outpost on this tile", "Мишан форпост на этой клетке"],
+    [274, "Mishan Extraction Outpost", "Мишан Экстракционный форпост"]
+  ],
+  "125094": [
+    [87, "Landmark", "Знак"]
+  ],
+  "125106": [
+    [88, "Notable here", "Что здесь есть"]
+  ],
+  "125125": [
+    [33, "This is your current camp.", "Это твой нынешний лагерь."]
+  ],
+  "125126": [
+    [37, "A Mishan Extraction Outpost occupies this ground.", "Экстракционный форпост Мишана занимает эту землю."]
+  ],
+  "125127": [
+    [33, "This ground is occupied by another tribe and cannot be settled.", "Эта земля занята другим племенем и не может быть урегулирована."]
+  ],
+  "125128": [
+    [80, "Something about this place forbids settlement.", "Что-то в этом месте запрещает поселение."]
+  ],
+  "125129": [
+    [32, "This tile is beyond the current migration range.", "Эта клетка выходит за рамки нынешнего диапазона миграции."]
+  ],
+  "125141": [
+    [38, "Current Camp", "Твой лагерь"]
+  ],
+  "125142": [
+    [37, "Cannot Settle Here", "Нельзя селиться"]
+  ],
+  "125143": [
+    [38, "Chosen Destination", "Новая стоянка"]
+  ],
+  "125144": [
+    [37, "Reachable This Move", "В пределах перехода"]
+  ],
+  "125145": [
+    [33, "Too Far This Move", "Слишком далеко"]
+  ],
+  "125147": [
+    [45, "Long March", "Дальний переход"],
+    [60, "Standard Migration", "Обычный переход"]
+  ],
+  "125149": [
+    [41, "Already your camp", "Ваш лагерь"],
+    [79, "Not permitted", "Запрещено"],
+    [97, "Permitted", "Разрешено"]
+  ],
+  "125150": [
+    [43, "None", "Нет"],
+    [73, "Food ·", "Пища ·"],
+    [98, "Resources", "Материалы"],
+    [112, "No supply cost", "Без затрат припасов"]
+  ],
+  "125154": [
+    [43, "Destination", "Куда идём"]
+  ],
+  "125156": [
+    [14, "Distance", "Расстояние"],
+    [55, "Current camp", "Нынешняя стоянка"],
+    [109, "from camp", "из лагеря"]
+  ],
+  "125157": [
+    [14, "Reach", "Дальность"]
+  ],
+  "125158": [
+    [14, "Settling", "Поселение"]
+  ],
+  "125159": [
+    [14, "Cost", "Стоимость"]
+  ],
+  "125162": [
+    [51, "Marked as the camp's destination. Continue carries the camp here.", "Отмеченный как место назначения лагеря. Продолжайте нести лагерь здесь."]
+  ],
+  "125172": [
+    [60, "No Expedition Here", "Здесь нет цели похода"]
+  ],
+  "125173": [
+    [63, "Route Unknown", "Путь неизвестен"]
+  ],
+  "125174": [
+    [62, "Expedition Reachable", "Поход возможен"]
+  ],
+  "125175": [
+    [38, "Expedition Locked", "Поход недоступен"]
+  ],
+  "125179": [
+    [39, "Route Unknown — scout the surrounding lands before setting out this far from camp.", "Маршрут Неизвестный — разведайте окружающие земли, прежде чем отправиться вдали от лагеря."]
+  ],
+  "125180": [
+    [70, "This quest cannot be started through Set Out.", "Этот задание не может быть начат через В путь."]
+  ],
+  "125181": [
+    [42, "Requires at least 1 Action Point.", "Требуется как минимум 1 точка действия."]
+  ],
+  "125182": [
+    [54, "Requires", "Требуется"],
+    [82, "Food; only", "Продовольствие; только"],
+    [120, "is available.", "он доступен."]
+  ],
+  "125186": [
+    [43, "Expedition travel", "Поход"]
+  ],
+  "125188": [
+    [14, "Distance", "Расстояние"],
+    [86, "from camp", "из лагеря"]
+  ],
+  "125189": [
+    [14, "Cost", "Стоимость"],
+    [51, "Food · 1 AP", "Продукты питания · 1 ОД"]
+  ],
+  "125191": [
+    [97, "A party can set out from the expedition card.", "Вечеринка может выйти из экспедиционной карты."]
+  ],
+  "125201": [
+    [53, "Current Camp", "Твой лагерь"]
+  ],
+  "125202": [
+    [43, "Cannot Settle Here", "Нельзя селиться"],
+    [86, "Valid Destination", "Место подходит"]
+  ],
+  "125208": [
+    [41, "Choose a destination", "Выбери место"]
+  ],
+  "125210": [
+    [14, "Click a gold-ringed tile to make it the destination.", "Нажмите на золотую клетку, чтобы сделать её пунктом назначения."]
+  ],
+  "125211": [
+    [14, "Press", "Нажми"],
+    [23, "Continue", "Продолжить"],
+    [36, "to carry the camp there.", "чтобы нести лагерь туда."]
+  ],
+  "125213": [
+    [34, "Hover tiles to compare Game and Resources. The land card has more detail, if you want it.", "Навесная клетка для сравнения Дичи и Материалов. Наземная карта имеет больше деталей, если хочешь."]
+  ],
+  "125217": [
+    [39, "No territory selected", "Место не выбрано"]
+  ],
+  "125218": [
+    [9, "Hover tiles to compare Game and Resources. Click a tile to keep its details here; its field notes open from this panel.", "Наведи курсор на клетку, чтобы сравнить запасы дичи и материалов. Нажми на клетку, чтобы закрепить её описание и открыть путевые заметки."]
+  ],
+  "125230": [
+    [77, "Surveyed", "Разведано"],
+    [90, "Unscouted", "Не разведано"]
+  ],
+  "125231": [
+    [53, "Beyond Sight", "Вне видимости"]
+  ],
+  "125232": [
+    [88, "Impassable Water", "Водная преграда"]
+  ],
+  "125233": [
+    [74, "Your Camp", "Твой лагерь"]
+  ],
+  "125238": [
+    [46, "Open land card", "Сведения о земле"],
+    [65, "Open field notes", "Открытые полевые ноты"]
+  ],
+  "125244": [
+    [32, "Click this tile on the map to make it the destination.", "Нажмите на эту клетку на карте, чтобы сделать её пунктом назначения."]
+  ],
+  "125250": [
+    [37, "Open expedition card", "Сведения о походе"]
+  ],
+  "125251": [
+    [32, "Travel Here is in the expedition card.", "Путешествие здесь в экспедиционной карте."]
+  ],
+  "125253": [
+    [41, "Debug Relocation", "Отладка переселения"]
+  ],
+  "125254": [
+    [20, "Move camp here is in the field notes.", "Переезд в лагерь здесь в полевых заметках."]
+  ],
+  "125260": [
+    [59, "Chosen destination", "Выбранная стоянка"],
+    [82, "Selected land", "Выбранная земля"],
+    [101, "Selected territory", "Избранная территория"]
+  ],
+  "125269": [
+    [44, "Tile coordinates", "Координаты клетки"]
+  ],
+  "125274": [
+    [97, "Clear", "Ясно"]
+  ],
+  "125279": [
+    [43, "Local conditions", "Местные условия"]
+  ],
+  "125289": [
+    [62, "Long March", "Дальний переход"],
+    [77, "Standard", "Обычный"]
+  ],
+  "125290": [
+    [12, "Reach this move:", "Дальность перехода:"],
+    [80, ". Forbidden and occupied ground cannot be settled.", "Запрещенные и занятые земли не могут быть урегулированы."]
+  ],
+  "125304": [
+    [49, "Destination", "Куда идём"]
+  ],
+  "125306": [
+    [105, "Long March", "Дальний переход"],
+    [120, "Standard Migration", "Обычный переход"],
+    [170, "Food,", "Еда,"],
+    [194, "Resources", "Материалы"],
+    [209, "no supply cost", "без затрат припасов"]
+  ],
+  "125308": [
+    [49, "Destination", "Куда идём"]
+  ],
+  "125309": [
+    [51, "None chosen yet", "Место не выбрано"]
+  ],
+  "125310": [
+    [41, "Continue unlocks once a destination is marked.", "Продолжайте разблокировать, как только пункт назначения будет отмечен."]
+  ],
+  "125316": [
+    [23, "Continue", "Продолжить"]
+  ],
+  "125453": [
+    [80, "World Event", "Событие мира"]
+  ],
+  "125454": [
+    [73, "Season", "Сезон"]
+  ],
+  "125455": [
+    [79, "World Event", "Событие мира"]
+  ],
+  "125620": [
+    [90, "Clear Report", "Точные сведения"]
+  ],
+  "125631": [
+    [44, "World Event", "Событие мира"]
+  ],
+  "126003": [
+    [14, "The Wandering Herds", "Блуждающие стада"]
+  ],
+  "126006": [
+    [22, "Game", "Дичь"]
+  ],
+  "126012": [
+    [19, "Great herds have begun migrating from", "Великие стада начали мигрировать из"]
+  ],
+  "126013": [
+    [18, "Once-bountiful hunting grounds have grown quiet, while distant lands now teem with game.", "Когда-то обильные охотничьи угодья затихли, в то время как далекие земли теперь изобилуют дичью."]
+  ],
+  "126014": [
+    [17, "What drove the beasts onward remains uncertain. Whatever the cause, game has grown scarcer in", "То, что двигало зверей вперёд, остаётся неопределенным. Независимо от причины, дичь стала более скудной в"],
+    [126, "and more plentiful in", "и более обильно в"]
+  ],
+  "126019": [
+    [14, "The Silver Run", "Серебряный пробег"]
+  ],
+  "126022": [
+    [22, "Fish", "Рыба"]
+  ],
+  "126028": [
+    [19, "Great shoals of fish are moving from", "Большие косяки рыбы движутся от"]
+  ],
+  "126029": [
+    [18, "Once-rich fishing grounds have grown quiet, while other waters now teem with life.", "Когда-то богатые рыболовные угодья затихли, в то время как другие воды теперь изобилуют жизнью."]
+  ],
+  "126030": [
+    [17, "The cause remains uncertain. Changing seasons or shifting currents may be responsible. Fish are now scarcer in", "Причина остаётся неопределенной. Изменение сезонов или сдвиг течений может быть ответственным. Рыба теперь скуднее в"],
+    [143, "and more plentiful in", "и более обильно в"]
+  ],
+  "126035": [
+    [14, "The Burning Woods", "Горящий лес"]
+  ],
+  "126042": [
+    [19, "Great fires are sweeping through the forests of", "Великие пожары проносятся по лесам"]
+  ],
+  "126043": [
+    [18, "Wildlife has fled the flames, and much of the woodland's bounty lies ruined.", "Дикая природа бежала от пламени, и большая часть щедрости леса лежит разрушенной."]
+  ],
+  "126044": [
+    [17, "The cause remains uncertain. Whether sparked by lightning or fed by summer heat, the fires have left the forests scarred and their resources diminished.", "Причина остаётся неопределенной. Независимо от того, вызваны ли они молнией или подпитываются летней жарой, костры оставили леса в шрамах, а их материалы уменьшились."]
+  ],
+  "126064": [
+    [14, "Rockfalls in the High Teeth", "Камешки в высоких зубах"]
+  ],
+  "126068": [
+    [18, "Game fled:", "Дичь ушла:"],
+    [54, "Resources exposed:", "Материалы, подверженные:"]
+  ],
+  "126070": [
+    [19, "Widespread rockfalls and landslides have struck the High Teeth.", "Широко распространенные камнепады и оползни поразили высокие зубы."]
+  ],
+  "126071": [
+    [18, "Wild animals have fled the slopes, while fallen rock has exposed previously inaccessible materials.", "Дикие животные покинули склоны, в то время как упавшая скала обнажила ранее недоступные материалы."]
+  ],
+  "126072": [
+    [17, "Fresh fractures have cut across old animal paths, while newly exposed deposits offer more material for gathering along the mountain slopes.", "Свежие переломы пересекли старые пути животных, в то время как недавно открытые отложения предлагают больше материала для сбора вдоль горных склонов."]
+  ],
+  "126077": [
+    [14, "Herds Arrive in Windward Plains", "Стада прибывает в Наветренные равнины"]
+  ],
+  "126082": [
+    [18, "Game more plentiful:", "Дичи стало больше:"]
+  ],
+  "126084": [
+    [19, "Great herds have entered Windward Plains from distant lands.", "Великие стада вошли в Наветренные равнины из далеких земель."]
+  ],
+  "126085": [
+    [18, "The newcomers have spread across the grasslands, bringing fresh game to previously quiet hunting grounds.", "Новички распространились по лугам, принеся свежую дичь в ранее тихие охотничьи угодья."]
+  ],
+  "126086": [
+    [17, "The newly arrived herds may settle across the grasslands, sustaining plentiful game in parts of the region for seasons to come.", "Пришедшие стада могут осесть на равнинах. Тогда в некоторых местах этого края будет вдоволь дичи ещё не один сезон."]
+  ],
+  "126091": [
+    [14, "Herds Depart Windward Plains", "Стада Покидают Наветренные Равнины"]
+  ],
+  "126096": [
+    [18, "Game scarcer:", "Дичи стало меньше:"]
+  ],
+  "126098": [
+    [19, "Great herds are leaving Windward Plains for distant lands.", "Великие стада покидают Наветренные равнины в отдаленные земли."]
+  ],
+  "126099": [
+    [18, "Once-bountiful hunting grounds have grown quiet as the animals abandon the region.", "Когда-то обильные охотничьи угодья затихли, поскольку животные покидают регион."]
+  ],
+  "126100": [
+    [17, "What drove the herds away remains uncertain. Their departure has left stretches of the grasslands noticeably poorer in game, perhaps for seasons to come.", "Почему стада ушли, никто толком не знает. Теперь на части равнин заметно меньше дичи. Так может продолжаться не один сезон."]
+  ],
+  "126105": [
+    [14, "Gentle Flooding in", "Нежное наводнение в"]
+  ],
+  "126109": [
+    [18, "River Resources enriched:", "Реки Материалы обогащены:"]
+  ],
+  "126111": [
+    [19, "The rivers of", "Реки"],
+    [46, "have spilled over their banks.", "Они пролились на свои банки."]
+  ],
+  "126112": [
+    [18, "Floodwater spread over the low ground along the rivers.", "Паводковая вода распространилась по низкой земле вдоль рек."]
+  ],
+  "126113": [
+    [17, "The swollen rivers have begun to settle, revealing banks thick with fresh silt and materials washed down from upstream. Gathering there should prove more fruitful.", "Разбухшие реки начали оседать, обнаруживая берега, густые свежим илом, и материалы, смытые вверх по течению. Встреча там должна оказаться более плодотворной."]
+  ],
+  "126118": [
+    [14, "Destructive Flooding in", "Разрушительное наводнение в"]
+  ],
+  "126122": [
+    [18, "River Game fled:", "Дичь ушла с реки:"],
+    [60, "River Resources diminished:", "Материалы реки сократились:"]
+  ],
+  "126124": [
+    [19, "Severe flooding has struck the riverbanks of", "Сильное наводнение обрушилось на берега рек"]
+  ],
+  "126125": [
+    [18, "The rising waters have driven away wildlife and swept away useful materials.", "Восходящие воды отогнали дикую природу и сметали полезные материалы."]
+  ],
+  "126126": [
+    [17, "Even as the flood recedes, damaged riverbanks and washed-out gathering grounds remain, leaving the region poorer than before.", "Даже когда наводнение отступает, поврежденные берега рек и размытые места сбора остаются, оставляя регион беднее, чем раньше."]
+  ],
+  "126131": [
+    [14, "Forest Regrowth in", "Восстановление лесов в"]
+  ],
+  "126136": [
+    [18, "Forest Resources enriched:", "Лесные материалы обогатились:"]
+  ],
+  "126138": [
+    [19, "Unusually strong regrowth has spread throughout the forests of", "Необычно сильный рост распространился по лесам"]
+  ],
+  "126139": [
+    [18, "New vegetation has spread across the woodland, making its natural resources more plentiful.", "Новая растительность распространилась по лесу, что делает её природные материалы более многочисленными."]
+  ],
+  "126140": [
+    [17, "New growth fills gaps beneath the canopy, with fresh branches, plants, and other useful materials becoming easier to find throughout the woodland.", "Новый рост заполняет пробелы под навесом, а свежие ветви, растения и другие полезные материалы становится легче найти по всему лесу."]
+  ],
+  "126145": [
+    [14, "Spring Abundance in Windward Plains", "Весеннее изобилие в наветренных равнинах"]
+  ],
+  "126149": [
+    [18, "Game plentiful for now:", "Пока дичи в избытке:"]
+  ],
+  "126151": [
+    [19, "A wave of fresh spring growth has spread across Windward Plains.", "Волна свежего весеннего роста распространилась по наветренным равнинам."]
+  ],
+  "126152": [
+    [18, "Grazing animals have gathered across the grasslands, bringing unusually plentiful game.", "Пасущиеся животные собрались на лугах, принося необычайно обильную дичь."]
+  ],
+  "126153": [
+    [17, "This sudden abundance may prove brief. As the season changes, the grasslands are unlikely to support so much game for long.", "Это внезапное изобилие может оказаться недолгим. Со сменой сезона равнины вряд ли прокормят столько дичи."]
+  ],
+  "126183": [
+    [66, "the lake: lakeside (2,1) and (1,2) and deep lake (1,3) meet the deep lake at (2,2) and (2,3)", "озеро (2,1) и (1,2) и глубокое озеро (1,3) встречаются с глубоким озером (2,2) и (2,3)"]
+  ],
+  "126184": [
+    [62, "lakeside (1,4) to the river at (1,5)", "Озеро (1,4) к реке на (1,5)"]
+  ],
+  "126185": [
+    [63, "the northern river: (5,1) to (4,1)", "северная река: (5,1) к (4,1)"]
+  ],
+  "126186": [
+    [60, "deep lake (2,4) to the river at (2,5)", "глубокое озеро (2,4) к реке на (2,5)"]
+  ],
+  "126187": [
+    [56, "the southern rivers: (2,5)-(1,5), (2,6)-(2,7), (3,7)-(2,7)", "южные реки: (2,5)- (1,5), (2,6)-(2,7), (3,7)-(2,7)"]
+  ],
+  "126525": [
+    [39, "more plentiful:", "Более обильный:"]
+  ],
+  "126540": [
+    [18, "Forest Game fled:", "Дичь ушла из леса:"]
+  ],
+  "126541": [
+    [18, "Forest Resources diminished:", "Лесные материалы сократились:"]
+  ],
+  "126579": [
+    [20, "Season Event", "Сезонное событие"]
+  ],
+  "126738": [
+    [31, "None", "Нет"],
+    [45, "Poor", "Скудно"],
+    [63, "Middling", "Средне"],
+    [81, "Rich", "Много"]
+  ],
+  "126763": [
+    [67, "Greater Attraction", "Большая Достопримечательность"],
+    [90, "Local Attraction", "Местное притяжение"]
+  ],
+  "126764": [
+    [28, "Call Back the Herds", "Призвать стада"],
+    [59, "Call the Shoals", "Призвать косяки рыб"]
+  ],
+  "126768": [
+    [10, "Through offerings and divine influence, you draw nearby wildlife toward your camp. Game becomes more plentiful on the camp's tile, at the expense of an adjacent hunting ground.", "С помощью подношений и божественной силы ты приманиваешь зверей к лагерю. На клетке лагеря становится больше дичи за счёт соседнего охотничьего угодья."],
+    [190, "The change affects current Game only, leaving the land's natural capacity unchanged.", "Меняется лишь нынешнее количество дичи. Способность земли прокормить зверей остаётся прежней."]
+  ],
+  "126769": [
+    [10, "Your growing influence allows the same rite to reach farther and draw wildlife in greater numbers. Up to two levels of Game can be transferred from nearby tiles toward your camp.", "Твоё влияние растёт. Теперь этот обряд действует дальше и привлекает больше зверей. С соседних клеток можно переманить к лагерю до двух уровней дичи."],
+    [192, "The offerings remain unchanged, and the effects are still temporary.", "Подношения остаются прежними, а результат по-прежнему временный."]
+  ],
+  "126772": [
+    [14, "Through a powerful ritual, you compel herds to migrate from a neighboring region into your current region.", "Могучим обрядом ты заставляешь стада из соседней области перейти в ту, где находишься сейчас."],
+    [124, "This permanently increases the destination's Game potential at the expense of the source region. Unlike Local Attraction, the change affects the long-term distribution of wildlife.", "Местные угодья отныне могут прокормить больше дичи за счёт соседней области. В отличие от местного притяжения, этот обряд меняет распределение дичи надолго."]
+  ],
+  "126773": [
+    [15, "Through a powerful ritual, you compel large populations of fish to migrate through connected waterways from a neighboring region into your current region.", "Могучим обрядом ты заставляешь большие косяки рыб по связанным водоёмам приплыть из соседней области в ту, где находишься сейчас."],
+    [173, "This permanently increases the destination's Game potential at the expense of the source region, altering the long-term distribution of fish.", "Местные угодья отныне могут прокормить больше дичи за счёт соседней области. Распределение рыбы меняется надолго."]
+  ],
+  "126777": [
+    [9, "The offerings are ready. Bone, fat, and seed have been gathered, and the hunters await your command.", "Приношения готовы. Кость, жир и семя собраны, и охотники ждут твоего приказа."]
+  ],
+  "126778": [
+    [9, "The animals will be drawn toward your camp from the surrounding wilderness. Which hunting grounds will answer your call remains to be seen.", "Животные будут притянуты к твоему лагерю из окружающей дикой природы. Какие охотничьи угодья ответят на твой звонок, ещё предстоит выяснить."]
+  ],
+  "126781": [
+    [9, "The offerings are ready. Fish bones, reeds, and carved stones have been gathered beside the water.", "Приношения готовы. Рыбные кости, тростник и резные камни были собраны рядом с водой."]
+  ],
+  "126782": [
+    [9, "The fish will be drawn toward your camp from nearby connected waterways, though there is no knowing which waters will answer first.", "Рыба будет притянута к твоему лагерю из близлежащих соединенных водных путей, хотя неизвестно, какие воды ответят первыми."]
+  ],
+  "126787": [
+    [9, "You lead the hunters to the edge of camp, where the offerings are laid along the paths worn by generations of passing animals.", "Ты ведёшь охотников к краю лагеря, где подношения прокладываются вдоль дорожек, которые носят поколения проходящих мимо животных."]
+  ],
+  "126788": [
+    [9, "Bone is placed upon the earth, fat pressed into the soil, and seed scattered across the old tracks. The hunters withdraw, leaving you before the offerings.", "Кость помещается на землю, жир вдавливается в почву, а семя разбросано по старым следам. Охотники уходят, оставляя тебя перед приношениями."]
+  ],
+  "126789": [
+    [9, "You kneel and press your palms against the ground.", "Ты встаешь на колени и прижимаешь ладони к земле."]
+  ],
+  "126790": [
+    [9, "For a moment, nothing happens. Then the earth beneath your hands begins to tremble.", "На мгновение ничего не происходит. Тогда земля под твоими руками начинает дрожать."]
+  ],
+  "126791": [
+    [9, "The vibration spreads outward, stirring loose soil and sending faint ripples through the grass. A few of the hunters step back, exchanging uncertain glances.", "Вибрация распространяется наружу, перемешивая рыхлую почву и посылая слабую рябь через траву. Некоторые из охотников отступают, обмениваясь неопределенными взглядами."]
+  ],
+  "126792": [
+    [9, "You hold your hands against the ground, allowing your power to reach farther into the wilderness.", "Ты держишь руки на земле, позволяя своей силе проникать дальше в пустыню."]
+  ],
+  "126795": [
+    [9, "You approach the water as the tribe gathers along the shore. The offerings are bound in reeds and lowered beneath the surface.", "Ты приближаешься к воде, когда племя собирается вдоль берега. Подношения связаны камышами и опускаются под поверхностью."]
+  ],
+  "126796": [
+    [9, "You kneel at the water's edge and place your hands beneath the current.", "Ты стоишь на коленях у края воды и помещаешь руки под течение."]
+  ],
+  "126797": [
+    [9, "The water around your fingers begins to vibrate.", "Вода вокруг пальцев начинает вибрировать."]
+  ],
+  "126798": [
+    [9, "Small ripples spread outward, moving against the current before disappearing into deeper water. The gathered tribespeople fall silent as the disturbance continues.", "Небольшая рябь распространяется наружу, двигаясь против тока, прежде чем исчезнуть в более глубокой воде. Собравшиеся племена замолкают, поскольку беспорядки продолжаются."]
+  ],
+  "126799": [
+    [9, "You concentrate, extending your influence along the connected waterways.", "Ты концентрируешься, расширяя своё влияние вдоль соединенных водных путей."]
+  ],
+  "126805": [
+    [9, "Distant animal calls begin to answer. The rustling of undergrowth grows louder, and before long, fresh tracks appear along the paths leading toward camp.", "Отдаленные звонки животных начинают отвечать. Шуршание подлеска становится все громче, и вскоре появляются свежие следы вдоль путей, ведущих к лагерю."]
+  ],
+  "126806": [
+    [9, "By nightfall, the hunters are reporting animals moving through grounds that had been much quieter before.", "К вечеру охотники сообщают о животных, движущихся по территории, которые раньше были намного тише."]
+  ],
+  "126809": [
+    [9, "Soon, dark shapes begin passing beneath the surface. First a handful, then more, swimming toward the place where your hands remain submerged.", "Вскоре темные формы начинают проходить под поверхностью. Сначала горстка, а затем больше, плывет к месту, где руки остаются погруженными."]
+  ],
+  "126810": [
+    [9, "The hunters watch in disbelief as the water fills with movement.", "Охотники с недоверием наблюдают, как вода заполняется движением."]
+  ],
+  "126811": [
+    [9, "By the time the light begins to fade, shoals of fish are gathering near camp in numbers that had not been seen there before.", "К тому времени, когда свет начинает исчезать, косяки рыбы собираются возле лагеря в количестве, которое не было замечено там раньше."]
+  ],
+  "126816": [
+    [9, "Your power continues to spread through the earth. The trembling reaches farther, and distant calls begin answering from several directions.", "Твоя сила продолжает распространяться по земле. Дрожь достигает дальше, и далекие звонки начинают отвечать с нескольких направлений."]
+  ],
+  "126817": [
+    [9, "The hunters watch as animals emerge along multiple trails, gathering near camp in growing numbers. Some fall to their knees. Others simply stare, unable to explain what they are witnessing.", "Охотники наблюдают, как животные появляются вдоль нескольких троп, собираясь возле лагеря в растущем количестве. Некоторые падают на колени. Другие просто смотрят, не в состоянии объяснить, что они наблюдают."]
+  ],
+  "126820": [
+    [9, "Your influence extends farther through the waterways. The surface begins to shudder as fish arrive from increasingly distant stretches of water.", "Влияние простирается дальше по водным путям. Поверхность начинает содрогаться, когда рыбы прибывают со все более отдаленных участков воды."]
+  ],
+  "126821": [
+    [9, "The movement grows so intense that the hunters can hear it from the shore. Shoals pass beneath your outstretched hands, their scales catching the fading light as the tribe watches in astonishment.", "Движение становится настолько интенсивным, что охотники могут слышать его с берега. Косяки проходят под твоими вытянутыми руками, их весы ловят увядающий свет, когда племя в изумлении наблюдает."]
+  ],
+  "126825": [
+    [14, "Hunters report that Game has become more plentiful around camp. Scouts following the new tracks find that the hunting grounds from which the animals came have grown quieter.", "Охотники сообщают, что Дичь стал более обильным в лагере. Разведчики, следуя новым следам, обнаруживают, что охотничьи угодья, из которых пришли животные, стали тише."]
+  ],
+  "126826": [
+    [15, "Fish have become more plentiful in the waters near camp. Scouts report that the connected waters from which they arrived have grown less abundant.", "Рыбы стали более многочисленными в водах рядом с лагерем. Разведчики сообщают, что связанные воды, из которых они прибыли, стали менее обильными."]
+  ],
+  "126830": [
+    [9, "The tribe has prepared offerings far greater than those used in the smaller rites. Hunters gather around the ceremonial ground, waiting to witness the calling.", "Племя подготовило подношения, гораздо большие, чем те, которые использовались в небольших обрядах. Охотники собираются вокруг церемониальной земли, ожидая, чтобы засвидетельствовать вызов."]
+  ],
+  "126831": [
+    [9, "Your influence will reach beyond the local hunting grounds, drawing herds toward your region. Which neighboring lands will answer remains uncertain.", "Влияние выйдет за пределы местных охотничьих угодий, привлекая стада к твоему региону. Какие соседние земли ответят, остаётся неопределенным."]
+  ],
+  "126834": [
+    [9, "The tribe has gathered offerings of fish bones, reeds, shells, and carved stones. Hunters and other tribespeople assemble along the shore, waiting for the calling to begin.", "Племя собрало подношения рыбных костей, тростника, ракушек и резных камней. Охотники и другие племена собираются вдоль берега, ожидая начала призвания."]
+  ],
+  "126835": [
+    [9, "Your influence will travel through the connected waterways, drawing fish toward your region from waters beyond your immediate surroundings.", "Твоё влияние будет путешествовать по связанным водным путям, привлекая рыбу к твоему региону из вод за пределами ближайшего окружения."]
+  ],
+  "126840": [
+    [9, "The tribe gathers around a great circle marked upon the earth. Bones, hides, fat, and seed have been arranged around its edge, while the hunters stand beside the offerings.", "Племя собирается вокруг большого круга, отмеченного на земле. Кости, шкуры, жир и семя были расположены по всему краю, в то время как охотники стоят рядом с подношениями."]
+  ],
+  "126841": [
+    [9, "At your command, the people withdraw from the circle.", "По твоему приказу люди выходят из круга."]
+  ],
+  "126842": [
+    [9, "You step forward and kneel, pressing both hands against the soil.", "Ты шагаешь вперёд и встаешь на колени, прижимая обе руки к почве."]
+  ],
+  "126843": [
+    [9, "The earth begins to tremble.", "Земля начинает дрожать."]
+  ],
+  "126844": [
+    [9, "At first, the sensation is faint, scarcely noticeable beyond the circle itself. Then the vibration spreads outward, stirring dust and causing the offerings to shift upon the ground.", "Поначалу ощущение слабое, едва заметное за пределами самого круга. Затем вибрация распространяется наружу, перемешивая пыль и заставляя подношения смещаться на землю."]
+  ],
+  "126845": [
+    [9, "The people fall silent.", "Люди замолкают."]
+  ],
+  "126846": [
+    [9, "You close your eyes and allow your influence to reach beyond the camp, beyond the nearby hunting grounds, toward distant territories crossed by countless animals.", "Ты закрываешь глаза и позволяешь своему влиянию выйти за пределы лагеря, за пределы близлежащих охотничьих угодий, к отдаленным территориям, пересекаемым бесчисленными животными."]
+  ],
+  "126847": [
+    [9, "There are herds moving across those lands. Some follow paths older than the tribe itself, returning to grazing grounds their ancestors knew.", "По этим землям движутся стада. Некоторые следуют по более старым путям, чем само племя, возвращаясь на пастбища, которые знали их предки."]
+  ],
+  "126848": [
+    [9, "You call to them.", "Ты звонишь им."]
+  ],
+  "126849": [
+    [9, "The trembling deepens. A low rumble passes beneath the earth, and the hunters struggle to remain steady as the ground shudders beneath their feet.", "Дрожь углубляется. Низкий грохот проходит под землей, и охотники изо всех сил пытаются оставаться устойчивыми, поскольку земля содрогается под их ногами."]
+  ],
+  "126852": [
+    [9, "The offerings are carried to the water and arranged along the shore. Fish bones are bound in woven reeds, while carved stones are placed beneath the surface.", "Подношения доставляются к воде и устраиваются вдоль берега. Рыбные кости связаны тканым камышом, в то время как резные камни расположены под поверхностью."]
+  ],
+  "126853": [
+    [9, "You enter the shallows and lower your hands into the water.", "Ты входишь на мелководье и опускаешь руки в воду."]
+  ],
+  "126854": [
+    [9, "The tribe watches as you begin the invocation.", "Племя наблюдает, как ты начинаешь призывать."]
+  ],
+  "126855": [
+    [9, "The water around your fingers begins to reverberate.", "Вода вокруг пальцев начинает звучать."]
+  ],
+  "126856": [
+    [9, "At first, the disturbance is small. Ripples spread away from your hands, crossing the current in directions the water should not naturally follow.", "Поначалу волнение небольшое. Рябь распространяется вдали от рук, пересекая ток в направлениях, которым вода не должна следовать естественным образом."]
+  ],
+  "126857": [
+    [9, "Then the reverberation grows.", "Затем реверберация нарастает."]
+  ],
+  "126858": [
+    [9, "You remain motionless, concentrating upon the countless creatures moving through the connected waterways. Your influence travels outward, reaching fish following familiar currents far beyond the places your people know.", "Ты остаёшься неподвижным, концентрируясь на бесчисленных существах, движущихся по связанным водным путям. Влияние выходит наружу, достигая рыбы, следуя знакомым течениям далеко за пределами мест, которые знают твои люди."]
+  ],
+  "126859": [
+    [9, "You call to them.", "Ты звонишь им."]
+  ],
+  "126860": [
+    [9, "The water begins to shudder beneath your hands.", "Вода начинает дрожать под твоими руками."]
+  ],
+  "126861": [
+    [9, "As the day passes, the disturbance grows steadily stronger. What began as a faint vibration becomes a deep, rolling rumble that can be heard from the shore.", "По мере того, как проходит день, волнение становится все сильнее. То, что начиналось как слабая вибрация, становится глубоким, катящимся грохотом, который можно услышать с берега."]
+  ],
+  "126868": [
+    [11, "Then, from somewhere beyond the camp, an answering chorus of animal calls rises above the wilderness.", "Затем, откуда-то за пределами лагеря, над пустыней поднимается ответный хор животных."]
+  ],
+  "126869": [
+    [11, "Hours pass.", "Часы проходят."]
+  ],
+  "126870": [
+    [11, "As evening approaches, the first distant herds become visible. Animals are moving along trails they rarely followed before, and more continue to appear from the surrounding lands.", "По мере приближения вечера появляются первые отдаленные стада. Животные движутся по тропам, по которым они редко шли раньше, и другие продолжают появляться из окружающих земель."]
+  ],
+  "126871": [
+    [11, "The tribe watches in astonishment. Some kneel before you. Others stand motionless, their attention fixed upon the procession.", "Племя с изумлением наблюдает. Некоторые преклоняют перед тобой колени. Другие стоят неподвижно, их внимание сосредоточено на процессии."]
+  ],
+  "126874": [
+    [11, "Then, from somewhere beyond the camp, a few distant animal calls answer.", "Затем, откуда-то за пределами лагеря, отвечают несколько далеких животных."]
+  ],
+  "126875": [
+    [11, "Hours pass.", "Часы проходят."]
+  ],
+  "126876": [
+    [11, "As evening approaches, a small herd becomes visible at the edge of the grazing grounds, moving along a trail it rarely followed before. A few stragglers follow at a cautious distance.", "По мере приближения вечера небольшое стадо становится видимым на краю пастбищных угодий, двигаясь по тропе, которой оно редко следовало раньше. Несколько отставших следуют на осторожном расстоянии."]
+  ],
+  "126877": [
+    [11, "The tribe watches in silence. Some kneel before you.", "Племя смотрит в тишине. Некоторые встают на колени перед тобой."]
+  ],
+  "126882": [
+    [11, "The first shoals appear in the shallows. Then more follow.", "Первые косяки появляются на мелководье. Затем следуют другие."]
+  ],
+  "126883": [
+    [11, "By nightfall, great masses of fish are moving through the water around you. Their bodies crowd the current in enormous numbers, turning the surface into a restless expanse of ripples and flashes of reflected light.", "К вечеру огромные массы рыб движутся по воде вокруг тебя. Их тела толпятся в огромном количестве, превращая поверхность в беспокойное пространство ряби и вспышек отраженного света."]
+  ],
+  "126884": [
+    [11, "The tribe is stunned.", "Племя ошеломлено."]
+  ],
+  "126885": [
+    [11, "Some rush forward for a better look, only to stop at the water's edge. Others retreat, frightened by the sight of so much life moving in answer to a single command.", "Некоторые спешат вперёд, чтобы лучше посмотреть, только чтобы остановиться на краю воды. Другие отступают, напуганные видом стольких жизней, движущихся в ответ на одну команду."]
+  ],
+  "126888": [
+    [11, "By nightfall, the first shoals appear in the shallows. They are fewer than the tribe had hoped to see, but they move steadily against the current toward your hands.", "К вечеру первые косяки появляются на мелководье. Они меньше, чем племя надеялось увидеть, но они неуклонно движутся против течения к твоим рукам."]
+  ],
+  "126889": [
+    [11, "The tribe watches in silence. Some kneel at the water's edge.", "Племя наблюдает в тишине, некоторые стоят на коленях у краю воды."]
+  ],
+  "126895": [
+    [9, "You finally lift your hands from the earth.", "Наконец-то ты поднимешь руки с земли."]
+  ],
+  "126896": [
+    [9, "The trembling subsides, but the movement of the herds continues.", "Дрожь утихает, но движение стад продолжается."]
+  ],
+  "126897": [
+    [9, "The rite is complete.", "Обряд завершен."]
+  ],
+  "126900": [
+    [9, "You raise your hands from the water.", "Ты поднимаешь руки из воды."]
+  ],
+  "126901": [
+    [9, "The rumbling gradually fades, but the shoals continue their passage through the region.", "Грохот постепенно исчезает, но косяки продолжают свой проход по региону."]
+  ],
+  "126902": [
+    [9, "The rite is complete.", "Обряд завершен."]
+  ],
+  "126907": [
+    [9, "Scouts report that herds have begun moving from", "Разведчики сообщают, что стада начали двигаться от"]
+  ],
+  "126908": [
+    [9, "Established grazing grounds in the former are growing quieter, while new trails and gathering herds are appearing throughout the latter.", "Установленные пастбища в первом растут тише, в то время как новые тропы и собирающие стада появляются по всему последнему."]
+  ],
+  "126909": [
+    [9, "This is no passing movement. The migration has altered the long-term distribution of wildlife between the two regions.", "Это не мимолетное движение. Миграция изменила долгосрочное распределение дикой природы между двумя регионами."]
+  ],
+  "126912": [
+    [9, "Scouts report that", "Разведчики сообщают, что"],
+    [40, "of fish have begun moving from", "Рыбы начали двигаться от"]
+  ],
+  "126913": [
+    [9, "Fish have become scarcer in the waters of the former, while the connected waterways of the latter are growing more plentiful.", "Рыбы стали более дефицитными в водах первого, в то время как связанные водные пути последних становятся все более обильными."]
+  ],
+  "126914": [
+    [9, "The migration has permanently altered the distribution of fish between the two regions.", "Миграция навсегда изменила распределение рыбы между двумя регионами."]
+  ],
+  "126927": [
+    [107, "Land", "Земля"]
+  ],
+  "126981": [
+    [64, "two tiles", "две клетки"]
+  ],
+  "127002": [
+    [63, "No Camp", "Нет лагеря"],
+    [82, "There is no camp for wildlife to gather around.", "Вокруг нет лагеря для дикой природы."]
+  ],
+  "127005": [
+    [95, "No Wildlife", "Нет дичи"],
+    [118, "No wildlife can be drawn to this ground.", "Ни одна дикая природа не может быть привлечена к этой земле."]
+  ],
+  "127008": [
+    [70, "Game at Rich", "Дичи уже в изобилии"],
+    [117, "Fish", "Рыба"],
+    [126, "Game", "Дичь"],
+    [137, "at the camp is already Rich.", "В лагере уже Рич."]
+  ],
+  "127014": [
+    [54, "No Wildlife", "Нет дичи"]
+  ],
+  "127015": [
+    [11, "No connected waters within reach hold fish that could answer.", "Никакие связанные воды в пределах досягаемости не удерживают рыбу, которая могла бы ответить."]
+  ],
+  "127016": [
+    [11, "No hunting grounds within reach hold Game that could answer.", "В пределах досягаемости нет угодий с дичью, которая могла бы откликнуться на зов."]
+  ],
+  "127107": [
+    [76, "No Region", "Нет области"],
+    [97, "Your camp lies in no region the", "Твой лагерь лежит ни в одном регионе"],
+    [143, "could reach.", "может дотянуться."]
+  ],
+  "127111": [
+    [60, "No Waters", "Нет воды"],
+    [74, "No Grazing Land", "Нет Пастбищных Угодий"],
+    [129, "has no fishing waters to call shoals into.", "Нет рыбацких вод, чтобы вызвать косяков."],
+    [184, "has no grazing land to call herds into.", "не имеет пастбищ, чтобы вызвать стада."]
+  ],
+  "127116": [
+    [47, "Region at Capacity", "Регион в потенциале"],
+    [70, "No", "Нет"],
+    [99, "Shoals", "Отмель"],
+    [110, "Herds", "Стада"]
+  ],
+  "127117": [
+    [11, "Every", "Каждый"],
+    [43, "fishing water", "рыболовная вода"],
+    [61, "grazing ground", "пастбища"],
+    [82, "in", "в"],
+    [98, "is already Rich.", "Уже есть Рич."]
+  ],
+  "127118": [
+    [32, "No connected waters in a neighboring region hold fish that could answer.", "Никакие связанные воды в соседнем регионе не удерживают рыбу, которая могла бы ответить."],
+    [109, "No neighboring region holds herds that could answer.", "Ни один соседний регион не держит стада, которые могли бы ответить."]
+  ],
+  "127154": [
+    [64, "No Source", "Нет подходящей области"],
+    [85, "No neighboring region can answer.", "Соседний регион не может ответить."]
+  ],
+  "127203": [
+    [52, "No Wildlife", "Нет дикой природы"],
+    [90, "No wildlife can answer this rite.", "Ни одна дикая природа не может ответить на этот обряд."]
+  ],
+  "127213": [
+    [28, "Life (Primary Aspect)", "Жизнь (первичный Аспект)"],
+    [69, "Level", "Уровень"],
+    [103, "Not Primary", "Не первичный"]
+  ],
+  "127215": [
+    [43, "Wildlife Nearby", "Дикая природа Поблизости"],
+    [63, "Answering Region", "Ответный регион"],
+    [111, "Ready", "Готово"]
+  ],
+  "127227": [
+    [47, "Fish", "Рыба"],
+    [56, "Game", "Дичь"]
+  ],
+  "127228": [
+    [47, "Camp", "Лагерь"],
+    [83, "Nothing can answer here", "Ничто не может ответить здесь"],
+    [111, "Unavailable", "Недоступно"]
+  ],
+  "127230": [
+    [39, "within two tiles", "в пределах двух клеток"]
+  ],
+  "127232": [
+    [18, "Camp", "Лагерь"]
+  ],
+  "127233": [
+    [18, "Nearby", "Неподалеку"]
+  ],
+  "127234": [
+    [18, "Natural capacity", "Естественные возможности"],
+    [44, "Unchanged", "Без изменений"]
+  ],
+  "127237": [
+    [36, "Game potential", "Запасы дичи"],
+    [60, "No region can answer", "Нет доступных регионов"]
+  ],
+  "127238": [
+    [42, "up to", "до"]
+  ],
+  "127241": [
+    [16, "A neighboring region", "Соседний регион"]
+  ],
+  "127242": [
+    [16, "Source", "Источник"],
+    [32, "Chosen by the rite", "Избранный по обряду"]
+  ],
+  "127253": [
+    [180, "Shoals", "Отмель"],
+    [191, "Herds", "Стада"]
+  ],
+  "127255": [
+    [72, "Call the", "Позвоните"]
+  ],
+  "127292": [
+    [16, "Begin the Calling", "Позвать зверей"]
+  ],
+  "127303": [
+    [75, "Offerings", "Подношения"]
+  ],
+  "127324": [
+    [31, "large shoals", "большие косяки"]
+  ],
+  "127339": [
+    [47, "Fish", "Рыба"],
+    [56, "Game", "Дичь"]
+  ],
+  "127340": [
+    [27, "Camp", "Лагерь"]
+  ],
+  "127342": [
+    [96, ", above its usual", ", выше своего обычного"]
+  ],
+  "127344": [
+    [25, "Drawn from", "Нарисованный из"],
+    [57, "to the", "к"]
+  ],
+  "127347": [
+    [57, "Temporary", "Временно"],
+    [76, "Current", "Текущее"],
+    [97, "only. The land\\'s natural capacity is unchanged, and hunting and regrowth will even it out over time.", "только. Естественная вместимость земли неизменна, и охота и отрастание со временем выровняют её."]
+  ],
+  "127349": [
+    [43, "Fish", "Рыба"],
+    [52, "Game", "Дичь"]
+  ],
+  "127350": [
+    [59, "(of up to", "(вплоть до"]
+  ],
+  "127352": [
+    [12, "Receiving region", "Приемная область"],
+    [95, "of", "из"]
+  ],
+  "127353": [
+    [12, "Source region", "Исходный регион"],
+    [87, "of", "из"]
+  ],
+  "127355": [
+    [55, "Permanent", "Навсегда"],
+    [126, "of natural", "природный"],
+    [150, "capacity moved between the two regions.", "Пропускная способность перемещалась между двумя регионами."]
+  ],
+  "127367": [
+    [101, "Blessing", "Благословение"],
+    [116, "Completed", "— завершено"],
+    [195, "No Ritual Result", "Нет результата обряда"]
+  ],
+  "127370": [
+    [88, "The rite is completed.", "Обряд завершен."]
+  ],
+  "127371": [
+    [93, "Aftermath", "Последствия"]
+  ],
+  "127374": [
+    [84, "The Land Changes", "Перемены на земле"]
+  ],
+  "127375": [
+    [77, "Offerings and Signs", "Подношения и знаки"]
+  ],
+  "127378": [
+    [94, "Return", "Назад"]
+  ],
+  "127432": [
+    [31, "None", "Нет"],
+    [45, "Poor", "Скудно"],
+    [63, "Middling", "Средне"],
+    [81, "Rich", "Много"]
+  ],
+  "127507": [
+    [55, "Nothing Answers", "Ничто не откликается"],
+    [82, "In this season's weather, nothing in the wider region can be stirred into upheaval.", "В эту погоду в этом сезоне ничто в более широком регионе не может быть втянуто в потрясения."]
+  ],
+  "127555": [
+    [65, "No Region", "Нет области"],
+    [86, "Your camp lies in no region the upheaval could shake.", "Твой лагерь не находится ни в одном регионе, который могли бы потрясти."]
+  ],
+  "127557": [
+    [54, "Too Little Life", "Слишком маленькая жизнь"],
+    [81, "Fewer than", "Меньше, чем"],
+    [105, "hunting grounds in", "охотничьи угодья в"],
+    [148, "still hold wildlife that could be driven away.", "До сих пор удерживают дикую природу, которую можно было бы отогнать."]
+  ],
+  "127616": [
+    [52, "Unavailable", "Недоступно"],
+    [90, "This rite cannot be performed now.", "Этот обряд сейчас не может быть выполнен."]
+  ],
+  "127624": [
+    [28, "Elements (Primary Aspect)", "Элементы (первичный Аспект)"],
+    [73, "Level", "Уровень"],
+    [107, "Not Primary", "Не первичный"]
+  ],
+  "127626": [
+    [45, "The Wider Region", "В более Широком Регионе"],
+    [81, "Can answer", "Может ответить"]
+  ],
+  "127627": [
+    [29, "Hunting Grounds", "Охотничьи угодья"]
+  ],
+  "127635": [
+    [38, "Environmental event", "Экологическое событие"],
+    [67, "Nothing can answer now", "Ничто не может ответить сейчас"]
+  ],
+  "127637": [
+    [18, "Environmental event", "Экологическое событие"],
+    [47, "One, somewhere in the wider region", "Во-первых, где-то в более широком регионе"]
+  ],
+  "127638": [
+    [18, "Its nature and place", "Его природа и место"],
+    [48, "Not yours to choose", "Не твой выбор"]
+  ],
+  "127641": [
+    [36, "Hunting grounds", "Охотничьи угодья"],
+    [61, "Too little wildlife left", "Слишком мало дикой природы осталось"]
+  ],
+  "127643": [
+    [35, "Game potential (permanent)", "Вместимость угодий (постоянно)"],
+    [71, "-1 level on", "-1 уровень на"],
+    [105, "of", "из"]
+  ],
+  "127644": [
+    [16, "Current Resources (temporary)", "Текущие материалы (временные)"],
+    [55, "-1 level on those tiles", "-1 уровень на этих клетках"]
+  ],
+  "127645": [
+    [16, "Rarely", "Редко"],
+    [32, "Exposes new materials", "Разоблачения новых материалов"]
+  ],
+  "127655": [
+    [9, "Stones, kindling, and vessels of water have been arranged before the gathered tribe. The offerings are ready.", "Камни, разжигание и сосуды с водой были устроены перед собранным племенем. Приношения готовы."]
+  ],
+  "127656": [
+    [9, "You intend to disturb the forces of nature themselves. Something in the wider region will answer, though you cannot know where the disturbance will take hold or what consequences it will bring.", "Ты сами намерен нарушить силы природы. Что-то в более широком регионе ответит, хотя ты не можешь знать, где будут закрепляться беспорядки или какие последствия оно принесет."]
+  ],
+  "127659": [
+    [9, "The people gather around a circle of stones. Kindling burns at its center, while shallow vessels of water have been placed among the offerings.", "Люди собираются вокруг круга камней. Разжигание ожогов в его центре, в то время как неглубокие сосуды с водой были размещены среди подношений."]
+  ],
+  "127660": [
+    [9, "At your command, the tribe withdraws from the circle.", "По твоему приказу, племя выходит из круга."]
+  ],
+  "127661": [
+    [9, "You step forward and raise your hands.", "Ты делаешь шаг вперёд и поднимаешь руки."]
+  ],
+  "127662": [
+    [9, "At first, nothing happens.", "Поначалу ничего не происходит."]
+  ],
+  "127663": [
+    [9, "Then the smoke begins to move.", "Затем дым начинает двигаться."]
+  ],
+  "127664": [
+    [9, "It bends against the wind, twisting toward you in thin, unnatural strands. The flames follow, leaning in the same direction without consuming their fuel any faster.", "Он изгибается над ветром, скручиваясь к тебе в тонких, неестественных нитях. Пламя следует, наклоняясь в том же направлении, не потребляя их топливо быстрее."]
+  ],
+  "127665": [
+    [9, "A faint trembling passes through the stones beneath your feet.", "Слабое дрожь проходит через камни под ногами."]
+  ],
+  "127666": [
+    [9, "The water in the vessels begins to ripple.", "Вода в сосудах начинает рябить."]
+  ],
+  "127667": [
+    [9, "You spread your fingers, and the wind rises.", "Ты раздвигаешь пальцы, и ветер поднимается."]
+  ],
+  "127668": [
+    [9, "Dust lifts from the ground. The flames stretch upward. A low vibration passes through the earth, growing stronger as you hold your hands before you.", "Пыль поднимается с земли. Пламя тянется вверх. Низкая вибрация проходит через землю, становясь сильнее, когда ты держишь руки перед собой."]
+  ],
+  "127669": [
+    [9, "The gathered people stumble backward. Some cover their faces against the wind, while others stand motionless, staring at you.", "Собравшиеся люди спотыкаются назад. Некоторые закрывают лица от ветра, в то время как другие стоят неподвижно, глядя на тебя."]
+  ],
+  "127670": [
+    [9, "For a brief moment, everything falls still.", "На короткое мгновение все ещё падает."]
+  ],
+  "127671": [
+    [9, "Then you release your hold.", "Затем ты освобождаешь свой трюм."]
+  ],
+  "127672": [
+    [9, "A sudden gust sweeps outward from the circle. The flames roar, the water spills over the vessel rims, and a deep rumble passes through the ground before fading into the distance.", "Внезапный порыв проносится наружу из круга. Пламя ревет, вода проливается над сосудом, и глубокий грохот проходит через землю, прежде чем исчезнуть вдаль."]
+  ],
+  "127673": [
+    [9, "The disturbance subsides.", "Беспорядки утихают."]
+  ],
+  "127674": [
+    [9, "You lower your hands.", "Ты опускаешь руки."]
+  ],
+  "127675": [
+    [9, "Whatever your influence has set in motion, its consequences have yet to be seen.", "Каким бы ни было введено в действие твоё влияние, его последствия ещё предстоит увидеть."]
+  ],
+  "127678": [
+    [9, "The wind gradually settles, the flames regain their natural shape, and the trembling earth grows still.", "Ветер постепенно оседает, пламя восстанавливает свою естественную форму, а дрожащая земля продолжает расти."]
+  ],
+  "127679": [
+    [9, "The gathered people exchange uneasy glances. They have witnessed the forces of nature answer your command, yet none can say what consequences your actions might bring.", "Собравшиеся обмениваются непростыми взглядами. Они стали свидетелями того, как силы природы отвечают на твоё командование, но никто не может сказать, какие последствия могут привести твои действия."]
+  ],
+  "127680": [
+    [9, "Whatever has been set in motion, its effects have yet to be seen.", "Что бы ни было приведено в движение, его последствия ещё предстоит увидеть."]
+  ],
+  "127685": [
+    [9, "Food and gathered materials have been placed around the ceremonial stones. The tribe waits for your command.", "Еда и собранные материалы были размещены вокруг церемониальных камней. Племя ждет твоей команды."]
+  ],
+  "127686": [
+    [9, "You intend to unleash your power upon the surrounding land. The display will inspire your people, but the region's wildlife and gathering grounds will suffer. You cannot choose precisely where the damage will fall.", "Ты собираешься развязать свою власть на окрестных землях. Дисплей вдохновит твоих людей, но дикая природа и места сбора региона пострадают. Ты не можешь точно выбрать, где упадет ущерб."]
+  ],
+  "127689": [
+    [9, "The tribe gathers around a great circle of stones, its boundary marked with ash and scattered offerings.", "Племя собирается вокруг большого круга камней, его граница отмечена пеплом и рассеянными подношениями."]
+  ],
+  "127690": [
+    [9, "At your command, the people withdraw.", "По твоему приказу люди уходят."]
+  ],
+  "127691": [
+    [9, "You enter the circle alone.", "Ты входишь в круг в одиночку."]
+  ],
+  "127692": [
+    [9, "Slowly, you kneel and press both hands against the earth.", "Медленно ты встаешь на колени и прижимаешь обе руки к земле."]
+  ],
+  "127693": [
+    [9, "For several moments, there is only silence.", "На несколько мгновений есть только тишина."]
+  ],
+  "127694": [
+    [9, "Then the ground trembles.", "Затем земля дрожит."]
+  ],
+  "127695": [
+    [9, "Small stones begin to shift. Dust rises from the cracks beneath your fingers, and a low rumble travels outward through the earth.", "Маленькие камни начинают смещаться. Пыль поднимается из трещин под пальцами, и низкий грохот распространяется наружу через землю."]
+  ],
+  "127696": [
+    [9, "You press harder.", "Ты нажимаешь сильнее."]
+  ],
+  "127697": [
+    [9, "The trembling becomes a violent shudder.", "Дрожь становится сильным содроганием."]
+  ],
+  "127698": [
+    [9, "The people stagger as the ground moves beneath their feet. Nearby trees sway despite the still air, and loose stones tumble from slopes beyond the camp.", "Люди шатаются, когда земля движется под ногами. Близлежащие деревья качаются, несмотря на неподвижный воздух, а рыхлые камни падают со склонов за пределами лагеря."]
+  ],
+  "127699": [
+    [9, "Wind begins to gather around you.", "Ветер начинает собираться вокруг тебя."]
+  ],
+  "127700": [
+    [9, "It circles the stones, lifting ash and dry leaves into the air. The offerings scatter, but you remain motionless at the center of the disturbance.", "Он кружит вокруг камней, поднимая пепел и сухие листья в воздух. Подношения разбросаны, но ты остаёшься неподвижным в центре беспокойства."]
+  ],
+  "127701": [
+    [9, "You rise to your feet.", "Ты поднимаешься на ноги."]
+  ],
+  "127702": [
+    [9, "As you do, the ground answers.", "По мере того, как ты это делаешь, наземные ответы."]
+  ],
+  "127703": [
+    [9, "A tremendous rumble rolls across the region. Trees bend, the earth splits in places, and startled animals flee through the undergrowth. The roar of the wind mingles with the cries of frightened wildlife.", "Огромный грохот катится по всему региону. Деревья изгибаются, земля местами раскалывается, и испуганные животные бегут через подлесок. Рев ветра смешивается с криками испуганной дикой природы."]
+  ],
+  "127704": [
+    [9, "Some among your people fall to their knees. Others cling to one another, struggling to remain standing.", "Некоторые из твоих людей падают на колени. Другие цепляются друг за друга, изо всех сил пытаясь остаться стоять."]
+  ],
+  "127705": [
+    [9, "Yet the circle around you remains strangely still.", "Тем не менее, круг вокруг тебя остаётся странно неподвижным."]
+  ],
+  "127706": [
+    [9, "You stand at its center, watching the upheaval spread.", "Ты стоишь в его центре, наблюдая за распространением потрясений."]
+  ],
+  "127707": [
+    [9, "Then, with a deliberate movement, you lower your hands.", "Затем, с преднамеренным движением, ты опускаешь руки."]
+  ],
+  "127708": [
+    [9, "The rumbling weakens.", "Грохот ослабевает."]
+  ],
+  "127709": [
+    [9, "The wind loses its fury.", "Ветер теряет свою ярость."]
+  ],
+  "127710": [
+    [9, "At last, the earth falls silent.", "Наконец-то земля замолчала."]
+  ],
+  "127711": [
+    [9, "You turn toward the gathered tribe.", "Ты поворачиваешься к собравшемуся племени."]
+  ],
+  "127712": [
+    [9, "No one speaks.", "Никто не говорит."]
+  ],
+  "127715": [
+    [9, "At last, the trembling subsides. The wind dies, the earth falls still, and silence settles over the battered land.", "Наконец, дрожь утихает. Ветер умирает, земля падает неподвижно, и тишина оседает над потрепанной землей."]
+  ],
+  "127716": [
+    [9, "Your people stare at the destruction surrounding them. Hunting grounds have been disturbed, familiar paths have vanished, and places once rich in wildlife now stand strangely quiet.", "Твои люди смотрят на разрушения, окружающие их. Охотничьи угодья были нарушены, знакомые пути исчезли, и места, когда-то богатые дикой природой, теперь стоят странно тихо."]
+  ],
+  "127717": [
+    [9, "Then the whispers begin.", "Затем начинаются шепоты."]
+  ],
+  "127718": [
+    [9, "The tribe speaks of the display with astonishment, recounting how the earth shook beneath your hands and the winds bent around you. Even those who remain uncertain of your true nature cannot deny the power they have witnessed.", "Племя говорит о показе с изумлением, рассказывая о том, как земля тряслась под твоими руками и ветры согнулись вокруг тебя. Даже те, кто не уверен в своей истинной природе, не могут отрицать силу, которую они видели."]
+  ],
+  "127721": [
+    [9, "Amid the destruction, scouts discover something unexpected. The upheaval has exposed previously inaccessible deposits of useful stone, clay, and other materials.", "Среди разрушений разведчики обнаруживают что-то неожиданное. Потрясение выявило ранее недоступные отложения полезного камня, глины и других материалов."]
+  ],
+  "127722": [
+    [9, "What began as devastation has also revealed new opportunities for gathering.", "То, что начиналось как опустошение, также выявило новые возможности для сбора."]
+  ],
+  "127728": [
+    [28, "Mandate Boon", "Благословение завета"],
+    [47, "Stored Penalty", "Отложенный штраф"],
+    [68, "Task Slot", "Ячейка задания"]
+  ],
+  "127748": [
+    [88, "Forecast", "Прогноз"]
+  ],
+  "127759": [
+    [31, "Cooldown", "До повтора"],
+    [60, "Ready again in", "Снова доступно через"],
+    [103, "Ready", "Готово"]
+  ],
+  "127761": [
+    [26, "Offerings", "Подношения"],
+    [77, "Effects", "Эффекты"],
+    [130, "Afterwards", "Впоследствии"]
+  ],
+  "127762": [
+    [28, "Effects", "Эффекты"],
+    [78, "Result", "Итог"],
+    [99, "No changes", "Без изменений"]
+  ],
+  "127770": [
+    [87, "Next Season", "Следующий сезон"],
+    [165, "Unclear", "Неясно"]
+  ],
+  "127772": [
+    [111, "The Coming Seasons", "Грядущие сезоны"],
+    [134, "The Coming Season", "Наступающий сезон"]
+  ],
+  "127782": [
+    [80, "Ritual", "Обряд"],
+    [92, "Ritual", "Обряд"]
+  ],
+  "127783": [
+    [119, "No ritual result is waiting.", "Никакого ритуального результата не ждет."]
+  ],
+  "127787": [
+    [101, "Completed", "— завершено"],
+    [115, "Ritual", "Обряд"],
+    [191, "No Ritual Result", "Нет результата обряда"]
+  ],
+  "127790": [
+    [97, "Aftermath", "Последствия"]
+  ],
+  "127794": [
+    [142, "Return", "Назад"]
+  ],
+  "127817": [
+    [58, "The rite is completed.", "Обряд завершен."],
+    [98, "No ritual result is waiting.", "Никакого ритуального результата не ждет."]
+  ],
+  "127836": [
+    [99, "The Land Changes", "Перемены на земле"]
+  ],
+  "127851": [
+    [75, "Offerings", "Подношения"]
+  ],
+  "127868": [
+    [91, "Stir the Elements", "Пробудить стихии"]
+  ],
+  "127874": [
+    [94, "Permanent", "Навсегда"],
+    [127, "-1 Game potential on", "−1 к вместимости охотничьих угодий на"],
+    [170, "of", "из"],
+    [195, "hunting grounds in", "охотничьи угодья в"]
+  ],
+  "127875": [
+    [94, "Temporary", "Временно"],
+    [118, "-1 current Resources on those tiles", "-1 текущие Материалы на эти клетки"]
+  ],
+  "127876": [
+    [86, "Zeal", "Рвение"],
+    [174, "(the tribe's Zeal is near its peak)", "(Зель племени близок к своему пику)"]
+  ],
+  "127878": [
+    [65, "Unleash the Upheaval", "Встряхнуть землю"]
+  ],
+  "127884": [
+    [52, "The elements answer", "Стихии отвечают"],
+    [75, "A disturbance is set in motion", "Возмущение приводится в движение"],
+    [109, "Somewhere in the wider region", "Где-то в более широком регионе"],
+    [142, "What it brings will be reported as word arrives.", "О том, что он приносит, будет сообщено, когда придет слово."]
+  ],
+  "127887": [
+    [12, "Region affected", "Затронутый регион"],
+    [97, "of", "из"],
+    [120, "that held wildlife", "который удерживал дикую природу"]
+  ],
+  "127888": [
+    [12, "Permanent", "Навсегда"],
+    [25, "Game potential lost", "Снижение запасов дичи"],
+    [84, "on", "на"]
+  ],
+  "127889": [
+    [12, "Temporary", "Временно"],
+    [25, "Current Resources damaged", "Потеря материалов"],
+    [119, "None left to damage", "Нечего терять"],
+    [163, "on", "на"],
+    [208, "; regrowth restores them", "; отрастание восстанавливает их"]
+  ],
+  "127892": [
+    [23, "Permanent", "Навсегда"],
+    [36, "Materials exposed", "Новые месторождения"],
+    [105, "of Resource potential", "Ресурсный потенциал"],
+    [130, "on", "на"],
+    [179, "(stone, clay, flint)", "(камень, глина, кремень)"]
+  ],
+  "127906": [
+    [119, "The Elements Stir", "Пробуждение стихий"],
+    [141, "The Land Changes", "Перемены на земле"]
+  ],
+  "127995": [
+    [78, "Influence: Sacred Authority", "Влияние: Священная власть"]
+  ],
+  "128005": [
+    [53, "Sacred Authority (Influence", "Священная власть (Влияние)"]
+  ],
+  "128093": [
+    [16, "Influence (Primary Aspect)", "Влияние (первичный Аспект)"],
+    [62, "Level", "Уровень"],
+    [96, "Not Primary", "Не первичный"]
+  ],
+  "128094": [
+    [16, "People in Camp", "Люди в лагере"]
+  ],
+  "128100": [
+    [16, "Everyone in camp", "Все в лагере"],
+    [42, "+10 Love/Trust, +10 Obedience", "Любовь или доверие +10, послушание +10"]
+  ],
+  "128101": [
+    [16, "Present now", "Присутствует сейчас"],
+    [59, "NPCs,", "персонажи,"]
+  ],
+  "128110": [
+    [7, "The tribe is summoned to gather before you. Offerings are prepared, and word spreads throughout the camp that you intend to demonstrate your power.", "Племя вызвано, чтобы собраться перед тобой. Подношения подготовлены, и по всему лагерю распространяются слухи о том, что ты намерен продемонстрировать свою силу."]
+  ],
+  "128111": [
+    [7, "Some approach eagerly, while others watch with uncertainty. Even those who harbor resentment toward you are expected to attend.", "Некоторые подходят с нетерпением, в то время как другие наблюдают с неопределенностью. Даже те, кто питает негодование по отношению к тебе, должны присутствовать."]
+  ],
+  "128112": [
+    [7, "Soon, the gathering will begin.", "Скоро начнется собрание."]
+  ],
+  "128115": [
+    [7, "The tribe gathers in a great circle around you. Hunters, elders, camp followers, and prisoners stand among the crowd, while offerings of food and crafted goods are laid at your feet.", "Племя собирается по большому кругу вокруг тебя. Охотники, старейшины, спутники лагерей и заключенные стоят среди толпы, в то время как подношения еды и кухонные изделия возлагаются у твоих ног."]
+  ],
+  "128116": [
+    [7, "A low murmur passes through the gathering. Some speak excitedly, while others watch with suspicion, uncertain what you intend to do.", "Через собрание проходит низкий шум. Некоторые говорят взволнованно, в то время как другие наблюдают с подозрением, не зная, что ты собираешься делать."]
+  ],
+  "128117": [
+    [7, "You step forward, raise your hand, and begin to speak.", "Ты делаешь шаг вперёд, поднимаешь руку и начинаешь говорить."]
+  ],
+  "128118": [
+    [7, "At first, nothing seems unusual. Your voice carries across the gathering, and the people listen with varying degrees of interest.", "Поначалу ничто не кажется необычным. Твой голос несется через собрание, и люди слушают с разной степенью интереса."]
+  ],
+  "128119": [
+    [7, "Then the air begins to change.", "Затем воздух начинает меняться."]
+  ],
+  "128120": [
+    [7, "It grows strangely heavy, as though an invisible weight has settled upon the entire camp. Those nearest you shift uneasily, while others glance around, struggling to understand the peculiar sensation.", "Он становится странно тяжелым, как будто невидимый вес осел на всем лагере. Те, кто ближе всего, смещаются с беспокойством, в то время как другие оглядываются вокруг, изо всех сил пытаясь понять своеобразное ощущение."]
+  ],
+  "128121": [
+    [7, "As you continue speaking, the pressure deepens. Conversations cease entirely, faces turn toward you, and one by one, the eyes of those gathered take on a faint, glassy appearance.", "По мере того, как ты продолжаешь говорить, давление углубляется. Разговоры полностью прекращаются, лица поворачиваются к тебе, и один за другим глаза собравшихся принимают слабый, стеклянный вид."]
+  ],
+  "128122": [
+    [7, "Their attention is absolute.", "Их внимание абсолютное."]
+  ],
+  "128123": [
+    [7, "You can feel their minds opening before you, each carrying its own fears, ambitions, doubts, and resentments. Countless thoughts, tangled together yet unmistakably distinct, press against the edges of your awareness.", "Ты можешь почувствовать, как их умы открываются перед тобой, каждый несет свои собственные страхи, амбиции, сомнения и обиды. Бесчисленные мысли, запутанные вместе, но безошибочно отличные, прижимаются к краям своего сознания."]
+  ],
+  "128124": [
+    [7, "You reach into them, bending and reshaping what you find. Suspicion becomes trust, resentment gives way to affection, and uncertain loyalties are drawn firmly toward you. Where resistance remains, you press harder, steering their thoughts and desires toward obedience and devotion.", "Ты тянешься к ним, изгибая и изменяя то, что находишь. Подозрение становится доверием, обида уступает место привязанности, а неопределенная лояльность твердо тянется к тебе. Там, где сопротивление остаётся, ты нажимаешь сильнее, направляя их мысли и желания к послушанию и преданности."]
+  ],
+  "128125": [
+    [7, "A shudder passes through the gathering. Several people stagger, while others sway almost in unison, their glassy eyes remaining fixed upon you. Some struggle against the unfamiliar sensations invading their thoughts, but even their resistance begins to weaken beneath the weight of your will.", "Через собрание проходит дрожь. Несколько человек шатаются, в то время как другие качаются почти в унисон, их стеклянные глаза остаются устремленными на тебя. Некоторые борются против незнакомых ощущений, вторгающихся в их мысли, но даже их сопротивление начинает ослабевать под тяжестью твоей воли."]
+  ],
+  "128126": [
+    [7, "You continue until you are satisfied.", "Ты продолжаешь до тех пор, пока не будешь удовлетворены."]
+  ],
+  "128127": [
+    [7, "Then, with a final gesture, you release your hold upon the gathering.", "Затем, с заключительным жестом, ты освобождаешь свой контроль над собранием."]
+  ],
+  "128128": [
+    [7, "The oppressive weight vanishes from the air, and the unnatural stillness breaks. People blink, exchange bewildered glances, and struggle to collect themselves as the glassy look gradually fades from their eyes.", "Угнетающий вес исчезает из воздуха, и неестественная тишина ломается. Люди моргают, обмениваются сбитыми с толку взглядами и изо всех сил пытаются собраться, поскольку стеклянный взгляд постепенно исчезает из их глаз."]
+  ],
+  "128129": [
+    [7, "For several moments, nobody speaks.", "В течение нескольких мгновений никто не говорит."]
+  ],
+  "128130": [
+    [7, "Then voices begin rising around you. Some call your name with newfound enthusiasm, while others bow their heads or fall to their knees. Many look upon you with expressions of affection and reverence that had been entirely absent before the ceremony.", "Затем вокруг тебя начинают подниматься голоса. Некоторые называют своё имя с вновь обретенным энтузиазмом, в то время как другие склоняют головы или падают на колени. Многие смотрят на тебя с выражением привязанности и почтения, которые полностью отсутствовали перед церемонией."]
+  ],
+  "128131": [
+    [7, "Even among those who had entered the gathering unwillingly, something has changed. Their grievances have not necessarily vanished, nor have their doubts been entirely extinguished, but feelings that once seemed certain have become strangely difficult to hold onto.", "Даже среди тех, кто вступил в собрание неохотно, что-то изменилось. Их обиды не обязательно исчезли, и их сомнения не были полностью погашены, но чувства, которые когда-то казались определенными, стали странно трудными для удержания."]
+  ],
+  "128132": [
+    [7, "As the people disperse, they speak quietly of the extraordinary experience, unable to fully explain what they have felt.", "По мере того, как люди расходятся, они тихо говорят об экстраординарном опыте, не в состоянии полностью объяснить, что они чувствовали."]
+  ],
+  "128133": [
+    [7, "By nightfall, an unfamiliar sense of unity has settled over the camp, and those who once questioned your authority seem considerably less inclined to do so.", "К вечеру над лагерем успокоилось незнакомое чувство единства, и те, кто когда-то подвергал сомнению твою власть, кажется, значительно менее склонны к этому."]
+  ],
+  "128149": [
+    [84, "Stability", "Порядок"],
+    [148, "(the camp is already near its peak)", "(лагерь уже близок к своему пику)"]
+  ],
+  "128150": [
+    [84, "Everyone in camp", "Все в лагере"],
+    [124, "+10 Love/Trust and +10 Obedience:", "+10 Любовь/Доверие и +10 Послушание:"]
+  ],
+  "128151": [
+    [56, "Begin the Rite", "Начать обряд"]
+  ],
+  "128157": [
+    [87, "Stability", "Порядок"]
+  ],
+  "128159": [
+    [39, "Stability", "Порядок"]
+  ],
+  "128160": [
+    [20, "Important NPCs", "Особые спутники"],
+    [53, "Camp Followers", "Спутники"],
+    [86, "Prisoners", "Пленники"]
+  ],
+  "128162": [
+    [47, "None present", "Никого нет"]
+  ],
+  "128163": [
+    [46, "near the limit)", "Ближе к пределу)"]
+  ],
+  "128164": [
+    [54, "Love/Trust", "Любовь или доверие"],
+    [87, ", Obedience", ", Послушание"]
+  ],
+  "128166": [
+    [84, "The Tribe Responds", "Племя отвечает"]
+  ],
+  "128174": [
+    [20, "Stability", "Порядок"]
+  ],
+  "128291": [
+    [68, "Shared Eyes: allied scouts keep watch over this Federation land.", "Общие глаза: союзные разведчики следят за этой землей Союза."]
+  ],
+  "128319": [
+    [14, "Tribal Vanguard", "Племенный авангард"]
+  ],
+  "128320": [
+    [16, "Your own warbands take the front. Allied warbands wait in reserve and enter after yours.", "Твои собственные отряды берут фронт. Союзные отряды ждут в резерве и входят после тебя."]
+  ],
+  "128324": [
+    [14, "Combined Vanguard", "Комбинированный авангард"]
+  ],
+  "128325": [
+    [16, "Your warbands and allied warbands stand side by side, alternating along the line and in reserve.", "Твои отряды и союзные отряды стоят бок о бок, чередуясь вдоль линии и в резерве."]
+  ],
+  "128329": [
+    [14, "Allied Vanguard", "Союзный авангард"]
+  ],
+  "128330": [
+    [16, "Allied warbands take the front, strongest tribes first, sparing your own people. Your warbands enter after theirs.", "Союзные отряды сначала берут фронт, самые сильные племена, щадя свой собственный народ. Твои отряды входят после их."]
+  ],
+  "128335": [
+    [24, "Requires Shared Warbands Federation Reform.", "Требуется Реформа Союза Общей Отряд_Повязки."]
+  ],
+  "128370": [
+    [52, "Federation ally", "Союзник"]
+  ],
+  "128412": [
+    [35, "Warband", "Отряд"]
+  ],
+  "128500": [
+    [35, "Shared Warbands:", "Общие отряды:"]
+  ],
+  "128501": [
+    [37, "sends a warband", "посылает отряд"],
+    [58, "each send a warband", "каждый из них отправляет отряд"],
+    [84, "to fight beside you.", "чтобы сражаться рядом с тобой."]
+  ],
+  "128503": [
+    [52, "Deployment:", "Развертывание:"]
+  ],
+  "128520": [
+    [77, "Federation Ally", "Союзник"],
+    [99, "Warband", "Отряд"]
+  ],
+  "128522": [
+    [22, "Warband", "Отряд"]
+  ],
+  "128566": [
+    [55, "Federation ally", "Союзник"]
+  ],
+  "128577": [
+    [68, "captured, from", "схваченный, из"]
+  ],
+  "128583": [
+    [27, "Federation Assistance", "Помощь Союза"]
+  ],
+  "128584": [
+    [85, "(theirs, not yours)", "(их, а не твоих)"]
+  ],
+  "128593": [
+    [23, "Federation Assistance", "Помощь Союза"]
+  ],
+  "128594": [
+    [25, "Their losses:", "Их потери:"]
+  ],
+  "128603": [
+    [82, "Federation ally", "Союзник"],
+    [108, "quest support", "поддержка задания"]
+  ],
+  "128612": [
+    [96, "Federation ally", "Союзник"],
+    [122, "answered the call", "ответил на звонок"]
+  ],
+  "128625": [
+    [96, "Federation ally", "Союзник"]
+  ],
+  "128633": [
+    [70, "No Federation member can field a warband right now.", "Ни один из членов Союза сейчас не может выставить отряд."]
+  ],
+  "128746": [
+    [20, "Stagnant", "Застойный"]
+  ],
+  "128747": [
+    [70, "per turn", "за ход"]
+  ],
+  "128748": [
+    [76, "per turn", "за ход"]
+  ],
+  "128753": [
+    [19, "About", "О"],
+    [76, "until the next reform, if Cohesion holds at", "до следующей реформы, если сплоченность держится на"]
+  ],
+  "128755": [
+    [34, "Progress is slipping while Cohesion stays below 50.", "Прогресс падает, в то время как сплоченность остаётся ниже 50."],
+    [90, "No Progress while Cohesion stays below 50.", "Нет прогресса, в то время как сплоченность остаётся ниже 50."]
+  ],
+  "128757": [
+    [19, "Progress holds still while Cohesion rests at 50.", "Прогресс сохраняется, в то время как сплоченность держится на уровне 50."]
+  ],
+  "128769": [
+    [28, "Tier I", "Яр I"],
+    [41, "Tier II", "Уровень II"],
+    [55, "Tier III", "Уровень III"],
+    [70, "Tier IV", "Уровень IV"]
+  ],
+  "128771": [
+    [16, "Stagnant", "Застойный"]
+  ],
+  "128772": [
+    [41, "Available now", "Доступно сейчас"]
+  ],
+  "128773": [
+    [44, "Needs a member tribe", "Нужен членское племя"]
+  ],
+  "128774": [
+    [30, "About", "О"]
+  ],
+  "128775": [
+    [33, "Slipping", "Проскальзывание"]
+  ],
+  "128780": [
+    [47, "Reform Progress", "Подготовка реформы"]
+  ],
+  "128781": [
+    [35, "The Federation\\'s slow growth toward new shared customs. Each turn it moves by half of how far Cohesion stands above or below 50.", "Медленный рост Союза к новым общим обычаям. Каждый ход он движется на половину того, насколько сплоченность стоит выше или ниже 50."]
+  ],
+  "128782": [
+    [13, "Current Cohesion", "Сплочённость"]
+  ],
+  "128783": [
+    [13, "Change per turn", "Изменение за ход"]
+  ],
+  "128784": [
+    [13, "Progress", "Сезон"]
+  ],
+  "128785": [
+    [26, "Next reform (", "Следующая реформа ("],
+    [82, "Next reform", "Следующая реформа"]
+  ],
+  "128786": [
+    [51, "At 100 a reform can be adopted. The chance is kept until you choose, even if Cohesion falls; adopting starts Progress again from 0.", "В 100 можно принять реформу. Шанс сохраняется до тех пор, пока ты не выберешь, даже если сплоченность падает; принятие снова начинает прогресс с 0."]
+  ],
+  "128787": [
+    [50, "The estimate assumes Cohesion stays at", "Оценка предполагает, что сплоченность остаётся на"]
+  ],
+  "128794": [
+    [28, "Tier I", "Яр I"],
+    [41, "Tier II", "Уровень II"],
+    [55, "Tier III", "Уровень III"],
+    [70, "Tier IV", "Уровень IV"]
+  ],
+  "128797": [
+    [43, "All Reforms Completed", "Все Реформы Завершены"]
+  ],
+  "128801": [
+    [61, "Reform Available", "Реформа, доступная"],
+    [106, "Choose one", "Выберите один"]
+  ],
+  "128802": [
+    [47, "reform below. The chance is kept until you choose.", "Реформа ниже. Шанс сохраняется до тех пор, пока ты не выберешь."]
+  ],
+  "128804": [
+    [67, "Stalled", "Застопорился"],
+    [103, "Progress needs at least one member tribe.", "Прогресс нуждается как минимум в одном члене племени."]
+  ],
+  "128809": [
+    [55, "Reform Progress", "Подготовка реформы"]
+  ],
+  "128979": [
+    [72, "Member tribe", "Племя союза"]
+  ],
+  "129080": [
+    [34, "Work & Provisioning", "Работа и резервирование"]
+  ],
+  "129081": [
+    [30, "Security & Scouting", "Безопасность и скаутинг"]
+  ],
+  "129082": [
+    [31, "Spiritual & Social", "Духовный и социальный"]
+  ],
+  "129085": [
+    [55, "Appointments", "Назначения"],
+    [83, "Appointments", "Назначения"],
+    [107, "Leadership & Trust", "Лидерство и доверие"]
+  ],
+  "129086": [
+    [46, "Personal Statuses", "Личные статусы"],
+    [79, "Statuses", "Статусы"],
+    [99, "Personal Designation", "Личное обозначение"]
+  ],
+  "129122": [
+    [57, "Other Duties", "Другие Обязанности"]
+  ],
+  "129143": [
+    [19, "Duty", "Долг"],
+    [63, ", Appointment", ", Назначение"]
+  ],
+  "129144": [
+    [50, "Divided", "Разделено"],
+    [94, "Dedicated", "Полное"],
+    [108, "Unassigned", "Не назначено"]
+  ],
+  "129146": [
+    [44, "Divided attention is active:", "Разделенное внимание является активным:"]
+  ],
+  "129147": [
+    [32, "Adding an Appointment divides attention:", "Добавление назначения разделяет внимание:"]
+  ],
+  "129148": [
+    [36, "Adding a Duty divides attention:", "Добавление долга разделяет внимание:"]
+  ],
+  "129149": [
+    [17, "One Duty and one Appointment may be held at the same time.", "Одна пошлина и одно назначение могут проводиться одновременно."]
+  ],
+  "129164": [
+    [44, "None assigned", "Ни один не назначен"]
+  ],
+  "129173": [
+    [59, "No upkeep", "Никакого содержания"]
+  ],
+  "129179": [
+    [135, "Cannot be assigned right now", "Не может быть назначен прямо сейчас"]
+  ],
+  "129188": [
+    [157, "Remove", "Убрать"]
+  ],
+  "129190": [
+    [157, "Assign", "Назначить"]
+  ],
+  "129192": [
+    [181, "Assign unavailable:", "Назначить недоступным:"],
+    [225, "Assign", "Назначить"]
+  ],
+  "129212": [
+    [67, "Assigned", "Назначенный"],
+    [91, "Available", "Доступно"],
+    [105, "Unavailable", "Недоступно"]
+  ],
+  "129215": [
+    [68, "Current effect", "Текущий эффект"],
+    [87, "If assigned", "При назначении"]
+  ],
+  "129217": [
+    [79, "Divided attention:", "Разделив внимание:"],
+    [142, "% effectiveness", "% эффективности"]
+  ],
+  "129218": [
+    [110, "Unavailable:", "Недоступно:"]
+  ],
+  "129240": [
+    [29, "Duty", "Долг"]
+  ],
+  "129241": [
+    [36, "Appointment", "Назначение"]
+  ],
+  "129242": [
+    [31, "Personal Status", "Личный статус"]
+  ],
+  "129243": [
+    [34, "Attention", "Внимание"],
+    [122, "Divided", "Разделено"]
+  ],
+  "129259": [
+    [12, "Duty:", "Дежурство:"],
+    [36, "• Appointment:", "• Назначение:"],
+    [73, "• Personal Status:", "• Личный статус:"]
+  ],
+  "129260": [
+    [42, "Divided attention is active:", "Разделенное внимание является активным:"]
+  ],
+  "129272": [
+    [70, "Duties", "Обязанности"]
+  ],
+  "129273": [
+    [90, "Daily Responsibility", "Ежедневная ответственность"],
+    [154, "Duties", "Обязанности"]
+  ],
+  "129284": [
+    [39, "Statuses are separate from duties and appointments and do not divide attention.", "Статусы отделены от обязанностей и назначений и не разделяют внимания."]
+  ],
+  "129285": [
+    [12, "One Appointment may be held alongside one Duty. Holding both divides attention:", "Одно назначение может быть проведено вместе с одним долгом. Удержание обоих разделяет внимание:"]
+  ],
+  "129316": [
+    [58, "Appointments and Personal Statuses", "Назначения и личные статусы"]
+  ],
+  "129319": [
+    [47, "Appointments &amp; Statuses", "Назначения и статусы"]
+  ],
+  "129320": [
+    [65, "Appointments and Personal Statuses", "Назначения и личные статусы"]
+  ],
+  "129427": [
+    [38, "Dismiss notice", "Уведомление об отклонении"]
+  ],
+  "129536": [
+    [81, "Attention:", "Внимание:"]
+  ],
+  "129537": [
+    [19, "was not changed.", "не изменились."]
+  ],
+  "129580": [
+    [21, "Camp Responsibilities:", "Обязанности лагеря:"]
+  ],
+  "129659": [
+    [32, "Main Quests", "Главные Задания"],
+    [53, "Main Quest", "Главный задание"],
+    [73, "Major objectives that shape the tribe's story", "Основные цели, которые формируют историю племени"]
+  ],
+  "129660": [
+    [32, "Side Quests", "Боковые задания"],
+    [53, "Side Quest", "Посольный задание"],
+    [73, "Optional quests and discoveries", "Дополнительные задания и открытия"]
+  ],
+  "129661": [
+    [44, "Recurring Tasks", "Повторяющиеся задачи"],
+    [69, "Recurring", "Повторяющиеся"],
+    [88, "Requests and opportunities that come and go", "Запросы и возможности, которые приходят и уходят"]
+  ],
+  "129662": [
+    [34, "Other Tasks", "Другие задачи"],
+    [55, "Task", "Задание"],
+    [69, "Other matters that need your attention", "Другие вопросы, которые требуют внимания"]
+  ],
+  "129744": [
+    [40, "Location revealed", "Местоположение раскрыто"]
+  ],
+  "129745": [
+    [11, "The location is known. Its marker is shown on the map while this quest is tracked.", "Местоположение известно. Его маркер показан на карте, пока этот задание отслеживается."]
+  ],
+  "129746": [
+    [11, "The location is known, but its marker is hidden because this quest is not tracked.", "Местоположение известно, но его маркер скрыт, потому что этот задание не отслеживается."]
+  ],
+  "129749": [
+    [39, "Location unknown", "Местоположение неизвестно"]
+  ],
+  "129750": [
+    [11, "The place has not been found yet. Its marker will appear on the map once the location is revealed.", "Место ещё не найдено. Его маркер появится на карте после того, как место будет раскрыто."]
+  ],
+  "129751": [
+    [11, "The place has not been found yet. Track this quest to see its marker once the location is revealed.", "Место ещё не найдено. Отслеживайте этот поиск, чтобы увидеть его маркер, как только место будет раскрыто."]
+  ],
+  "129753": [
+    [34, "No map marker", "Нет картографического маркера"],
+    [56, "This task is not tied to a single marked place on the map.", "Эта задача не привязана к одному обозначенному месту на карте."]
+  ],
+  "129758": [
+    [18, "Tracked", "Отслеживаются"],
+    [37, "Untrack Quest", "Не отслеживать задание"],
+    [65, "Stop tracking this quest. Its map marker will be hidden.", "Прекратите отслеживать этот задание. Его картографик будет скрыт."]
+  ],
+  "129759": [
+    [18, "Not tracked", "Не отслеживается"],
+    [41, "Track Quest", "Отслеживать задание"],
+    [67, "Track this quest. Its map marker is shown once the location is revealed.", "Отслеживайте этот задание. Его картографический маркер отображается после раскрытия местоположения."]
+  ],
+  "129774": [
+    [145, "Main Story", "Главная История"]
+  ],
+  "129779": [
+    [86, "Current Objective", "Текущая цель"]
+  ],
+  "129780": [
+    [112, "Time remaining", "Время, оставшееся"]
+  ],
+  "129795": [
+    [40, "Nothing pressing", "Срочных дел нет"]
+  ],
+  "129796": [
+    [39, "No active tasks yet.", "Активных заданий пока нет."]
+  ],
+  "129797": [
+    [36, "Explore, survive, and let events unfold. New tasks will be recorded here when the world gives you something worth following.", "Исследуй мир, выживай и следи за событиями. Как только появится новая цель, здесь будет записано задание."]
+  ],
+  "129813": [
+    [128, "Active", "Активно"]
+  ],
+  "129814": [
+    [138, "Tracked", "Отслеживаются"]
+  ],
+  "129828": [
+    [9, "Store", "Магазин"]
+  ],
+  "129829": [
+    [9, "No stored Aspect penalty", "Никакого накопительного штрафа за Аспект"]
+  ],
+  "129830": [
+    [79, "Belief", "Вера"],
+    [96, ", +1 Dissonance", ", +1 Диссонанс"]
+  ],
+  "129846": [
+    [83, "Task Slot", "Ячейка задания"]
+  ],
+  "129847": [
+    [38, "Task Slot Locked", "Замкнутый слот"]
+  ],
+  "129848": [
+    [37, "Completed:", "Завершено:"],
+    [80, "Aspect Mandate", "Аспект Завет"],
+    [100, ". A new task will appear after the slot settles.", ". Новая задача появится после того, как слот осядет."]
+  ],
+  "129849": [
+    [92, "Status", "Состояние"],
+    [133, "Settling", "Поселение"]
+  ],
+  "129850": [
+    [68, "New Task", "Новое задание"]
+  ],
+  "129857": [
+    [84, "Mandate", "Завет"]
+  ],
+  "129858": [
+    [62, "No Demand", "Нет Спроса"]
+  ],
+  "129859": [
+    [67, "No possible mandate can be made right now.", "Никакой возможный завет сейчас невозможен."]
+  ],
+  "129868": [
+    [81, "Mandate", "Завет"]
+  ],
+  "129872": [
+    [68, "Boon", "Бун"]
+  ],
+  "129873": [
+    [71, "Neglect", "Пренебрежение"]
+  ],
+  "129875": [
+    [58, "Time Left", "Время Оставлено"]
+  ],
+  "129886": [
+    [61, "Aspect Mandates", "Веления Обликов"]
+  ],
+  "129890": [
+    [16, "The Aspects are silent.", "Аспекты молчат."],
+    [43, "No Primary Aspect has been chosen, so no Mandates have awakened. Choose one to awaken its demands.", "Ты ещё не выбрал главный облик. Когда выберешь, ты узнаешь его заветы."]
+  ],
+  "129891": [
+    [46, "Three dormant mandate slots", "Три бездействующих мандатных слота"]
+  ],
+  "129892": [
+    [178, "Dormant", "Неактивно"]
+  ],
+  "129894": [
+    [38, "Each Aspect will lay three demands here. Fulfil one for a Boon; neglect it and its penalty is stored until Dissonance breaks.", "У каждого облика три завета. Исполнишь завет — получишь дар. Пренебрежёшь им — наказание будет отложено до всплеска разлада."]
+  ],
+  "129898": [
+    [43, "Triple Aspect", "Тройной Аспект"],
+    [87, "Dual Aspect", "Двойной Аспект"],
+    [103, "Single Aspect", "Одиночный Аспект"]
+  ],
+  "129905": [
+    [14, "The Aspect makes demands.", "Аспект требует."],
+    [43, "Fulfill a demand for a Boon. Neglect stores its penalty until Dissonance breaks.", "Удовлетворить спрос на Дар. Пренебрежение хранит своё наказание до тех пор, пока диссонанс не сломается."]
+  ],
+  "129907": [
+    [58, "Primary", "Основной"]
+  ],
+  "129908": [
+    [60, "Secondary", "Дополнительный"]
+  ],
+  "129909": [
+    [180, "None", "Нет"]
+  ],
+  "129911": [
+    [56, "Aspect Shape", "Форма Аспекта"],
+    [152, "Mandates:", "Заветы:"]
+  ],
+  "129914": [
+    [61, "Dissonance", "Разлад"]
+  ],
+  "129915": [
+    [49, "None", "Нет"],
+    [106, "Stored Penalty", "Отложенный штраф"]
+  ],
+  "129924": [
+    [29, "Quest", "Задание"]
+  ],
+  "129943": [
+    [27, "No longer tracking:", "Больше не отслеживать:"],
+    [59, ". Its map marker is hidden.", ". Его картографический маркер скрыт."]
+  ],
+  "129947": [
+    [27, "Tracking:", "Отслеживание:"]
+  ]
+}
