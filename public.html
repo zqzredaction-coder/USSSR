@@ -217291,19 +217291,23 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;&lt;if !_data&gt;&gt;
-Аргумент разлетелся до того, как у тебя появился шанс судить об этом.
+Ссора рассосалась раньше, чем ты успел что-то решить.
 &lt;&lt;else&gt;&gt;
-После выхода из шатра ты заметил небольшую толпу, формирующуюся возле центра лагеря, аргумент, уже горящий достаточно горячим, чтобы привлечь половину внимания лагеря.
+У центра лагеря собирается толпа. Крики уже достаточно громкие, чтобы притянуть половину племени.
 
-Приближаясь, ты узнаешь две фигуры, лежащие в основе: &lt;b&gt;&lt;&lt;print _data.defenderName&gt;&gt;&lt;/b&gt; и &lt;b&gt;&lt;&lt;print _data.attackerName&gt;&gt;&lt;/b&gt;.
+Ты подходишь ближе, стараясь держать спину прямо и лицо строгим. Получается не очень убедительно — ты слишком худой и мягкий для грозного судьи, и сам это чувствуешь.
 
-Спор, кажется, о &lt;b&gt;&lt;&lt;print _data.defenderName&gt;&gt;&lt;/b&gt; служить как &lt;b&gt;&lt;&lt;print _data.positionName&gt;&gt;&lt;/b&gt;. &lt;b&gt;&lt;&lt;print _data.attackerName&gt;&gt;&lt;/b&gt; утверждает, что роль должна принадлежать кому-то более подходящим в глазах племени, тому, кто соответствует старым ожиданиям &lt;&lt;if _data.dominantGender is &quot;male&quot;&gt;&gt;чел.&lt;&lt;else&gt;&gt;женщины&lt;&lt;/if&gt;&gt; и авторитета.
+В центре спора — &lt;b&gt;&lt;&lt;print _data.defenderName&gt;&gt;&lt;/b&gt; и &lt;b&gt;&lt;&lt;print _data.attackerName&gt;&gt;&lt;/b&gt;.
 
-&lt;b&gt;&lt;&lt;print _data.defenderName&gt;&gt;&lt;/b&gt; утверждает, что позиция была предоставлена тобой и, следовательно, не поддается упреку.
+Спор о том, достоин ли &lt;b&gt;&lt;&lt;print _data.defenderName&gt;&gt;&lt;/b&gt; занимать место &lt;b&gt;&lt;&lt;print _data.positionName&gt;&gt;&lt;/b&gt;. &lt;b&gt;&lt;&lt;print _data.attackerName&gt;&gt;&lt;/b&gt; давит на старые порядки и говорит, что такая роль должна принадлежать тому, кто выглядит сильнее и «правильнее» в глазах племени.
 
-Этот ответ, кажется, только в ярости &lt;b&gt;&lt;&lt;print _data.attackerName&gt;&gt;&lt;/b&gt; далее. Толпа ропщет, а затем внезапно затихает, когда твоё присутствие замечено. Они оба обращаются к тебе, каждый ждет своего суждения.
+&lt;b&gt;&lt;&lt;print _data.defenderName&gt;&gt;&lt;/b&gt; огрызается, что место дал ты — и этого должно быть достаточно.
 
-Вопрос прост. Что ты делаешь?
+От этих слов &lt;b&gt;&lt;&lt;print _data.attackerName&gt;&gt;&lt;/b&gt; злится ещё больше. Толпа шумит, но когда замечает тебя, быстро притихает. Обе стороны смотрят на тебя, ожидая решения.
+
+Ты чувствуешь на себе их взгляды. Ошибаться нельзя, но и сил на жёсткий приказ может не хватить.
+
+Что ты сделаешь?
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
@@ -217319,13 +217323,13 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;&lt;set _entry.campDisputeState.data = _data&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_CampDispute_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Не вмешиваться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Попытаться сгладить всё и не выбирать сторону&quot;&gt;&gt;
     &lt;&lt;set _entry.campDisputeState.choice = &quot;abstain&quot;&gt;&gt;
     &lt;&lt;set _entry.campDisputeState.data = _data&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_CampDispute_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;&lt;else&gt;&gt;
-  &lt;&lt;button &quot;Вернуться к своим обязанностям.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Вернуться к своим делам.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="54" name="Event_Major_CampDispute_Result" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3000,2850" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
@@ -217388,74 +217392,78 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;br&gt;
-Спор рядом с одной из шатров привлекает твоё внимание.
+Спор у одного из шатров привлекает твоё внимание.
+&lt;br&gt;&lt;br&gt;
+
+Ты подходишь, стараясь держаться уверенно, но внутри уже знаешь: на грубую силу тут рассчитывать не стоит. Твои тонкие руки и мягкий голос вряд ли кого-то впечатлят сами по себе.
+
 &lt;br&gt;&lt;br&gt;
 
 &lt;&lt;if _variant is &quot;female&quot;&gt;&gt;
-Когда ты приближаешься, быстро становится ясно, что, что бы это ни началось, оно близко к тому, чтобы достичь точки кипения. Две женщины почти в горле друг друга, разлученные только отчаянными усилиями тех, кто их окружает. Когда один из них замечает тебя, она разрывает руку и направляет обвиняющий палец.
+К тому моменту, как ты подходишь, ссора вот-вот сорвётся в драку. Две женщины сцепились почти грудь в грудь, и их с трудом удерживают. Одна из них вырывает руку и тычет пальцем в соперницу.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Оскорбленный партнер&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь! Эта шлюха наложила руки на моего человека! Я требую справедливости! Её голова, по крайней мере!»&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Оскорблённая&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь! Эта блядина лезет к моему мужчине! Я требую справедливости!»&lt;/span&gt;
 &lt;/div&gt;
 
-Обезумевший человек шагает вперёд, его голос резкий от паники.
+Мужчина, из-за которого всё началось, мечется между ними.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Обезумевший партнер&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Это неправда! Ты снова драматизируешь! Мы были просто…»&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Растерянный любовник&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Да ничего не было! Ты опять всё раздуваешь…»&lt;/span&gt;
 &lt;/div&gt;
 
-Он отрезан другой женщиной, чье выражение лица несет гораздо больше уверенности, чем осторожности.
+Вторая женщина смеётся ему в лицо.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Обвиняемый соперник&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Может быть, если бы ты смог угодить ему, ему не нужно было бы обращаться к другим за тем, чего тебе не хватает».&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Соперница&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Если бы ты умела держать своего мужика, он бы не искал чужих рук и чужой пизды».&lt;/span&gt;
 &lt;/div&gt;
 
-Обиженная женщина снова выходит вперёд, громко ругаясь, в то время как люди, сдерживающие её, почти теряют хватку. Обвиняемая соперница вместо этого обращает своё внимание на тебя, распространяя руки, как будто дело должно быть очевидным.
+Оскорблённая снова рвётся вперёд. Соперница же смотрит на тебя и разводит руками.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Обвиняемый соперник&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь, мы — племя, возглавляемое силой. Разве мы не должны жить так же хорошо? Неправильно ли утверждать то, что другой не может удержать? Я ничего не навязывал, он пришел ко мне добровольно».&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Соперница&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь, мы живём по силе и желанию. Если кто-то не удержал своё — это уже его беда. Я никого не тащила. Сам пришёл».&lt;/span&gt;
 &lt;/div&gt;
 
-К настоящему времени весь лагерь, кажется, наблюдает. Оскорбленный партнер все ещё кричит непристойности, обвиняемый соперник выглядит слишком довольным собой, и человек в основе всего этого, кажется, разрывается между яростью и унижением.
+Весь лагерь уже смотрит. На тебя смотрят тоже — и ждут, какой «сильный» вождь сейчас заговорит.
 &lt;&lt;else&gt;&gt;
-Когда ты приближаешься, быстро становится ясно, что, что бы это ни началось, оно близко к тому, чтобы достичь точки кипения. Двое мужчин почти в горле друг друга, разлученные только отчаянными усилиями тех, кто их окружает. Когда один из них замечает тебя, он разрывает руку и направляет обвиняющий палец.
+К тому моменту, как ты подходишь, ссора вот-вот сорвётся в драку. Двое мужчин сцепились почти грудь в грудь, и их с трудом удерживают. Один вырывает руку и тычет пальцем в соперника.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Оскорбленный партнер&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь! Этот ублюдок наложил руки на мою женщину! Я требую справедливости! Его голова, по крайней мере!»&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Оскорблённый&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь! Этот ублюдок полез к моей женщине! Я требую справедливости!»&lt;/span&gt;
 &lt;/div&gt;
 
-Обезумевшая женщина шагает вперёд, её голос резкий от паники.
+Женщина, из-за которой всё началось, пытается вклиниться.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Обезумевший партнер&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Это неправда! Ты снова драматизируешь! Мы были просто…»&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Растерянная женщина&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Да прекратите! Ты всё раздуваешь, мы просто…»&lt;/span&gt;
 &lt;/div&gt;
 
-Она отрезана другим человеком, чье выражение лица несет гораздо больше уверенности, чем осторожности.
+Соперник обрывает её с ухмылкой.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Обвиняемый соперник&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Может быть, если бы ты смог угодить ей, ей не нужно было бы обращаться к другим за тем, чего тебе не хватает».&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Соперник&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Если бы ты умел её удовлетворять, она бы не лезла к другому мужику».&lt;/span&gt;
 &lt;/div&gt;
 
-Обиженный мужчина снова вырывается вперёд, громко ругаясь, в то время как люди, сдерживающие его, почти теряют хватку. Обвиняемый соперник вместо этого обращает своё внимание на тебя, распространяя руки, как будто дело должно быть очевидным.
+Оскорблённый снова рвётся вперёд. Соперник же смотрит на тебя и разводит руками.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Обвиняемый соперник&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь, мы — племя, возглавляемое силой. Разве мы не должны жить так же хорошо? Неправильно ли утверждать то, что другой не может удержать? Я ничего не заставил, она пришла ко мне добровольно».&lt;/span&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Соперник&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь, мы племя силы. Кто не удержал своё — сам виноват. Я её не тащил. Она сама пришла».&lt;/span&gt;
 &lt;/div&gt;
 
-К настоящему времени весь лагерь, кажется, наблюдает. Оскорбленный партнер все ещё кричит непристойности, обвиняемый соперник выглядит слишком довольным собой, и женщина в основе всего этого, кажется, разрывается между яростью и унижением.
+Весь лагерь уже смотрит. На тебя смотрят тоже — и ждут, какой «сильный» вождь сейчас заговорит.
 &lt;&lt;/if&gt;&gt;
 
 &lt;br&gt;&lt;br&gt;
 
-Если есть какой-то мирный конец этого, это должно исходить от тебя.
+Ты чувствуешь, как потеют ладони. Давить здесь нечем. Придётся выкручиваться.
 
 &lt;br&gt;&lt;br&gt;
 
@@ -217463,16 +217471,21 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Все в порядке, не так ли?&quot;&gt;&gt;
+  &lt;&lt;button &quot;Попытаться мягко разрулить всё словами&quot;&gt;&gt;
     &lt;&lt;set _entry.claimChallengedState.choice = &quot;fine&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Тогда это правильное наказание.&quot;&gt;&gt;
+  &lt;&lt;button &quot;Собраться и вынести жёсткое наказание&quot;&gt;&gt;
     &lt;&lt;set _entry.claimChallengedState.choice = &quot;punish&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Это ниже тебя.&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отступить и сделать вид, что это ниже твоего внимания&quot;&gt;&gt;
     &lt;&lt;set _entry.claimChallengedState.choice = &quot;beneath&quot;&gt;&gt;
+    &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
+  &lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Смутить всех и погасить жар ценой собственной гордости&quot;&gt;&gt;
+    &lt;&lt;set _entry.claimChallengedState.choice = &quot;fine&quot;&gt;&gt;
+    &lt;&lt;set $mcUsedBodyForPeace = ($mcUsedBodyForPeace ?? 0) + 1&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="57" name="Event_Major_ClaimChallenged_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3300,2550" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -217508,7 +217521,7 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if _choice is &quot;fine&quot;&gt;&gt;
-Ты вступаешь между ними со спокойным голосом и слабо забавным выражением.
+Ты встаёшь между ними, стараясь говорить спокойно. Голос выходит мягче, чем хотелось бы, а улыбка — неловкой. На силу ты не тянешь, зато на жалость и путаные слова — иногда да.
 
 &lt;br&gt;&lt;br&gt;
 
@@ -217547,11 +217560,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;&lt;/if&gt;&gt;
 
 &lt;&lt;elseif _choice is &quot;punish&quot;&gt;&gt;
-Ты позволяешь крикам продолжаться на несколько мгновений дольше, наблюдая за лицами, слушая то, что сказано, и то, чего избегают.
+Ты даёшь им покричать ещё немного, просто чтобы собрать дух. Ладони потные, сердце колотится, но ты заставляешь себя стоять прямо.
 
 &lt;br&gt;&lt;br&gt;
 
-Затем ты даёшь своё суждение.
+Потом ты выдавливаешь из себя самое жёсткое решение, на какое способен.
 
 &lt;br&gt;&lt;br&gt;
 
@@ -217586,11 +217599,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;&lt;/if&gt;&gt;
 
 &lt;&lt;else&gt;&gt;
-Ты вздохнул, если даже это.
+Ты вздыхаешь и чувствуешь, как уходит желание спорить.
 
 &lt;br&gt;&lt;br&gt;
 
-Затем ты качаешь головой и решаешь провести свой день. Работа с такой мелкой драмой чувствуется под тобой. Есть ли у этих людей идеи, на что ты способен?
+Сил давить на них у тебя нет, да и желания тоже. Ты качаешь головой, бурчишь что-то невнятное и просто уходишь, будто тебе есть чем заняться поважнее. На самом деле тебе просто не по себе под их тяжёлыми взглядами.
 
 &lt;br&gt;&lt;br&gt;
 
@@ -230316,16 +230329,18 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
   &lt;p&gt;Прошло два месяца. Вы с племенем наконец-то начали обживаться на новом месте. А вот с удобствами пока туго. Укрытия стоят, костры горят, дети снова смеются, но эта земля испытывает вас на каждом шагу.&lt;/p&gt;
 
+  &lt;p&gt;Ты стараешься держаться как подобает вождю: спину ровно, голос твёрже, взгляд строже. Только плечи у тебя всё такие же узкие, запястья тонкие, а в глубине груди сидит привычная тревога — ты всё ещё не привык к роли, которая свалилась на тебя случайно.&lt;/p&gt;
+
   &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
     &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
     &lt;span class=&quot;dialogue-line&quot;&gt;$user… У нас беда.&lt;/span&gt;
   &lt;/div&gt;
 
-  &lt;p&gt;Ты оборачиваешься на голос, ещё не видя, кому он принадлежит. К тебе идёт Каэл, широкоплечий и светловолосый, с густой косматой бородой. Сложением он напоминает медведя и внушает почти такое же почтение. А вот взгляд у него терпеливый и проницательный не по годам.&lt;/p&gt;
+  &lt;p&gt;Ты оборачиваешься на голос, ещё не видя, кому он принадлежит. К тебе идёт Каэл, широкоплечий и светловолосый, с густой косматой бородой. Сложением он напоминает медведя и внушает почти такое же почтение. Рядом с ним ты особенно остро чувствуешь, каким мягким и хрупким выглядишь сам. А вот взгляд у Каэла терпеливый и проницательный не по годам.&lt;/p&gt;
 
   &lt;p&gt;Когда-то он был просто сыном вождя, мальчишкой, которому куда интереснее было бродить по лесу и донимать охотников, чем учиться их ремеслу. Продлилось это недолго. С возрастом к силе прибавилось умение, а со временем люди поняли: на него можно положиться.&lt;/p&gt;
 
-  &lt;p&gt;Когда его отец умер, Каэл первым вышел перед племенем и назвал тебя вождём. С тех пор он твой самый преданный помощник и лучший охотник. Признаётся он в этом вслух или нет, но он считает тебя другом.&lt;/p&gt;
+  &lt;p&gt;Когда его отец умер, Каэл первым вышел перед племенем и назвал тебя вождём. Для тебя это до сих пор кажется случайностью, почти ошибкой, но спорить тогда ты не решился. С тех пор он твой самый преданный помощник и лучший охотник. Признаётся он в этом вслух или нет, но он считает тебя другом.&lt;/p&gt;
 
   &lt;p&gt;Сегодня по тому, как крепко он сжал челюсти, ты понимаешь: дело серьёзное.&lt;/p&gt;  &lt;div class=&quot;hub-buttons&quot;&gt;
 
@@ -230388,7 +230403,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
   &lt;span class=&quot;dialogue-line&quot;&gt;Лучше перебраться туда поскорее.&lt;/span&gt;
 &lt;/div&gt;
 
-Ты киваешь и на время возвращаешься к своим делам. Каэл не уходит. Когда ты снова поднимаешь взгляд, вопросительно приподняв бровь, то уже догадываешься: дело не только в том, что дичи стало меньше.
+Ты киваешь и стараешься держать лицо спокойно, по-вождёвски. Внутри всё равно неприятно сжимается: ты и сам чувствуешь, что земля пустеет, но решаться на тяжёлый переход страшно. Каэл не уходит. Когда ты снова поднимаешь взгляд, вопросительно приподняв бровь, то уже догадываешься: дело не только в том, что дичи стало меньше.
 
 Он продолжает чуть тише.
 
@@ -230425,7 +230440,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
   &lt;span class=&quot;dialogue-line&quot;&gt;Киан и Кормак опять дерутся! Мама велела позвать вождя, чтобы он их разнял!&lt;/span&gt;
 &lt;/div&gt;
 
-Он передаёт поручение с таким гордым видом, словно ему доверили дело величайшей важности. Каэл вздыхает. Ты уже улыбаешься — то ли от нежности, то ли оттого, что тебя всё это забавляет.
+Он передаёт поручение с таким гордым видом, словно ему доверили дело величайшей важности. Каэл вздыхает. Ты уже улыбаешься — то ли от нежности, то ли от неловкой радости, что хоть здесь от тебя не требуется кулаков и силы.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
@@ -230439,7 +230454,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
   &lt;span class=&quot;dialogue-line&quot;&gt;Захочешь продолжить разговор — я буду у себя в шатре.&lt;/span&gt;
 &lt;/div&gt;
 
-С этими словами он разворачивается и уходит. Эйдан увязывается за ним. Решать, пора ли сниматься с места, теперь предстоит тебе.
+С этими словами он разворачивается и уходит. Эйдан увязывается за ним. Решать, пора ли сниматься с места, теперь предстоит тебе — и от этого решения вдруг становится не по себе.
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line good&quot;&gt;
       &lt;span class=&quot;label&quot;&gt;Задание получено&lt;/span&gt;
@@ -230450,7 +230465,14 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;Подготовиться к переселению&quot;&gt;&gt;
+  &lt;&lt;button &quot;Сделать вид, что всё под контролем, и готовить переселение&quot;&gt;&gt;
+    &lt;&lt;set $mcMask = &quot;brave&quot;&gt;&gt;
+    &lt;&lt;endMajorEvent&gt;&gt;
+  &lt;&lt;/button&gt;&gt;
+
+  &lt;&lt;button &quot;Признать про себя страх, но всё равно взять дело в руки&quot;&gt;&gt;
+    &lt;&lt;set $mcMask = &quot;honest&quot;&gt;&gt;
+    &lt;&lt;set $charisma += 1&gt;&gt;
     &lt;&lt;endMajorEvent&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="225" name="Event_Tutorial_2" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="2700,1250" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -230543,6 +230565,8 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 Он возвращается к своим делам. А тебе остаётся решить, какого соседа обретёт это новое племя.
 
+Ты чувствуешь, как внутри всё сжимается. Драться ты не умеешь, людей запугивать тоже. Значит, придётся как-то выкручиваться — словами, хитростью или тем, что у тебя есть.
+
 Теперь тебе решать, как поступить с незнакомым племенем.
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line good&quot;&gt;
@@ -230554,7 +230578,13 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;Познакомиться с новыми соседями&quot;&gt;&gt;
+  &lt;&lt;button &quot;Выйти к ним как твёрдый вождь&quot;&gt;&gt;
+    &lt;&lt;set $tutorialApproach = &quot;brave&quot;&gt;&gt;
+    &lt;&lt;endMajorEvent&gt;&gt;
+  &lt;&lt;/button&gt;&gt;
+
+  &lt;&lt;button &quot;Пойти с мыслью, что любой мир лучше драки&quot;&gt;&gt;
+    &lt;&lt;set $tutorialApproach = &quot;soft&quot;&gt;&gt;
     &lt;&lt;endMajorEvent&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="226" name="Event_meeting_brother_accept" tags="tent tribal hideUIscroll storyScroll" position="2800,650" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -239860,32 +239890,34 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 Они учатся произносить твоё имя.
 
-Вы не родня. Пока нет. Но по вечерам, когда разжигают костры, никто тебя не гонит.
+Ты стараешься держаться бодро и по-мужски, но это выходит не слишком убедительно: ты тоньше других, слабее в плечах, голос мягче, а взгляд чаще опускается сам. Всё равно вы не родня. Пока нет. Но по вечерам, когда разжигают костры, никто тебя не гонит.
 
-Как в первые годы ты заслужил своё место среди них?
+Как в первые годы ты пытался заслужить своё место среди них?
 
 &lt;div class=&quot;intro-divider&quot;&gt;&lt;/div&gt;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Охотился на огромных зверей, которых боялись другие&quot;&gt;&gt;
+  &lt;&lt;button &quot;Тренироваться с охотниками&quot;&gt;&gt;
     &lt;&lt;set $introEarlyChoice = &quot;strength&quot;&gt;&gt;
-    &lt;&lt;set $strength += 2&gt;&gt;
+    &lt;&lt;set $strength += 1&gt;&gt;
+    &lt;&lt;set $endurance += 1&gt;&gt;
     &lt;&lt;goto &quot;TheEarlyYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Улаживал ссоры рассказом, шуткой или крепким словом&quot;&gt;&gt;
+  &lt;&lt;button &quot;Улаживать ссоры с кочевыми африканскими племенами&quot;&gt;&gt;
     &lt;&lt;set $introEarlyChoice = &quot;charisma&quot;&gt;&gt;
     &lt;&lt;set $charisma += 2&gt;&gt;
     &lt;&lt;goto &quot;TheEarlyYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Читал на земле знаки, которых другие не замечали&quot;&gt;&gt;
+  &lt;&lt;button &quot;Помогать договариваться о торговле с африканскими кланами&quot;&gt;&gt;
     &lt;&lt;set $introEarlyChoice = &quot;wisdom&quot;&gt;&gt;
-    &lt;&lt;set $wisdom += 2&gt;&gt;
+    &lt;&lt;set $wisdom += 1&gt;&gt;
+    &lt;&lt;set $charisma += 1&gt;&gt;
     &lt;&lt;goto &quot;TheEarlyYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Без жалоб переносил холод, голод и боль&quot;&gt;&gt;
+  &lt;&lt;button &quot;Переносить унижение ради племени&quot;&gt;&gt;
     &lt;&lt;set $introEarlyChoice = &quot;endurance&quot;&gt;&gt;
     &lt;&lt;set $endurance += 2&gt;&gt;
     &lt;&lt;goto &quot;TheEarlyYears&quot;&gt;&gt;
@@ -245413,112 +245445,107 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="514" name="Quest_Tutorial" tags="woods tribal hideUIscroll storyScroll" position="1750,2450" size="100,100">&lt;&lt;set $energy = Math.max(0, Number($energy || 0) - 1)&gt;&gt;
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
   &lt;&lt;if _terrain is &quot;mountains&quot;&gt;&gt;
-Земля затягивается в камень и крутой наклон, когда ты приближаешься. Опора становится коварной, с рыхлым сланцем, скидывающим вниз по склону под каждым шагом.
+Земля уходит в камень и крутой склон. Под ногами скользит сланец, и каждый шаг даётся слишком шумно. Ты стараешься идти уверенно, как должен идти вождь, но дыхание сбивается быстрее, чем хотелось бы.
 
-Их тропа тонкая, но горы помнят это: соскобная скала, разбитый камень и темная мазок, где кровь встретила бледный гранит, прежде чем бежать вниз по склону. Что бы ни случилось, они были подведены вверх.
+Их тропа узкая, но горы помнят всё: соскобленная скала, разбитый камень и тёмная мазня, где кровь встретила гранит. Что бы здесь ни случилось, их загнали вверх.
 
-Звук ведет себя здесь странно. Голоса перекликаются там, где они не должны, а затем исчезают там, где они должны нести. Когда ты гребёшь на хребте, внизу появляется узкая полка.
+Когда ты выходишь на гребень, внизу открывается узкая полка.
 
-Пять охотников ждут вдоль камня. Два стоят вперёд с копьями, приготовленными, в то время как другие удерживают возвышенность, наблюдая за движением. Они не кричат, потому что им это не нужно. Их люди прижимаются близко за ними, худые и настороженные, укрываясь от скалы в убеждении, что высота защитит их.
+Пять охотников ждут у камня. Двое стоят впереди с копьями, остальные держат высоту. За ними жмутся их люди — худые, настороженные. Их взгляды быстро проходят по твоим охотникам и цепляются за тебя: слишком тонкий, слишком мягкий для вождя.
   &lt;&lt;elseif _terrain is &quot;forest&quot;&gt;&gt;
-Лес сворачивает ряды по мере продвижения. Ветви висят сломанными, а подлесок лежит под поспешными ногами, оставляя след, отмеченный резкими ходами и путями, выбранными для скорости, а не для смысла. Они знали, что за ними следят.
+Лес смыкается вокруг. Ветви сломаны, подлесок примят чужими ногами. Они знали, что за ними идут.
 
-Ты слышишь их, прежде чем увидишь их: низкие голоса и короткие смех от людей, которые все ещё думают, что у них есть время. Когда ты расстаёшься, пять охотников образуют рыхлую линию между деревьями. Два шага вперёд, в то время как другие наклоняются вверх, тихо закрывая самые простые пути через стволы.
+Ты слышишь их раньше, чем видишь: приглушённые голоса, короткий нервный смех. Когда деревья расступаются, пять охотников выстраиваются в рыхлую линию. Двое впереди, остальные прикрывают проходы между стволами.
 
-За ними остальная часть племени сгруппирована вместе, молча и готова рассеяться, если линия сломается. Они тщательно выбрали эту почву.
+За ними прячется остаток их племени. Их глаза быстро проходят по твоим воинам — и задерживаются на тебе чуть дольше, чем тебе бы хотелось. Ты чувствуешь этот взгляд и невольно выпрямляешь спину.
   &lt;&lt;else&gt;&gt;
-Здесь негде спрятаться. Открытая земля разбита достаточно, чтобы замедлить группу на ходу, и следы сходятся с нескольких направлений, где незнакомцы уже заняли свои позиции.
+Здесь негде спрятаться. Открытая земля ломает шаг, а чужие следы сходятся со всех сторон.
 
-Пять охотников стоят широко расставленными с поднятыми копьями. Двое говорят в низких тонах, в то время как другие наблюдают за флангами с тренированным терпением. За ними их люди ждут, обнаженные и истощенные, и нигде лучше бежать. Они остановились, потому что у них не было лучшего выбора.
+Пять охотников стоят широко, копья подняты. Двое переговариваются вполголоса, остальные следят за флангами. За ними ждут их люди — голые до костей от усталости и голода, бежать им уже некуда.
+
+Один из охотников меряет тебя взглядом и усмехается: вождь перед ними не похож на грозного мужа.
   &lt;&lt;/if&gt;&gt;
 
   &lt;&lt;if $height &lt; 160&gt;&gt;
-Ближайший охотник щурится на тебя, губы затягиваются.
+Ближайший охотник щурится на тебя и кривит губы.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Охотник&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Короткий.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Маленький. И слишком сладкий для вождя.&lt;/span&gt;
 &lt;/div&gt;
 
-Он бормочет его почти себе, а затем позволяет своему взгляду проскользнуть мимо тебя к людям позади. Никто не улыбается; руки просто затягиваются вокруг вал копья.
+Его товарищи хмыкают, но копья всё равно держат крепче. Насмешка не отменяет осторожности.
+  &lt;&lt;else&gt;&gt;
+Ближайший охотник переводит взгляд с твоих плеч на лицо и ухмыляется.
+
+&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Охотник&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Это и есть ваш вождь? Хрупкий какой.&lt;/span&gt;
+&lt;/div&gt;
+
+Ты чувствуешь, как горит лицо, но заставляешь себя не отводить взгляд.
   &lt;&lt;/if&gt;&gt;
 
-Человек на фронте наконец-то говорит.
+Человек впереди наконец говорит.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Мы не хотим неприятностей, мы пришли за едой.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Мы не хотим беды. Мы пришли за едой.&lt;/span&gt;
 &lt;/div&gt;
 
-Его слова достаточно знакомы, чтобы следовать за твоими охотниками, хотя ритм отличается, сформированный другой землей. Он колеблется, прежде чем продолжить.
+Слова знакомы твоим охотникам, хоть говор у него и другой. Он мнётся, потом продолжает.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;Мы бежали от Недвигающихся, у великого озера.&lt;/span&gt;
 &lt;/div&gt;
 
-Через его народ проходит шум.
+По их людям проходит глухой шум.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Они не путешествуют, они не торгуют, они не забывают.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Они не кочуют, не торгуют и не забывают. Они выгнали нас, сказали, что один из наших убил оленя их вождя.&lt;/span&gt;
 &lt;/div&gt;
 
-Его челюсть затягивается.
-
-&lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Они вытолкнули нас. Утверждали, что один из наших охотников убил оленя, принадлежавшего их вождю.&lt;/span&gt;
-&lt;/div&gt;
-
-Затем, более тихо, он бормочет себя.
+Он сплёвывает в сторону.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Как владеть животным в лесу?&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Как вообще можно владеть зверем в лесу?&lt;/span&gt;
 &lt;/div&gt;
 
-&lt;&lt;cgimg &quot;images/expeditions/tutorialquest/tutorial.png&quot; &quot;Амогус&quot;&gt;&gt;
-Он жестикулирует по отношению к людям, которые стоят за ним.
+&lt;&lt;cgimg &quot;images/expeditions/tutorialquest/tutorial.png&quot; &quot;Встреча с чужаками&quot;&gt;&gt;
+Он кивает на своих.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Мы ушли и шли, пока наши ноги не подвели нас. Это была единственная земля, которую мы оставили.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Мы шли, пока ноги не начали подкашиваться. Это единственная земля, что у нас осталась. Возьми камень, инструменты, шкуры — всё, что есть. Только дай нам оставить еду.&lt;/span&gt;
 &lt;/div&gt;
 
-Постепенно он опускает копьё.
+Твои охотники переглядываются. Кто-то жалеет чужаков, кто-то уже видит лёгкую добычу. Но все ждут твоего слова.
 
-&lt;div class=&quot;dialogue-inset&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Мы дадим тебе то, что у нас есть. Стоун, инструменты, прятки.&lt;/span&gt;
-&lt;/div&gt;
-
-После короткой паузы он добавляет одно условие, которое явно имеет для него значение.
-
-&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
-  &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Просто позволь нам сохранить нашу еду.&lt;/span&gt;
-&lt;/div&gt;
-
-Некоторые из твоих охотников смещаются. Некоторые наблюдают за незнакомцами с сочувствием, видя слишком много своего собственного прошлого в пустых глазах и тонких кадрах. Другие, кажется, спокойно довольны тем простым фактом, что на этот раз твоё племя здесь не самая слабая группа. Большинство сохраняет свою реакцию на себя.
-
-Что бы они ни думали, решение за тобой. Незнакомцы ждут твоего ответа.
+Ты чувствуешь, как на тебя давит их ожидание. Силой ты их не впечатлишь. Значит, решать придётся иначе.
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;Принять его условия&quot;&gt;&gt;
+  &lt;&lt;button &quot;Сдержаться и принять их условия&quot;&gt;&gt;
     &lt;&lt;set $tutorialOutcome = &quot;deal&quot;&gt;&gt;
     &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Напасть и забрать всё&quot;&gt;&gt;
+  &lt;&lt;button &quot;Рявкнуть и приказать напасть, изображая сильного вождя&quot;&gt;&gt;
     &lt;&lt;set $tutorialOutcome = &quot;attack&quot;&gt;&gt;
     &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Убедишь их присоединиться к своему племени&quot;&gt;&gt;
+  &lt;&lt;button &quot;Уговорить их присоединиться, обещая тепло и защиту&quot;&gt;&gt;
     &lt;&lt;set $tutorialOutcome = &quot;absorb&quot;&gt;&gt;
+    &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
+  &lt;&lt;/button&gt;&gt;
+
+  &lt;&lt;button &quot;Предложить своё тело за мир и припасы&quot;&gt;&gt;
+    &lt;&lt;set $tutorialOutcome = &quot;body&quot;&gt;&gt;
     &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="515" name="Quest_Tutorial_End" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="1950,2450" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -245545,83 +245572,90 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-Некоторое время спустя, как только лагерь поселился после дневной работы, и новые припасы были подсчитаны, Каэл находит тебя возле костра. Он быстро смотрит в лагерь, прежде чем обратить своё внимание на тебя.
+Некоторое время спустя, когда лагерь успокаивается после дневной суеты, а новые припасы уже пересчитаны, Каэл находит тебя у костра. Он мельком оглядывает лагерь и переводит взгляд на тебя.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Так что, это позаботилось.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Значит, с этим разобрались.&lt;/span&gt;
 &lt;/div&gt;
 
   &lt;&lt;if _gainedPops&gt;&gt;
-Его глаза движутся к краю лагеря, где вновь прибывшие собрались возле внешних пожаров. Они сидят достаточно близко, чтобы разделить тепло, но не так близко, чтобы твои люди перестали наблюдать за ними.
+Его взгляд скользит к краю лагеря, где новички жмутся у внешних костров. Они сидят близко к огню, но твои люди всё ещё держат их на виду.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Им нужно будет поселиться, я увижу, что это сделано.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Им нужно будет обжиться. Я прослежу.&lt;/span&gt;
 &lt;/div&gt;
 
-Он изучает мужчин среди них, принимая узкие плечи, тонкие руки и лица, плотно натянутые голодом.
+Он оценивающе смотрит на мужчин среди них — узкие плечи, тонкие руки, лица, стянутые голодом.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Слабый, но это голод, я вижу несколько с глазами охотника. Если они пройдут через первые ночи, они научатся.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Слабые. Но это от голода. Пара глаз у них охотничьи. Если переживут первые ночи, втянутся.&lt;/span&gt;
 &lt;/div&gt;
 
-Он делает паузу, а потом пожимает плечами.
+Он пожимает плечами.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;И если они этого не сделают…&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;А если нет… значит, нет.&lt;/span&gt;
 &lt;/div&gt;
   &lt;&lt;else&gt;&gt;
-Вместо этого его взгляд идёт к кучам: пучки шкуры, сколотый камень, спасенный шнур и все остальное, что стоило бы нести обратно.
+Его взгляд уходит к кучам добычи: связки шкур, сколотый камень, спасённый шнур, инструменты.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Я разберусь с этим.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Я разберу это.&lt;/span&gt;
 &lt;/div&gt;
 
-Он приседает, поднимает один из инструментов и переворачивает его на ладони.
+Он приседает, поднимает один из инструментов и вертит его в ладони.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Хороший камень, не очень хорошая работа, но это поможет.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Камень хороший. Работа так себе. Но сгодится.&lt;/span&gt;
 &lt;/div&gt;
 
-Каэл никогда не был тем человеком, который мог бы потерять что-то, что могло бы сохранить ребенку жизнь.
+  &lt;&lt;if $tutorialOutcome is &quot;body&quot;&gt;&gt;
+Потом Каэл бросает на тебя короткий взгляд. В нём нет осуждения — скорее неловкая забота.
+
+&lt;div class=&quot;dialogue-inset&quot;&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Только… в другой раз не бросайся сразу подставлять себя, $user. Ты вождь. Хоть и… слишком лёгкая добыча для чужих глаз.&lt;/span&gt;
+&lt;/div&gt;
+  &lt;&lt;/if&gt;&gt;
   &lt;&lt;/if&gt;&gt;
 
-Он выпрямляется и оглядывается на тебя.
+Он выпрямляется и смотрит на тебя.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;С этими ты разобрался, $user, но они только первые.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;С этими разобрались, $user. Но они только первые.&lt;/span&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Мы должны ожидать других рано или поздно.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Другие тоже придут. Рано или поздно.&lt;/span&gt;
 &lt;/div&gt;
 
-Его внимание дрейфует за пределы кольца огня и точек копья, обозначающих край лагеря, к тому, что ещё ждет в темноте.
+Его взгляд уходит за кольцо костров, за копья на границе лагеря — туда, где в темноте уже ждут чужие шаги.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Нам нужно будет разобраться с ними, прежде чем кто-то из них решит разобраться с нами.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Лучше встретить их на своих условиях, чем ждать, пока они выберут нас.&lt;/span&gt;
 &lt;/div&gt;
 
-На мгновение он снова знакомый Каэл: практичный, с каменным лицом и уже думающий о следующей проблеме. Затем уголок его рта поднимается в маленькой улыбке.
+На миг он снова обычный Каэл: практичный, прямой, уже думающий о следующей беде. Потом уголок его рта дёргается в едва заметной улыбке.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;К счастью, самый сильный вождь, благословленный духами, стоит с нами.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Хорошо хоть вождь у нас… необычный. Народ за тобой тянется, даже если сам ты порой выглядишь так, будто тебя ветер унесёт.&lt;/span&gt;
 &lt;/div&gt;
 
-Его глаза остаются на твоём.
+Он сдерживает смешок.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Так что наша победа уже почти гарантирована.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Значит, выкрутимся.&lt;/span&gt;
 &lt;/div&gt;
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line good&quot;&gt;
@@ -245641,7 +245675,7 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 /* Choice comes from previous passage */
 &lt;&lt;set _choice = $tutorialOutcome ?? &quot;deal&quot;&gt;&gt;
 
-/* Default: no check (deal always succeeds) */
+/* Default: no check (deal/body always succeeds) */
 &lt;&lt;set _doCheck = (_choice is &quot;attack&quot; or _choice is &quot;absorb&quot;)&gt;&gt;
 
 /* Easy DC – tutorial forgiving */
@@ -245705,10 +245739,15 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
   &lt;&lt;set _aspGainLabel = &quot;+3 Кровь&quot;&gt;&gt;
   &lt;&lt;set _aspLossLabel = &quot;-5 Жизнь&quot;&gt;&gt;
 &lt;&lt;elseif _choice is &quot;absorb&quot;&gt;&gt;
-  &lt;&lt;run setup.aspects.addPoints(&quot;influence&quot;, 3, &quot;Убедите их присоединиться&quot;)&gt;&gt;
-  &lt;&lt;run setup.aspects.addPoints(&quot;blood&quot;, -5, &quot;Убедите их присоединиться&quot;)&gt;&gt;
+  &lt;&lt;run setup.aspects.addPoints(&quot;influence&quot;, 3, &quot;Убедить их присоединиться&quot;)&gt;&gt;
+  &lt;&lt;run setup.aspects.addPoints(&quot;blood&quot;, -5, &quot;Убедить их присоединиться&quot;)&gt;&gt;
   &lt;&lt;set _aspGainLabel = &quot;+3 Влияние&quot;&gt;&gt;
   &lt;&lt;set _aspLossLabel = &quot;-5 Кровь&quot;&gt;&gt;
+&lt;&lt;elseif _choice is &quot;body&quot;&gt;&gt;
+  &lt;&lt;run setup.aspects.addPoints(&quot;influence&quot;, 2, &quot;Предложить своё тело&quot;)&gt;&gt;
+  &lt;&lt;run setup.aspects.addPoints(&quot;hearth&quot;, -2, &quot;Предложить своё тело&quot;)&gt;&gt;
+  &lt;&lt;set _aspGainLabel = &quot;+2 Влияние&quot;&gt;&gt;
+  &lt;&lt;set _aspLossLabel = &quot;-2 Жизнь&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;&lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
@@ -245739,21 +245778,19 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
   &lt;/div&gt;
 
   &lt;&lt;if _choice is &quot;deal&quot;&gt;&gt;
-Ты поднимаешь руку достаточно медленно, чтобы ни одна из сторон не ошиблась в движении за атаку. Нет необходимости торопить решение; все здесь уже понимают, у кого более сильная позиция.
+Ты поднимаешь руку и стараешься, чтобы голос звучал твёрдо. Получается не очень — слишком мягко, слишком осторожно. Но драться ты не хочешь, а твои люди и без того напряжены.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;$user&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Тогда заплати.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Платите. И уходите.&lt;/span&gt;
 &lt;/div&gt;
 
-Их фронтмен глотает и оглядывается на своих людей один раз, прежде чем кивнуть. Они приносят вперёд то немногое, что они могут позволить себе потерять: сколотые каменные лезвия, завернутые в шкуру, пучок шнура и инструменты, которые носят гладко с длительным использованием.
+Чужак сглатывает и оглядывается на своих. Они выкладывают сколотые каменные лезвия, шнур, шкуры и пару инструментов. Еду оставляют себе.
 
-Охотники берут оплату без церемонии. Еда остаётся с незнакомцами.
-
-Облегчение проходит через их людей маленькими, безошибочными способами. Колени ослабевают, плечи опускаются, и одна женщина прижимает своё лицо к волосам ребенка, прежде чем снова собраться. Они осторожно отступают, следя за своими охотниками и их копьями, пока между двумя группами не будет достаточного расстояния.
+Облегчение проходит по их лагерю заметной волной. Один из охотников всё равно смотрит на тебя с усмешкой — мол, повезло тебе, что обошлось словами. Ты делаешь вид, что не замечаешь.
 
     &lt;&lt;silently&gt;&gt;
-      /* DEAL REWARDS: nice amount of goods/resources */
+      /* DEAL REWARDS */
       &lt;&lt;set _dFood = 0&gt;&gt;
       &lt;&lt;set _dRes  = 10&gt;&gt;
       &lt;&lt;set _dGoods = 3&gt;&gt;
@@ -245766,7 +245803,7 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
       &lt;&lt;set $goods = Number($goods ?? 0) + _dGoods&gt;&gt;
     &lt;&lt;/silently&gt;&gt;
 
-Когда ты снова поворачиваешься к лагерю, вопрос чувствует себя решенным, если не мирным. Твои люди возвращаются с полными руками, в то время как незнакомцы исчезают в любом направлении, все ещё уносит их от Неподвижных.
+Вы возвращаетесь с добычей без крови. Это не слава, зато никто не погиб.
 
     &lt;div class=&quot;result-list&quot;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
@@ -245779,16 +245816,73 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
       &lt;/div&gt;
     &lt;/div&gt;
 
+  &lt;&lt;elseif _choice is &quot;body&quot;&gt;&gt;
+Ты понимаешь, что твои охотники нервничают, а чужаков всё равно больше, чем хотелось бы. Силой ты здесь ничего не решишь. Зато ты ловишь на себе их долгие взгляды — и решаешься на другое.
+
+&lt;div class=&quot;dialogue-inset&quot;&gt;
+  &lt;span class=&quot;dialogue-speaker&quot;&gt;$user&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;Забирайте меньше добра… и я останусь с вами на время. Без крови.&lt;/span&gt;
+&lt;/div&gt;
+
+Чужаки переглядываются. Их вожак сначала хмурится, потом усмехается. Твои охотники молчат — слишком удивлённые, чтобы спорить.
+
+Тебя уводят за выступ скалы. Там грубые руки быстро стягивают с тебя одежду, сжимают бёдра и толкают на колени. Ты пытаешься сохранить хоть какое-то достоинство, но из этого выходит лишь жалкая поза послушного мальчишки. Сначала тебе велят отсосать, потом наклоняют вперёд и берут в узкий анус, пока ты кусаешь губу и стараешься не завыть слишком громко.
+
+Тебя используют не нежно. Шлепки по заднице, грязные шутки, чужие пальцы на коже — ты терпишь всё это, считая удары сердца и надеясь, что этого хватит. Когда с тебя наконец стекает чужая сперма, вожак кивает и приказывает своим людям отдать часть припасов.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj5.webp&quot; &quot;Сделка ценой тела&quot;&gt;&gt;
+  &lt;/div&gt;
+
+    &lt;&lt;silently&gt;&gt;
+      /* BODY REWARDS */
+      &lt;&lt;set _dFood = 4&gt;&gt;
+      &lt;&lt;set _dRes  = 10&gt;&gt;
+      &lt;&lt;set _dGoods = 4&gt;&gt;
+      &lt;&lt;set _dPops = 0&gt;&gt;
+      &lt;&lt;set _dZeal = -1&gt;&gt;
+      &lt;&lt;set _dStab = 1&gt;&gt;
+
+      &lt;&lt;set $food = Number($food ?? 0) + _dFood&gt;&gt;
+      &lt;&lt;set $resources = Number($resources ?? 0) + _dRes&gt;&gt;
+      &lt;&lt;set $goods = Number($goods ?? 0) + _dGoods&gt;&gt;
+      &lt;&lt;set $zeal = Number($zeal ?? 0) + _dZeal&gt;&gt;
+      &lt;&lt;set $stability = Number($stability ?? 0) + _dStab&gt;&gt;
+    &lt;&lt;/silently&gt;&gt;
+
+Ты возвращаешься к своим на дрожащих ногах, с красными щеками и чужим запахом на коже. Охотники избегают твоего взгляда. Но припасы у вас есть, и крови не пролилось.
+
+    &lt;div class=&quot;result-list&quot;&gt;
+      &lt;div class=&quot;result-line good&quot;&gt;
+        &lt;span class=&quot;label&quot;&gt;Получено&lt;/span&gt;
+        &lt;span class=&quot;value&quot;&gt;+&lt;&lt;print _dFood&gt;&gt; Еда, +&lt;&lt;print _dRes&gt;&gt; Материалы, +&lt;&lt;print _dGoods&gt;&gt; Товары&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;result-line bad&quot;&gt;
+        &lt;span class=&quot;label&quot;&gt;Цена&lt;/span&gt;
+        &lt;span class=&quot;value&quot;&gt;-1 Рвение, +1 Порядок&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;&lt;if _aspGainLabel&gt;&gt;
+        &lt;div class=&quot;result-line&quot;&gt;
+          &lt;span class=&quot;label&quot;&gt;Облик&lt;/span&gt;
+          &lt;span class=&quot;value&quot;&gt;&lt;span style=&quot;color:#2f7d32;&quot;&gt;&lt;&lt;print _aspGainLabel&gt;&gt;&lt;/span&gt;, &lt;span style=&quot;color:#b3261e;&quot;&gt;&lt;&lt;print _aspLossLabel&gt;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;&lt;/if&gt;&gt;
+      &lt;div class=&quot;result-line good&quot;&gt;
+        &lt;span class=&quot;label&quot;&gt;Задание&lt;/span&gt;
+        &lt;span class=&quot;value&quot;&gt;Выполнено&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
   &lt;&lt;elseif $questLastCheck.ok&gt;&gt;
     &lt;&lt;if _choice is &quot;attack&quot;&gt;&gt;
-Ты подаешь сигнал коротким движением двух пальцев. Твои охотники движутся сразу.
+Ты делаешь резкий жест, стараясь выглядеть жёстким и уверенным. Голос дрожит, но приказ понятен. Твои охотники бросаются вперёд.
 
-Незнакомцы пытаются приготовиться, но страх оставил их жесткими, и первое столкновение быстро разбивает их линию. Копья находят горло, каменные лезвия открывают жемчужины, а одного человека, который поворачивается, чтобы бежать, тащат вниз, прежде чем он далеко уйдет. Крики позади них мало что делают, чтобы изменить результат.
+Чужаки пытаются сомкнуть строй, но страх и голод уже съели их скорость. Первый удар ломает их линию. Крики, кровь, грязь — всё заканчивается быстрее, чем ты успеваешь испугаться по-настоящему.
 
-Это заканчивается быстро. Те, кто все ещё стоит, бросают оружие и предлагают пустые руки, а не приглашают ещё один заряд.
+Ты стоишь сзади, сжимая копьё так, что белеют пальцы, и стараешься не показать, как тебя трясёт. Но для своих ты всё равно выглядишь вождём, который решился на удар.
 
       &lt;&lt;silently&gt;&gt;
-        /* ATTACK SUCCESS: gain food/resources/goods and a few pops (3–4) */
+        /* ATTACK SUCCESS */
         &lt;&lt;set _dFood = 16&gt;&gt;
         &lt;&lt;set _dRes  = 8&gt;&gt;
         &lt;&lt;set _dGoods = 3&gt;&gt;
@@ -245802,24 +245896,22 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
         &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) + _dPops)&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
-Ты берёшь их припасы, их еду и выживших, у которых ещё достаточно сил, чтобы работать. Прогулка назад тяжелее, с полными стаями, испачканными руками и незнакомыми лицами, движущимися между точками копья твоих охотников.
+Вы забираете припасы, еду и тех, кто ещё может идти. Обратная дорога тяжёлая, но добыча того стоит.
 
     &lt;&lt;else&gt;&gt; &lt;!-- absorb --&gt;
-Ты шагаешь ближе, достаточно близко, чтобы незнакомцы не могли ошибиться, кто говорит за твою сторону. Ты рассказываешь им о своем лагере: пожары, которые продолжают гореть, охоты, проводимые в количестве, и правила, предназначенные для того, чтобы ножи не поворачивались внутрь, когда пищи становится мало.
-
-Ты не обещаешь комфорта. То, что ты предлагаешь, — это место в племени, наряду с работой и послушанием, которое требует место.
-
-Их фронтмен колеблется. Гордость держит его в вертикальном положении на мгновение, но голоду пришлось работать над ним дольше. Одно копее опускается, потом другое. Женщина выходит вперёд с ребенком против бедра, наблюдая за тобой с мужеством того, у кого закончился лучший выбор.
+Ты выходишь вперёд, стараясь говорить спокойно и мягко. Грозным вождём ты не выглядишь, зато в голосе слышна живая искренность.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;$user&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Тебе не нужно ничего говорить, если ты идёшь, то приходи.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;У нас есть костры, еда и место. Идите с нами. Работайте рядом — и будете своими.&lt;/span&gt;
 &lt;/div&gt;
 
-Через долгое время первый из них шагает вперёд. Другие следуют.
+Ты обещаешь не лёгкую жизнь, а выживание. Чужак долго смотрит на тебя — слишком уж странный ты для вождя: молодой, мягкий, не страшный. Но именно поэтому тебе почему-то легче верят.
+
+Один за другим они опускают копья. Женщина с ребёнком делает первый шаг. За ней остальные.
 
       &lt;&lt;silently&gt;&gt;
-        /* ABSORB SUCCESS: get all pops (6–7), all food/resources/goods */
+        /* ABSORB SUCCESS */
         &lt;&lt;set _dFood = 20&gt;&gt;
         &lt;&lt;set _dRes  = 10&gt;&gt;
         &lt;&lt;set _dGoods = 4&gt;&gt;
@@ -245833,10 +245925,11 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
         &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) + _dPops)&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
-Их связки, инструменты и последние магазины сушеного мяса теперь путешествуют с той же группой. Новички остаются близко друг к другу на прогулке к лагерю, в то время как твои охотники держат бдительное кольцо вокруг них.
+Их вещи и их люди теперь идут с вами. Чужаков ещё придётся вписать в племя, но сегодня ты выбрал путь без лишней крови.
+
     &lt;&lt;/if&gt;&gt;
 
-К тому времени, когда дым от костров снова доходит до тебя, результат экспедиции очевиден в группе, возвращающейся с тобой. Твоё племя больше, лучше обеспечено и, возможно, немного увереннее в своем месте на этой новой земле.
+К тому времени, когда дым от костров снова доходит до вас, исход уже ясен. Племя стало больше и крепче — хотя после твоих решений о тебе самого ходят новые разговоры.
 
     &lt;div class=&quot;result-list&quot;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
@@ -245856,17 +245949,15 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
     &lt;/div&gt;
 
   &lt;&lt;else&gt;&gt;
-Ты ошибаешься в моменте, достаточном для чистого результата, который ты намеревался ускользнуть.
+Ты ошибаешься в моменте, и всё идёт хуже, чем хотелось.
 
     &lt;&lt;if _choice is &quot;attack&quot;&gt;&gt;
-Ты подаёшь сигнал, и твои охотники продвигаются вперёд, но краткое нерешительность даёт незнакомцам время, чтобы встретиться с ними должным образом. Их линия не разрушается так, как должна.
+Ты пытаешься рявкнуть приказ как сильный вождь, но голос срывается. Охотники всё равно бросаются вперёд — однако твоя заминка даёт чужакам время.
 
-Один из них проходит через предплечье. Другой ловит камень через щеку и продолжает бороться с кровью во рту. Столкновение превращается в схватку на плохой земле, полную скользящих ног и ударов ножом на короткие расстояния.
-
-Твои цифры по-прежнему несут в себе борьбу, но победа стоит гораздо больше, чем должна была.
+Схватка выходит грязной и тяжёлой. Один из ваших ловит удар по руке, другой падает с рассечённой щекой. Победа всё равно остаётся за вами, но цена оказывается лишней.
 
       &lt;&lt;silently&gt;&gt;
-        /* ATTACK FAIL: still gain food/resources/goods, but lose 2–3 pops */
+        /* ATTACK FAIL */
         &lt;&lt;set _dFood = 12&gt;&gt;
         &lt;&lt;set _dRes  = 6&gt;&gt;
         &lt;&lt;set _dGoods = 2&gt;&gt;
@@ -245880,17 +245971,15 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
         &lt;&lt;set $pops = Math.max(0, Number($pops ?? 0) + _dPops)&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
-Ты берешь то, что все ещё можно нести, но твои охотники также несут тела. Прогулка назад тихая.
+Вы забираете то, что можете унести, но в лагерь возвращаетесь с телами на носилках.
 
     &lt;&lt;else&gt;&gt; &lt;!-- absorb --&gt;
-Ты говоришь, но недоверие уже ожесточило их ответ. Ты описываешь лагерь и предлагаешь им место в нем, но они слышат условия более четко, чем обещание.
+Ты говоришь мягко, стараясь быть убедительным. Но твоя хрупкая внешность и неуверенный голос только подсказывают чужакам, что перед ними слабый вождь.
 
-Их фронтмен никогда не перестает следить за твоими руками. Он слушает, но он также считает выход. За ним кашляет ребёнок и женщина подтягивает ребенка ближе.
-
-Они не нападают, но и не присоединяются. Вместо этого они начинают отступать шаг за шагом осторожно, отказываясь поворачиваться спиной, пока не будет достаточно дистанции, чтобы бежать. Охотники наблюдают, как они идут с медленным, кислым гневом.
+Они слушают, кивают — и медленно отходят. Никакой драки, никакого союза. Только брошенные узлы, которые они не успели унести, и горькое чувство, что тебя просто не восприняли всерьёз.
 
       &lt;&lt;silently&gt;&gt;
-        /* ABSORB FAIL: still gain all food/resources/goods, but lose medium zeal/stability */
+        /* ABSORB FAIL */
         &lt;&lt;set _dFood = 20&gt;&gt;
         &lt;&lt;set _dRes  = 10&gt;&gt;
         &lt;&lt;set _dGoods = 4&gt;&gt;
@@ -245905,12 +245994,11 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
         &lt;&lt;set $stability = Number($stability ?? 0) + _dStab&gt;&gt;
       &lt;&lt;/silently&gt;&gt;
 
-Ты по-прежнему утверждаешь, что они не могут нести достаточно быстро: заброшенные пучки, сброшенные инструменты и еда, оставленная в отступлении. Поставки полезны, но никто не ошибается в исходе за триумф, которого они ожидали.
+Припасы вы всё же получили, но лагерь возвращается злым и раздосадованным.
 
-Некоторые из твоих людей хотели чуда, а другие хотели чистой победы. Вместо этого они возвращаются с большим количеством вопросов, чем ответов.
     &lt;&lt;/if&gt;&gt;
 
-К тому времени, когда твои костры попадают в поле зрения, племя уже переворачивает экспедицию в разговоре, споря о том, что пошло не так и что должно было произойти.
+К кострам вы подходите в тяжёлом молчании. Итог есть, но осадок тоже.
 
     &lt;div class=&quot;result-list&quot;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
@@ -245926,7 +246014,7 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
       &lt;&lt;else&gt;&gt;
         &lt;div class=&quot;result-line bad&quot;&gt;
           &lt;span class=&quot;label&quot;&gt;Напряжение&lt;/span&gt;
-          &lt;span class=&quot;value&quot;&gt;&lt;&lt;print _dZeal&gt;&gt; Зел, &lt;&lt;print _dStab&gt;&gt; Порядок&lt;/span&gt;
+          &lt;span class=&quot;value&quot;&gt;&lt;&lt;print _dZeal&gt;&gt; Рвение, &lt;&lt;print _dStab&gt;&gt; Порядок&lt;/span&gt;
         &lt;/div&gt;
       &lt;&lt;/if&gt;&gt;
 
@@ -245948,7 +246036,8 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
   &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;В лагерь&lt;/span&gt;&quot; &quot;Quest_Tutorial_End&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="517" name="Quest_UnifyRegion_Complete" tags="woods tribal hideUIscroll storyScroll" position="1125,100" size="100,100">&lt;&lt;silently&gt;&gt;
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="517" name="Quest_UnifyRegion_Complete" tags="woods tribal hideUIscroll storyScroll" position="1125,100" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;run setup.playAmputation ? setup.playAmputation() : null&gt;&gt;
 &lt;&lt;set _view = setup.regionUnification.getCompletionView()&gt;&gt;
 &lt;&lt;set _snapshot = _view.snapshot&gt;&gt;
@@ -252702,22 +252791,50 @@ setTimeout(function () {
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell no-click-sfx&quot;&gt;
 &lt;&lt;if $introEarlyChoice is &quot;strength&quot;&gt;&gt;
-Ты завоёвываешь своё место в бою. Огромный лось, кабан, волки на краю стоянки — что бы ни грозило племени, первым ты встречаешь опасность. Тело приходит в движение раньше, чем успевает закрасться страх. Люди привыкают к тому, что в час беды ты обычно первым выходишь вперёд.
-  &lt;div class=&quot;intro-notification good&quot;&gt;Сила растёт.&lt;/div&gt;
+Ты пытаешься заслужить своё место по-мужски — в строю охотников. На практике из этого выходит совсем другое. Копьё в твоих тонких руках смотрится нелепо, бег ты не тянешь, а на ловушках только путаешься. Зато охотники быстро замечают другое: твой мягкий зад, узкие бёдра и то, как ты неловко наклоняешься за брошенным оружием.
+
+Сначала это шлепки «для подбадривания», потом хохот и откровенные взгляды. Кто-то нарочно задевает тебя на проходе, кто-то хлопает по ягодицам и велит не дуться. Ты злишься, пытаешься огрызаться, но сил спорить не хватает, и к вечеру весь лагерь уже знает: на тренировке ты снова краснел, а охотники снова пялились на твой зад.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/walk3.webm&quot; &quot;Тренировка с охотниками&quot;&gt;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;intro-notification good&quot;&gt;Ты становишься выносливее — но и дурная слава о тебе идёт по лагерю.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;charisma&quot;&gt;&gt;
-Ты завоёвываешь своё место словом. Поначалу говоришь не слишком красиво. Не всегда мягко. Но этого хватает. Со временем ты учишься говорить так, что сжатые кулаки разжимаются, а напуганные люди начинают слушать. У костра в твоих рассказах тоже можно найти приют.
-  &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние растёт.&lt;/div&gt;
+Ты берёшься улаживать ссоры с кочевыми африканскими племенами, стараясь говорить уверенно и держаться как вождь. Но слова путаются, плечи дрожат, а перед рослыми чернокожими воинами твоя показная твёрдость тает слишком быстро.
+
+Переговоры заканчиваются унижением: тебя ставят на колени перед чужими мужчинами, чтобы хоть как-то сохранить мир. Ты пытаешься возразить, но тебя грубо берут за волосы, и вместо договора твой рот работает на хуй чужого воина. Ты давишься, глотаешь слюну и сперму, слушая их хриплый смех, пока африканские воины по очереди пользуются твоим ртом. Ссора гаснет — но ценой твоего позора.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj3.webp&quot; &quot;Переговоры с кочевниками&quot;&gt;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;intro-notification good&quot;&gt;Ты учишься говорить — но племя запоминает, какой ценой тебе даются переговоры.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;wisdom&quot;&gt;&gt;
-Ты заслуживаешь своё место наблюдательностью. Ты замечаешь звериные тропы раньше бывалых охотников. Чуешь дождь, ещё когда он только собирается. Тебе даже удаётся разозлить шаманку Мораг, когда ты суёшь нос в её жилище. Зато теперь ты знаешь, какие грибы съедобны, а какие нет.
-  &lt;div class=&quot;intro-notification good&quot;&gt;Мудрость растёт.&lt;/div&gt;
+Ты пытаешься помочь племени в торговле с африканскими кланами. Считать, договариваться, уговаривать — это у тебя выходит лучше, чем махать копьём. Но когда чужаки начинают давить, требуя лишнее, у тебя не хватает ни силы, ни жёсткости, чтобы настоять на своём.
+
+Тогда ты находишь другой выход. Ты предлагаешь им женщин из племени — на ночь, на праздник, на сделку. Африканские кланы принимают подарок охотно. Пока чужие мужчины лапают и трахают твоих женщин у костров, торговля идёт гладко, а племя получает еду и шкуры. Ты говоришь себе, что так нужно для выживания, но в лагере это запоминают надолго.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;images/events/female_love/scene_solo.png&quot; &quot;Торговая сделка&quot;&gt;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;intro-notification good&quot;&gt;Смекалка растёт — но вместе с ней растёт и тень разврата над племенем.&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
-Ты заслуживаешь своё место стойкостью. Кусачий холод не останавливает тебя. Когда лагерь изнемогает от голода, ты держишься на ногах. Когда под пологами из шкур бродит хворь, она обходит тебя стороной, и ты ухаживаешь за теми, кто не в силах подняться.
-  &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость растёт.&lt;/div&gt;
+Когда племени нужно было вымолить снисхождение у кочевого африканского племени, идти вызвался ты. Ты хотел выглядеть смелым. Вышло иначе. Чужой лагерь встретил тебя насмешками, грубыми руками и приказами, а твоя слабость не оставила тебе шанса сопротивляться.
+
+Тебя раздели, поставили раком и пустили по кругу. Ты терпел, кусал губы и пытался не выть, пока чужие воины по очереди брали твой анус, шлёпали по заднице и кончали на тебя. Унижение было липким и долгим, но утром племя получило то, за чем тебя послали. Ты вернулся грязный, в сперме и синяках, но живой — и с горьким знанием, чем иногда платит слабый вождь.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group bj black/livingroomorgy1.webm&quot; &quot;Унижение в чужом лагере&quot;&gt;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость растёт — и племя узнаёт, на что ты готов ради него.&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 
 Со временем в лагере перестают считать тебя гостем.
 
-Для тебя всегда оставляют место у костра. Охотники не уходят без тебя. Дети привыкают к твоему лицу. Вы с этими людьми не родня, но среди них ты уже почти дома.
+Для тебя всегда оставляют место у костра. Охотники уже привыкли подшучивать над тобой, дети тянутся к твоим мягким волосам, а женщины то жалеют тебя, то посмеиваются. Силой ты никого не впечатляешь, но ты всё равно стараешься быть полезным. Вы с этими людьми не родня, но среди них ты уже почти дома.
 
 Просто выжить — теперь этого мало.
 
@@ -252726,28 +252843,29 @@ setTimeout(function () {
 &lt;div class=&quot;intro-divider&quot;&gt;&lt;/div&gt;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Защищать их от явных и скрытых угроз&quot;&gt;&gt;
+  &lt;&lt;button &quot;Стараться быть защитником, даже если сил для этого мало&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;protector&quot;&gt;&gt;
     &lt;&lt;set $strength += 1&gt;&gt;
     &lt;&lt;set $endurance += 1&gt;&gt;
     &lt;&lt;goto &quot;TheLateYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Выбрать спутниц среди соплеменниц, чтобы твоя кровь жила в потомках&quot;&gt;&gt;
+  &lt;&lt;button &quot;Сближать людей близостью и уступками, даже постыдными&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;bloodline&quot;&gt;&gt;
     &lt;&lt;set $pops += 3&gt;&gt;
-    &lt;&lt;set $endurance += 2&gt;&gt;
+    &lt;&lt;set $endurance += 1&gt;&gt;
+    &lt;&lt;set $charisma += 1&gt;&gt;
     &lt;&lt;goto &quot;TheLateYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Учить их думать наперёд, делать запасы и строить на будущее&quot;&gt;&gt;
+  &lt;&lt;button &quot;Учить их думать наперёд и договариваться, пока ты прикрываешь их слабые места&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;guidance&quot;&gt;&gt;
     &lt;&lt;set $wisdom += 1&gt;&gt;
     &lt;&lt;set $stewardship += 1&gt;&gt;
     &lt;&lt;goto &quot;TheLateYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Поднимать их дух, пока они не поверят, что им суждено выстоять&quot;&gt;&gt;
+  &lt;&lt;button &quot;Поднимать их дух словами, лаской и упрямой нежностью&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;inspiration&quot;&gt;&gt;
     &lt;&lt;set $charisma += 1&gt;&gt;
     &lt;&lt;set $leadership += 1&gt;&gt;
@@ -252760,24 +252878,39 @@ setTimeout(function () {
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;intro-grounded intro-prologue-shell no-click-sfx&quot;&gt;
 &lt;&lt;if $introLateChoice is &quot;protector&quot;&gt;&gt;
-Ты становишься щитом лагеря. Когда вокруг кружат хищники, ты встаёшь между их клыками и живой плотью. Когда чужаки пробуют проникнуть в ваши охотничьи угодья, им зачастую хватает одного твоего вида, чтобы повернуть назад. Ты учишь воинов всему, чему можешь, но все знают: первая защита племени — по-прежнему ты.
-  &lt;div class=&quot;intro-notification good&quot;&gt;Сила растёт.&lt;/div&gt;
-  &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость растёт.&lt;/div&gt;
+Ты стараешься быть щитом лагеря, даже когда всем видно, что силы в тебе маловато. В час опасности ты всё равно выходишь вперёд, поднимаешь копьё и пытаешься говорить жёстко. Иногда это даже срабатывает. Но чаще твоя защита выглядит иначе: ты отвлекаешь чужаков улыбкой, терпишь грубые руки, позволяешь себя толкать и хлопать по заду, лишь бы отвести беду от своих.
+
+Воины смеются, но привыкают, что в трудную минуту ты всё равно не прячешься — просто защищаешь племя не кулаками, а собственной шкурой.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/i (43).webp&quot; &quot;Слабый защитник&quot;&gt;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;intro-notification good&quot;&gt;Ты крепнешь духом и телом.&lt;/div&gt;
+  &lt;div class=&quot;intro-notification good&quot;&gt;Племя привыкает, что ты готов терпеть ради них.&lt;/div&gt;
 &lt;&lt;elseif $introLateChoice is &quot;bloodline&quot;&gt;&gt;
-В племени ты находишь себе спутниц. В последующие годы рождаются дети, в которых угадываются твои черты: глаза, рост, удивительная стойкость. Теперь твою кровь понесут в будущее племени те, кто однажды назовёт тебя предком.
+Ты сближаешь людей не силой, а близостью. Твоё мягкое лицо, покорность и готовность уступать делают тебя странным, но притягательным центром лагеря. Ты миришь ссоры ночными объятиями, удерживаешь нужных людей рядом лаской и постыдными обещаниями, а иногда просто позволяешь себе быть удобным и желанным.
+
+Из-за этого вокруг тебя меньше расколов, больше детей и гораздо больше грязных слухов. Племя растёт — и привыкает, что их будущий вождь умеет платить собой.
 
   &lt;div class=&quot;intro-figure&quot;&gt;
     &lt;&lt;nsfwimgnew &quot;images/events/intro/popswell.png&quot;&gt;&gt;
   &lt;/div&gt;
 
-  &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость растёт.&lt;/div&gt;
+  &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние растёт.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Население увеличивается.&lt;/div&gt;
 &lt;&lt;elseif $introLateChoice is &quot;guidance&quot;&gt;&gt;
-Ты учишь их думать дальше следующего голода. Охоту теперь планируют, а не просто гонятся за зверем. Запасы пересчитывают, а не прикидывают на глаз. Место для стоянки выбирают тщательно. Мало-помалу племя перестаёт быть просто горсткой людей, которые выживают бок о бок. Оно становится чем-то большим.
+Ты учишь их думать дальше следующего голода. Силой ты никого не давишь, зато умеешь замечать мелочи, вовремя подсказать, уладить спор и договориться. Охоту теперь планируют, запасы пересчитывают, а место для стоянки выбирают тщательнее.
+
+Когда жёсткости не хватает, ты прикрываешь это хитростью и уступками. Мало-помалу племя перестаёт быть просто горсткой людей, которые выживают бок о бок. Оно становится чем-то большим — хоть и держится местами на твоих постыдных compromises.
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Мудрость растёт.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Хозяйственность растёт.&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
-Ты даёшь их страхам облик, а надеждам — имена. У костра ты говоришь о том, что им довелось пережить и кем они ещё могут стать. Меняются песни. Зарождаются обряды. Племя начинает верить, что выжить им помогла не удача. Такова их судьба.
+Ты даёшь их страхам облик, а надеждам — имена. У костра ты говоришь мягко, ласково, иногда слишком откровенно, но люди слушают. Ты умеешь утешить, приласкать, поднять голову даже тому, кто готов сдаться.
+
+Песни меняются. Зарождаются обряды. Племя начинает верить, что выжить им помогла не удача. Такова их судьба — а ты, слабый и женственный, каким-то чудом становишься для них сердцем.
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние растёт.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Лидерство растёт.&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
@@ -254489,7 +254622,7 @@ setTimeout(function () {
 
 Человеческий инстинкт.
 
-Ты рывком поднимаешься во весь рост. От этого внезапного движения люди вокруг всполошились. Взмывают копья. Ноги шаркают по земле и траве, отступая. Руки тянутся к орудиям, которые могут сойти за оружие.
+Ты резко пытаешься подняться, но выходит неловко — тело тонкое, слабое, почти женственное, с мягкими чертами и длинными ресницами, больше похожее на красивого юношу, чем на воина. Даже этот неуклюжий рывок заставляет людей вокруг всполошиться. Взмывают копья. Ноги шаркают по земле и траве, отступая. Руки тянутся к орудиям, которые могут сойти за оружие.
 
 Только мальчик остаётся на месте.
 
@@ -254499,17 +254632,17 @@ setTimeout(function () {
 
 &lt;&lt;if $height &gt; 220&gt;&gt;
   &lt;&lt;set $strength += 2&gt;&gt;
-Твой рост сразу приводит их в замешательство. Несколько человек оступаются, пятясь. Кто-то роняет орудие. Матери прячут детей за спину. Только самые отважные охотники остаются достаточно близко, чтобы держать на прицеле копий возвышающегося над ними чужака.
+Твой высокий рост всё же заставляет их замешкаться. Но стоит приглядеться — и становится ясно: в тебе нет угрозы. Слишком узкие плечи, слишком мягкий взгляд, слишком растерянная поза для опасного чужака.
 &lt;&lt;elseif $height &gt; 190&gt;&gt;
   &lt;&lt;set $strength += 1&gt;&gt;
-Они не бегут, но держатся поодаль. Когда ты встаёшь, им приходится задирать головы. Копья медленно опускаются. Кто-то делает знак, отводящий зло.
+Они не бегут, но держатся поодаль. Хоть ты и высок, в тебе нет воинской тяжести — скорее испуганный, красивый парень, который сам не понимает, что делать.
 &lt;&lt;elseif $height &lt; 160&gt;&gt;
-Они крупнее тебя. Одни смотрят сверху вниз с жалостью, другие с подозрением. Словно из-за твоего малого роста ты кажешься им и менее опасным, и более хрупким.
+Они крупнее тебя. Одни смотрят сверху вниз с жалостью, другие с насмешливым любопытством. Маленький, хрупкий, почти девичий — ты кажешься им скорее безобидной добычей, чем угрозой.
 &lt;&lt;else&gt;&gt;
-Они разглядывают тебя с настороженным любопытством. Повисает напряжённая тишина. Они пытаются понять, что ты им несёшь: угрозу, лишнюю обузу или благословение.
+Они разглядывают тебя с настороженным любопытством. Напряжение быстро спадает: перед ними не воин и не зверь, а слабый, женственный парень с растерянным взглядом. Кто-то хмурится, кто-то усмехается — опасности в тебе мало.
 &lt;&lt;/if&gt;&gt;
 
-Ты не знаешь, что делать. В тебе разом борются несколько инстинктов. Один велит бежать. Другой — ударить. Третий — оскалить зубы и напугать всех так, чтобы никто не посмел подойти.
+Ты не знаешь, что делать. В тебе разом борются несколько инстинктов. Один велит бежать. Другой — сжаться и прикрыться. Третий — сделать вид, будто ты не так беззащитен, как выглядишь, хотя руки всё равно дрожат.
 
 Но прежде чем один из них берёт верх, мальчик приходит в движение.
 
@@ -254543,7 +254676,7 @@ setTimeout(function () {
 
 Но Каэл по-прежнему рядом, всё такой же прямой и надёжный. Ты слишком прочно занял своё место в племени, чтобы тебя можно было так просто изгнать. Со временем страх сменяется чем-то иным.
 
-Когда ссора грозит расколоть семью, твоё слово кладёт ей конец. Когда подступает враг, ты стоишь впереди. Когда еда на исходе, все в первую очередь смотрят на тебя.
+Когда ссора грозит расколоть семью, ты пытаешься говорить первым — мягко, неловко, иногда слишком покорно, но люди тебя слушают. Когда подступает враг, ты по привычке делаешь шаг вперёд, хоть сердце уходит в пятки и всем видно, что воин из тебя жалкий. Когда еда на исходе, все всё равно смотрят на тебя — не потому, что ты самый сильный, а потому, что ты уже давно стал своим.
 
 И вот, спустя столько лет, человек, научивший тебя говорить, охотиться и быть своим среди этих людей, делает последний вздох.
 
@@ -254559,7 +254692,7 @@ setTimeout(function () {
 
 Большинство уверено, что это будет Каэл. Сын покойного вождя. Мальчик, нашедший тебя. Человек, который был рядом с той самой минуты, как ты впервые открыл глаза.
 
-Возможно, и ты так думаешь.
+Ты и сам так думаешь. Ты ведь не воин, не охотник и не суровый муж. Ты мягкий, слабый, слишком красивый для вождя парень, который чаще выживает словами, уступками и чужой жалостью, чем силой.
 
 Но Каэл отвечает прежде, чем племя успевает спросить его.
 
@@ -254570,11 +254703,13 @@ setTimeout(function () {
 
 Он говорит это просто, как и почти всё, что он говорит.
 
-Власть переходит из рук в руки без пышной церемонии.
+Власть падает на тебя случайно и тяжело, как шкура не по размеру. Ты хочешь возразить, но слова застревают в горле.
+
+Люди смотрят на Каэла, потом на тебя. Кто-то хмурится, кто-то пожимает плечами — и спор гаснет раньше, чем начинается.
 
 Только догорающий костёр умершего, застывшее в молчаливом ожидании племя и Каэл, отступающий в сторону.
 
-Тебя нарекают вождём.
+Так тебя нарекают вождём.
 
 А потом начинают множиться предания.
 
