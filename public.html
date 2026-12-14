@@ -158105,7 +158105,7 @@ setup.rituals.getRequirementRows = function (idOrDef, service) {
   const def = typeof idOrDef === "string" ? setup.rituals.getDef(idOrDef) : idOrDef;
   if (!def) return [];
   const rows = [];
-  const costs = (service && setup.fire.ritePrice(def)?.costs) || setup.rituals.getEffectiveCosts(def);
+  const costs = (service && setup.fire.ritePrice(def, service)?.costs) || setup.rituals.getEffectiveCosts(def);
   Object.keys(costs).forEach(function (key) {
     const res = setup.rituals.resourceDefs[key];
     if (!res) return;
@@ -158436,7 +158436,7 @@ setup.rituals.begin = function (id, service = false) {
   const R = setup.rituals.ensureState();
   const def = setup.rituals.getDef(id);
   if (!def) return false;
-  const price = service && setup.fire.ritePrice(def);
+  const price = service && setup.fire.ritePrice(def, service);
   if (service && !price) return false;
   const availability = setup.rituals.getAvailability(id, { service });
   if (!availability.ok) return false;
@@ -221992,11 +221992,12 @@ Then she kisses you again.
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-Солнце уходит за горизонт. Ты возвращаешься в лагерь с парой кроликов за плечом и думаешь о тёплом очаге и горячей еде, когда что-то на тропе заставляет тебя остановиться.
+На обратном пути с охоты ты замечаешь в грязи босые следы. Их пять пар. У самого куста кто-то уронил кожаный мешочек. Внутри пять одинаковых деревянных колец.
 
-Это не тяжёлые следы ваших охотников и не широкие отпечатки ступней собирателей. Эти мельче, легче, и их удивительно много.
+&lt;&lt;if setup.fire.canOffer($currentEvent)&gt;&gt;На мешочек уже положил лапу чужой охотник. «В лощину хочешь, вождь? За проход с каждого берут. Обычно кроликами». Он оглядывает твою добычу. «С тебя я бы взял ртом. Ну а если домой собрался, хоть задницу покажи».
 
-Босые ноги ступали неглубоко. Незнакомцы шли неуверенно, шаркая, будто впервые несли что-то драгоценное. Следы сворачивают с тропы и теряются в густеющих сумерках леса.
+Можно обойтись без него. Только солнце уже село, а следы уводят под самые колючки.
+&lt;&lt;else&gt;&gt;За кустом следы расходятся. В лесу уже смеркается. Ты можешь бросить поиски и отнести кроликов в лагерь.&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -231756,27 +231757,31 @@ Still, such a feast cannot be held on hopes alone. If your people are to gather 
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-You crouch down, your fingers tracing the edge of a print. The earth is cool and damp. With the focus of a seasoned hunter, you begin to follow the trail.
+Ты опускаешься на корточки. С одной стороны тропы голый камень, с другой — колючки.
 
   &lt;&lt;if _success&gt;&gt;
-Your hunter&#39;s eyes, honed by seasons of tracking, follow the faint impressions. The tracks are light, many, and hurried.
+На ветке зацепилась нитка. Ты раздвигаешь кусты и выходишь к пяти взрослым женщинам. У каждой на поясе дырка там, где раньше висело колечко. Ты высыпаешь кольца на ладонь.
 
-They lead you away from the main paths, through a thicket of thorns, and down to a hidden hollow where a small fire flickers. Five adult women sit around it.
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Старшая&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Это за нас. Кто уносит кольца, тот и кормит пятерых. Мы бы и сегодня ушли, да у тропы сборщик дани. Взял с нас всё мясо, а теперь и тюки требует.&lt;/span&gt;&lt;/div&gt;
 
-There is a stark, fragile beauty to them. Fine cheekbones and wide eyes that seem too large for their gaunt faces. They are a tribe, but a fragile one, barely clinging to the wilds, their expressions a mixture of fear and defiance.
+У выхода из лощины стоит бородач. Подле него два сторожа. Один из них приходится старшей братом.
+
+&lt;&lt;if setup.fire.canOffer($currentEvent)&gt;&gt;«Можешь выпросить себе часть дани, — говорит она. — Тогда мы останемся здесь. Хочешь нас в свой клан, уговори брата за тебя поручиться. Или зови своих жён. С ними я скорее сговорюсь».
+
+Брат ухмыляется. «Откуда мне знать, что у вас вождь послушный? Словам я не верю. На коленях покажешь?»&lt;&lt;/if&gt;&gt;
   &lt;&lt;else&gt;&gt;
-You follow the prints for a short while, but the ground grows too rocky, the trail too faint. The light fails completely, and you are left with nothing but the growing cold and the sense of a mystery unsolved. With a frustrated sigh, you turn back toward camp, the rabbits on your shoulder suddenly feeling much lighter.
+В темноте ты дважды выходишь к одному и тому же камню. В третий раз под ним находишь пустой мешочек. Пока ты плутал, хозяева забрали кольца и ушли. Приходится возвращаться с одними кроликами.
   &lt;&lt;/if&gt;&gt;
 
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;&lt;if _success&gt;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
-        &lt;span class=&quot;label&quot;&gt;Investigation&lt;/span&gt;
+        &lt;span class=&quot;label&quot;&gt;Выслеживание&lt;/span&gt;
         &lt;span class=&quot;value&quot;&gt;SUCCESS&lt;/span&gt;
       &lt;/div&gt;
     &lt;&lt;else&gt;&gt;
       &lt;div class=&quot;result-line bad&quot;&gt;
-        &lt;span class=&quot;label&quot;&gt;Investigation&lt;/span&gt;
+        &lt;span class=&quot;label&quot;&gt;Выслеживание&lt;/span&gt;
         &lt;span class=&quot;value&quot;&gt;FAIL&lt;/span&gt;
       &lt;/div&gt;
     &lt;&lt;/if&gt;&gt;
@@ -231797,13 +231802,13 @@ You follow the prints for a short while, but the ground grows too rocky, the tra
 
   &lt;&lt;if _success&gt;&gt;
 
-    &lt;&lt;button &quot;Take what you want&quot;&gt;&gt;
+    &lt;&lt;button &quot;Унести все пять тюков мимо сборщика · Выносливость&quot;&gt;&gt;
       &lt;&lt;set $whispersChoice = &quot;take&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
     &lt;&lt;firePact &quot;tracks_share&quot;&gt;&gt;
 
-    &lt;&lt;button &quot;Offer them to join your tribe&quot;&gt;&gt;
+    &lt;&lt;button &quot;Убедить пятерых вступить в клан · Обаяние&quot;&gt;&gt;
       &lt;&lt;set $whispersChoice = &quot;join&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
@@ -231812,14 +231817,14 @@ You follow the prints for a short while, but the ground grows too rocky, the tra
 
     &lt;&lt;if _canSway&gt;&gt;
 
-      &lt;&lt;button &quot;Use Sway — Calm them (Sway: &lt;&lt;print _swayCost&gt;&gt; Belief)&quot;&gt;&gt;
+      &lt;&lt;button &quot;Успокоить пятерых Внушением · Вера −&lt;&lt;print _swayCost&gt;&gt;&quot;&gt;&gt;
         &lt;&lt;set $whispersChoice = &quot;sway&quot;&gt;&gt;
         &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
       &lt;&lt;/button&gt;&gt;
     &lt;&lt;firePact &quot;tracks_voice&quot;&gt;&gt;
     &lt;&lt;else&gt;&gt;
       &lt;span class=&quot;macro-button disabled&quot;
-title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief.&#39;) : &#39;You have not acquired Sway.&#39;&gt;&gt;&quot;&gt; Use Sway — Calm them (Sway: &lt;&lt;print _swayCost&gt;&gt; Belief)
+title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief.&#39;) : &#39;You have not acquired Sway.&#39;&gt;&gt;&quot;&gt; Успокоить пятерых Внушением · Вера −&lt;&lt;print _swayCost&gt;&gt;
       &lt;/span&gt;
     &lt;&lt;/if&gt;&gt;
 
@@ -231853,39 +231858,23 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
     &lt;&lt;/silently&gt;&gt;
 
     &lt;&lt;if _success&gt;&gt;
-A sharp crack echoes as a stone rebounds from your skull, thrown by a pair of trembling hands. You don&#39;t flinch, merely staring down with the cold indifference of a predator until the woman shrinks back, freezing in place.
+Женщины навьючивают на тебя все пять тюков сразу. От ремней уже саднят плечи. Сборщик до последнего ждёт, что ты бросишь ему хоть один. У выхода ноги подгибаются. Старшая подставляет тебе плечо.
 
-The silence reigns, heavy and suffocating. You drop your catch with a wet thud, the sound like a gunshot in the quiet.
-
-Your arms cross over your chest, emphasizing the sheer bulk of muscle that towers over them, stripping away any illusion of hope for resistance. A single finger points to the dirt at your feet, then shifts to the woman with the most ample hips, a command that requires no words.
-
-She understands immediately. She crawls forward, lower lip quivering, and loosens the furs at your waist with clumsy haste. Your length springs free, thick and imposing, and she takes it into her mouth without hesitation
-
-&lt;&lt;nsfwimgnew &quot;images/events/hidden_tribe/hidden_take.png&quot;&gt;&gt;
-
-The heat is sudden and wet, her tongue working along the shaft in a desperate bid for survival and favor. You stand rigid, accepting this primal tribute while the others watch with wide, terrified eyes, the lesson cementing itself in their minds.
-
-Once you have spilled your seed down her throat, securing your dominance, you right your clothes and loom over them. With a sharp gesture, you herd the trembling group out of the hollow.
-
-They follow behind you like sheep, their fate sealed as they are led toward the fires of your camp to serve as your personal concubines. It is good to be chieftain.
+«Неси, вождь. Ты взял наши кольца». До лагеря ты доходишь на четвереньках. Вместе с тюками в твой дом переселяются все пятеро.
       &lt;&lt;if _first&gt;&gt;&lt;&lt;set $pops += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;else&gt;&gt;
-Instead, the tension snaps. Something small and hard—a stone—whistles through the air and strikes your forehead.
-
-There&#39;s no pain, only a sharp shock, and your eyes clamp shut by pure reflex. In that single, black moment, the hollow erupts in a flurry of panicked motion.
-
-By the time you blink them open again, they are gone. They have scattered into the wilds, a desperate whisper of movement through the undergrowth. You are left standing alone in the hollow, the fire sputtering uselessly still.
+У самой тропы лопается ремень. Ты падаешь под тюками. Сборщик вытаскивает из-под тебя последний, а старшая срывает мешочек с твоего пояса. «На что нам такой вождь? Ещё и тебя самих тащить придётся».
     &lt;&lt;/if&gt;&gt;
 
     &lt;div class=&quot;result-list&quot;&gt;
       &lt;&lt;if _success&gt;&gt;
         &lt;div class=&quot;result-line good&quot;&gt;
-          &lt;span class=&quot;label&quot;&gt;Endurance check&lt;/span&gt;
+          &lt;span class=&quot;label&quot;&gt;Проверка выносливости&lt;/span&gt;
           &lt;span class=&quot;value&quot;&gt;SUCCESS&lt;/span&gt;
         &lt;/div&gt;
       &lt;&lt;else&gt;&gt;
         &lt;div class=&quot;result-line bad&quot;&gt;
-          &lt;span class=&quot;label&quot;&gt;Endurance check&lt;/span&gt;
+          &lt;span class=&quot;label&quot;&gt;Проверка выносливости&lt;/span&gt;
           &lt;span class=&quot;value&quot;&gt;FAIL&lt;/span&gt;
         &lt;/div&gt;
       &lt;&lt;/if&gt;&gt;
@@ -231920,32 +231909,24 @@ By the time you blink them open again, they are gone. They have scattered into t
     &lt;&lt;/silently&gt;&gt;
 
     &lt;&lt;if _success&gt;&gt;
-You don&#39;t approach them as a conqueror, but as an offer of sanctuary. Your voice is low and steady, a calm balm on their frayed nerves. You speak not of strength, but of shared fires. Not of rule, but of protection. You paint a picture not of submission, but of survival, of a future where their children won&#39;t have to huddle in the cold, their bellies empty.
+Ты раскладываешь у огня своих кроликов и кладёшь рядом мешочек. «Поедим. Потом дорогу покажу. В лагере скажете, что я принял вас в свой дом. Кольца оставьте себе».
 
-The defiance in their eyes doesn&#39;t vanish, but it is slowly joined by something new: a flicker of desperate, terrifying hope. A silent conversation passes between them, a series of glances that weigh the certainty of slow starvation against the terrifying uncertainty of trust.
-
-Finally, the eldest among them, her face a map of hardship, gives a slow, deliberate nod. It is an acceptance, fragile as a new leaf in a storm.
-
-Your tribe grows, not by the sword, but by the outstretched hand.
+Старшая раздаёт женщинам кольца. Пятое протягивает тебе. «Чтобы не забыл, сколько мисок нам должен». Вечером за твоим столом уже на пятерых больше.
       &lt;&lt;if _first&gt;&gt;&lt;&lt;set $pops += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
       &lt;&lt;if _first&gt;&gt;&lt;&lt;set $stability += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;else&gt;&gt;
-You open your mouth to speak, intending to extend an offer of sanctuary, of shared strength. But before a single word can form, the eldest woman gives a sharp, cutting gesture with her hand. It is a signal, silent and unmistakable.
-
-The hollow erupts. It is not a retreat, but a vanishing. One moment they are a huddled group of wide eyes and defiant faces; the next, they are a chaos of snapping twigs and rustling leaves, disappearing into the dense undergrowth with a desperate speed that takes you by surprise. Your offer of alliance dies on your tongue, unheard and unconsidered.
-
-You are left standing alone by the sputtering fire, the echoes of their flight already fading into the deep woods. The only thing you have gained is the silence of an empty clearing.
+«Нам надо совет держать», — мямлишь ты, когда старшая спрашивает, кто их прокормит. «Вот и держи. У себя дома». Она забирает у тебя мешочек. В лагерь ты приходишь один.
     &lt;&lt;/if&gt;&gt;
 
     &lt;div class=&quot;result-list&quot;&gt;
       &lt;&lt;if _success&gt;&gt;
         &lt;div class=&quot;result-line good&quot;&gt;
-          &lt;span class=&quot;label&quot;&gt;Charisma check&lt;/span&gt;
+          &lt;span class=&quot;label&quot;&gt;Проверка обаяния&lt;/span&gt;
           &lt;span class=&quot;value&quot;&gt;SUCCESS&lt;/span&gt;
         &lt;/div&gt;
       &lt;&lt;else&gt;&gt;
         &lt;div class=&quot;result-line bad&quot;&gt;
-          &lt;span class=&quot;label&quot;&gt;Charisma check&lt;/span&gt;
+          &lt;span class=&quot;label&quot;&gt;Проверка обаяния&lt;/span&gt;
           &lt;span class=&quot;value&quot;&gt;FAIL&lt;/span&gt;
         &lt;/div&gt;
       &lt;&lt;/if&gt;&gt;
@@ -231977,26 +231958,16 @@ You are left standing alone by the sputtering fire, the echoes of their flight a
       &lt;&lt;if _first&gt;&gt;&lt;&lt;set $belief = Math.max(0, Number($belief ?? 0) - _swayCost)&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/silently&gt;&gt;
 
-You do not threaten or raise your voice. Instead, you lower yourself to one knee, drawing level with them, and lock eyes with the woman closest to you.
+Ты садишься на землю и пускаешь в ход Внушение. Женщины перестают шарахаться от тебя. Теперь можно хотя бы поговорить.
 
-You project your will outward, a silent, psychic nudge that bypasses reason to whisper directly to the primitive parts of their brains. It is a warm, heavy fog of suggestion that makes the idea of submission feel like their own sudden, wonderful epiphany.
-
-The shift is subtle but instantaneous. The tension drains from their posture, replaced by a languid looseness.
-
-Their pupils dilate, and the hunted look in their eyes softens into something glassy and inviting. You reach out to brush a stray hair from the leader&#39;s cheek, and she leans into your touch, sighing as if she has been waiting for it all her life.
-
-Driven by this implanted hunger, two of them slip forward, hands moving with practiced eagerness to untie your furs. Your cock springs free, and they descend upon it together, a tangle of wet tongues and soft lips working in tandem to worship your shaft. They look up at you with pure, diluted adoration, their pleasure derived entirely from serving your length, drowning out the world around them.
-
- &lt;&lt;nsfwimgnew &quot;images/events/hidden_tribe/hidden_sway.png&quot;&gt;&gt;
-
-Once you have spent yourself down their eager throats, marking the seal of your control, they wipe their mouths and rise as one. Their fear is forgotten, replaced by vacant, welcoming smiles that promise total obedience.
+Старшая требует еды и места у общего огня. Ты обещаешь и то и другое, отдаёшь ей мешочек с кольцами и поднимаешь самый тяжёлый тюк. Вслед за тобой в лагерь идут все пятеро.
     &lt;&lt;if _first&gt;&gt;&lt;&lt;set $pops += 5&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;if _first&gt;&gt;&lt;&lt;set $stability += 3&gt;&gt;&lt;&lt;/if&gt;&gt;
 
     &lt;div class=&quot;result-list&quot;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
         &lt;span class=&quot;label&quot;&gt;Power used&lt;/span&gt;
-        &lt;span class=&quot;value&quot;&gt;SWAY&lt;/span&gt;
+        &lt;span class=&quot;value&quot;&gt;Внушение&lt;/span&gt;
       &lt;/div&gt;
       &lt;div class=&quot;result-line&quot;&gt;
         &lt;span class=&quot;label&quot;&gt;Belief spent&lt;/span&gt;
@@ -232017,7 +231988,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;Bring them home.&quot;&gt;&gt;
+  &lt;&lt;button &quot;Вернуться в лагерь&quot;&gt;&gt;
     &lt;&lt;unset $whispersChoice&gt;&gt;
     &lt;&lt;endMajorEvent&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -232040,7 +232011,18 @@ Once you have spent yourself down their eager throats, marking the seal of your 
 
   &lt;p&gt;После смерти отца Каэл первым назвал тебя вождём перед всем племенем. С тех пор он твой верный помощник и лучший охотник. Едва ли скажет это вслух, но он считает тебя другом.&lt;/p&gt;
 
-  &lt;p&gt;Сегодня он и правда встревожен.&lt;/p&gt;
+  &lt;&lt;if setup.fire.canOffer($currentEvent)&gt;&gt;
+  &lt;p&gt;Каэл бросает к твоим ногам охотничью сумку. В ней пусто.&lt;/p&gt;
+  &lt;div class=&quot;dialogue-inset&quot;&gt;
+    &lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;
+    &lt;span class=&quot;dialogue-line&quot;&gt;Забирай. Завтра сам поведёшь мужиков. Мне надоело перед ними врать, что ты знаешь, как нас прокормить.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;&lt;if $hearthPledge&gt;&gt;
+  &lt;p&gt;Он косится на твои колени. «Помнишь, что ты пообещал на пиру? Я за тобой пошёл. Ну и где моя доля?»&lt;/p&gt;
+  &lt;&lt;else&gt;&gt;
+  &lt;p&gt;Ты знаешь, чего он ждёт. В прошлый раз, когда ты просил его остаться за старшего, он велел тебе закрыть полог и встать на колени.&lt;/p&gt;
+  &lt;&lt;/if&gt;&gt;
+  &lt;&lt;else&gt;&gt;&lt;p&gt;Сегодня он и правда встревожен.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 
   &lt;div class=&quot;hub-buttons&quot;&gt;
 
@@ -232085,6 +232067,7 @@ Once you have spent yourself down their eager throats, marking the seal of your 
 &lt;&lt;if $currentEvent?.fireResult?.key is &quot;tutorial_0&quot; and setup.fire.canOffer($currentEvent)&gt;&gt;
 &lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Каэл&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Пояс мне застегни. А теперь погляди, с чем вернулись наши охотники.&lt;/span&gt;&lt;/div&gt;
 Каэл откидывает полог. Мимо идут трое. За плечами у первого висит тощий заяц. Остальные вернулись с пустыми руками.
+&lt;&lt;elseif setup.fire.canOffer($currentEvent)&gt;&gt;Ты поднимаешь сумку. «Пойду сам, если надо. А теперь объясни, что случилось». Каэл садится на поваленное дерево и показывает в сторону леса.
 &lt;&lt;else&gt;&gt;Каэл шумно выдыхает и показывает в сторону леса за лагерем.&lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
@@ -232259,7 +232242,12 @@ Once you have spent yourself down their eager throats, marking the seal of your 
   &lt;span class=&quot;dialogue-line&quot;&gt;Решать тебе. Вождь здесь ты.&lt;/span&gt;
 &lt;/div&gt;
 
-Каэл возвращается к своим делам. Теперь от тебя зависит, как встретят чужаков на этой земле.
+&lt;&lt;if setup.fire.canOffer($currentEvent)&gt;&gt;
+&lt;&lt;if setup.fire.openingReply(&quot;tutorial_0&quot;)&gt;&gt;«Так мы же условились, — напоминаешь ты. — Вести будешь ты». Каэл усмехается. «Вести охотников. А договариваться будешь сам. Ртом ты и без меня отлично работаешь».
+&lt;&lt;else&gt;&gt;Ты просишь его хоть раз самому поговорить с соседями. «Сам их нашёл, а расплачиваться за мир тоже мне?»&lt;&lt;/if&gt;&gt;
+
+Он показывает тебе брод. «Видишь седого? Это он тут за старшего. Хочешь, чтоб он вышел к тебе сам? Сними штаны. У него глаза хорошие».
+&lt;&lt;else&gt;&gt;Каэл возвращается к своим делам. Теперь от тебя зависит, как встретят чужаков на этой земле.&lt;&lt;/if&gt;&gt;
 
 Вернись в лагерь и выбери «Экспедиция».
   &lt;div class=&quot;result-list&quot;&gt;
@@ -245382,9 +245370,20 @@ Now you have a fight.
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;На открытой земле хорошо видны следы стоянки. Остывший очаг, вытоптанная трава, у самой земли вдалеке стелется дым.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Вам сказали правду. Людей здесь мало, но они явно готовы за себя постоять. Как ты поступишь?&lt;/p&gt;
+  &lt;p&gt;На стоянке два костра. У первого сидит старший, у второго хозяйка сушит промокшие шкуры.&lt;/p&gt;
+  &lt;&lt;if setup.fire.canOffer()&gt;&gt;
+    &lt;p&gt;Ты просишь показать дорогу между стоянками. Старший смеётся. «Тропу хочешь? Её у меня ртом выпрашивают». Хозяйка второго костра подмигивает. «Хочешь, сходим к нему вдвоём? Мне тоже нужна тропа»&lt;/p&gt;
+    &lt;p&gt;В стороне от костров трое взрослых охотников вяжут узлы. «Этим тесно у нас, — говорит хозяйка. — Может, к себе позовёшь? Только кормить и ублажать их сам будешь».&lt;/p&gt;
+    &lt;&lt;if setup.fire.riverPromise(&quot;path_neighbors&quot;)&gt;&gt;
+      &lt;p&gt;Седой узнаёт всех троих. «Половина мяса с меня. А ты, шлюха, покажи им, как меня уговорил». Тебе остаётся отдать шесть порций.&lt;/p&gt;
+    &lt;&lt;else&gt;&gt;
+      &lt;p&gt;Ты пересчитываешь припасы. За троих придётся выложить двенадцать порций. И отдать им свою постель.&lt;/p&gt;
+    &lt;&lt;/if&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
+  &lt;p&gt;Как ты поступишь?&lt;/p&gt;
   &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
     &lt;&lt;fireTreaty &quot;path_small&quot;&gt;&gt;
+    &lt;&lt;fireTreaty &quot;path_small_camp&quot;&gt;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Attack Them&lt;/span&gt;&lt;span class=&#39;choice-note&#39;&gt;Leadership check, then combat&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_Dynamic_SmallTribe_Attack&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;path_small_attack&quot; &quot;Quest_Dynamic_SmallTribe_Attack&quot; &quot;leadership&quot;&gt;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Approach With Open Arms&lt;/span&gt;&lt;span class=&#39;choice-note&#39;&gt;Charisma check&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_Dynamic_SmallTribe_Approach&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;path_small_welcome&quot; &quot;Quest_Dynamic_SmallTribe_Approach&quot; &quot;charisma&quot;&gt;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Leave Them Be&lt;/span&gt;&lt;span class=&#39;choice-note&#39;&gt;End the lead&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_Dynamic_SmallTribe_Leave&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;fireWay &quot;path_small_leave&quot; &quot;Quest_Dynamic_SmallTribe_Leave&quot;&gt;&gt;
@@ -245429,20 +245428,24 @@ Now you have a fight.
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-&lt;h2&gt;A Small Tribe&lt;/h2&gt;
+&lt;h2&gt;Маленькое племя&lt;/h2&gt;
 
 &lt;&lt;if !_q&gt;&gt;
-  &lt;p&gt;There is no small tribe lead to resolve here.&lt;/p&gt;
+  &lt;p&gt;Ты опоздал. Стоянка пуста.&lt;/p&gt;
   &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Camp&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
 &lt;&lt;elseif not _atCamp&gt;&gt;
-  &lt;p&gt;The small tribe is not at this camp.&lt;/p&gt;
+  &lt;p&gt;До стоянки ещё далеко.&lt;/p&gt;
   &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
-    &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Camp&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button &quot;Вернуться в лагерь&quot;&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
 &lt;&lt;else&gt;&gt;
-  &lt;p&gt;You come forward without raised weapons, letting them see open hands and the smile on your face that you hope seems more disarming than threatening&lt;/p&gt;
+  &lt;&lt;if setup.fire.continuing(&quot;path_small_welcome&quot;) and setup.fire.canOffer()&gt;&gt;
+    &lt;p&gt;Ты так и стоишь на коленях. «Теперь хоть выслушай, хозяин. Нашим людям не из-за чего ссориться».&lt;/p&gt;
+  &lt;&lt;else&gt;&gt;
+    &lt;p&gt;Ты выходишь к костру с пустыми руками и здороваешься первым. Старший ждёт, что ты скажешь дальше.&lt;/p&gt;
+  &lt;&lt;/if&gt;&gt;
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;&lt;if _result.resolved&gt;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
@@ -245456,7 +245459,7 @@ Now you have a fight.
       &lt;/div&gt;
     &lt;&lt;/if&gt;&gt;
     &lt;div class=&quot;result-line&quot;&gt;
-      &lt;span class=&quot;label&quot;&gt;Charisma + d20 vs DC&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;Обаяние + d20 / сложность&lt;/span&gt;
       &lt;span class=&quot;value&quot;&gt;&lt;&lt;print _result.total&gt;&gt; / &lt;&lt;print _result.dc&gt;&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;&lt;if _result.resolved&gt;&gt;
@@ -245467,14 +245470,22 @@ Now you have a fight.
     &lt;&lt;/if&gt;&gt;
   &lt;/div&gt;
   &lt;&lt;if _result.resolved&gt;&gt;
-    &lt;p&gt;They do not seem to fully trust you, but they lower their weapons. It isn&#39;t long before your words have them wrapped around your finger. As you leave your mens hands are heavy from the gifts they are carrying. They might not be well off, but they are certanly a generous people.&lt;/p&gt;
+    &lt;&lt;if setup.fire.continuing(&quot;path_small_welcome&quot;) and setup.fire.canOffer()&gt;&gt;
+      &lt;p&gt;«Мириться ты умеешь, вождь». Старший завязывает пояс и разрешает тебе взять подарки. Ты кланяешься ему до земли. «А теперь скажи своим, где тебя тут в следующий раз искать». Ты краснеешь. «У тебя под лавкой, хозяин».&lt;/p&gt;
+    &lt;&lt;else&gt;&gt;
+      &lt;p&gt;Хозяйка пододвигает тебе миску. К концу ужина старший уже называет тебя другом. Уходите вы с полными руками подарков.&lt;/p&gt;
+    &lt;&lt;/if&gt;&gt;
     &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
       &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Camp&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
     &lt;/div&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Your words land badly. Hands move to spears, and whatever peace might have been made is gone.&lt;/p&gt;
+    &lt;&lt;if setup.fire.continuing(&quot;path_small_welcome&quot;) and setup.fire.canOffer()&gt;&gt;
+      &lt;p&gt;«Ртом ты мне угодил, а какое это отношение имеет к миру?» Старший смеётся тебе в лицо. Свои поднимают тебя с колен. Разговор окончен.&lt;/p&gt;
+    &lt;&lt;else&gt;&gt;
+      &lt;p&gt;Старший принимает твои слова за насмешку. Миром разойтись уже не выйдет.&lt;/p&gt;
+    &lt;&lt;/if&gt;&gt;
     &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
-      &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Begin Combat&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.dynamicQuests.startSmallTribeBattle(&quot;approach&quot;)&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+      &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Принять бой&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.dynamicQuests.startSmallTribeBattle(&quot;approach&quot;)&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
     &lt;/div&gt;
   &lt;&lt;/if&gt;&gt;
 &lt;&lt;/if&gt;&gt;
@@ -245491,20 +245502,20 @@ Now you have a fight.
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-&lt;h2&gt;A Small Tribe&lt;/h2&gt;
+&lt;h2&gt;Маленькое племя&lt;/h2&gt;
 
 &lt;&lt;if !_q&gt;&gt;
-  &lt;p&gt;There is no small tribe lead to resolve here.&lt;/p&gt;
+  &lt;p&gt;Ты опоздал. Стоянка пуста.&lt;/p&gt;
   &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Camp&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
 &lt;&lt;elseif not _atCamp&gt;&gt;
-  &lt;p&gt;The small tribe is not at this camp.&lt;/p&gt;
+  &lt;p&gt;До стоянки ещё далеко.&lt;/p&gt;
   &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
     &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Camp&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
 &lt;&lt;else&gt;&gt;
-  &lt;p&gt;Your people tighten their grips on their weapons as you give the sign.&lt;/p&gt;
+  &lt;p&gt;&lt;&lt;if setup.fire.continuing(&quot;path_small_attack&quot;) and setup.fire.canOffer()&gt;&gt;Тебя ещё просят сплясать на бис. Слышали ли свои твой зов за хохотом?&lt;&lt;else&gt;&gt;Стоянка перед тобой. Ты зовёшь своих людей.&lt;&lt;/if&gt;&gt;&lt;/p&gt;
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;&lt;if _check.checkOk&gt;&gt;
       &lt;div class=&quot;result-line good&quot;&gt;
@@ -245518,17 +245529,17 @@ Now you have a fight.
       &lt;/div&gt;
     &lt;&lt;/if&gt;&gt;
     &lt;div class=&quot;result-line&quot;&gt;
-      &lt;span class=&quot;label&quot;&gt;Leadership + d20 vs DC&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;Лидерство + d20 / сложность&lt;/span&gt;
       &lt;span class=&quot;value&quot;&gt;&lt;&lt;print _check.total&gt;&gt; / &lt;&lt;print _check.dc&gt;&gt;&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;&lt;if _check.checkOk&gt;&gt;
-    &lt;p&gt;Your people move with enough order that the small camp has little time to scatter. You catch the fools off guard!&lt;/p&gt;
+    &lt;p&gt;Твои люди откликаются сразу. Старший от неожиданности роняет миску.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;One of your men trips before you manage to close the distance, and they notice! When you get to them, they are already armed and ready, prepared to go down swinging!&lt;/p&gt;
+    &lt;p&gt;Один из твоих запнулся и упал. Его услышали у обоих костров. Тебя уже ждут.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
   &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
-    &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Begin Combat&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.dynamicQuests.startSmallTribeBattle(&quot;attack&quot;)&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Принять бой&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.dynamicQuests.startSmallTribeBattle(&quot;attack&quot;)&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="484" name="Quest_Dynamic_SmallTribe_BattleResult" tags="tribal hideUIscroll storyScroll raidUI woods" position="3025,850" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -245560,11 +245571,11 @@ Now you have a fight.
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-&lt;h2&gt;A Small Tribe&lt;/h2&gt;
+&lt;h2&gt;Маленькое племя&lt;/h2&gt;
 &lt;&lt;if _result.ok&gt;&gt;
-  &lt;p&gt;Your people let the small fires remain small. By morning, the trail has no reason to belong to you anymore.&lt;/p&gt;
+  &lt;p&gt;К утру позади остаётся только дым от двух костров. Новых людей за тобой нет.&lt;/p&gt;
 &lt;&lt;else&gt;&gt;
-  &lt;p&gt;There is no small tribe lead to leave behind.&lt;/p&gt;
+  &lt;p&gt;Эти люди уже ушли.&lt;/p&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;
   &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Return to Camp&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -247259,7 +247270,9 @@ Somehow, you doubt it.
 &lt;&lt;elseif $hearthMien is &quot;bold&quot;&gt;&gt;«Я. А скольких вождей ты ждал?» Кто-то из его спутников не успевает сдержать смешок.
 &lt;&lt;else&gt;&gt;«Я», — говоришь ты так тихо, что ему приходится наклониться. Он приветствует тебя, как полагается приветствовать вождя.&lt;&lt;/if&gt;&gt;
 
-Его спутники притихли. Он делает шаг ближе.
+&lt;&lt;if setup.fire.openingReply(&quot;tutorial_migration_arrival&quot;)&gt;&gt;Седой свистит. Точно так же тебе свистели у брода. «Гляньте, мужики. Наша голая девка штаны нашла. И вождём стала!» Ты кланяешься, пока он не разрешает выпрямиться.
+&lt;&lt;elseif setup.hearth.enabled() and $introEarlyChoice is &quot;tongue&quot;&gt;&gt;Ты отвечаешь на речном говоре. Седой смеётся. «Меня тоже тот старый хрен через реку возил. Хозяйская шлюха, говоришь?» Ты густо краснеешь. А он уже подошёл ближе.
+&lt;&lt;else&gt;&gt;Его спутники притихли. Он делает шаг ближе.&lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Незнакомец&lt;/span&gt;
@@ -247318,7 +247331,15 @@ Somehow, you doubt it.
 
 Твои охотники переглядываются. Кто-то с сочувствием смотрит на осунувшиеся лица. Он помнит ваш собственный путь. Кто-то уже пересчитывает узлы у ног чужаков. Чужаков мало, но седой на голову выше тебя и держится так, будто уже приказывает здесь.
 
-Как бы они ни рассудили, решение за тобой. Незнакомцы ждут ответа.
+&lt;&lt;if setup.hearth.enabled()&gt;&gt;
+«А если всем к нам?» — спрашиваешь ты. Седой показывает на пятерых охотников и двух мужчин у поклажи.
+
+&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Седой&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;Нас семеро. Примешь всех или никого. И жрать из моей миски будешь последним. Согласен, вождь?&lt;/span&gt;&lt;/div&gt;
+
+К тебе подходят жёны ткачей. Им приглянулись готовые пояса речников. Следом вдова с двумя охотницами. «Нам дома работники нужны. Уговорим их остаться, если не будешь лезть. Услужить мужикам мы и сами умеем».
+
+Ты оглядываешься на своих. Даже если согласишься на простой обмен, седой утаит две лучшие шкуры. Он уже сидит на них и похлопывает ладонью по колену.
+&lt;&lt;else&gt;&gt;Как бы они ни рассудили, решение за тобой. Незнакомцы ждут ответа.&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -247327,6 +247348,7 @@ Somehow, you doubt it.
     &lt;&lt;goto &quot;Quest_Tutorial_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
   &lt;&lt;firePact &quot;river_hides&quot;&gt;&gt;
+  &lt;&lt;firePact &quot;river_weavers&quot;&gt;&gt;
 
   &lt;&lt;button &quot;Attack and take everything&quot;&gt;&gt;
     &lt;&lt;set $tutorialOutcome = &quot;attack&quot;&gt;&gt;
@@ -247376,7 +247398,13 @@ Somehow, you doubt it.
   &lt;&lt;if $tutorialOutcome is &quot;kiss&quot; and setup.hearth.enabled()&gt;&gt;
 Каэл замечает у тебя в руках дощечку с двумя ценами. «Первую платят клану, — объясняешь ты. — Вторую мне». Он переворачивает дощечку надписью вниз. «Я уже понял. У тебя расценки с зимы не менялись».
   &lt;&lt;/if&gt;&gt;
-  &lt;&lt;if _gainedPops&gt;&gt;
+  &lt;&lt;if setup.fire.riverPromise(&quot;path_neighbors&quot;)&gt;&gt;
+Седой отрезает себе первый кусок мяса. «Что застыл? Расстели мне постель». Ты берёшь его шкуры. Один из пришлых порывается помочь. Седой останавливает его. «Мы за него мясо принесли. Пусть отрабатывает».
+
+Каэл догоняет тебя у шатра. «Он знает стоянку, где ещё трое ищут, к кому податься. Если найдём их, пусть за половину угощения платит сам». Ты спрашиваешь разрешения у седого. Тот кивает.
+  &lt;&lt;elseif setup.fire.riverPromise(&quot;river_hosts&quot;)&gt;&gt;
+Ещё до темноты у семерых есть крыша. Тебя вдова оставляет у порога, с ведром. «У нас, вождь, ещё два пояса в запасе. Понадобится выручать своих из чужих рук, считай, половину выкупа мы уже внесли».
+  &lt;&lt;elseif _gainedPops&gt;&gt;
 Он оборачивается к краю лагеря. Там ждут новоприбывшие.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
@@ -247438,14 +247466,14 @@ Somehow, you doubt it.
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Kael&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;К счастью, с нами сильнейший вождь, благословлённый духами.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;&lt;&lt;if setup.hearth.enabled() and $questLastCheck?.agreement&gt;&gt;Хорошо хоть ты у нас сговорчивый. Ни один другой вождь так низко не кланяется.&lt;&lt;else&gt;&gt;К счастью, с нами сильнейший вождь, благословлённый духами.&lt;&lt;/if&gt;&gt;&lt;/span&gt;
 &lt;/div&gt;
 
 Он не отводит глаз.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Kael&lt;/span&gt;
-  &lt;span class=&quot;dialogue-line&quot;&gt;Так что победа у нас уже почти в руках.&lt;/span&gt;
+  &lt;span class=&quot;dialogue-line&quot;&gt;&lt;&lt;if setup.hearth.enabled() and $questLastCheck?.agreement&gt;&gt;Завтра на совете сам расскажешь, за что клан тебя кормит.&lt;&lt;else&gt;&gt;Так что победа у нас уже почти в руках.&lt;&lt;/if&gt;&gt;&lt;/span&gt;
 &lt;/div&gt;
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line good&quot;&gt;
@@ -247572,9 +247600,7 @@ Somehow, you doubt it.
       &lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Облики&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _aspGainLabel&gt;&gt;, &lt;&lt;print _aspLossLabel&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;&lt;/if&gt;&gt;
   &lt;&lt;elseif _choice is &quot;kiss&quot;&gt;&gt;
-Ты принимаешь предложение. Охотники собирают условленные связки, оставив еду чужакам. Ты даёшь мужчине понять, что он больше ничего тебе не должен.
-
-&lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 2&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 2&gt;&gt;&lt;&lt;else&gt;&gt;Ты принимаешь предложение. Охотники собирают условленные связки, оставив еду чужакам. Вы расходитесь с миром.&lt;&lt;/if&gt;&gt;
     &lt;&lt;if !$questFlags.hearthWelcome&gt;&gt;
       &lt;&lt;set $questFlags.hearthWelcome = true&gt;&gt;
       &lt;&lt;if !$questFlags.hearthDeal&gt;&gt;
@@ -249070,11 +249096,19 @@ You will need to try again.
 &lt;&lt;/if&gt;&gt;
 Остальные ждут поодаль, среди деревьев. Они придут по твоему зову.
 
+&lt;&lt;if setup.fire.canOffer() and not $questFlags?.q_kael_cave_tribe_resolutionApplied&gt;&gt;
+Из пещеры выходят двое наших разведчиков. Между ними встаёт хозяин Мачи. «Хочешь обоих? Тогда две ночи у меня в постели. Каждому из них по ночи. Тебе за хлопоты фляжка сока».
+
+Вдова тянет тебя за рукав. «Зачем за одной фляжкой сюда ходить? Пусть сами возят. Мы с жёнами их примем. Для сговора надо четыре пояса».
+
+&lt;&lt;if setup.fire.riverPromise(&quot;river_hosts&quot;)&gt;&gt;«Помнишь, что я обещала у брода?» Она достаёт два пояса из тех, что привезли семеро. «Два с наших домов, два с тебя. А ноги мыть гостям будешь ты».&lt;&lt;else&gt;&gt;Она показывает на ведро у входа. «И не вздумай уйти, как только получишь своих. Мыть гостям ноги будешь ты».&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;
 Как ты поступишь с пещерным племенем?
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;fireTreaty &quot;path_machi&quot;&gt;&gt;
+  &lt;&lt;fireTreaty &quot;path_machi_houses&quot;&gt;&gt;
   &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Lead an attack with your hunters&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set $kaelCaveTribeApproach = &quot;attack&quot;&gt;&gt;
     &lt;&lt;goto &quot;Quest_q_kael_cave_tribe_attack_01&quot;&gt;&gt;
@@ -249753,22 +249787,20 @@ You have your men collect what has been offered, retrieve the missing scouts, an
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="544" name="Quest_q_kael_cave_tribe_leave" tags="tribal hideUIscroll storyScroll cave" position="1850,3150" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;run setup.tribes.resolveMachiCaveOutcome({ mode: &quot;leave&quot; })&gt;&gt;
 &lt;&lt;/silently&gt;&gt;&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-You stand there for a moment longer, listening to the muffled life inside the caves and the uneasy breathing of the hunters waiting behind you.
-
-Whatever took the missing scouts, it is still in there. So is the tribe that sheltered them.
-
-But today, you choose not to force the matter.
-
-The order goes out quietly. Your hunters pull back into the trees, and the hidden caves are left undisturbed.
+&lt;&lt;if setup.fire.continuing(&quot;path_machi_gone&quot;) and setup.fire.canOffer()&gt;&gt;
+Один из разведчиков кричит тебе вслед. Ты останавливаешься. Хозяин пещеры щёлкает твоим поясом. «Я кому сказал — пошёл?» Ты бормочешь «слушаюсь» и ускоряешь шаг.
+&lt;&lt;else&gt;&gt;
+Ты не хочешь ссориться с Мачи. Когда ты говоришь, что уходите, один из охотников долго смотрит тебе в лицо. «Обоих бросаем?» Ты киваешь. Больше он не произносит ни слова.
+&lt;&lt;/if&gt;&gt;
 
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line bad&quot;&gt;
-      &lt;span class=&quot;label&quot;&gt;Quest failed&lt;/span&gt;
-      &lt;span class=&quot;value&quot;&gt;You left the cave tribe alone&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;Задание провалено&lt;/span&gt;
+      &lt;span class=&quot;value&quot;&gt;Ты оставил Мачи в покое&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;result-line bad&quot;&gt;
-      &lt;span class=&quot;label&quot;&gt;Scouts abandoned&lt;/span&gt;
-      &lt;span class=&quot;value&quot;&gt;The missing scouts were not recovered&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;Разведчики&lt;/span&gt;
+      &lt;span class=&quot;value&quot;&gt;Оба остались в пещере&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
@@ -254555,16 +254587,24 @@ setTimeout(function () {
   &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 0&gt;&gt;&lt;&lt;else&gt;&gt;Перевозчик учит тебя речному говору. Вскоре ты уже говоришь от лица племени на обоих берегах.&lt;&lt;/if&gt;&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние и мудрость выросли.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;strength&quot;&gt;&gt;
-Ты зарабатываешь своё место в племени на охоте. Лоси, вепри и волки — ты идёшь по следу зверя, даже когда остальные готовы повернуть назад.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_Intro_FirstYears&quot;)&gt;&gt;В первую зиму он не раз гонит тебя с тёплой постели на мороз. К весне ты один можешь дотащить до лагеря целую тушу. Старик и тогда велит ползти к нему на коленях.
+&lt;&lt;else&gt;&gt;Ты зарабатываешь своё место в племени на охоте. Лоси, вепри и волки — ты идёшь по следу зверя, даже когда остальные готовы повернуть назад.&lt;&lt;/if&gt;&gt;
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Сила выросла.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;charisma&quot;&gt;&gt;
-Ты выбираешь слово. Сперва выходит неловко. Но чуть погодя выясняется, что шутка, рассказ или вовремя сказанное крепкое словцо могут разнять самых яростных спорщиков.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_Intro_FirstYears_tongue&quot;)&gt;&gt;«Кого первым мирить?» Стоит тебе это сказать, и мужики уже хохочут. Ты научился гасить ссору одной фразой. Расплачиваться за неё приходится после, с обоими.
+&lt;&lt;else&gt;&gt;Ты выбираешь слово. Сперва выходит неловко. Но чуть погодя выясняется, что шутка, рассказ или вовремя сказанное крепкое словцо могут разнять самых яростных спорщиков.&lt;&lt;/if&gt;&gt;
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние выросло.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;wisdom&quot;&gt;&gt;
-Ты наблюдаешь. Находишь там, где никто ничего не видит, звериную тропу, приметы перемены погоды, предупреждение о беде. Со временем люди начинают спрашивать, что ты заметил.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_Intro_FirstYears_signs&quot;)&gt;&gt;Через год у ручья ты замечаешь отпечаток, который пропустил даже учитель. Он хвалит тебя и привычно протягивает руку. Ты сам задираешь подол.
+&lt;&lt;else&gt;&gt;Ты наблюдаешь. Находишь там, где никто ничего не видит, звериную тропу, приметы перемены погоды, предупреждение о беде. Со временем люди начинают спрашивать, что ты заметил.&lt;&lt;/if&gt;&gt;
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Мудрость выросла.&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
-Ты терпишь. В стужу идёшь дальше. В голод делишься последним. Когда руки саднят от работы, подхватываешь чужую ношу.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_Intro_FirstYears_cold&quot;)&gt;&gt;К концу зимы остальные кутаются в шкуры, а ты по-прежнему таскаешь им горячую еду голышом. У огня тебе оставляют место. Под лавкой старшего.
+&lt;&lt;else&gt;&gt;Ты терпишь. В стужу идёшь дальше. В голод делишься последним. Когда руки саднят от работы, подхватываешь чужую ношу.&lt;&lt;/if&gt;&gt;
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость выросла.&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 
@@ -254627,24 +254667,32 @@ setTimeout(function () {
   &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;hearthStory &quot;beginnings&quot; 1&gt;&gt;&lt;&lt;else&gt;&gt;Ты сводишь под одной крышей двух давних врагов из красильни. Удержать между ними мир оказывается делом хлопотным.&lt;&lt;/if&gt;&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Лидерство и выносливость выросли.&lt;/div&gt;
 &lt;&lt;elseif $introLateChoice is &quot;protector&quot;&gt;&gt;
-Ты становишься щитом племени. Первым выходишь навстречу опасности. Последним ложишься у огня. С тобой люди перестают вздрагивать от каждого шороха в темноте.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_TheEarlyYears&quot;)&gt;&gt;Они держат слово. Больше к вашим шатрам никто не суётся. А ты встаёшь по первому свисту старшего. Даже когда он зовёт тебя в третий раз за ночь.
+&lt;&lt;else&gt;&gt;Ты становишься щитом племени. Первым выходишь навстречу опасности. Последним ложишься у огня. С тобой люди перестают вздрагивать от каждого шороха в темноте.&lt;&lt;/if&gt;&gt;
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Сила выросла.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость выросла.&lt;/div&gt;
 &lt;&lt;elseif $introLateChoice is &quot;bloodline&quot;&gt;&gt;
-Ты заводишь семью. С годами у тебя рождаются дети. Одним достаются твои глаза, другим рост, третьим — странная жизнестойкость. Однажды их потомки назовут тебя предком.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_TheEarlyYears_blood&quot;)&gt;&gt;Все три дома признают тебя роднёй. Теперь за твоим столом на троих больше. Когда приходит время делить еду, решение принимают жёны, а ты послушно разносишь миски.
+&lt;&lt;else&gt;&gt;Ты заводишь семью. С годами у тебя рождаются дети. Одним достаются твои глаза, другим рост, третьим — странная жизнестойкость. Однажды их потомки назовут тебя предком.
 
   &lt;div class=&quot;intro-figure&quot;&gt;
     &lt;&lt;if setup.hearth.enabled()&gt;&gt;&lt;&lt;nsfwimgnew &quot;images/events/intro/popswell.png&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;cgimg &quot;hearth/river.webp&quot; &quot;Долина племени&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;/div&gt;
 
+&lt;&lt;/if&gt;&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость выросла.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Жителей стало больше.&lt;/div&gt;
 &lt;&lt;elseif $introLateChoice is &quot;guidance&quot;&gt;&gt;
-Ты учишь племя думать о завтрашнем дне. Заранее договариваться об охоте, хранить еду и строить на совесть. Наконец у людей появляются запасы.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_TheEarlyYears_teach&quot;)&gt;&gt;Ты вводишь счёт, которому он тебя выучил. Впервые запасов хватает до весны. Внизу каждой дощечки учитель оставляет для тебя зарубку. Столько раз ты ему ещё должен.
+&lt;&lt;else&gt;&gt;Ты учишь племя думать о завтрашнем дне. Заранее договариваться об охоте, хранить еду и строить на совесть. Наконец у людей появляются запасы.&lt;&lt;/if&gt;&gt;
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Мудрость выросла.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Хозяйственность выросла.&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
-Ты находишь слова для их страхов и надежд. У костра ты рассказываешь, что племени довелось пережить. В какой-то момент люди начинают верить, что им по плечу и завтрашний день.
+&lt;&lt;if setup.hearth.enabled() and setup.fire.continuing(&quot;way_TheEarlyYears_sing&quot;)&gt;&gt;Песню подхватывают у каждого костра. Теперь стоит тебе встать, и всё племя уже слушает. Только прежде чем заговорить, ты по привычке смотришь на старшего: раздеваться или нет?
+&lt;&lt;else&gt;&gt;Ты находишь слова для их страхов и надежд. У костра ты рассказываешь, что племени довелось пережить. В какой-то момент люди начинают верить, что им по плечу и завтрашний день.&lt;&lt;/if&gt;&gt;
+
   &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние выросло.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Лидерство выросло.&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
@@ -256451,9 +256499,13 @@ Other tribes exist on the map as camps. The goal is to &lt;b&gt;find them&lt;/b&
   &lt;span class=&quot;dialogue-line&quot;&gt;Новым вождём будет $user.&lt;/span&gt;
 &lt;/div&gt;
 
-Старик у огня показывает на твою юбку. «Он? Да он у моей жены на побегушках!»
+&lt;&lt;if setup.hearth.enabled()&gt;&gt;
+&lt;&lt;if $introLateChoice is &quot;red_thread&quot;&gt;&gt;Старый красильщик тянет тебя за красную нитку на шее. «Это он нам приказывать будет? Он до сих пор по утрам у меня под столом сосёт!» Второй ворчит: «А по вечерам у меня».
+&lt;&lt;elseif $introEarlyChoice is &quot;tongue&quot;&gt;&gt;Старый паромщик поворачивается к тебе. «Вождём, значит? А ну скажи, как я учил, кто ты». Ты отвечаешь на речном говоре. На этот раз все понимают, что значит «хозяйская шлюха».
+&lt;&lt;else&gt;&gt;Старик у огня показывает на твою юбку. «Он? Да он у моей жены на побегушках!»
 
-Ты краснеешь. «Она не велела мне надевать штаны на совет». Старик приказывает тебе повернуться. Ты послушно поворачиваешься под общий хохот.
+Ты краснеешь. «Она не велела мне надевать штаны на совет». Старик приказывает тебе повернуться. Ты послушно показываешь собравшимся голый зад.&lt;&lt;/if&gt;&gt;
+&lt;&lt;else&gt;&gt;Старик у огня спрашивает: «Он хоть раз спорил с тем, кто старше?» Ты качаешь головой.&lt;&lt;/if&gt;&gt;
 
 Каэл набрасывает тебе на плечи отцовский плащ. «Слушаться он умеет. Вот и послушает, что нам нужно».
 
@@ -258994,7 +259046,7 @@ TRIBE STUFF
 &lt;&lt;fireTreatyResult &quot;path_machi&quot;&gt;&gt;
 &lt;div class=&quot;result-list&quot;&gt;
   &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Разведчики вернулись&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Жители +2&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Сок Мачи&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;+1&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Сок Мачи&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;if $fireTreaty?.key is &quot;path_machi_houses&quot;&gt;&gt;+1 каждые 15 ходов, начиная с хода &lt;&lt;print $machiTributeDeal.nextTurn&gt;&gt;.&lt;&lt;else&gt;&gt;+1&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Племя Мачи&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Связь установлена&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -259003,7 +259055,7 @@ TRIBE STUFF
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="664" name="Quest_Dynamic_SmallTribe_Bargain" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="2075,400" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;&lt;fireTreatyResult &quot;path_small&quot;&gt;&gt;
 &lt;div class=&quot;result-list&quot;&gt;
-  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Маленькое племя&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Обменялись сведениями&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Маленькое племя&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;if $fireTreaty?.key is &quot;path_small_camp&quot;&gt;&gt;Трое охотников вступили в клан&lt;&lt;else&gt;&gt;Обменялись сведениями&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Задание&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Выполнено&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -259798,9 +259850,9 @@ window.ChieftainBook = (() => {
   }
   rite("simpleOffering", "food", "Половина подношения",
     scene("Отсосать жрецу вместо половины еды",
-      "Ты разламываешь лепёшку и предлагаешь жрецу половину. Он тянется за твоей рукой и кладёт её себе на ширинку. Ты просишь взять остальную плату с тебя.",
-      "Жрец", "Слаб ты, молодой вождь. Какой из тебя воин? Покажи почтение старшим, блядина. На колени!",
-      "Он достаёт хуй. Ты смиренно опускаешься на колени и сосёшь. Жрец кончает тебе в рот, берёт половину лепёшки и велит вернуть половину еды в кладовую. Предки приняли подношение."), 30);
+      "Ты разламываешь лепёшку и протягиваешь жрецу половину. «Можно остальное моим людям оставить?» Он берёт тебя за руку и кладёт её себе на хуй.",
+      "Жрец", "Слаб ты, молодой вождь. Какой из тебя воин? Жёны и матери в твоём клане знают, как почтить предков и старших. Покажи, чему у них научился, блядина!",
+      "«Только не забирай у них еду, отец». Ты опускаешься на колени и смиренно сосёшь. Жрец велит отнести полкорзины обратно в лагерь. Вторую половину он кладёт на алтарь. Молитву за твоё племя читает, не выпуская твоих волос из кулака."), 30);
   rite("bloodOffering", "food", "Доля жреца",
     scene("Отдать жрецу задницу за половину его доли",
       "Кровь на камне ещё не высохла. Свою часть мяса жрец хочет унести домой. Ты предлагаешь ему вместо половины порции себя.",
@@ -259837,10 +259889,10 @@ window.ChieftainBook = (() => {
       "Звездочёт", "Сперва ублажи меня, сучка. Садись сверху. Небо подождёт.",
       "Ты садишься ему на хуй. Он велит двигаться, пока тень не дойдёт до края круга. Только тогда позволяет тебе слезть и назвать, какой погоды ты хочешь."), 16);
   rite("stirTheElements", "resources", "За глину для печати",
-    scene("Привести к гончарам жён, согласных оплатить печать",
-      "Две замужние женщины берутся достать глину в обмен на ночь в мастерской. Условие одно: ты будешь прислуживать всем троим гончарам.",
-      "Мастер", "Мужики, выбирайте себе по бабе. Мне хватит этой тряпки с поясом вождя.",
-      "Ты ползёшь к нему вместе с женщинами и берёшь в рот. Уходишь с полным мешком. Жрец ломает глиняную печать. Где-то за рекой первый раз гремит земля."), 45);
+    scene("Отсосать мастеру за глину для печати",
+      "Сырой глины мало. Мастер уже отложил половину на продажу. Ты сам заползаешь под его гончарный круг и просишь уступить её храму.",
+      "Мастер", "Пальцы у меня в глине, вождь. Сам доставай мой хуй. И соси, пока я не закончу печать.",
+      "Ты развязываешь тесёмки зубами. Он лепит, ты сосёшь. Готовую печать он отдаёт жрецу вместе с половиной принесённой тобой глины. Тебе достаётся шлепок по голому заду."), 33);
   rite("riteOfUpheaval", "food", "Под ногами",
     scene("Подчиниться землекопам вместо платы за их работу",
       "Люди боятся рыть яму для обряда. Старший уступит, если ты сам ляжешь под него на краю ямы. Ты раздвигаешь ноги.",
@@ -259877,6 +259929,111 @@ window.ChieftainBook = (() => {
       "Гость", "Пускай мужья посмотрят. У кого ещё вождь сам в шлюхи просится?",
       "Ты просишь вслух. Мужики укладывают тебя между собой. До утра ты ублажаешь их вместе с женщинами клана. Твоё имя выкрикивают всякий раз, когда освобождается место.",
       "images/ritual/free_love/2.webm", true), 46);
+
+  // An alternative offer from adult clan households. They name their own
+  // fee; one service or the other replaces part of the actual offering.
+  const houses = book.houseRites = {};
+  function bargain(id, fee, amount, title, question, story, media) {
+    const base = rites[id];
+    houses[id] = add(base.key + "_houses", title, question,
+      { ...story, fork: base.key, offering: base.offering, fee, amount }, media, "bond", "stone");
+  }
+  bargain("simpleOffering", "goods", 1, "Как старших чтут",
+    "Жрец ждёт полную корзину. У двери две замужние пекарки. За один пояс они берутся уговорить его оставить племени три четверти еды.",
+    scene("Спросить жён, как чтут старших, и сделать как они",
+      "Ты отдаёшь пекаркам пояс. Они делят лепёшку на четыре части. Одну кладут на камень, три отдают тебе. «Сейчас покажем твоему вождю, как у нас принято». Обе опускаются перед жрецом на колени.",
+      "Жрец", "Гляди, блядина. Вот так жёны в твоём клане чтут старших. Теперь лезь между ними. Хочешь унести еду — соси лучше обеих.",
+      "Одна берёт тебя за косу, другая направляет жрецов хуй тебе в рот. Ты сосёшь, пока он не хвалит тебя перед обеими. «Вот теперь вижу, что предков чтит». Три куска ты уносишь домой. В дверях ещё раз кланяешься ему в пояс."), 40);
+  bargain("bloodOffering", "goods", 2, "Мясо для своих",
+    "Жрец велит отдать ему мясо с алтаря. Две охотницы, матери больших семейств, готовы вернуть большую часть в общий котёл, если отдашь им пару пряжек.",
+    scene("Отдать торг охотницам и лечь у ног служителей",
+      "Обе матери согласны провести ночь со служителями. Ты уже тянешься за мясом. Старший бьёт тебя по руке. «А вождь, значит, у нас даром жрёт?» Ты тут же спрашиваешь, как услужить ему самому.",
+      "Служитель", "За каждую пряжку по разу. Жопу выше. И поблагодари баб, что они с меня три не спросили.",
+      "Пока женщины уводят его помощников, ты ложишься грудью на шкуру. Старший трахает тебя дважды. Ты дважды благодаришь его. Кровь остаётся на алтаре, а большую часть мяса матери уносят домой."), 18);
+  bargain("cullOfTheWeak", "food", 8, "Кого поставят последним",
+    "Старшина хочет получить плату за каждый осмотр. Хозяйки предлагают накормить восьмерых судей и уладить торг прямо перед строем.",
+    scene("Поручить осмотр жёнам судей и раздеться перед строем",
+      "Ты приносишь судьям ужин. Их жёны уже решили, как сберечь товар. «Кто из ваших самый никчёмный?» Все до одной показывают на тебя. Ты покорно снимаешь рубаху.",
+      "Старшина", "Ни сиськи, ни силы. Повернись. О, а жопа у вождя что надо! Бабы, сколько за такую дадите?",
+      "Ты голым ходишь вдоль лавки. Каждая жена вслух называет цену твоего зада. Старшина велит зачесть самую высокую в уплату за осмотр. Остальным назначают места, тебе — место под скамьёй судей."), 7);
+  bargain("feastOfHearth", "goods", 2, "Чей вождь под столом",
+    "Пустуют три стола из четырёх. Жёны скотоводов предлагают выставить мясо за две связки бус и право самим посадить гостей.",
+    scene("Отдать хозяйкам пир и обслужить их мужей под столом",
+      "Хозяйки примеряют бусы. Двоих гостей посимпатичнее они усаживают рядом с собой. Своих мужей сажают отдельно. «А куда мне?» Все трое показывают под стол.",
+      "Хозяйка", "Пока я с его дружком, ты моему мужу отсоси. Не жадничай, шлюшка, он целого барана привёл.",
+      "Ты опускаешься на колени и по очереди берёшь в рот у каждого мужа. Три стола ломятся от мяса. За четвёртый платит племя. Когда ты выползаешь поесть, хозяйка даёт тебе обглодать кость."), 42);
+  bargain("foretellWeather", "goods", 1, "Куда пойдёт дым",
+    "Для гадания нужна сухая смола. Жена сплавщика предлагает взять её в счёт мотка ниток. С мужем она поговорит сама.",
+    scene("Купить смолу у жены сплавщика на её условиях",
+      "Ты отдаёшь нитки. Женщина развязывает пояс мужа и садится перед ним на корточки. «Он мне всю смолу отдаст. Только помоги». Ты послушно устраиваешься рядом.",
+      "Сплавщик", "Смотри на жену, вождь. Видал, как глубоко берёт? Теперь ты. А я пока решу, сколько вам насыпать.",
+      "Ты стараешься не хуже хозяйки. Когда кончается первый мешок, она кивком велит тебе продолжать. Вы уходите с тремя. Жрец подсыпает смолу в огонь и по дыму узнаёт, какая будет погода."), 44);
+  bargain("whisperedDevotion", "food", 6, "Пока поют жёны",
+    "Шестеро певиц возьмут ужин вместо дорогих даров. Но запевала не позволит им начать, пока ты не выпросишь его место.",
+    scene("Позвать жён в хор и отсосать запевале за право начать",
+      "Ты разносишь ужин. Старшая из певиц протягивает тебе пустую миску. «Держи её покрепче. Уронишь — он нам петь не даст». Под миской ты замечаешь голый хуй её мужа.",
+      "Запевала", "Громко не чавкай, блядь. Я хочу жену слышать. А ты пока молись, чтоб она подольше пела.",
+      "Ты держишь миску обеими руками и смирно сосёшь. Певицы начинают молитву. К последнему куплету запевала машет жене: товар может оставить себе. Только теперь тебе разрешают выпрямиться."), 35);
+  bargain("spiritMask", "food", 5, "Узнали по заду",
+    "Маски пятерых плясуний обойдутся в пять порций еды, если жёны уговорят резчика дать им старые. Тебя они берут с собой.",
+    scene("Спрятаться среди плясуний и выпросить маски голым",
+      "Жёны ставят еду перед резчиком. «Если найдёшь среди нас вождя, он твой до конца пляски». Ты сам напяливаешь самую большую маску. Старик тут же тычет в тебя пальцем.",
+      "Резчик", "Да я эту задницу на ощупь узнаю. Ну, шлюха, сейчас я тебя поведу. Бабы, берите маски!",
+      "Он берёт тебя за бёдра. Ты виляешь голым задом, как он велит, а за тобой пляшут пятеро ряженых. На последнем круге он снимает с тебя маску. Теперь и у костра знают, кого он лапал."), 5);
+  bargain("bargainWithSky", "goods", 3, "Кто заказывает погоду",
+    "Хозяйки трёх домов знают, где взять камень для круга. За это они хотят по пряжке и право первыми заговорить со звездочётом.",
+    scene("Пустить хозяек в круг и заслужить последнее слово ртом",
+      "Одна просит дождя, другой нужно солнце. Третья берёт звездочёта за хуй. «Давай так. Наш камень, твоя погода. А вождь пусть попросит за всех». Ты раздаёшь пряжки и становишься рядом с ней на колени.",
+      "Звездочёт", "Пока она меня гладит, ты соси. Будешь стараться, сам решишь, что с неба польётся.",
+      "Ты так стараешься, что у тебя слёзы из глаз. Женщины укладывают в круг свой камень. Звездочёт гладит тебя по голове. «Ну, вытирай морду. Какую погоду тебе дать?»"), 41);
+  bargain("stirTheElements", "goods", 2, "Две печати",
+    "Гончары хотят оставить лучшую глину под кувшины. Две вдовы просят дать им по отрезу ткани. За печатями они пойдут сами, если ты понесёшь их одежду.",
+    scene("Служить вдовам и гончарам за глиняные печати",
+      "Ты держишь платья, пока вдовы уговаривают двух гончаров. Одна уже сосёт своему, вторая усаживается на колени к другому. Хозяин мастерской спрашивает, где же его баба. Ты робко протягиваешь ему платье.",
+      "Хозяин", "Надень, дура. Так. А теперь подол на голову и раком на стол.",
+      "Ты послушно нагибаешься. Хозяин трахает тебя, пока его мастера ставят печати. Вдовы приносят их жрецу. Тот разбивает глину и зовёт стихии. Платье с тебя снимают уже у костра."), 13);
+  bargain("riteOfUpheaval", "goods", 2, "Обед землекопов",
+    "Землекопы ждут еды. Две матери из клана согласны отдать свои запасы за пару тёплых накидок и одну услугу вождя.",
+    scene("Позвать матерей с едой и отработать им обе накидки",
+      "Ты приносишь накидки. Матери велят старшему позвать людей к обеду. Сами уводят его приятелей за телегу. «Пока мы там, развлеки хозяина». Ты подползаешь к нему на коленях.",
+      "Землекоп", "Гляньте, бабы, как у него зад дрожит. Пусть потрясёт, пока земля не научится.",
+      "Ты садишься на его хуй и двигаешься, пока он не отпускает тебя. Люди доедают принесённое мясо и возвращаются к яме. Жрец топает один раз. Теперь земля и правда дрожит."), 16);
+  bargain("voiceOfDominion", "food", 8, "Чей приказ",
+    "Жёны восьмерых глашатаев готовы передать твой приказ за один ужин. Условие старшей: вождь первым покажет, как надо слушаться.",
+    scene("Отдать приказ через хозяек, подчинившись старшей",
+      "Ты сам подаёшь ужин. Старшая велит тебе встать за её мужем и дождаться приказа. Ты ждёшь. Остальные жёны уже открыли пологи своих шатров, чтобы всем было видно.",
+      "Старшая", "Теперь на колени. Расстегни ему штаны. Соси! Вот так, люди, с первого слова. С вождя пример берите.",
+      "Ты послушно сосёшь у её мужа. Она выкрикивает твой приказ, остальные разносят его по лагерю. Все подчиняются разом. Отпустить тебя старшая приказывает последним."), 24);
+  bargain("localAttraction", "goods", 1, "Место у дороги",
+    "Купцы не видят вашу стоянку с дороги. За один новый платок хозяйка постоялого двора обещает зазывать путников вместе с замужними подругами.",
+    scene("Зазывать путников в юбке хозяйки двора",
+      "За платок хозяйка даёт тебе свою юбку. «С лица ты и так сойдёшь за девку. А ну-ка, пройдись перед гостями». За твоей спиной её подруги уже усаживают первого купца за стол.",
+      "Купец", "Почём у вас эта блядь в короткой юбке? А, сам вождь? Тогда я тут останусь!",
+      "Ты кланяешься и ведёшь его к очагу. «А другие?» Ты возвращаешься за каждым и всякий раз задираешь юбку повыше. Три указателя у дороги так и остаются лежать на земле."), 6);
+  bargain("callBackHerds", "goods", 2, "Два мешка соли",
+    "У жён пастухов осталось два мешка соли для зверья. За два мотка пряжи они готовы поговорить с мужьями.",
+    scene("Просить соль вместе с жёнами пастухов на коленях",
+      "Ты приносишь пряжу. Одна жена зовёт мужа и засовывает руку ему в штаны. Другая кивает тебе на мешок. «Мой тоже хочет, чтобы его попросили как следует».",
+      "Пастух", "Эй, вождь, хватит у неё из-за спины выглядывать. Вон на колени, как она. И мне так же отсоси.",
+      "Ты сосёшь, то и дело поглядывая на хозяйку. Она отпускает мужа и показывает тебе, как надо языком. За старание дают оба мешка. Наутро у рассыпанной соли уже видны свежие следы стада."), 43);
+  bargain("tabooOfTheHunt", "goods", 3, "Кто накормит охотников",
+    "Трое охотников отказываются соблюдать запрет. Их жёны готовы кормить их из своих запасов, если ты принесёшь три свёртка ткани и выслушаешь одно требование.",
+    scene("Уговорить жён кормить мужей, а самому ублажать их",
+      "Жёны забирают ткань. «За едой теперь к нам. За остальным — к вождю». Все трое смотрят на тебя. Ты тихонько просишь их послушаться жён хотя бы до конца запрета.",
+      "Охотник", "Тогда пока на зверя нельзя, будем ходить к тебе. Устраивает, шлюха? Покажи куда.",
+      "Ты сам ведёшь их в шатёр и поднимаешь подол. Пока первый трахает тебя, остальные договариваются с жёнами о еде. На охоту не выходит никто. У твоего шатра с утра очередь."), 10);
+  bargain("blessBonds", "food", 6, "Условие матерей",
+    "Матери шести новобрачных просят подать им ужин вместо даров. Свидетелем они назначили тебя. Осталось узнать, что здесь положено делать свидетелю.",
+    scene("Принять обычай матерей и услужить обоим свидетелям",
+      "Ты накрываешь стол. Двое взрослых свидетелей садятся рядом с тобой. Старшая мать берёт твою миску и ставит им под ноги. «Так у нас едят младшие свидетели». Ты сползаешь со скамьи.",
+      "Старшая мать", "Сначала накормишь обоих. Потом отсосёшь обоим. А если стыдно, надо было не жадничать с подарками.",
+      "Ты с колен кормишь мужчин, потом суёшь голову под стол. Обоим приходится по нраву твой рот. Они громко называют имена новых пар, и матери благословляют каждый союз. Своей миски ты так и не получил."), 42);
+  bargain("freeLove", "goods", 2, "Кому достанется вождь",
+    "Хозяйки хотят сами выбрать себе мужчин на праздник. За два кувшина масла они берутся и накрыть столы, и найти тебе занятие.",
+    scene("Отдать праздник жёнам и служить тем, кого они выберут",
+      "Жёны умащают плечи своим избранникам. Ты просишь оставить немного масла тебе. Хозяйка выливает остаток на твою задницу. «Для того и берегла, вождь». Мужики смеются.",
+      "Хозяйка", "А теперь на четвереньки, шлюха. Кого я выберу, тому и подставляй. Сначала моему, потом соседскому.",
+      "Ты благодаришь её за каждого, как она научила. Хозяйки то и дело меняются с тобой местами. К утру ты знаешь по имени всех мужчин за столом. Большую часть еды для праздника принесли сами жёны."), 14);
 })(window.ChieftainBook);
 </script>
 	<script data-fire="reports.js">
@@ -260444,9 +260601,9 @@ window.ChieftainBook = (() => {
   const event = book.add;
   event("tutorial_0", "Каэл у входа", "Твой ближайший помощник хмурится. Охотникам не хватает дичи, и Каэл хочет поговорить о переезде.",
     scene("Отсосать Каэлу, чтобы он остался старшим охотником",
-      "Ты утаскиваешь Каэла в свой шатёр. «Опять ты на охоту не выйдешь? Мне мужики уже не верят, что ты сильный вождь». Ты просишь его не бросать тебя. Сам распускаешь ему пояс.",
-      "Каэл", "Проси на коленях. И ртом поработай. Хоть какая-то от тебя польза.",
-      "Ты смирно сосёшь его хуй. Он даёт тебе вытереть губы и забирает сумку. Останется. А теперь тебе придётся выслушать, куда он решил вести людей."), 22, "bond");
+      "Ты затаскиваешь Каэла в шатёр. «Ты же сам выбрал меня вождём. Без тебя меня и слушать не станут». Он молча суёт тебе сумку. Ты бросаешь её, падаешь на колени и обеими руками цепляешься за его пояс.",
+      "Каэл", "Тогда так, блядь. Куда вести людей, решу я. А ты открой рот. Посмотрим, как сильно я тебе нужен.",
+      "«Только останься. Куда скажешь, туда и пойдём». Ты послушно берёшь его хуй в рот. Сперва слышишь только его дыхание. Потом он поднимает с земли сумку. «Ладно, поведу. Вытирайся. Сейчас покажу почему»."), 22, "bond");
   event("tutorial_migration_arrival", "Край, богатый дичью", "Вы добрались до новой стоянки. На берегу уже живут люди. Каэл ждёт решения о встрече.",
     scene("Пойти навстречу чужакам без штанов по приказу Каэла",
       "У брода видны чужие следы. Ты хочешь послать охотников. Каэл отводит тебя в сторону и предлагает показать соседям, чем ты готов за мир платить.",
@@ -260933,9 +261090,9 @@ window.ChieftainBook = (() => {
   }
   route("neighbors", "Quest_Tutorial", "У чужого очага",
     scene("Убедить семерых присоединиться: отсосать седому при всех",
-      "Ты предлагаешь старшему общий костёр. «За тобой? — он с усмешкой смотрит на твои руки. — Да ты слабее любой из наших баб». Ты сам спрашиваешь, возьмёт ли он плату ртом.",
-      "Седой", "На колени, блядина. Соси. Если мне понравится, все семеро пойдём с тобой.",
-      "Ты опускаешься в грязь и смирно сосёшь его хуй. Твои охотники всё видят. Седой хлопает тебя по щеке и велит своим нести еду и шкуры в твой лагерь. Семеро новых людей слушаются пока только его."), 22, "accord");
+      "«Идите к нам. У вас семеро, у меня для всех место найдётся». Седой плюёт тебе под ноги. «У озера мы уже кормили вождя. Теперь ещё тебя кормить?» Ты торопливо обещаешь, что сам будешь прислуживать ему за еду.",
+      "Седой", "Слыхали, мужики? Вождь в шлюхи просится. Ну-ка, на колени. Если как следует отсосёшь, все семеро пойдём с тобой. И мясо принесём.",
+      "«Спасибо, хозяин». Ты становишься на колени прямо в грязь и берёшь его хуй в рот. Седой придерживает тебя за косу. «Кто тут приказывает?» Ты показываешь на него.\n\n«Берите мешки. Идём к ним». Семеро поднимаются по его слову. Когда ты пытаешься встать, он дёргает тебя за косу. «А ты куда? Я ещё не кончил». Твои люди ждут, пока он отпустит их вождя."), 22, "accord");
   route("whisper", "Expedition_WhisperingMouth", "Шепчущая пасть",
     scene("Войти в пещеру, заплатив проводнику ртом",
       "Из пещеры слышен шёпот. Проводник загородил узкий вход. Ты просишь пропустить тебя к голосу.",
@@ -261165,9 +261322,9 @@ window.ChieftainBook = (() => {
     chapters[source] = { label, gift, stories: entries };
   }
   chapter("beginnings", "Первые годы", null, [
-    [32, "Переправа", "Перевозчик сажает тебя под лавку. «На том берегу тебя спросят, кто ты. Отвечай: хозяйская шлюха». Ты послушно повторяешь. Он достаёт хуй. Ты сосёшь, пока лодка не уткнётся в берег. Так ты учишься говорить с речниками и торговаться от имени племени."],
-    [40, "Двое из красильни", "Красильщики тянут за разные концы красной нити. Ни один не хочет уступить. Ты падаешь между ними на колени. «Мне отсоси первому, вождь, и красильня его». Второй велит не забыть и про него. Ты услуживаешь обоим. Мастера делят красильню, а нить завязывают у тебя на шее."],
-    [33, "Тариф у брода", "Седой охотник не выпускает из рук связку шкур. «Голодранцы вы. А ты, вождь, на что годишься?» Ты говоришь, что умеешь сосать, и тут же показываешь. Он кидает шкуры твоим людям. Тебя оставляет у своих ног до темноты."]
+    [32, "Переправа", "На том берегу за мешок соли просят три шкуры. Ты уверен, что тебя дурят. Просишь паромщика научить тебя торговаться на их языке.\n\n«Скажи: я хозяйская шлюха». Ты повторяешь. «А теперь покажи». Он раздвигает ноги. Ты лезешь под лавку и сосёшь ему всю дорогу. Обратно плывёшь с солью и двумя шкурами.\n\nС тех пор торгуешься за всё племя. Кем ты работаешь на пароме, знают на обоих берегах."],
+    [40, "Двое из красильни", "Одному мастеру нужен чан с утра, другому тоже. Оба грозятся уйти. Уйдут — некому будет красить пояса на продажу. Ты предлагаешь каждому по полдня.\n\n«А кто у тебя первый, блядь?» Ты становишься между ними на колени. «Чей хуй первым возьму в рот, тот и работай с утра».\n\nПока ты сосёшь у второго, первый уже разводит краску. Они связывают обрывки красной нити у тебя на шее. Чан с тех пор делят без ссор. Тебя тоже."],
+    [33, "Тариф у брода", "Седой прижал шкуры к груди. «Мясо оставь нам. А за шкуры что дашь?» Ты просишь его нагнуться и шепчешь на ухо. Он хохочет. «Громче, шлюха!»\n\n«Я отсосу тебе при всех». Ты сползаешь на колени. Пока твои люди уносят шкуры, седой держит тебя за волосы. Встать он разрешает, только когда ты досуха вылизываешь ему хуй."]
   ]);
   chapter("SeasonPlan", "У карты", { belief: 6 }, [
     [3, "Место у карты",
@@ -266920,6 +267077,12 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
       "Каменные ножи он отдаёт. Две лучшие шкуры прячет за спиной. Ты тихо предлагаешь ему свой рот.",
       "Седой", "Что ж ты шепчешь, блядь? Скажи при своих, чем заработаешь шкуры.",
       "«Я тебе отсосу». Ты опускаешься у брода на колени. Седой кидает шкуры твоим людям и расстёгивает пояс. Домой ты идёшь последним. Тебе стыдно поднять глаза."), 33);
+  crossing("river_weavers", "deal", { resources: 6, goods: 7, fame: 1, allure: 1 },
+    "«Семь свёртков? Да ты у меня торговаться научился!» Старшая ткачиха ставит на тебя корзину. «Торговаться мы умеем. А он у нас носит». Ты молча тащишь её добро в шатёр.",
+    "Плата за готовую работу", scene("Поручить торг жёнам ткачей и прислуживать их гостям",
+      "Жёны ткачей хотят взять готовые пояса и сумки вместо сырой кожи. Двое речников согласны отдать весь товар за ночь с ними. Женщины согласны тоже. Ты просишь не забыть про долю вождя.",
+      "Старшая ткачиха", "Про тебя-то? Мужики, у нас ещё одна блядь пришла. Разденься, вождь. Сними с гостей сапоги. А теперь отсоси у первого, пока я со вторым.",
+      "Ты послушно ползёшь к речнику. Пока ты сосёшь, женщины выторговывают седьмой свёрток. Все семь тебе взваливают на спину. Седой оставляет себе еду и часть кожи. Вы расходитесь с миром."), 45);
   crossing("river_toll", "attack", { food: 16, resources: 8, goods: 3, zeal: -2, allure: 2 },
     "«Всё забрали и все вернулись. А почему на тебя никто не смотрит?» Ты показываешь Каэлу синяки на бёдрах. Он больше не спрашивает.",
     "Пока старший занят", scene("Увести старшего в кусты и дать знак забрать запасы",
@@ -266937,32 +267100,43 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
   crossing("river_hosts", "absorb", { pops: 7, resources: 10, goods: 4, zeal: 2, allure: 1 },
     "«Семеро едоков, а еду отдали женщинам?» — «Они сами договорились». Каэл хмыкает. «Значит, слушать теперь будем их».",
     "Семь мест у огня", scene("Позвать семерых в клан на условиях жён и матерей",
-      "Две замужние охотницы и вдова, мать семейства, согласны принять мужчин на ночь. Запасы мяса пойдут их домам. Ты передаёшь условие седому.",
-      "Седой", "Бабы у вас и торгуются, и сосут. А вождь им ноги моет? Покажи.",
-      "Ты приносишь воду и моешь им ноги. Две женщины опускаются перед гостями на колени. Старший приказывает тебе держать свет. Утром все семеро вступают в клан, а хозяйки делят еду без тебя."), 40);
+      "Ты зовёшь хозяек трёх домов. Две замужние охотницы и вдова берутся накормить семерых и охотно разделят с ними постель. Взамен всё мясо заберут себе. Ты робко просишь хоть кусок в общий котёл.",
+      "Седой", "Заткнись, слабак. Бабы у вас и торгуются, и сосут. А ты у них кем? Поломойкой? Ну так на колени, вымой нам ноги.",
+      "Ты таскаешь воду. Пока женщины ублажают гостей ртом, ты на коленях моешь каждому ноги и вытираешь своей рубахой. А после сам просишь хозяек принять и тебя.\n\nСемеро несут шкуры и поклажу прямо к вашим шатрам. Вдова делит мясо. «Захочешь ещё с кем-нибудь сговориться, вождь, зови нас. И не забудь ведро»."), 40);
   function hollow(key, outcome, gains, title, copy, media) {
     crossing(key, outcome, gains, null, title, copy, media);
   }
-  hollow("tracks_share", "take", { goods: 3, food: 8, allure: 1 }, "Доля за молчание",
-    scene("Взять припасы, отработав их у охраны лощины",
-      "Хозяйка лощины не отдаст тебе ни крошки даром. Ты просишь назвать цену. Она подзывает здорового бородача, который ходит сюда за данью.",
-      "Сборщик", "Хочешь забрать мою долю? Раздвинь ноги, сучка.",
-      "Ты соглашаешься. Он валит тебя на шкуры и трахает, а хозяйка отсчитывает твою долю. С собой ты уносишь узел еды и три свёртка. Женщины остаются у своего костра."), 13);
-  hollow("tracks_oath", "join", { pops: 5, stability: 3, allure: 2 }, "Порука старшего",
-    scene("Уговорить пятерых вступить в клан, унизившись перед их защитником",
-      "Старшая зовёт взрослого брата, который охраняет лощину. Он не верит твоему слову. Ты предлагаешь показать при всех, кто из вас сильнее.",
-      "Страж", "Сосать будешь стоя на коленях. Чтобы все запомнили, кто тут кому хозяин.",
-      "Ты киваешь и берёшь его хуй в рот. Когда он наконец отступает, старшая даёт тебе свой узел. Все пятеро идут за тобой. Дорогу до лагеря ты проходишь с чужой ношей на спине."), 24);
+  hollow("tracks_share", "take", { goods: 3, food: 8, allure: 1 }, "Чужая доля",
+    scene("Вернуть кольца и лечь под сборщика за его долю",
+      "Ты ссыпаешь кольца в ладонь старшей. «С собой никого не забираю. Можно мне хоть мяса на дорогу?» Она показывает на бородача. «У него спроси. И тюки мои заодно выпроси». Ты подходишь к сборщику и низко кланяешься.",
+      "Сборщик", "Раз ты за них просишь, с тебя и возьму. Жопу раздвинь, блядина. Хорошо дашь, оставлю тебе ещё три свёртка.",
+      "«Как скажешь, хозяин». Ты нагибаешься над тюками. Пока бородач тебя трахает, женщины уносят вещи к своему огню. Тебе он бросает восемь порций мяса и три свёртка. Ты благодаришь его за каждый. В лагерь возвращаешься один."), 13);
+  hollow("tracks_oath", "join", { pops: 5, stability: 3, allure: 2 }, "Пять колец",
+    scene("Уговорить пятерых вступить в клан, отсосав их защитнику",
+      "Ты просишь брата старшей пропустить вас. Он нанизывает пять колец на шнурок и застёгивает его у тебя на шее. «Уйдут к тебе — будешь ими помыкать?» Ты мотаешь головой. «Они мной будут. Клянусь». Он расстёгивает штаны.",
+      "Страж", "Вот и покажи им, какой у них теперь вождь. На колени, шлюха. Чтобы, пока сосёшь, все пять колец у меня по яйцам стучали.",
+      "Ты смиренно сосёшь его хуй. За спиной старшая считает стук. На пятом кольце она объявляет, что со всеми своими вступает в твой клан. Брат отсылает сборщика. На обратном пути ты несёшь все пять тюков. Снять с шеи кольца тебе не разрешают."), 24);
   hollow("tracks_shelter", "join", { pops: 5, goods: 2, trust: 1, allure: 1 }, "Договор двух домов",
-    scene("Поручить жёнам клана принять пятерых в свои дома",
-      "Две жены старейшин согласны поручиться за пришлых. Хозяйка лощины ставит условие: мужчины, охранявшие её людей, хотят плату. Женщины соглашаются на ночь с ними.",
-      "Хозяйка", "А ты чего стоишь, слабак? Они за тебя всё делают. Снимай с мужиков сапоги.",
-      "Ты ползаешь перед гостями, разувая их. Хозяйки берут мужчин в рот, а тебе велят ждать у двери. К утру у вас пять новых жителей. За службу тебе бросают два свёртка товара."), 43);
-  hollow("tracks_voice", "sway", { pops: 5, stability: 5, allure: 2 }, "Чужой голос",
-    scene("Скрепить Внушение клятвой служить старшей",
-      "Ты тратишь веру, чтобы женщины поняли твой язык. Старшая слышит предложение о союзе. Соглашается, если вождь будет первым слугой её дома.",
-      "Старшая", "Раздевайся. На четвереньки. Я хочу видеть, как ты просишься в услужение.",
-      "Ты послушно прогибаешься и просишь её принять тебя. Она велит тебе нести её вещи. Пятеро женщин приходят в лагерь и публично повторяют твою клятву. Спорить с ними никто не решается."), 4);
+    scene("Позвать жён старейшин выкупить пятерых у сторожей",
+      "Жёны двух старейшин делят кольца. «Три к нам, две к вам». Брат старшей спрашивает, с кого теперь брать за охрану. Обе женщины смеются. «С нас и берите». Каждая выбирает себе сторожа. Ты тоже тянешь руку за кольцом.",
+      "Хозяйка", "А ты куда, слабак? Мы с мужиками за тебя ебаться будем, а ты хоть сапоги им сними. И держи, пока не позовём.",
+      "Ты разуваешь их на коленях. Хозяйки принимаются сосать, а ты сидишь рядом с охапкой грязных сапог. К утру у пяти женщин два новых дома. За то, что ты никому не дал им помешать, хозяйки оставляют тебе два свёртка товара."), 43);
+  hollow("tracks_voice", "sway", { pops: 5, stability: 5, allure: 2 }, "Слуга пяти хозяек",
+    scene("Успокоить пятерых Внушением и отдаться в услужение старшей",
+      "Внушение гасит страх. Старшая спокойно выслушивает тебя. «В твоём лагере последнее слово за вождём?» Ты киваешь. «Тогда вождь будет слушаться меня». Ты соглашаешься и почтительно кладёшь кольца ей под ноги.",
+      "Старшая", "Одежду тоже сюда. На четвереньки, сука. Хочу видеть, как ты просишься ко мне в услужение.",
+      "Ты выгибаешь спину и при всех умоляешь её взять тебя. Она шлёпает тебя по заднице. «Беру. Веди домой». Все пятеро идут за тобой. У ворот каждый слышит, как ты зовёшь её хозяйкой. К вечеру они уже сами делят работу в лагере."), 4);
+
+  book.add("path_machi_houses", "Чаша за каждый приезд", "",
+    scene("Доверить выкуп жёнам клана и стать слугой гостей Мачи",
+      "Старшая из наших вдов достаёт из корзины пояса. «У нас в гостях и накормят, и отсосут. Отпусти обоих разведчиков. А за каждый приезд в наши шатры привози фляжку сока». Хозяин пещеры указывает на тебя. «А этот на что?» Вдова протягивает тебе ведро.",
+      "Хозяин пещеры", "Ах ты ж блядь, и тут под бабами ходишь! Сначала вымой мне ноги. Потом иди под стол. Посмотрим, стоят ли ваши шлюхи моего сока.",
+      "Ты моешь ему ноги, целуешь каждый палец и лезешь под стол. Пока ты сосёшь, хозяйки отдают пояса и забирают обоих разведчиков. Мужики Мачи уже делят, кто к какой жене пойдёт. Вдова велит тебе запомнить срок. Через пятнадцать ходов ты сам встретишь гостей у шатра. С ведром."), 34, "accord", "cave");
+  book.add("path_small_camp", "Трое за твоим столом", "",
+    scene("Принять троих в клан, став их общей шлюхой",
+      "Трое взрослых охотников хотят уйти со стоянки. Их старший возражает. «Знаем мы таких вождей. Вы нас возьмёте, а есть опять будем последними». Ты просишь позволить тебе подать им первую миску. И обещаешь им ещё кое-что на ночь.",
+      "Охотник", "Это ты сейчас в наши бабы попросился? Тогда задницу кверху, вождь. Мы все трое тебя попробуем, пока мясо варится.",
+      "Ты раздеваешься у котла и становишься на четвереньки. Они трахают тебя по очереди. Старший велит хвалить каждого вслух, и ты стараешься. Когда мясо поспевает, все трое переносят свои вещи к твоему огню. Ты разливаешь похлёбку. Тебе достаётся то, что осталось на дне."), 10, "bond", "river");
 
   book.installBargains = function ({ setup, State, Engine, Macro, el, action }, { record, effects, summary }) {
     const F = setup.fire, vars = () => State.variables;
@@ -267001,8 +267175,12 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
         if (button.disabled || !button.isConnected || moment !== State.turns || button.closest(".passage-out") || !canSign(source, deal)) return;
         if (gains.belief && Number(v.belief ?? 0) + gains.belief < 0) return;
         button.disabled = true;
-        if (source === river) v.tutorialOutcome = deal.outcome;
-        else v.whispersChoice = deal.outcome;
+        if (source === river) {
+          v.tutorialOutcome = deal.outcome;
+          // The later expeditions remember who spoke for the seven even
+          // after the hollow has replaced the current pact and its receipt.
+          v.fireRiver = key;
+        } else v.whispersChoice = deal.outcome;
         const paid = record(deal.row, { passage: source, gains });
         v.firePact = { key, passage: result[source], moment: moment + 1, paid };
         Engine.play(result[source]);
@@ -267011,50 +267189,62 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
       button.append(el("span", "choice-text", deal.row.choice), el("span", "choice-note", "Без броска · " + summary(gains)));
       this.output.append(button);
     } });
-    // The two expedition agreements used to reveal a fourth button. They
-    // now sign, settle the actual quest and navigate in the same action.
-    const expeditions = {
-      path_machi: {
-        source: "Quest_q_kael_cave_tribe_01", result: "Quest_q_kael_cave_tribe_bargain",
-        note: "Оба разведчика вернутся · Сок Мачи +1 · Контакт с Мачи",
-        available: () => !vars().questFlags?.q_kael_cave_tribe_resolutionApplied,
-        settle() {
-          vars().kaelCaveTribeApproach = "peace";
-          setup.tribes.resolveMachiCaveOutcome({ mode: "take_men", popGain: 2, sapQty: 1, unlockTribe: true, relations: 18 });
-        }
-      },
-      path_small: {
-        source: "Quest_Dynamic_SmallTribe", result: "Quest_Dynamic_SmallTribe_Bargain",
-        note: "Обмен сведениями · Без боя и проверки обаяния",
-        available: () => setup.dynamicQuests.isQuestAtCamp(setup.dynamicQuests.getActiveSmallTribeQuest()),
-        settle() {
-          setup.dynamicQuests.finishShareKnowledgeQuest(setup.dynamicQuests.getActiveSmallTribeQuest(), "complete");
-        }
+    // The price of a welcome depends on who vouched for the seven at
+    // the ford. Both prices are quoted before committing the expedition.
+    F.openingReply = key => F.canOffer() && !!vars().firelight?.history?.some(r => r.key === key && r.side === "intimate");
+    F.riverPromise = key => F.canOffer() && (vars().fireRiver || vars().firePact?.key) === key;
+    const machi = {
+      source: "Quest_q_kael_cave_tribe_01", result: "Quest_q_kael_cave_tribe_bargain",
+      available: () => !vars().questFlags?.q_kael_cave_tribe_resolutionApplied,
+      settle(tribute) {
+        vars().kaelCaveTribeApproach = "peace";
+        setup.tribes.resolveMachiCaveOutcome({ mode: tribute ? "compensation" : "take_men", popGain: 2,
+          sapQty: tribute ? 0 : 1, tributeQty: tribute ? 1 : 0, unlockTribe: true, relations: tribute ? 10 : 18 });
       }
     };
+    const camp = {
+      source: "Quest_Dynamic_SmallTribe", result: "Quest_Dynamic_SmallTribe_Bargain",
+      available: () => setup.dynamicQuests.isQuestAtCamp(setup.dynamicQuests.getActiveSmallTribeQuest()),
+      settle() {
+        setup.dynamicQuests.finishShareKnowledgeQuest(setup.dynamicQuests.getActiveSmallTribeQuest(), "complete");
+      }
+    };
+    const expeditions = {
+      path_machi: { quest: machi, note: "Оба разведчика вернутся · Сок Мачи +1 сейчас · Контакт с Мачи" },
+      path_machi_houses: { quest: machi, tribute: true, note: "Оба разведчика вернутся · Сок Мачи +1 каждые 15 ходов",
+        price: () => ({ goods: F.riverPromise("river_hosts") ? -2 : -4 }) },
+      path_small: { quest: camp, note: "Обмен сведениями · Без боя и проверки обаяния" },
+      path_small_camp: { quest: camp, note: "Принять без проверки",
+        price: () => ({ pops: 3, food: F.riverPromise("path_neighbors") ? -6 : -12 }) }
+    };
     Macro.add("fireTreaty", { handler() {
-      const key = this.args[0], deal = expeditions[key], row = book.paths[key];
-      const moment = State.turns;
-      const ready = () => F.canOffer() && State.passage === deal.source && State.turns === moment && deal.available();
+      const key = this.args[0], { quest, note, price, tribute } = expeditions[key], row = book.paths[key];
+      const moment = State.turns, terms = price?.() || {};
+      const ready = () => F.canOffer() && State.passage === quest.source && State.turns === moment && quest.available();
       if (!ready()) return;
+      const affordable = () => Object.entries(terms).every(([stat, n]) => n >= 0 || Number(vars()[stat] || 0) >= -n);
       const button = action("", () => {
-        if (!button.isConnected || button.disabled || !ready()) return;
+        if (!button.isConnected || button.disabled || !ready() || !affordable()) return;
         button.disabled = true;
-        deal.settle();
-        record(row, { passage: deal.source, gains: { allure: 2 } });
-        Engine.play(deal.result);
+        quest.settle(tribute);
+        const paid = record(row, { passage: quest.source, gains: { ...terms, allure: 2 } });
+        vars().fireTreaty = { key, moment: moment + 1, paid };
+        Engine.play(quest.result);
       }, "macro-button");
       button.dataset.fireChoice = key;
-      button.append(el("span", "choice-text", row.choice), el("span", "choice-note", deal.note));
+      button.disabled = !affordable();
+      button.append(el("span", "choice-text", row.choice),
+        el("span", "choice-note", [note, summary(terms)].filter(Boolean).join(" · ")));
       this.output.append(button);
     } });
     Macro.add("fireTreatyResult", { handler() {
-      const key = this.args[0], row = book.paths[key];
-      if (expeditions[key]?.result !== State.passage) return;
-      const paid = vars().firelight?.scenes?.[key];
+      const saved = vars().fireTreaty;
+      const key = saved?.moment === State.turns ? saved.key : this.args[0];
+      if (expeditions[key]?.quest.result !== State.passage) return;
+      const paid = saved?.moment === State.turns ? saved.paid : vars().firelight?.scenes?.[key];
       if (F.canOffer()) {
         const lines = el("div", "fl-prose");
-        F.prose(lines, row, paid?.key === key ? effects(paid) : "");
+        F.prose(lines, book.paths[key], paid?.key === key ? effects(paid) : "");
         this.output.append(lines);
       } else this.output.append(el("p", "", "Ты исполнил свою часть договора. Новые знакомые держат слово."));
     } });
@@ -267088,7 +267278,7 @@ window.ChieftainBook.installEncounters = function ({ setup, State, Engine, Macro
 window.ChieftainBook.installScenes = function (api, state) {
   const { setup, State, Engine, Macro, $, el, action } = api;
   const { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId } = state;
-  const { paths, conversations, rites } = this;
+  const { paths, conversations, rites, houseRites: houses } = this;
   const F = setup.fire, H = setup.hearth, events = setup.eventEngine;
   const vars = () => State.variables;
   const turn = () => Number(vars().turn || 0);
@@ -267506,51 +267696,72 @@ window.ChieftainBook.installScenes = function (api, state) {
   } });
   F.inReply = id => here(vars().fireReply) && vars().fireReply.key === id && !!guest(id, State.passage === "Talk_1");
 
-  // The priest accepts service in place of half of a specific offering.
-  // Use the *same* price in the list, the confirmation and the debit. Neither
-  // the human cost nor a cooldown, aspect, terrain or category gate changes.
+  // A household supplies more of the offering, but must itself be paid.
+  // Both quotes start from the live ritual cost. The native requirement
+  // check and the debit get the exact same basket, including all other costs.
   const RT = setup.rituals;
-  F.ritePrice = function (def) {
-    const row = rites[def.id];
+  const methods = [true, "houses"]; // true remains the original personal offer
+  F.ritePrice = function (def, service = true) {
+    const row = service === "houses" ? houses[def.id] : rites[def.id];
     if (!row || !H.enabled() || receipt(row)) return null;
     const costs = { ...RT.getEffectiveCosts(def) };
-    const saved = Math.floor(Number(costs[row.offering] || 0) / 2);
+    const amount = Number(costs[row.offering] || 0);
+    const saved = Math.floor(amount * (row.fee ? 0.75 : 0.5));
     if (!saved) return null;
     costs[row.offering] -= saved;
-    return { row, costs, saved: summary({ [row.offering]: saved }) };
+    let quote = summary({ [row.offering]: saved });
+    if (row.fee) {
+      costs[row.fee] = Number(costs[row.fee] || 0) + row.amount;
+      quote += " · Плата хозяйкам: " + summary({ [row.fee]: -row.amount });
+    }
+    return { row, costs, saved: quote };
   };
   F.riteAccess = function (id) {
     const normal = RT.getAvailability(id);
     if (normal.ok || normal.state !== "Missing requirements") return normal;
     const def = RT.getDef(id);
-    if (!def || !F.ritePrice(def)) return normal;
-    const alternate = RT.getAvailability(id, { service: true });
-    return alternate.ok ? { ...alternate, service: true } : normal;
+    if (!def) return normal;
+    for (const service of methods) {
+      if (!F.ritePrice(def, service)) continue;
+      const alternate = RT.getAvailability(def.id, { service });
+      if (alternate.ok) return { ...alternate, service };
+    }
+    return normal;
   };
   F.riteStart = function (mount, def, back) {
-    const price = def && F.ritePrice(def);
-    if (!price || !RT.getAvailability(def.id, { service: true }).ok) return;
-    const button = choice(price.row.choice, price.row.key, () => {
-      if (F.ritePrice(def)) RT.begin(def.id, true);
-    });
-    button.append(el("small", "choice-note", "Останется в запасе: " + price.saved));
-    back.before(button);
+    if (!def) return;
+    for (const service of methods) {
+      const price = F.ritePrice(def, service);
+      if (!price || !RT.getAvailability(def.id, { service }).ok) continue;
+      const row = price.row;
+      if (row.premise) {
+        const prose = mount.closest(".rr-card")?.querySelector("[data-rr-narrative]");
+        if (prose && !prose.querySelector(".fl-rite-terms")) prose.append(el("p", "fl-rite-terms", row.premise));
+      }
+      const button = choice(row.choice, row.key, () => {
+        if (F.ritePrice(def, service)) RT.begin(def.id, service);
+      });
+      button.append(el("small", "choice-note", "Останется в запасе: " + price.saved));
+      back.before(button);
+    }
   };
   F.sealRite = function (result, price) {
     const row = price.row;
     result.fireChoice = row.key;
-    // The amount was never debited. Do not give it back as a second bonus.
-    result.fireResult = record(row, { detail: "Сбережено: " + price.saved, gains: { allure: 2 } });
+    // Food, materials and goods have already been settled by RT.begin.
+    const detail = "Сбережено: " + price.saved;
+    const gains = row.fee ? { trust: 1, allure: 1 } : { allure: 2 };
+    result.fireResult = record(row, { detail, gains });
   };
   F.ritual = function (root, result) {
     if (!H.enabled() || !result?.fireChoice || !State.passage.startsWith("Ritual_Result") ||
         result.passage !== State.passage || result.turn !== turn()) return;
-    const row = rites[result.id] || paths.path_rite;
+    const row = paths[result.fireChoice] || rites[result.id] || paths.path_rite;
     const r = result.fireResult || receipt(row);
     const body = root.querySelector("[data-rr-narrative]");
     if (!body || !r || r.key !== row.key) return;
     body.replaceChildren();
-    F.prose(body, result.mediaSrc ? { ...row, stock: result.mediaSrc, legacy: true } : row, effects(r));
+    F.prose(body, result.mediaSrc && !row.fee ? { ...row, stock: result.mediaSrc, legacy: true } : row, effects(r));
   };
 };
 </script>

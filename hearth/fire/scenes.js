@@ -5,7 +5,7 @@
 window.ChieftainBook.installScenes = function (api, state) {
   const { setup, State, Engine, Macro, $, el, action } = api;
   const { receipt, record, effects, summary, giveSupport, commit, same, owner, storedId } = state;
-  const { paths, conversations, rites } = this;
+  const { paths, conversations, rites, houseRites: houses } = this;
   const F = setup.fire, H = setup.hearth, events = setup.eventEngine;
   const vars = () => State.variables;
   const turn = () => Number(vars().turn || 0);
@@ -423,50 +423,71 @@ window.ChieftainBook.installScenes = function (api, state) {
   } });
   F.inReply = id => here(vars().fireReply) && vars().fireReply.key === id && !!guest(id, State.passage === "Talk_1");
 
-  // The priest accepts service in place of half of a specific offering.
-  // Use the *same* price in the list, the confirmation and the debit. Neither
-  // the human cost nor a cooldown, aspect, terrain or category gate changes.
+  // A household supplies more of the offering, but must itself be paid.
+  // Both quotes start from the live ritual cost. The native requirement
+  // check and the debit get the exact same basket, including all other costs.
   const RT = setup.rituals;
-  F.ritePrice = function (def) {
-    const row = rites[def.id];
+  const methods = [true, "houses"]; // true remains the original personal offer
+  F.ritePrice = function (def, service = true) {
+    const row = service === "houses" ? houses[def.id] : rites[def.id];
     if (!row || !H.enabled() || receipt(row)) return null;
     const costs = { ...RT.getEffectiveCosts(def) };
-    const saved = Math.floor(Number(costs[row.offering] || 0) / 2);
+    const amount = Number(costs[row.offering] || 0);
+    const saved = Math.floor(amount * (row.fee ? 0.75 : 0.5));
     if (!saved) return null;
     costs[row.offering] -= saved;
-    return { row, costs, saved: summary({ [row.offering]: saved }) };
+    let quote = summary({ [row.offering]: saved });
+    if (row.fee) {
+      costs[row.fee] = Number(costs[row.fee] || 0) + row.amount;
+      quote += " · Плата хозяйкам: " + summary({ [row.fee]: -row.amount });
+    }
+    return { row, costs, saved: quote };
   };
   F.riteAccess = function (id) {
     const normal = RT.getAvailability(id);
     if (normal.ok || normal.state !== "Missing requirements") return normal;
     const def = RT.getDef(id);
-    if (!def || !F.ritePrice(def)) return normal;
-    const alternate = RT.getAvailability(id, { service: true });
-    return alternate.ok ? { ...alternate, service: true } : normal;
+    if (!def) return normal;
+    for (const service of methods) {
+      if (!F.ritePrice(def, service)) continue;
+      const alternate = RT.getAvailability(def.id, { service });
+      if (alternate.ok) return { ...alternate, service };
+    }
+    return normal;
   };
   F.riteStart = function (mount, def, back) {
-    const price = def && F.ritePrice(def);
-    if (!price || !RT.getAvailability(def.id, { service: true }).ok) return;
-    const button = choice(price.row.choice, price.row.key, () => {
-      if (F.ritePrice(def)) RT.begin(def.id, true);
-    });
-    button.append(el("small", "choice-note", "Останется в запасе: " + price.saved));
-    back.before(button);
+    if (!def) return;
+    for (const service of methods) {
+      const price = F.ritePrice(def, service);
+      if (!price || !RT.getAvailability(def.id, { service }).ok) continue;
+      const row = price.row;
+      if (row.premise) {
+        const prose = mount.closest(".rr-card")?.querySelector("[data-rr-narrative]");
+        if (prose && !prose.querySelector(".fl-rite-terms")) prose.append(el("p", "fl-rite-terms", row.premise));
+      }
+      const button = choice(row.choice, row.key, () => {
+        if (F.ritePrice(def, service)) RT.begin(def.id, service);
+      });
+      button.append(el("small", "choice-note", "Останется в запасе: " + price.saved));
+      back.before(button);
+    }
   };
   F.sealRite = function (result, price) {
     const row = price.row;
     result.fireChoice = row.key;
-    // The amount was never debited. Do not give it back as a second bonus.
-    result.fireResult = record(row, { detail: "Сбережено: " + price.saved, gains: { allure: 2 } });
+    // Food, materials and goods have already been settled by RT.begin.
+    const detail = "Сбережено: " + price.saved;
+    const gains = row.fee ? { trust: 1, allure: 1 } : { allure: 2 };
+    result.fireResult = record(row, { detail, gains });
   };
   F.ritual = function (root, result) {
     if (!H.enabled() || !result?.fireChoice || !State.passage.startsWith("Ritual_Result") ||
         result.passage !== State.passage || result.turn !== turn()) return;
-    const row = rites[result.id] || paths.path_rite;
+    const row = paths[result.fireChoice] || rites[result.id] || paths.path_rite;
     const r = result.fireResult || receipt(row);
     const body = root.querySelector("[data-rr-narrative]");
     if (!body || !r || r.key !== row.key) return;
     body.replaceChildren();
-    F.prose(body, result.mediaSrc ? { ...row, stock: result.mediaSrc, legacy: true } : row, effects(r));
+    F.prose(body, result.mediaSrc && !row.fee ? { ...row, stock: result.mediaSrc, legacy: true } : row, effects(r));
   };
 };
