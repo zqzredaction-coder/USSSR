@@ -136554,8 +136554,8 @@ setup.gallery = setup.gallery || {};
     if (expr === "_kaelAlive") return !!context.kaelAlive;
     if (expr === "_brotherAlive" || expr === "_npcAlive") return !!context.brotherAlive;
     if (expr === "_bathEnduranceOk") return !!context.enduranceOk;
-    if (expr === "_grantedOutcastIdol") return false;
-    if (expr === 'settings.nsfwEnabled and settings.legacyArtEnabled') return false;
+    if (expr === "_grantedOutcastIdol") return true;
+    if (expr === 'settings.nsfwEnabled and settings.legacyArtEnabled') return !!settings.nsfwEnabled;
     if (/^setup\.player\.getStatForCheck\("wisdom"\)\s*>=\s*5$/.test(expr)) return !!context.wisdomAtEncounter;
     const terrain = expr.match(/^\$terrain is "([^"]+)"$/);
     if (terrain) return String(context.terrain || "") === terrain[1];
@@ -229201,7 +229201,9 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 Это, больше всего на свете, кажется, привлекает её внимание.
 
-Ты чувствуешь, как она смотрит на тебя, когда ты снимаешь последнюю одежду. Подозрительная. Узкоглазая. Неуверенная. Её взгляд путешествует над твоим &lt;&lt;if $height &lt; 160&gt;&gt;маленький&lt;&lt;elseif $height &gt; 220&gt;&gt;огромный&lt;&lt;elseif $height &gt; 190&gt;&gt;большой&lt;&lt;else&gt;&gt;Обычный&lt;&lt;/if&gt;&gt; Рамка, не доверяющая тебе достаточно, чтобы расслабиться, но и слишком любопытная, чтобы отвести взгляд.
+Ты чувствуешь, как она смотрит на тебя, когда ты снимаешь последнюю одежду.
+
+&lt;&lt;nsfwimgnew &quot;action ass/inspect.webp&quot; &quot;Ты стоишь голый к ней спиной&quot;&gt;&gt; Подозрительная. Узкоглазая. Неуверенная. Её взгляд путешествует над твоим &lt;&lt;if $height &lt; 160&gt;&gt;маленький&lt;&lt;elseif $height &gt; 220&gt;&gt;огромный&lt;&lt;elseif $height &gt; 190&gt;&gt;большой&lt;&lt;else&gt;&gt;Обычный&lt;&lt;/if&gt;&gt; Рамка, не доверяющая тебе достаточно, чтобы расслабиться, но и слишком любопытная, чтобы отвести взгляд.
 
 Ты не признаешь этого.
 
@@ -251429,6 +251431,7 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
 &lt;&lt;ritualResultFrame&gt;&gt;
         &lt;p&gt;Ты строишь костёр больше, чем любая кухонная яма, и называешь лагерь вокруг него. Ты говоришь о праве получить удовольствие там, где это предлагается, дать его без цены, установить имена и претензии на одну ночь и позволить телу иметь то, что оно хочет.&lt;/p&gt;
         &lt;p&gt;Некоторые слушают руками уже друг на друге. Женщина растягивает галстуки на талии охотника и берёт его член в кулак, сильно поглаживая его, пока он засовывает её сиськи через её рубашку. Возле края костра женщина лежит на разбросанной шкуре, в то время как другая стоит на коленях между бедрами, язык работает в медленных мокрых кругах, её пальцы раскручивают другие. Кто-то смеется, низко и тепло, и звук разбивает что-то открытое в толпе.&lt;/p&gt;
+        &lt;&lt;nsfwimg &quot;images/events/after_dark/orgy.webm&quot;&gt;&gt;
         &lt;p&gt;Одежда падает. Кожа ловит свечение костра. Лагерь растворяется в запутанных конечностях и движущихся телах. Молодая женщина сгибается между двумя мужчинами возле древесной кувыры, одна из которых была похоронена глубоко между её ног, в то время как другая трахает её рот, её ногти сгребают голую землю, её приглушенные крики резко острые на темноту. Другой оседлает своего партнера у края костра, катаясь на нем в медленных глубоких ударах, её киска проглатывает его член к корню с каждой каплей её бедер, её влажность бежит по его яйцам. Вторая женщина стоит на коленях за собой, пальцы работают между собственными бедрами, наблюдая.&lt;/p&gt;
         &lt;&lt;if $ritualResult and $ritualResult.id is &quot;freeLove&quot; and $ritualResult.mediaSrc&gt;&gt;
           &lt;&lt;nsfwimg $ritualResult.mediaSrc &quot;Безудержное веселье&quot;&gt;&gt;
