@@ -157579,9 +157579,9 @@ setup.rituals.renderPanel = function (mount, opts) {
               '<div class="ritual-box ritual-reqs"><span class="ritual-section-title">Требуется</span>' + reqHtml + '</div>',
               '<div class="ritual-box ritual-desc"><span class="ritual-section-title">Обряд</span><p>' + esc(selected.description || "") + '</p></div>',
               '<div class="ritual-box ritual-effects"><span class="ritual-section-title">Результат</span>' + effectsHtml + '</div>',
-              '<div class="ritual-box ritual-action-box' + (availability.ok ? '' : ' is-blocked') + '"' + (availability.ok ? '' : ' data-ritual-tip="' + esc(availability.reason) + '" tabindex="0"') + '>',
+              '<div class="ritual-box ritual-action-box"' + ' tabindex="0"' + '>',
                 (setup.lifeRituals?.renderModeBar ? setup.lifeRituals.renderModeBar(selected) : ""),
-                '<button type="button" class="ritual-begin-btn" data-ritual-begin="' + esc(selected.id) + '" ' + (!availability.ok ? "disabled" : "") + '>Начать обряд</button>',
+                '<button type="button" class="ritual-begin-btn" data-ritual-begin="' + esc(selected.id) + '">Начать обряд</button>',
               '</div>',
             '</div>'
           ].join("") : '<div class="ritual-empty-detail">Выберите ритуал слева.</div>',
@@ -207901,7 +207901,7 @@ setup.traditions.syncSessionState = function () {
     else if (status.food < status.foodCost) reason = `Требуется ${status.foodCost} Продовольствие; только ${Math.floor(status.food)} он доступен.`;
     return {
       chip,
-      html: `<section class="tfg-map-block ${status.canTravel ? "is-reachable" : "is-blocked"}">
+      html: `<section class="tfg-map-block "is-reachable"">
         <div class="tfg-map-section-title">Поход</div>
         <dl class="tfg-map-facts">
           <dt>Расстояние</dt><dd>${esc(plural(Number(status.distance) || 0, "tile") + " из лагеря")}</dd>
@@ -231544,7 +231544,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
                       &lt;&lt;elseif _rs.status is &quot;taken&quot;&gt;&gt;
                         &lt;span class=&quot;reform-card-pill is-taken&quot;&gt;Действует&lt;/span&gt;
                       &lt;&lt;elseif _rs.status is &quot;blocked&quot;&gt;&gt;
-                        &lt;span class=&quot;reform-card-pill is-blocked&quot;&gt;Путь закрыт&lt;/span&gt;
+                        &lt;span class=&quot;reform-card-pill&quot;&gt;Открыто&lt;/span&gt;
                       &lt;&lt;elseif _rs.status is &quot;locked&quot;&gt;&gt;
                         &lt;span class=&quot;reform-card-pill is-locked&quot;&gt;Закрыто&lt;/span&gt;
                       &lt;&lt;elseif _rs.status is &quot;insufficient&quot;&gt;&gt;
