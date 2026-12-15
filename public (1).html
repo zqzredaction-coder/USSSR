@@ -43677,6 +43677,7 @@ body[data-ui-passage="Age1_World_Gen_Tier4"] #passages > .passage[data-passage="
 .worldgen-choice,
 .worldgen-option{
   position: relative;
+  overflow: visible;
 }
 
 .worldgen-choice button.macro-button:hover{
@@ -43788,8 +43789,9 @@ body[data-ui-passage="Age1_World_Gen_Tier4"] #passages > .passage[data-passage="
 .worldgen-option:focus-visible .worldgen-tooltip,
 .worldgen-choice:hover .worldgen-tooltip,
 .worldgen-choice:focus-within .worldgen-tooltip{
-  opacity: 1;
-  transform: translate(-50%, 0);
+  opacity: 1 !important;
+  transform: translate(-50%, 0) !important;
+  pointer-events: auto !important;
 }
 
 .worldgen-actions{
@@ -214393,7 +214395,7 @@ setup.traditions.syncSessionState = function () {
         &lt;h2 class=&quot;worldgen-group-title&quot;&gt;Старые иллюстрации&lt;/h2&gt;
       &lt;/div&gt;
       &lt;div class=&quot;worldgen-options worldgen-options--two&quot;&gt;
-        &lt;&lt;if $age1WorldGenLegacyArtMode is &quot;legacy_new&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Старые и новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;legacy_new&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = true, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;worldgen-choice&quot;&gt;&lt;&lt;button &quot;Старые и новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;legacy_new&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = true, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenLegacyArtMode is &quot;legacy_new&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Старые и новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;legacy_new&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = true, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Старые и новые&lt;/strong&gt;&lt;span&gt;Использовать как старые, так и обновлённые иллюстрации.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;worldgen-choice&quot;&gt;&lt;&lt;button &quot;Старые и новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;legacy_new&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = true, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Старые и новые&lt;/strong&gt;&lt;span&gt;Использовать как старые, так и обновлённые иллюстрации.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
         &lt;&lt;if $age1WorldGenLegacyArtMode is &quot;new_only&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Только новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;new_only&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = false, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;<span class="worldgen-tooltip"><strong>Только новые</strong><span>Использовать только обновлённые иллюстрации. Старые арты скрыты.</span></span>&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;worldgen-choice&quot;&gt;&lt;&lt;button &quot;Только новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;new_only&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = false, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;<span class="worldgen-tooltip"><strong>Только новые</strong><span>Использовать только обновлённые иллюстрации. Старые арты скрыты.</span></span>&lt;/span&gt;&lt;&lt;/if&gt;&gt;
       &lt;/div&gt;
     &lt;/section&gt;
@@ -215012,16 +215014,16 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;if _canHelp&gt;&gt;
-    &lt;&lt;button &quot;Помочь им&quot;&gt;&gt;
+    &lt;&lt;button &quot;Отправить помощь — пусть твои запасы работают на дружбу&quot;&gt;&gt;
       &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationNeedState.choice = &quot;help&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_FriendNeed_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;span class=&quot;macro-button disabled&quot; title=&quot;У тебя недостаточно, чтобы отправить эту помощь.&quot;&gt;Помочь им&lt;/span&gt;
+    &lt;span class=&quot;macro-button disabled&quot; title=&quot;У тебя недостаточно, чтобы отправить эту помощь.&quot;&gt;Отправить помощь — пусть твои запасы работают на дружбу&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;&lt;button &quot;Отказаться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отказать — твоё племя важнее чужих проблем&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationNeedState.choice = &quot;refuse&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_FriendNeed_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Найти другой ответ (Мудрость СЛ 15)&quot;&gt;&gt;
+  &lt;&lt;button &quot;Предложить своё тело вместо товаров — ты знаешь, как платить за мир (Мудрость СЛ 15)&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationNeedState.choice = &quot;wisdom&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_FriendNeed_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="Event_Federation_FriendNeed_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3025,1250" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -215178,11 +215180,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Отправить помощь&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отправить помощь — твои запасы спасут чужое племя от голода&quot;&gt;&gt;
     &lt;&lt;run setup.federation.acceptPleaForAid()&gt;&gt;
     &lt;&lt;if $raidV1 and $raidV1.active&gt;&gt;&lt;&lt;goto &quot;Raid_V1_Battle&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;goto &quot;Event_Federation_PleaForAid_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Отказаться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отказать — твоё племя важнее, даже если они умоляют на коленях&quot;&gt;&gt;
     &lt;&lt;run setup.federation.resolvePleaForAidRefusal()&gt;&gt;
     &lt;&lt;goto &quot;Event_Federation_PleaForAid_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -215206,10 +215208,10 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Поддержать набег&quot;&gt;&gt;
+  &lt;&lt;button &quot;Поддержать набег — пусть твоё имя звучит среди воинов, даже если ты не можешь поднять копьё&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationRaidState.choice = &quot;support&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Raid_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Запретить&quot;&gt;&gt;
+  &lt;&lt;button &quot;Запретить — кровь не нужна, когда есть другие способы решить спор&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationRaidState.choice = &quot;forbid&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Raid_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="21" name="Event_Federation_Raid_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3225,1450" size="100,100">&lt;&lt;silently&gt;&gt;
