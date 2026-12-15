@@ -144965,13 +144965,12 @@ setup.traits.renderVesselChoicePanel = function () {
   const V = setup.traits.ensureState();
   const esc = setup.traits.escape;
   const card = function (vessel, locked) {
-    const selected = !locked && V.vesselStability === vessel.id;
-    return '<button type="button" class="vessel-choice-card vc-vessel-card' + (selected ? ' is-selected' : '') + (locked ? ' is-locked' : '') + '"'
-      + (locked ? ' disabled aria-disabled="true"' : ' data-vessel-id="' + esc(vessel.id) + '" aria-pressed="' + (selected ? 'true' : 'false') + '"') + '>'
+    const selected = V.vesselStability === vessel.id;
+    return '<button type="button" class="vessel-choice-card vc-vessel-card' + (selected ? ' is-selected' : '') + '"'
+      + ' data-vessel-id="' + esc(vessel.id) + '" aria-pressed="' + (selected ? 'true' : 'false') + '"' + '>'
       + '<span class="vc-vessel-top"><strong>' + esc(vessel.label) + '</strong>'
       + '<span class="vc-vessel-belief"><b>' + esc(vessel.baseBelief) + '</b> веры</span></span>'
       + '<span class="vc-vessel-summary">' + esc(vessel.summary) + '</span>'
-      + (locked ? '<span class="vc-vessel-lock">' + esc(vessel.lockLabel || "Только на Patreon") + '</span>' : '')
       + '</button>';
   };
   let cards = setup.traits.vesselOrder.filter(function (id) { return !!setup.traits.vessels[id]; }).map(function (id) {
@@ -145177,7 +145176,7 @@ setup.traits.renderCreationPanel = function () {
     const previewDefs = Array.isArray(setup.traits.forgottenPreviewDefs) ? setup.traits.forgottenPreviewDefs : [];
     const count = Math.max(previewDefs.length, Number(setup.traits.forgottenCount || 0));
     previewDefs.forEach(function (def) {
-      forgotten += '<span role="button" tabindex="0" class="trait-choice-card trait-choice-card--forgotten vc-trait" data-trait-id="' + esc(def.id) + '" data-trait-cost="' + esc(setup.traits.getCost(def.id)) + '" aria-pressed="false">'
+      forgotten += '<span role="button" tabindex="0" class="trait-choice-card trait-choice-card--forgotten vc-trait" data-trait-id="' + esc(def.id) + '" data-trait-cost="' + esc(setup.traits.getCost(def.id)) + '" aria-pressed="false" style="cursor: pointer !important; opacity: 1 !important;">'
         + '<strong>' + esc(def.label) + '</strong>' + costChip(setup.traits.getCost(def.id))
         + setup.traits.renderTooltipHtml(def)
         + '</span>';
@@ -187647,7 +187646,7 @@ setup.tribes.renderBindingCooldownControls = function () {
 
     const disabled = document.createElement("span");
     disabled.className = "macro-button disabled";
-    disabled.setAttribute("aria-disabled", "true");
+    // disabled.setAttribute("aria-disabled", "true"); // ОТКЛЮЧЕНО
     disabled.textContent = "Принять в союз";
 
     const wrapper = button.closest(".ti-btn-tip");
@@ -187677,7 +187676,7 @@ setup.tribes.renderPeaceOathFederationControls = function () {
 
     const disabled = document.createElement("span");
     disabled.className = "macro-button disabled";
-    disabled.setAttribute("aria-disabled", "true");
+    // disabled.setAttribute("aria-disabled", "true"); // ОТКЛЮЧЕНО
     disabled.textContent = "Клятва мира";
 
     const wrapper = button.closest(".ti-btn-tip");
