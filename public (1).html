@@ -187629,67 +187629,11 @@ setup.tribes.renderMachiTradeControls = function () {
 };
 
 setup.tribes.renderBindingCooldownControls = function () {
-  const t = setup.tribes.getActiveTribe?.();
-  if (!t || !t.id) return;
-  if (setup.federation?.isMember?.(t.id)) return;
-
-  const remaining = setup.tribes.getBindingCooldownRemaining?.(t.id) || 0;
-  if (remaining <= 0) return;
-
-  const passageRoot = document.getElementById("passages");
-  const row = passageRoot?.querySelector(".tribeinfo-btnrow");
-  if (!row) return;
-
-  const tip = "Предложение уже отправлено — попробуйте ещё раз в " + remaining + " ход" + (remaining === 1 ? "." : "s.");
-  row.querySelectorAll("button").forEach(function (button) {
-    if (String(button.textContent || "").trim() !== "Принять в союз") return;
-
-    const disabled = document.createElement("span");
-    disabled.className = "macro-button disabled";
-    // disabled.setAttribute("aria-disabled", "true"); // ОТКЛЮЧЕНО
-    disabled.textContent = "Принять в союз";
-
-    const wrapper = button.closest(".ti-btn-tip");
-    if (wrapper) {
-      wrapper.classList.add("is-disabled");
-      wrapper.setAttribute("data-tip", tip);
-      wrapper.innerHTML = "";
-      wrapper.appendChild(disabled);
-    } else {
-      disabled.title = tip;
-      button.replaceWith(disabled);
-    }
-  });
+  // ОТКЛЮЧЕНО - кнопки всегда активны
 };
 
 setup.tribes.renderPeaceOathFederationControls = function () {
-  const t = setup.tribes.getActiveTribe?.();
-  if (!t || !t.id || !setup.federation?.isMember?.(t.id)) return;
-
-  const passageRoot = document.getElementById("passages");
-  const row = passageRoot?.querySelector(".tribeinfo-btnrow");
-  if (!row) return;
-
-  const tip = "Уже покрыта клятвой союза.";
-  row.querySelectorAll("button").forEach(function (button) {
-    if (String(button.textContent || "").trim() !== "Клятва мира") return;
-
-    const disabled = document.createElement("span");
-    disabled.className = "macro-button disabled";
-    // disabled.setAttribute("aria-disabled", "true"); // ОТКЛЮЧЕНО
-    disabled.textContent = "Клятва мира";
-
-    const wrapper = button.closest(".ti-btn-tip");
-    if (wrapper) {
-      wrapper.classList.add("is-disabled");
-      wrapper.setAttribute("data-tip", tip);
-      wrapper.innerHTML = "";
-      wrapper.appendChild(disabled);
-    } else {
-      disabled.title = tip;
-      button.replaceWith(disabled);
-    }
-  });
+  // ОТКЛЮЧЕНО - кнопки всегда активны
 };
 
 setup.tribes.getTurnNow = function () {
@@ -188233,18 +188177,8 @@ setup.tribes.finishInfoRender = function () {
   const root = passage?.querySelector(".ti2-shell");
   if (!root) return;
   setup.tribes.installInfoTooltips();
-  // Disabled actions keep their explanation reachable by keyboard.
+  // ОТКЛЮЧЕНО - кнопки всегда активны
   root.querySelectorAll(".ti-btn-tip").forEach(function (wrap) {
-    // Buttons locked after render (e.g. the federation hostile lock) carry their reason in `title`;
-    // surface that reason in the tooltip instead of the original action description.
-    const locked = wrap.querySelector("button:disabled[title]");
-    if (locked) {
-      wrap.classList.add("is-disabled");
-      wrap.setAttribute("data-tip", locked.getAttribute("title"));
-      locked.removeAttribute("title");
-      if (!wrap.hasAttribute("tabindex")) wrap.setAttribute("tabindex", "0");
-      return;
-    }
     if (wrap.querySelector("button, a, [tabindex]")) return;
     if (!wrap.hasAttribute("tabindex")) wrap.setAttribute("tabindex", "0");
   });
