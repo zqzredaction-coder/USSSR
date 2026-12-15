@@ -144303,6 +144303,12 @@ setup.traits.vessels = {
     label: "Отмеченный сосуд",
     baseBelief: 35,
     summary: "Этого сосуда коснулось нечто древнее. Умеренный запас на старте и обычный путь развития."
+  },
+  perfect: {
+    id: "perfect",
+    label: "Идеальный сосуд",
+    baseBelief: 105,
+    summary: "Сосуд, созданный вместить нечто большее, чем человеческая душа. Запас на старте гораздо больше — и ценой ему будет."
   }
 };
 
@@ -144453,6 +144459,16 @@ setup.traits.forgottenPreviewDefs = [
     effect: "Увеличивает предел очков действий на 1."
   }
 ];
+
+/* Unlocked creation: the five forgotten traits are ordinary choices now, not patron previews. */
+setup.traits.defs.well_rounded = setup.traits.forgottenPreviewDefs[0];
+setup.traits.defs.memory_fragments = setup.traits.forgottenPreviewDefs[1];
+setup.traits.defs.favored_beginning = setup.traits.forgottenPreviewDefs[2];
+setup.traits.defs.primeval_architect = setup.traits.forgottenPreviewDefs[3];
+setup.traits.defs.second_breath = setup.traits.forgottenPreviewDefs[4];
+setup.traits.forgottenOrder = ["well_rounded", "memory_fragments", "favored_beginning", "primeval_architect", "second_breath"];
+setup.traits.forgottenTierLabel = "Все пять доступны";
+setup.traits.placeholderCount = 0;
 
 setup.traits.perfectVesselPreview = {
   id: "preview_perfect",
@@ -145049,7 +145065,7 @@ setup.traits.handleCreationVesselSelect = function (card) {
   return true;
 };
 
-setup.traits.placeholderCount = 8;
+setup.traits.placeholderCount = 0;
 setup.traits.forgottenCount = 5;
 
 setup.traits.renderCreationPanel = function () {
@@ -214371,7 +214387,7 @@ setup.traditions.syncSessionState = function () {
   &lt;&lt;set $age1WorldGenDifficulty = _difficulty&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
-&lt;div class=&quot;worldgen-shell worldgen-shell--locked&quot;&gt;
+&lt;div class=&quot;worldgen-shell&quot;&gt;
   &lt;div class=&quot;worldgen-kicker&quot;&gt;Создание мира · Эпоха I&lt;/div&gt;
   &lt;h1 class=&quot;worldgen-title&quot;&gt;Облик мира&lt;/h1&gt;
   &lt;p class=&quot;worldgen-copy&quot;&gt;Выбери условия первой эпохи.&lt;/p&gt;
@@ -214403,9 +214419,10 @@ setup.traditions.syncSessionState = function () {
         &lt;h2 class=&quot;worldgen-group-title&quot;&gt;Богатство земель&lt;/h2&gt;
       &lt;/div&gt;
       &lt;div class=&quot;worldgen-options&quot;&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;Скудные&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-selected is-disabled worldgen-option--patron&quot;&gt;Обычные&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;Богатые&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;&lt;if $age1WorldGenWealth is &quot;scarce&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Скудные&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenWealth = &quot;scarce&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Скудные земли&lt;/strong&gt;&lt;span&gt;Почва бедна: на старте меньше еды и материалов, пустоши быстрее забирают у сада.&lt;/span&gt;&lt;span&gt;Стартовая еда −15%, материалы −15%.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenWealth is &quot;normal&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Обычные&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenWealth = &quot;normal&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Обычные земли&lt;/strong&gt;&lt;span&gt;Сбалансированный старт: ни излишеств, ни лишств.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenWealth is &quot;rich&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Богатые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenWealth = &quot;rich&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Богатые земли&lt;/strong&gt;&lt;span&gt;Щедрая почва: на старте больше еды и материалов, первые планы легко воплощаются.&lt;/span&gt;&lt;span&gt;Стартовая еда +15%, материалы +15%.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenWealth isnot &quot;scarce&quot; and $age1WorldGenWealth isnot &quot;normal&quot; and $age1WorldGenWealth isnot &quot;rich&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Обычные&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenWealth = &quot;normal&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Обычные земли&lt;/strong&gt;&lt;span&gt;Сбалансированный старт: ни излишеств, ни лишств.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
       &lt;/div&gt;
     &lt;/section&gt;
 
@@ -214414,18 +214431,19 @@ setup.traditions.syncSessionState = function () {
         &lt;h2 class=&quot;worldgen-group-title&quot;&gt;Жители&lt;/h2&gt;
       &lt;/div&gt;
       &lt;div class=&quot;worldgen-options worldgen-options--inhabitants&quot;&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;2 племени&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;3 племени&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;4 племени&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-selected is-disabled worldgen-option--patron&quot;&gt;5 племён&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Пять племён&lt;/strong&gt;&lt;span&gt;Обычное начало первой эпохи: вместе с тобой здесь живут ещё пять племён.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;6 племён&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;8 племён&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;&lt;if $age1WorldGenTribes is &quot;2&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;2 племени&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenTribes = &quot;2&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Два племени&lt;/strong&gt;&lt;span&gt;Минимум соседей: тесно, но каждый поход вовне — уже пугающий шаг.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenTribes is &quot;3&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;3 племени&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenTribes = &quot;3&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Три племени&lt;/strong&gt;&lt;span&gt;Небольшой круг соседей: проще читать их намерения и проще держать мир.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenTribes is &quot;4&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;4 племени&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenTribes = &quot;4&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Четыре племени&lt;/strong&gt;&lt;span&gt;Узкий баланс между пустынной и плотной картой: уже есть из чего выбирать.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenTribes is &quot;5&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;5 племён&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenTribes = &quot;5&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Пять племён&lt;/strong&gt;&lt;span&gt;Обычное начало первой эпохи: вместе с тобой здесь живут ещё пять племён.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenTribes is &quot;6&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;6 племён&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenTribes = &quot;6&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Шесть племён&lt;/strong&gt;&lt;span&gt;Плотная карта: больше торговли, больше обид и больше союзников, которых придётся кормить.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenTribes is &quot;8&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;8 племён&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenTribes = &quot;8&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Восемь племён&lt;/strong&gt;&lt;span&gt;Максимум: мир растёт быстрыми скачками, а ваш шатёр — центром всех слухов.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenTribes isnot &quot;2&quot; and $age1WorldGenTribes isnot &quot;3&quot; and $age1WorldGenTribes isnot &quot;4&quot; and $age1WorldGenTribes isnot &quot;5&quot; and $age1WorldGenTribes isnot &quot;6&quot; and $age1WorldGenTribes isnot &quot;8&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;5 племён&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenTribes = &quot;5&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Пять племён&lt;/strong&gt;&lt;span&gt;Обычное начало первой эпохи: вместе с тобой здесь живут ещё пять племён.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
       &lt;/div&gt;
     &lt;/section&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;worldgen-actions&quot;&gt;
-    &lt;&lt;button &quot;Начать эпоху I&quot;&gt;&gt;&lt;&lt;if setup.difficulty and setup.difficulty.getId&gt;&gt;&lt;&lt;run setup.difficulty.getId()&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $age1WorldGenLegacyArtMode is &quot;new_only&quot;&gt;&gt;&lt;&lt;run settings.legacyArtEnabled = false&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;run settings.legacyArtEnabled = true&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;run setup.map.finalizeNpcWorld(setup.map.DEFAULT_NPC_CAMP_COUNT)&gt;&gt;&lt;&lt;goto &quot;START&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button &quot;Начать эпоху I&quot;&gt;&gt;&lt;&lt;if setup.difficulty and setup.difficulty.getId&gt;&gt;&lt;&lt;run setup.difficulty.getId()&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $age1WorldGenLegacyArtMode is &quot;new_only&quot;&gt;&gt;&lt;&lt;run settings.legacyArtEnabled = false&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;run settings.legacyArtEnabled = true&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;run setup.map.finalizeNpcWorld(Number($age1WorldGenTribes ?? 5))&gt;&gt;&lt;&lt;goto &quot;START&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="Age_Check" tags="systemUI hideUIscroll" position="1125,600" size="100,100">&lt;div class=&quot;system-notice-screen&quot;&gt;
   &lt;section class=&quot;system-notice-shell&quot; aria-labelledby=&quot;age-check-title&quot;&gt;
@@ -215007,20 +215025,22 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Просьба&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _amount&gt;&gt; &lt;&lt;print _label&gt;&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;У тебя есть&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _have&gt;&gt;&lt;/span&gt;&lt;/div&gt;
-  &lt;/div&gt;
+  &lt;/div&gt;&lt;br&gt;&lt;br&gt;
+Они просят запас — и ты видишь за этим больше, чем голод. У «&lt;&lt;print _name&gt;&gt;» есть и те, кого можно оставить у тебя на ночь; такое соглашение ясно и для тебя, и для них, — но цена его называть придётся вслух.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj6.webp&quot; &quot;Просьба союзника — и её цена&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;if _canHelp&gt;&gt;
-    &lt;&lt;button &quot;Помочь им&quot;&gt;&gt;
+    &lt;&lt;button &quot;Помочь — и взять в долг одну из них&quot;&gt;&gt;
       &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationNeedState.choice = &quot;help&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_FriendNeed_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;У тебя недостаточно, чтобы отправить эту помощь.&quot;&gt;Помочь им&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;&lt;button &quot;Отказаться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отказать — и не отвлекаться&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationNeedState.choice = &quot;refuse&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_FriendNeed_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Найти другой ответ (Мудрость СЛ 15)&quot;&gt;&gt;
+  &lt;&lt;button &quot;Найти другой ответ (Мудрость СЛ 15) — и предложить себя&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationNeedState.choice = &quot;wisdom&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_FriendNeed_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="Event_Federation_FriendNeed_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3025,1250" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -215728,18 +215748,20 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 
-Как ты отвечаешь на его поступок?
+Как ты отвечаешь на его поступок?&lt;br&gt;&lt;br&gt;
+Он стоит перед тобой — испуганный, признательный, готов подчинись. Ты можешь отдать ему слова, и они будут для него тяжелы; можно отдать товар; а можно и то, что лежало в твоём шатре до этого дня.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj5.webp&quot; &quot;Награда, которую он примет&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Дать ему слова благодарности.&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ADeedRewarded_Words&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Отдать ему слова — и лишь слова&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ADeedRewarded_Words&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;&lt;if _goodsOk&gt;&gt;
-    &lt;&lt;button &quot;Дать ему должное вознаграждение.&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ADeedRewarded_Goods&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button &quot;Дать должное — и больше, если нужно&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ADeedRewarded_Goods&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;Требуется 6 Товаров.&quot;&gt;Дайте ему должное вознаграждение.&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
   &lt;&lt;if _concubines.length &gt; 0&gt;&gt;
-    &lt;&lt;button &quot;Дай ему один из твоих наложников на ночь.&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ADeedRewarded_Concubine&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button &quot;Дай ему одного из наложников — на ночь, без вопросов&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ADeedRewarded_Concubine&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;Требуется назначенная наложница.&quot;&gt;Дай ему один из твоих наложников на ночь.&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
@@ -215831,7 +215853,9 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;&lt;&lt;print _npcName&gt;&gt; Доверие&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;+15&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;&lt;&lt;print _npcName&gt;&gt; Послушание&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;+5&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;&lt;br&gt;&lt;br&gt;
+Дверь шатра закрывается — и его вопрос перестаёт быть вопросом. Ты оставляешь его там, где он сам попросил; утром он выйдет с чуть меньшим умом и большим молчанием.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj3.webp&quot; &quot;Ночь, которую ты отдал ему&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -215997,15 +216021,20 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Когда они начинают, становится ясно, что их слова очень уважительны. Возможно, даже отрепетированы. Но чем дольше они говорят, тем яснее становится их цель. &lt;b&gt;&lt;&lt;print _data.npcName&gt;&gt;&lt;/b&gt; желает взять на себя обязанности &lt;&lt;print setup.aPlaceInCamp.renderDemandedPositionHtml(_data)&gt;&gt;.
 
 Остаётся вопрос: будешь ли ты развлекать эту идею?
+
+&lt;br&gt;&lt;br&gt;
+Ты смотришь на неё дольше, чем собирался. На то, как она держит плечи, на дугу шеи, на складку ткани у бедра, которая уже не решает, где кончается одежда, а начинается тело. Позволь себе на мгновение представить, ладонь её на твоей груди — и как легко было бы просто согласиться.
+&lt;&lt;nsfwimgnew &quot;blowjobs/Alicia_clubblowjob1.mp4&quot; &quot;Соседка предлагает ночь в шатре&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _data&gt;&gt;
-  &lt;&lt;button &quot;Согласиться&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Allow&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Отказать&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Deny&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Принять её — и позволить ей остаться&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Allow&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Отказать — и оставить её в покое&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Deny&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;&lt;if setup.aPlaceInCamp.canProposition(_data)&gt;&gt;
-    &lt;&lt;button &quot;Попросить что-нибудь взамен&quot;&gt;&gt;
+    &lt;&lt;button &quot;Попросить взамен — пусть она сама решит&quot;&gt;&gt;
       &lt;&lt;set _proposition = setup.aPlaceInCamp.startProposition()&gt;&gt;
       &lt;&lt;if _proposition&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Proposition&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
@@ -216149,6 +216178,8 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;&lt;/if&gt;&gt;
 
 &lt;&lt;nsfwimg &quot;images/events/a_place_in_camp/1.webp&quot;&gt;&gt;
+
+&lt;&lt;nsfwimgnew &quot;blowjobs/Alicia_clubblowjob2.mp4&quot; &quot;Ночь после сделки — её тело под твоими руками&quot;&gt;&gt;
 
 &lt;&lt;print setup.escapeHtml(_scene.npcName)&gt;&gt; Направляет тебя вниз. Её ноги распространяются на бедра, и её мокрое тепло принимает твой член в одном медленном спуске.
 
@@ -216449,28 +216480,33 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 &lt;&lt;if _result&gt;&gt;&lt;&lt;print setup.campDispute.resultRowsHtml(_result.rows)&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
+&lt;br&gt;&lt;br&gt;
+Она опускается ближе — и теперь между вами нет уже таблицы с ценами, есть только расстояние, которое она может уменьшить одной пощечиной. Дыхание у неё перерывается; ты слышишь, как оно ловит воздух, когда она ждёт твоего ответа.
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob6.gif&quot; &quot;Она опускается ближе — и ждёт ответа&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if !_view || !_data&gt;&gt;
   &lt;&lt;button &quot;Вернуться к своим обязанностям.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;elseif _view.outcome is &quot;willing&quot; or _view.outcome is &quot;compliant&quot;&gt;&gt;
-  &lt;&lt;button &quot;Продолжить&quot;&gt;&gt;
+  &lt;&lt;button &quot;Продолжить — позволить ей подойти ещё ближе&quot;&gt;&gt;
     &lt;&lt;set _commit = setup.aPlaceInCamp.acceptArrangement(_view.outcome)&gt;&gt;
     &lt;&lt;if _commit&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Arrangement&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;&lt;elseif _view.outcome is &quot;counteroffer&quot;&gt;&gt;
-  &lt;&lt;button &quot;Принять её условия&quot;&gt;&gt;
+  &lt;&lt;button &quot;Принять её условия — и закрыть сделку сразу&quot;&gt;&gt;
     &lt;&lt;set _commit = setup.aPlaceInCamp.acceptArrangement(&quot;counteroffer&quot;)&gt;&gt;
     &lt;&lt;if _commit&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Arrangement&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Отвергнуть её условия&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отвергнуть её условия — и отпустить&quot;&gt;&gt;
     &lt;&lt;set _reject = setup.aPlaceInCamp.rejectCounteroffer()&gt;&gt;
     &lt;&lt;if _reject&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_CounterofferReject&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;&lt;else&gt;&gt;
-  &lt;&lt;button &quot;Отпусти её.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Отпустить её — без сделки&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="Event_Major_ARiteRequested" tags="tent tribal hideUIscroll storyScroll" position="4575,2950" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = setup.aRiteRequested.getCurrentEntry()&gt;&gt;
@@ -216708,12 +216744,14 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 Кажется, её понимание этого предлагаемого средства скорее специфично, чем ты изначально ожидали.
 
-Женщина с уважением ждет твоего решения.
+Женщина с уважением ждет твоего решения.&lt;br&gt;&lt;br&gt;
+Её просьба звучит так, будто она уже знает ответ. Ты слышишь, как она дышит — и понимаешь, что «лечение» здесь и «отказ» стоят одинаково дорого.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj6.webp&quot; &quot;Просьба о «лекарстве» — и то, что за ней стоит&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Установите её просьбу.&quot;&gt;&gt;&lt;&lt;run setup.aSacredRemedy.selectChoice(_entry, &quot;grant&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_ASacredRemedy_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Отказаться от её просьбы.&quot;&gt;&gt;&lt;&lt;run setup.aSacredRemedy.selectChoice(_entry, &quot;refuse&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_ASacredRemedy_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Установите её просьбу — и не оглядываться.&quot;&gt;&gt;&lt;&lt;run setup.aSacredRemedy.selectChoice(_entry, &quot;grant&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_ASacredRemedy_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Отказаться — и оставить её у себя.&quot;&gt;&gt;&lt;&lt;run setup.aSacredRemedy.selectChoice(_entry, &quot;refuse&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_ASacredRemedy_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="Event_Major_ASacredRemedy_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="4975,2950" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = setup.aSacredRemedy.getCurrentEntry()&gt;&gt;
 &lt;&lt;set _result = setup.aSacredRemedy.applyOutcome(_entry)&gt;&gt;
@@ -217308,7 +217346,12 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Ты чувствуешь на себе их взгляды. Ошибаться нельзя, но и сил на жёсткий приказ может не хватить.
 
 Что ты сделаешь?
+
+&lt;br&gt;&lt;br&gt;
+Толпа давит на двух — и ты чувствуешь, что между ними проступает не только обида. Кто-то готов отдать за место у костра больше, чем за слово; кто-то — меньше. Твоё решение определит, чья рука держит шатёр, а чья останется на холоде.
+&lt;&lt;nsfwimgnew &quot;action ass/inspect.webp&quot; &quot;Две стороны у костра — и ожидание решения&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -217323,7 +217366,7 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;&lt;set _entry.campDisputeState.data = _data&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_CampDispute_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Попытаться сгладить всё и не выбирать сторону&quot;&gt;&gt;
+  &lt;&lt;button &quot;Сгладить всё — и оставить обоим место у костра&quot;&gt;&gt;
     &lt;&lt;set _entry.campDisputeState.choice = &quot;abstain&quot;&gt;&gt;
     &lt;&lt;set _entry.campDisputeState.data = _data&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_CampDispute_Result&quot;&gt;&gt;
@@ -217467,23 +217510,25 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 &lt;br&gt;&lt;br&gt;
 
-Что ты делаешь?
+Что ты делаешь?&lt;br&gt;&lt;br&gt;
+Ссора подошла к тому, что уже нельзя разорвать словами. Ты видишь, как они дышат друг на друга, как пальцы сжимаются в кулаки — и понимаешь: твой выбор сейчас решит, кто сегодня ночует в шатре, а кто уходит в холод.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj6.webp&quot; &quot;Ссора у шатра — и выбор вожака&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Попытаться мягко разрулить всё словами&quot;&gt;&gt;
+  &lt;&lt;button &quot;Разрулить всё словами — и разлучить их ласково&quot;&gt;&gt;
     &lt;&lt;set _entry.claimChallengedState.choice = &quot;fine&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Собраться и вынести жёсткое наказание&quot;&gt;&gt;
+  &lt;&lt;button &quot;Вскрыть и наказать публично — чтобы все запомнили&quot;&gt;&gt;
     &lt;&lt;set _entry.claimChallengedState.choice = &quot;punish&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Отступить и сделать вид, что это ниже твоего внимания&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отвернуться — и оставить им поле&quot;&gt;&gt;
     &lt;&lt;set _entry.claimChallengedState.choice = &quot;beneath&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Смутить всех и погасить жар ценой собственной гордости&quot;&gt;&gt;
+  &lt;&lt;button &quot;Смутить всех — и выпить за свой выбор&quot;&gt;&gt;
     &lt;&lt;set _entry.claimChallengedState.choice = &quot;fine&quot;&gt;&gt;
     &lt;&lt;set $mcUsedBodyForPeace = ($mcUsedBodyForPeace ?? 0) + 1&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_ClaimChallenged_Resolve&quot;&gt;&gt;
@@ -218998,14 +219043,16 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 &lt;&lt;nsfwimgnew &quot;images/events/female_love/scene0.png&quot;&gt;&gt;
 
-Их движения медленные, исследующие и совершенно лишенные невинности. Пальцы прослеживают изгибы тяжелой, привязанной к воде груди, и рты находят чувствительные шеи, вытягивая хныканья, которые четко переносятся в ночном воздухе.
+Их движения медленные, исследующие и совершенно лишенные невинности. Пальцы прослеживают изгибы тяжелой, привязанной к воде груди, и рты находят чувствительные шеи, вытягивая хныканья, которые четко переносятся в ночном воздухе.&lt;br&gt;&lt;br&gt;
+Они уже умеют делиться — и теперь твой выбор: подойти и стать частью, или оставить им их ритм. Оба пути закончатся одинаково долго, но запахом разным.
+&lt;&lt;nsfwimgnew &quot;group%20%20bj/MrMorin_lunchblowbang2.mp4&quot; &quot;Три человека у одного огня — и граница, которую ты сам ставишь&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-&lt;&lt;link &quot;Подойти ближе&quot; &quot;Event_Major_Female_Love_Threesome&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Подойти ближе — и войти в них&quot; &quot;Event_Major_Female_Love_Threesome&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 
-  &lt;&lt;link &quot;Пусть они развлекаются&quot; &quot;Event_Female_Love_Solo&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+  &lt;&lt;link &quot;Оставить их — пусть идёт их ритм&quot; &quot;Event_Female_Love_Solo&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="77" name="Event_Major_Female_Love_Threesome" tags="darkforest tribal hideUIscroll storyScroll" position="2700,1350" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
 &lt;&lt;set _ev = _entry ? _entry.event : null&gt;&gt;
@@ -219078,7 +219125,9 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 Негласный вопрос задерживается в воздухе.
 
-Ты смотришь на нее на мгновение, затем начинаешь отвечать на своем языке, доверяя, что она может понять твои слова почти так же хорошо, как ты можешь понять её.
+Ты смотришь на нее на мгновение, затем начинаешь отвечать на своем языке, доверяя, что она может понять твои слова почти так же хорошо, как ты можешь понять её.&lt;br&gt;&lt;br&gt;
+Она дрожит под одеялом — и ты сидишь рядом дольше, чем нужно, потому что у тебя нет другого выхода. Её ладонь на твоём запястье — ни тёплая, ни холодная, — а между вами уже не остаётся разницы между «заботой» и «собой».
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj5.webp&quot; &quot;Лихорадка — и рука, которая ищет твою&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -219233,19 +219282,24 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Но амбиции — это одно. Результаты — другое.
 
 Вопрос теперь в том, готовы ли ты дать им то, что им нужно попробовать.
+
+&lt;br&gt;&lt;br&gt;
+Она говорит о порядке в работе — и ты слышишь под словами другое: о том, что она готова отдать тебе не только своё время. Твоё решение будет оценено не как распоряжение, а как то, что ты сделал с ней сам — здесь и сейчас.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj3.webp&quot; &quot;Предложение Спутника — и то, что под ним&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _data&gt;&gt;
   &lt;&lt;if _canApprove&gt;&gt;
-    &lt;&lt;button &quot;Разрешить&quot;&gt;&gt;
+    &lt;&lt;button &quot;Разрешить — и позволить ей войти ближе&quot;&gt;&gt;
       &lt;&lt;if setup.followersProposal.setChoice(&quot;approve&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_FollowersProposal_Result&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;Требуется не менее 10 товаров&quot;&gt;Дайте идти вперёд — требуется 10 товаров&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;&lt;button &quot;Отказаться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отказаться — но оставить дверь приоткрытой&quot;&gt;&gt;
     &lt;&lt;run setup.followersProposal.setChoice(&quot;refuse&quot;)&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_FollowersProposal_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -219378,17 +219432,19 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 Ты можешь говорить. Напомнишь им, что они собой представляют друг другу, и что ждет снаружи кольца света.
 
-Или ты можешь позволить напряжению гореть, пока оно не станет его собственным ответом, и принять то, что с ним нужно.
+Или ты можешь позволить напряжению гореть, пока оно не станет его собственным ответом, и принять то, что с ним нужно.&lt;br&gt;&lt;br&gt;
+Раскол уже давит на людей — и на то, как они будут делиться теплом. Держать их вместе — значит брать за это ответственность; отпустить — значит принять, что после ночи у одного из них не будет тёплого места.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj2.webm&quot; &quot;Раскол — и ночь, которую решает тот, кто держит шатёр&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;Постараться держать их вместе&quot;&gt;&gt;
+  &lt;&lt;button &quot;Держать их вместе — пока оба согласны&quot;&gt;&gt;
     &lt;&lt;set $frayingChoice = &quot;hold&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_FrayingBonds_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Смириться с расколом&quot;&gt;&gt;
+  &lt;&lt;button &quot;Позволить расколу пройти до конца&quot;&gt;&gt;
     &lt;&lt;set $frayingChoice = &quot;accept&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_FrayingBonds_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -219747,16 +219803,18 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Халона&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;Что думаешь, $user?&lt;/span&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;br&gt;&lt;br&gt;
+Она смотрит на тебя — и в этой тишине уже больше, чем в её словах о звёздах. Ты можешь ответить тем же и остаться с ней под небом; можно сказать о свете и уйти — но ночь тогда останется за её спиной.
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob4.gif&quot; &quot;Халона у огня — и ответ, который ещё не сказан&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Звёзды прекрасны&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Звёзды прекрасны — и я бы остался рядом&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_HeartToHeart_StarsBeautiful&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Звезды – это всего лишь свет&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Это просто свет — и ничего больше&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_HeartToHeart_StarsOnlyLights&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="89" name="Event_Major_HeartToHeart_Silent" tags="tribal hideUIscroll hub_earlytribal_night storyScroll" position="3300,1850" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -219952,16 +220010,18 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Халона&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;Для тебя.&lt;/span&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;br&gt;&lt;br&gt;
+Она садится рядом — так близко, что ты чувствуешь, как под тканью её дыхание ровное и тёплое. Между вами больше нет вопросов: есть только тишина, в которой ночь сама предлагает следующий шаг.
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob10.gif&quot; &quot;Рядом — и тишина, которая решает за обоих&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Уговорить её остаться&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Уговорить её остаться — и не отпускать&quot;&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_HeartToHeart_UrgeStay&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Промолчать&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Промолчать — пусть тишина продолжится&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_HeartToHeart_Silent&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="91" name="Event_Major_HeartToHeart_StarsBeautiful" tags="tribal hideUIscroll hub_earlytribal_night storyScroll" position="2700,1850" size="100,100">&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
@@ -220831,12 +220891,17 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Никто не отказывается работать прямо. Все просто ждут, когда кто-то другой начнёт, или все остальные примут свой способ сделать это.
 &lt;&lt;else&gt;&gt;
 Вопрос, находящийся на рассмотрении лагеря, больше не может быть благополучно восстановлен.
+
+&lt;br&gt;&lt;br&gt;
+Толпа — это тело, которое можно вести двумя способами: удержать за плечи и перенаправить, или дать ей разойтись. Ты чувствуешь сквозь шум запах дыма, кожи и пота — и понимаешь, что люди рядом уже ждут, чем закончится этот спор.
+&lt;&lt;nsfwimgnew &quot;group%20%20bj/MrMorin_lunchblowbang3.mp4&quot; &quot;Много рук вокруг одного костра — и выбор, кто останется первым&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 &lt;&lt;if _state&gt;&gt;&lt;div class=&quot;hub-buttons&quot;&gt;
-&lt;&lt;button &quot;Нарисовать готовые руки вместе.&quot;&gt;&gt;&lt;&lt;set _state.option = &quot;charisma&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ManyHandsNoMaster_Charisma&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;&lt;button &quot;Оставить их на свой путь.&quot;&gt;&gt;&lt;&lt;set _state.option = &quot;autonomy&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ManyHandsNoMaster_Autonomy&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;&lt;button &quot;Поставить одного из них во главе.&quot;&gt;&gt;&lt;&lt;set _state.option = &quot;order&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ManyHandsNoMaster_Order&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;&lt;button &quot;Собрать их вокруг себя — и удержать, пока одна не сорвётся.&quot;&gt;&gt;&lt;&lt;set _state.option = &quot;charisma&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ManyHandsNoMaster_Charisma&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;&lt;button &quot;Оставить их — пусть решают, кому принадлежать.&quot;&gt;&gt;&lt;&lt;set _state.option = &quot;autonomy&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ManyHandsNoMaster_Autonomy&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;&lt;button &quot;Поставить одного во главе — и остальных под его прикрытием.&quot;&gt;&gt;&lt;&lt;set _state.option = &quot;order&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_ManyHandsNoMaster_Order&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Вернуться к своим обязанностям.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="105" name="Event_Major_ManyHandsNoMaster_Autonomy" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3300,2950" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
 &lt;&lt;if !_entry and $eventQueue and $eventQueue.length&gt;&gt;&lt;&lt;set _entry = $eventQueue.find(e =&gt; e &amp;&amp; String(e.id ?? &quot;&quot;) === &quot;major_tradition_many_hands_no_master&quot;) ?? null&gt;&gt;&lt;&lt;if _entry&gt;&gt;&lt;&lt;set $currentEvent = _entry&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -220887,7 +220952,9 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 И, похоже, они были в равной степени свободны, чтобы оставить это без внимания.
 &lt;&lt;/if&gt;&gt;
 
-&lt;&lt;if _state and _state.materialChange &lt; 0&gt;&gt;&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Потери&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print Math.abs(_state.materialChange)&gt;&gt; &lt;&lt;if _state.materialType is &quot;food&quot;&gt;&gt;Еда&lt;&lt;else&gt;&gt;Материалы&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if _state and _state.materialChange &lt; 0&gt;&gt;&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Потери&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print Math.abs(_state.materialChange)&gt;&gt; &lt;&lt;if _state.materialType is &quot;food&quot;&gt;&gt;Еда&lt;&lt;else&gt;&gt;Материалы&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;br&gt;&lt;br&gt;
+Они уходят в разные стороны — и ты слышишь, как за спиной кто-то смеётся слишком громко. Сегодня никто не решает за них; завтра их запах всё равно не выветрит.
+&lt;&lt;nsfwimgnew &quot;action ass/inspect.webp&quot; &quot;Рассеянные силуэты у костра&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Пусть они уберут свой собственный беспорядок.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="106" name="Event_Major_ManyHandsNoMaster_Charisma" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3200,2950" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
@@ -220941,7 +221008,9 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Кажется, свободная командная структура твоего лагеря имеет свои издержки.
 &lt;&lt;/if&gt;&gt;
 
-&lt;&lt;if _state and _state.materialChange &gt; 0&gt;&gt;&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Прибыль&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _state.materialChange&gt;&gt; &lt;&lt;if _state.materialType is &quot;food&quot;&gt;&gt;Еда&lt;&lt;else&gt;&gt;Материалы&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;&lt;elseif _state and _state.materialChange &lt; 0&gt;&gt;&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Потери&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print Math.abs(_state.materialChange)&gt;&gt; &lt;&lt;if _state.materialType is &quot;food&quot;&gt;&gt;Еда&lt;&lt;else&gt;&gt;Материалы&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if _state and _state.materialChange &gt; 0&gt;&gt;&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Прибыль&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _state.materialChange&gt;&gt; &lt;&lt;if _state.materialType is &quot;food&quot;&gt;&gt;Еда&lt;&lt;else&gt;&gt;Материалы&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;&lt;elseif _state and _state.materialChange &lt; 0&gt;&gt;&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Потери&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print Math.abs(_state.materialChange)&gt;&gt; &lt;&lt;if _state.materialType is &quot;food&quot;&gt;&gt;Еда&lt;&lt;else&gt;&gt;Материалы&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;br&gt;&lt;br&gt;
+Она сближается — и ты чувствуешь, как её пальцы находят твою руку, не спрашивая. Следует за этим тишина, в которой каждый из нас уже знает, чем закончится ночь.
+&lt;&lt;nsfwimgnew &quot;group%20%20bj/MrMorin_lunchblowbang2.mp4&quot; &quot;Слияние в кружке — и то, что остаётся между ними&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Пусть лагерь разберется с остальными.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="107" name="Event_Major_ManyHandsNoMaster_Order" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3400,2950" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
@@ -222809,16 +222878,18 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 Родители выглядят нетерпеливыми. Дочь где-то между растерянным и ухмыляющимся.
 
-Что ты делаешь?
+Что ты делаешь?&lt;br&gt;&lt;br&gt;
+Огонь стоит низко, и круг вокруг него уже слишком тесен, чтобы остаться чужим. Ты понимаешь: отказ — это тоже выбор, и он будет не легче.
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob6.gif&quot; &quot;Огонь обряда — и круг, в который нельзя не войти&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Отказаться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отказаться — и уйти до обряда&quot;&gt;&gt;
     &lt;&lt;run setup.gallery &amp;&amp; setup.gallery.recordVariation &amp;&amp; setup.gallery.recordVariation(&quot;events_moon_rite&quot;, &quot;refuse&quot;, { refused: true })&gt;&gt;
     &lt;&lt;endMajorEvent&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Согласиться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Согласиться — и пройти обряд до конца&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_MoonRite_FirstCheck&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="117" name="Event_Major_MoonRite_FinalCheck" tags="tribal hideUIscroll storyScroll tent" position="2700,1750" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -222923,6 +222994,8 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;/div&gt;
 
 &lt;&lt;nsfwimgnew &quot;images/events/moon_rite/first1.png&quot;&gt;&gt;
+
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob10.gif&quot; &quot;Обряд — первая волна&quot;&gt;&gt;
 
 Первая волна «благословения» приближается. Ты поддерживаешь свою божественную выносливость. И волнение родителей, кажется, растет с каждым движением
 &lt;&lt;else&gt;&gt;
@@ -224578,20 +224651,25 @@ Quest spawn + NPC presence checks =========================== */
 К лучшему или худшему.
 
 Единственный вопрос, который остаётся, это то, что ты намерен с этим делать.
+
+&lt;br&gt;&lt;br&gt;
+Второй стоит слишком близко к тому, кто обиделся — и ты видишь, что его уверенность уже перешла в упрямство. Твоё слово сейчас может удержать его у поста или отправить к себе в шатёр, и он это почувствует сразу.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj3.webp&quot; &quot;Уверенность второго — и то, что под ней&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _data&gt;&gt;
-  &lt;&lt;button &quot;Подтвердить назначение&quot;&gt;&gt;
+  &lt;&lt;button &quot;Подтвердить — и пустить его в дело&quot;&gt;&gt;
     &lt;&lt;set _entry.secondsFavorState.choice = &quot;approval&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_SecondsFavor_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Отменить назначение&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отозвать — но не сдать&quot;&gt;&gt;
     &lt;&lt;set _entry.secondsFavorState.choice = &quot;rescind&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_SecondsFavor_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Снять обоих с должностей&quot;&gt;&gt;
+  &lt;&lt;button &quot;Снять обоих — и решить, кого оставить рядом&quot;&gt;&gt;
     &lt;&lt;set _entry.secondsFavorState.choice = &quot;revoke&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_SecondsFavor_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -224901,19 +224979,21 @@ Quest spawn + NPC presence checks =========================== */
 &lt;/div&gt;
 
 Ты подчиняешься разгневанной женщине.
-&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;&lt;br&gt;&lt;br&gt;
+Её пальцы не отпускают запястье — маленькие, твёрдые, держащие сильнее, чем должно быть. Рядом, в глубине шатра, лежат её вещи: зеркальце, кусок ткани, зуб на шнурке. До утра между вами уже не останется ничего, кроме дыхания.
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob4.gif&quot; &quot;Рука на запястье — и шатёр без свидетелей&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
 &lt;&lt;if not _npcAlive&gt;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Не вмешиваться&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Не вмешиваться — позволить ей решить самой&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;run setup.gallery?.recordBranch?.(&quot;halona_day_after&quot;, &quot;tiksi_dead_continue&quot;)&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_TheDayAfter_LetTheSituationContinue&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Остановить её&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Остановить её — и взять то, что она предлагает&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;run setup.gallery?.recordBranch?.(&quot;halona_day_after&quot;, &quot;tiksi_dead_stop&quot;)&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_TheDayAfter_StopHer&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
@@ -224974,17 +225054,19 @@ Quest spawn + NPC presence checks =========================== */
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Халона&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;Есть ещё кое-что, что ты хочешь? Мы с братом можем работать. Мы можем внести двойной вклад в то, что делают другие твои люди, если это то, что нужно.&lt;/span&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;br&gt;&lt;br&gt;
+Шатёр закрывается позади — и мир сужается до её дыхания, до запаха дыма и кожи, до того, как её пальцы находит твою грудь. Слова о «награде» уже звучат иначе: она просит не подарка, а ночи.
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob10.gif&quot; &quot;Ночь в шатре — она уже согласилась&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Ничего&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Ничего — и остаться до утра&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;run setup.gallery?.recordBranch?.(&quot;halona_day_after&quot;, &quot;tiksi_alive_nothing&quot;)&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_TheDayAfter_Nothing&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Ты&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Взять её — здесь и сейчас&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;run setup.gallery?.recordBranch?.(&quot;halona_day_after&quot;, &quot;tiksi_alive_you&quot;)&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_TheDayAfter_You&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
@@ -225449,17 +225531,19 @@ Quest spawn + NPC presence checks =========================== */
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Халона&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;Почему?&lt;/span&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;br&gt;&lt;br&gt;
+Её «Почему?» звучит как попытка держаться за последнее — и ты чувствуешь, что она уже готова идти до конца. Ответить честно здесь проще, чем в любом другом шатре, где слишком много свидетелей.
+&lt;&lt;nsfwimgnew &quot;blowjobs/blowjob11.gif&quot; &quot;Она ждёт честного ответа&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Тебе не нужна награда&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Награда не нужна — останься у неё&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;run setup.gallery?.recordBranch?.(&quot;halona_day_after&quot;, &quot;tiksi_dead_no_reward&quot;)&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_TheDayAfter_NoReward&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Ты её не хочешь&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Сказать, что не хочешь — и уйти&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;run setup.gallery?.recordBranch?.(&quot;halona_day_after&quot;, &quot;tiksi_dead_reject&quot;)&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_TheDayAfter_Reject&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
@@ -226168,12 +226252,14 @@ Quest spawn + NPC presence checks =========================== */
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Томазо Веллари&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;«Просто скажи слово, и мой караван откроется для твоего удовольствия от просмотра».&lt;/span&gt;
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;&lt;br&gt;&lt;br&gt;
+Томазо улыбается — и это улыбка человека, который уже знал, чем закончится разговор. За его спиной, в тени тележки, стоит женщина; он подаёт ей знак, и она уходит в сторону, не обращая внимания. Торговля — это не только товар.
+&lt;&lt;nsfwimgnew &quot;blowjobs/Jackoral_Fem.mp4&quot; &quot;Караван продаёт и то, что не лежит в ящиках&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
-&lt;&lt;button &quot;Торговать с Томазо&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Trade&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;&lt;button &quot;Прогнать его&quot;&gt;&gt;&lt;&lt;run setup.tomaso.sendAway()&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;&lt;button &quot;Убейте его и захватите караван.&quot;&gt;&gt;&lt;&lt;run setup.tomaso.kill()&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;&lt;button &quot;Торговать с Томазо — и смотреть, что он положит в руки&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Trade&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;&lt;button &quot;Прогнать его — и отвергнуть его ухмылку&quot;&gt;&gt;&lt;&lt;run setup.tomaso.sendAway()&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;&lt;button &quot;Убить его и занять караван — и всё, что с ним.&quot;&gt;&gt;&lt;&lt;run setup.tomaso.kill()&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="167" name="Event_Major_Tomaso_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="2900,1050" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _v = setup.tomaso.visit()&gt;&gt;
 &lt;&lt;if _v and _v.outcome is &quot;services&quot;&gt;&gt;&lt;&lt;run setup.tomaso.applyServicesReward()&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -226527,17 +226613,22 @@ Quest spawn + NPC presence checks =========================== */
 Они, кажется, больше заинтересованы в весе монеты, чем в весе копья… на данный момент. Невысказанное «на данный момент» висит в воздухе между тобой, ощутимая угроза.
     &lt;br&gt;&lt;br&gt;
 Они выкладывают свои изделия — предметы из резного дерева и тканого тростника, незнакомые и инопланетные в утреннем свете. Их руки двигаются с тренированной заботой, но их глаза никогда не прекращают их оценку, наблюдая за твоим лицом для мерцания эмоций, твои руки для малейшего намека на предательство. Одно резкое слово, жест слишком быстро, и этот тихий бартер может разбиться в тест на нервы, где значение измеряется в крови.
-  &lt;&lt;/if&gt;&gt;
+  
+&lt;br&gt;&lt;br&gt;
+Торговля — только половина стола. Ты смотришь на их женщин: на то, как они стоят в стороне и держатся за руки, — и понимаешь, что цена здесь может быть названа не только товаром. Оно это всплывёт само: одно слово «жена» в нужный момент делает любую цифру разговором.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj2.webm&quot; &quot;Женщины в стороне — и цена договора&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Тщательно обговорить условия (Хозяйственность)&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Тщательно обговорить условия — включая женщин&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set _entry.tradeState.choice = &quot;stew&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_TribeTrade_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Расположить их к себе (Обаяние)&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Расположить их к себе — и взять то, что они предложат&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set _entry.tradeState.choice = &quot;cha&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_TribeTrade_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -226555,7 +226646,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
     &lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
 
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Простой обмен (без проверки)&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Простой обмен — без проверок, за всё, что есть&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set _entry.tradeState.choice = &quot;base&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_TribeTrade_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -226943,25 +227034,30 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
     &lt;p&gt;Незнакомец входит в твой лагерь под наблюдением, в сопровождении двух жестких воинов, которые останавливаются прямо за пределами диапазона копья.&lt;/p&gt;
     &lt;p&gt;Посланник поднимает свои пустые руки, прежде чем требовать еды, материалов и товаров. В обмен он обещает, что его племя не вернется с большей силой.&lt;/p&gt;
     &lt;p&gt;Он говорит с уверенностью человека, который считает, что у тебя мало выбора.&lt;/p&gt;
-  &lt;&lt;/if&gt;&gt;
+  
+&lt;br&gt;&lt;br&gt;
+Гонец улыбается — и эта улыбка уже платит тебе за умолчание. Ты смотришь на его руки, на поводок, на то, как он дышит, — и понимаешь: «уступить» здесь означает не только товары. Он ждёт, что ты назовёшь цену, и уже расставил, куда его поставят.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj5.webp&quot; &quot;Улыбка гонца — и цена уступки&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;&lt;&lt;/nobr&gt;&gt;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;if _canGiveIn&gt;&gt;
-    &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Уступить&lt;/span&gt;&quot;&gt;&gt;
+    &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Уступить — и принять всё, что он придёт предлагать&lt;/span&gt;&quot;&gt;&gt;
       &lt;&lt;set _entry.tributeState.choice = &quot;give_in&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_Major_TribeTribute_Resolve&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;span class=&quot;macro-button disabled&quot; title=&quot;Prideful requires 25 Belief to swallow submission. You have &lt;&lt;print Number($belief ?? 0)&gt;&gt;.&quot;&gt;&lt;span class=&#39;choice-text&#39;&gt;Уступить&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;macro-button disabled&quot; title=&quot;Prideful requires 25 Belief to swallow submission. You have &lt;&lt;print Number($belief ?? 0)&gt;&gt;.&quot;&gt;&lt;span class=&#39;choice-text&#39;&gt;Уступить — и принять всё, что он придёт предлагать&lt;/span&gt;&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
 
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Отказаться&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Отказаться — и показывать зубы&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set _entry.tributeState.choice = &quot;refuse&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_TribeTribute_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Убить гонца&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Убить гонца — и объявить осаду&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;set _entry.tributeState.choice = &quot;kill_messenger&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_TribeTribute_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -228476,9 +228572,9 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;&lt;if _scene.valid&gt;&gt;
   &lt;&lt;set _aName = _scene.aName&gt;&gt;
   &lt;&lt;set _bName = _scene.bName&gt;&gt;
-  &lt;&lt;set _choiceA = setup.whoSleepsBesideYou.choiceLabel(&quot;Проведите ночь с &quot; + _aName + &quot;.&quot;)&gt;&gt;
-  &lt;&lt;set _choiceB = setup.whoSleepsBesideYou.choiceLabel(&quot;Проведите ночь с &quot; + _bName + &quot;.&quot;)&gt;&gt;
-  &lt;&lt;set _choiceBoth = setup.whoSleepsBesideYou.choiceLabel(&quot;Зачем выбирать?&quot;)&gt;&gt;
+  &lt;&lt;set _choiceA = setup.whoSleepsBesideYou.choiceLabel(&quot;Проведите ночь с &quot; + _aName + &quot; — и отдайте ей первую ночь.&quot;)&gt;&gt;
+  &lt;&lt;set _choiceB = setup.whoSleepsBesideYou.choiceLabel(&quot;Проведите ночь с &quot; + _bName + &quot; — и отдайте ей первую ночь.&quot;)&gt;&gt;
+  &lt;&lt;set _choiceBoth = setup.whoSleepsBesideYou.choiceLabel(&quot;Зачем выбирать? — оба останутся.&quot;)&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 
@@ -228549,7 +228645,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 Молчание тянется ещё на мгновение. Ни одна женщина, похоже, не желает быть первой, кто уйдет.
 
 В конце концов, оба смотрят на тебя.
+
+&lt;br&gt;&lt;br&gt;
+Между ними нет ни костра, ни огня — только теснота шатра и то, что обе уже согласились на ночь. Можно выбрать, кто останется первой; можно и обоим — если хватит на то, что выдержат до утра.
+&lt;&lt;nsfwimgnew &quot;blowjobs/Alicia_clubblowjob2.mp4&quot; &quot;Две женщины — и один шатёр, где решают не словами&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -229005,15 +229106,17 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 Этого достаточно ясно.
 
-Довести её до весны, не превращая все это в другую борьбу, будет трудной частью.
+Довести её до весны, не превращая все это в другую борьбу, будет трудной частью.&lt;br&gt;&lt;br&gt;
+Вода держит её тело, а между вами уже нет никакой стенки — только тепло, пар и решение, которое надо принять до того, как стынет сад. Ты можешь дать ей время; можно и осмотреться — если она не отвернётся.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj2.webm&quot; &quot;Купальня — и выбор, как долго остаться&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Настоять на своём&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Настоять на своём — и не отпускать&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_WildlingBath_Force&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Проявить терпение&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Проявить терпение — пусть выберет она&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_WildlingBath_Patient&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="205" name="Event_Major_WildlingBath_Force" tags="hideUIscroll tribal storyScroll woods" position="3275,2725" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -229342,6 +229445,8 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 Это продолжается какое-то время. Время от времени она тихо вздыхает, кажется, медленно поселяется в нем, возможно, даже начинает наслаждаться собой.
 
 &lt;&lt;nsfwimgnew &quot;images/events/bath/ne2.png&quot;&gt;&gt;
+
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj2.webm&quot; &quot;Вода — и рука, которая тянет вниз&quot;&gt;&gt;
 
 Наконец, когда ты чувствуешь, что проделал адекватную работу, ты отпустил её. Растягиваясь, ты отводишь её в сторону и начинаешь подниматься. Ты должен вернуться в лагерь. Ещё есть над чем работать.
 
@@ -230097,19 +230202,21 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
       &lt;span class=&quot;label&quot;&gt;&lt;&lt;print _label&gt;&gt; + бросок d20, сложность&lt;/span&gt;
       &lt;span class=&quot;value&quot;&gt;&lt;&lt;print _total&gt;&gt; / &lt;&lt;print _dc&gt;&gt;&lt;/span&gt;
     &lt;/div&gt;
-  &lt;/div&gt;
+  &lt;/div&gt;&lt;br&gt;&lt;br&gt;
+Женщины сидят у костра — и между вами нет никакой стены, кроме того, что ты принёс. Одна из их глаз смотрит на тебя так, будто уже решила, что ночь — это твоя воля.
+&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj5.webp&quot; &quot;Женщины у костра — и выбор, который ты сделаешь&quot;&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
   &lt;&lt;if _success&gt;&gt;
 
-    &lt;&lt;button &quot;Взять желаемое&quot;&gt;&gt;
+    &lt;&lt;button &quot;Взять желаемое — и не спрашивать, что ей нужно&quot;&gt;&gt;
       &lt;&lt;set $whispersChoice = &quot;take&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
 
-    &lt;&lt;button &quot;Предложишь им присоединиться к своему племени&quot;&gt;&gt;
+    &lt;&lt;button &quot;Предложить им вступить — и оставить выбор им&quot;&gt;&gt;
       &lt;&lt;set $whispersChoice = &quot;join&quot;&gt;&gt;
       &lt;&lt;goto &quot;Event_SmallTracks_Resolution&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
@@ -251950,8 +252057,9 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
 
 &lt;&lt;set $pops = 1&gt;&gt;
 &lt;&lt;set $settlements = 0&gt;&gt;
-&lt;&lt;set $resources = 20&gt;&gt;
-&lt;&lt;set $food = 91&gt;&gt;
+&lt;&lt;set _wealthScale = ({&quot;scarce&quot;: 0.85, &quot;normal&quot;: 1, &quot;rich&quot;: 1.15})[String($age1WorldGenWealth ?? &quot;normal&quot;)] ?? 1&gt;&gt;
+&lt;&lt;set $food = Math.round(91 * _wealthScale)&gt;&gt;
+&lt;&lt;set $resources = Math.round(20 * _wealthScale)&gt;&gt;
 &lt;&lt;set $goods = 2&gt;&gt;
 &lt;&lt;set $playerMilStr = 0&gt;&gt;
 &lt;&lt;set $defended = 0&gt;&gt;
