@@ -192714,7 +192714,7 @@ setup.openCraftFilter = function (filterKey) {
   const LAKE_Y = 4;
   const LEGACY_LAKE = { x: 4, y: 2 };
   const lakeTile = () => (setup.map?.isLegacyMap?.() ? LEGACY_LAKE : { x: LAKE_X, y: LAKE_Y });
-  const lakeObjective = () => "Использовать экспедицию на клетке " + lakeTile().x + ", " + lakeTile().y + " для поиска берегов озера.";
+  const lakeObjective = () => "Отправить экспедицию на клетку " + lakeTile().x + ", " + lakeTile().y + " и обследовать берег озера.";
 
   function V() {
     return (typeof State !== "undefined" && State.variables) ? State.variables : {};
@@ -192758,7 +192758,7 @@ setup.openCraftFilter = function (filterKey) {
         tags: ["Material", "Quest"],
         tier: 4,
         tradeable: false,
-        desc: "Мутное скопление корней белой водяной лилии собралось для лекарства Мораг.",
+        desc: "Пучок корней белой водяной лилии, собранный для лекарства Мораг.",
         stackable: true
       };
     }
@@ -192766,12 +192766,12 @@ setup.openCraftFilter = function (filterKey) {
     if (!setup.inventory.db[POULTICE_ID]) {
       setup.inventory.db[POULTICE_ID] = {
         id: POULTICE_ID,
-        name: "Одикая Поултис",
+        name: "Припарка для Дикарки",
         icon: "images/items/quest/wildlingpoultice.png",
         tags: ["Material", "Quest"],
         tier: 4,
         tradeable: false,
-        desc: "Горькая прививка, приготовленная для лихорадки одичалого. Она не имеет обычной пользы.",
+        desc: "Горькая припарка, приготовленная от лихорадки Дикарки. Для обычного лечения она не годится.",
         stackable: true
       };
     }
@@ -192785,14 +192785,14 @@ setup.openCraftFilter = function (filterKey) {
     if (!setup.crafting.recipes[POULTICE_ID]) {
       setup.crafting.recipes[POULTICE_ID] = {
         id: POULTICE_ID,
-        name: "Одикая Поултис",
+        name: "Припарка для Дикарки",
         output: { id: POULTICE_ID, qty: 1 },
         ingredients: [
           { type: "item", id: ROOT_ID, amt: 1, label: "Корневое скопление" },
           { type: "stat", key: "food", amt: 40, label: "Еда" }
         ],
         tags: ["Material", "Quest"],
-        desc: "Лихорадка Мораг, сделанная из все ещё водных корней и драгоценных продуктов питания."
+        desc: "Лекарство Мораг: корни водяной лилии и драгоценная еда."
       };
     }
   } catch (e) {}
@@ -192812,8 +192812,8 @@ setup.openCraftFilter = function (filterKey) {
     if (!quest) {
       quest = {
         id: QUEST_ID,
-        name: "Все ещё водяные корни",
-        desc: "Мораг нуждается в корнях от широких белых лилий, которые растут вдоль тихих краев великого озера.",
+        name: "Корни стоячей воды",
+        desc: "Мораг нужны корни белых лилий, растущих вдоль тихих берегов большого озера.",
         objective: lakeObjective(),
         status: "active",
         targetX: lakeTile().x,
@@ -192823,8 +192823,8 @@ setup.openCraftFilter = function (filterKey) {
       };
       v.quests.push(quest);
     } else {
-      quest.name = "Все ещё водяные корни";
-      quest.desc = "Мораг нуждается в корнях от широких белых лилий, которые растут вдоль тихих краев великого озера.";
+      quest.name = "Корни стоячей воды";
+      quest.desc = "Мораг нужны корни белых лилий, растущих вдоль тихих берегов большого озера.";
       quest.objective = lakeObjective();
       quest.status = "active";
       quest.targetX = lakeTile().x;
@@ -192843,7 +192843,7 @@ setup.openCraftFilter = function (filterKey) {
   setup.wildHeart.setLakeCraftObjective = function () {
     const v = ensureState();
     const quest = findLakeQuest(v) || setup.wildHeart.createLakeQuest();
-    quest.desc = "Ты нашёл корни, о которых просил Мораг. Теперь они должны быть превращены в надлежащую припарку, прежде чем лихорадка снова ухудшится.";
+    quest.desc = "Ты нашёл корни, о которых просила Мораг. Теперь нужно приготовить припарку, пока лихорадка не усилилась.";
     quest.objective = "Приготовь припарку для Дикарки из пучка корней и 40 единиц еды.";
     quest.status = "active";
     quest.markerRevealed = false;
@@ -192858,7 +192858,7 @@ setup.openCraftFilter = function (filterKey) {
   setup.wildHeart.setPoulticeReadyObjective = function () {
     const v = ensureState();
     const quest = findLakeQuest(v) || setup.wildHeart.createLakeQuest();
-    quest.desc = "У Мораг есть то, что ей нужно. Держитесь за придворную до конца хода, чтобы лечение могло начаться.";
+    quest.desc = "У Мораг есть всё необходимое. Сохрани припарку до конца хода, чтобы начать лечение.";
     quest.objective = "Оставь припарку для Дикарки в инвентаре до конца хода.";
     quest.status = "active";
     quest.markerRevealed = false;
@@ -192874,7 +192874,7 @@ setup.openCraftFilter = function (filterKey) {
     const v = ensureState();
     const quest = findLakeQuest(v);
     if (quest) {
-      quest.desc = "Мораг получил корни, приготовил припарковку, и лечение, наконец, было приведено в движение.";
+      quest.desc = "Мораг получила корни, приготовила припарку и начала лечение.";
       quest.objective = "Выполнено";
       quest.status = "complete";
       quest.markerRevealed = false;
@@ -227640,7 +227640,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Нужно &#39; + _swayCost + &#39; 
 Когда Мораг уходит, Дикарка падает на меха, тяжело дыша. Упрямый огонь в её глазах не погас.
 
 &lt;div class=&quot;result-line good&quot;&gt;
-    &lt;span class=&quot;label&quot;&gt;Добавлена новая задача&lt;/span&gt;
+    &lt;span class=&quot;label&quot;&gt;Получено новое задание&lt;/span&gt;
     &lt;span class=&quot;value&quot;&gt;Корни стоячей воды&lt;/span&gt;
   &lt;/div&gt;
   
@@ -227652,7 +227652,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Нужно &#39; + _swayCost + &#39; 
 
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Оставить шатёр на данный момент&lt;/span&gt;&quot;&gt;&gt;
+  &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Пока оставить шатёр&lt;/span&gt;&quot;&gt;&gt;
     &lt;&lt;endMajorEvent&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="204" name="Event_Major_WildlingBath" tags="tribal hideUIscroll storyScroll tent" position="3175,2650" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -245847,9 +245847,9 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
 &lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
--1 Энергетика
+−1 очко действий
 
-После того, как твои люди разведывали берег озера в течение нескольких дней, ты, наконец, найдёшь участок банка, который может содержать то, что тебе нужно. Тем не менее, у твоих охотников есть проблемы с тем, чтобы обнаружить его самостоятельно, поэтому в конце концов ты сами присоединяешься к поиску.
+Твои люди несколько дней обследуют берег озера. Наконец вы находите участок, где могут расти нужные корни. Но охотники не могут узнать их сами, и ты присоединяешься к поиску.
 
 &lt;div class=&quot;result-list&quot;&gt;
   &lt;&lt;if $questLastCheck.ok&gt;&gt;
@@ -245870,7 +245870,7 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
   &lt;/div&gt;
 
   &lt;div class=&quot;result-line&quot;&gt;
-    &lt;span class=&quot;label&quot;&gt;Проверить общее&lt;/span&gt;
+    &lt;span class=&quot;label&quot;&gt;Итог проверки&lt;/span&gt;
     &lt;span class=&quot;value&quot;&gt;&lt;&lt;print $questLastCheck.total&gt;&gt; (&lt;&lt;print $questLastCheck.stat&gt;&gt; + &lt;&lt;print $questLastCheck.roll&gt;&gt;)&lt;/span&gt;
   &lt;/div&gt;
 
@@ -245881,30 +245881,30 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
 
   &lt;&lt;if _granted&gt;&gt;
     &lt;div class=&quot;result-line good&quot;&gt;
-      &lt;span class=&quot;label&quot;&gt;Задание элемент&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;Предмет задания&lt;/span&gt;
       &lt;span class=&quot;value&quot;&gt;Корневое скопление&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;result-line good&quot;&gt;
-      &lt;span class=&quot;label&quot;&gt;Задание обновлен&lt;/span&gt;
-      &lt;span class=&quot;value&quot;&gt;Создать причастную&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;Задание обновлено&lt;/span&gt;
+      &lt;span class=&quot;value&quot;&gt;Приготовить припарку&lt;/span&gt;
     &lt;/div&gt;
   &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
 
 &lt;&lt;if $questLastCheck.ok&gt;&gt;
-Наконец, после долгих поисков что-то бросается в глаза.
+Наконец, после долгих поисков, что-то бросается в глаза.
 
-Он скрыт среди тростника и низкого роста, достаточно ясно, что ты, возможно, уже упускали его из виду дюжину раз. На первый взгляд кажется, что он ничем не отличается от других растений вокруг него, но Мораг был ясен: это было одно.
+Растение скрыто среди тростника и низкой травы; возможно, вы уже проходили мимо него десяток раз. Сначала оно кажется ничем не отличающимся от остальных, но Мораг ясно описала, что искать.
 
-И теперь, наконец, у тебя это есть.
+Теперь оно у тебя.
 
-Все, что осталось, это вернуться в лагерь и подготовить прививку.
+Остаётся вернуться в лагерь и приготовить припарку.
 &lt;&lt;else&gt;&gt;
-Но, несмотря на все твои усилия и время, потраченное на поиски изо дня в день, ты все равно придишься с пустыми руками. Все, что у тебя осталось, это потраченное впустую время и растущее сомнение.
+Несмотря на усилия и дни поисков, ты возвращаешься с пустыми руками. Остались лишь потерянное время и растущее сомнение.
 
-Возможно, ты ошибся. Возможно, корни здесь не в конце концов.
+Возможно, ты ошибся. Возможно, корней здесь всё-таки нет.
 
-Тебе нужно будет попробовать ещё раз.
+Придётся попробовать ещё раз.
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
