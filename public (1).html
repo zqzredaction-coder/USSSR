@@ -82454,7 +82454,96 @@ body > .person-sheet-physical-tooltip.is-person-info-portal{ z-index: 100300 !im
   #ui-dialog .ri-view,
   #ui-dialog .recruit-dialog.ri-returning > :not(.ri-view){ animation: none; }
 }
-/* ===== RECRUIT INSPECT RI1 CSS END ===== */</style><script role="script" id="twine-user-script" type="text/twine-javascript">setup.ruLabel = (table => (group, value) => Object.prototype.hasOwnProperty.call(table[group], value) ? table[group][value] : value)({"camp": {"Nomadic Group": "Кочевая община", "Early Tribal": "Ранний племенной строй"}, "settings": {"audio": "Звук", "interface": "Интерфейс", "content": "Содержание", "game": "Игра"}, "ritual": {"All": "Все", "Offering": "Подношение", "Blessing": "Благословение", "Divination": "Гадание", "Rite": "Обряд", "Ritual": "Ритуал"}, "item": {"Material": "Материал", "Common": "Обычный", "Uncommon": "Необычный", "Rare": "Редкий", "Unique": "Уникальный", "Item": "Предмет", "Consumable": "Расходник", "Weapon": "Оружие", "Armor": "Доспехи", "Gear": "Снаряжение", "Quest": "Задание", "Artifact": "Артефакт", "Head": "Голова", "Body": "Тело", "Legs": "Ноги", "ArmLeft": "Левая рука", "ArmRight": "Правая рука"}, "hair": {"Blonde": "Светлые", "Black": "Чёрные", "White": "Белые", "Brown": "Каштановые", "Ginger": "Рыжие"}, "eyes": {"Blue": "Голубые", "Red": "Красные", "Green": "Зелёные", "Hazel": "Ореховые", "Brown": "Карие"}, "skin": {"Pale": "Светлая", "Beige": "Бежевая", "Olive": "Оливковая", "Ebony": "Тёмная"}});
+/* ===== RECRUIT INSPECT RI1 CSS END ===== */
+
+/* ===== UNLOCK ALL CONTENT - OVERRIDE ALL LOCKED/DISABLED STYLES ===== */
+.is-locked,
+.is-disabled,
+[aria-disabled="true"],
+.trait-choice-card--forgotten.is-disabled,
+.trait-choice-card--forgotten.is-locked,
+.vc-vessel-card.is-locked,
+.worldgen-option.is-disabled,
+.vessel-choice-card--forgotten.is-disabled,
+.mishan-federation-operation.is-disabled,
+.gallery-status.is-locked,
+.gallery-branch-list li.is-locked,
+.gallery-replay-choice.is-locked,
+.trad-influence-btn.is-locked,
+.qs-slot.is-locked,
+.aspect-mandates-panel.is-locked,
+.mandate-card.is-slot-locked,
+.raidv1-locksig.is-locked,
+#tfg-cursor-overlay.is-disabled,
+.reform-card.is-blocked,
+.reform-card.is-locked,
+.reform-card-pill.is-blocked,
+.reform-card-pill.is-locked,
+.reform-tip-state.is-blocked,
+.map-dialog-chip.is-locked,
+.map-mode-action.is-locked,
+.system-setting-row.is-disabled,
+.system-menu-entry.is-disabled,
+.hub-buttons a.is-disabled,
+.hub-buttons .macro-link.is-disabled,
+.hub-buttons button:disabled,
+.hub-buttons .macro-button button:disabled,
+.power-node.is-locked,
+.powers-legend-chip.is-locked,
+.feature-btn[data-locked="true"],
+.sidebar-flow.is-blocked {
+  cursor: pointer !important;
+  border-color: rgba(226, 188, 112, 0.92) !important;
+  background: linear-gradient(180deg, rgba(134, 105, 63, 0.96), rgba(87, 68, 45, 0.98)) !important;
+  color: #fff0cc !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  user-select: auto !important;
+}
+
+.is-locked *,
+.is-disabled *,
+[aria-disabled="true"] *,
+.trait-choice-card--forgotten.is-disabled *,
+.vc-vessel-card.is-locked *,
+.worldgen-option.is-disabled *,
+.mishan-federation-operation.is-disabled *,
+.gallery-status.is-locked *,
+.gallery-branch-list li.is-locked *,
+.gallery-replay-choice.is-locked *,
+.trad-influence-btn.is-locked *,
+.qs-slot.is-locked *,
+.aspect-mandates-panel.is-locked *,
+.mandate-card.is-slot-locked *,
+.raidv1-locksig.is-locked *,
+.reform-card.is-blocked *,
+.reform-card.is-locked *,
+.reform-card-pill.is-blocked *,
+.reform-card-pill.is-locked *,
+.reform-tip-state.is-blocked *,
+.map-dialog-chip.is-locked *,
+.map-mode-action.is-locked *,
+.system-setting-row.is-disabled *,
+.system-menu-entry.is-disabled *,
+.hub-buttons a.is-disabled *,
+.hub-buttons button:disabled *,
+.power-node.is-locked *,
+.powers-legend-chip.is-locked *,
+.feature-btn[data-locked="true"] *,
+.sidebar-flow.is-blocked * {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+/* Hide lock icons and labels */
+.vc-vessel-lock,
+.trait-forgotten-tag,
+.lock-sigil,
+.patreon-badge,
+.gallery-unlocker-control.is-locked {
+  display: none !important;
+}
+/* ===== END UNLOCK ALL CONTENT ===== */</style><script role="script" id="twine-user-script" type="text/twine-javascript">setup.ruLabel = (table => (group, value) => Object.prototype.hasOwnProperty.call(table[group], value) ? table[group][value] : value)({"camp": {"Nomadic Group": "Кочевая община", "Early Tribal": "Ранний племенной строй"}, "settings": {"audio": "Звук", "interface": "Интерфейс", "content": "Содержание", "game": "Игра"}, "ritual": {"All": "Все", "Offering": "Подношение", "Blessing": "Благословение", "Divination": "Гадание", "Rite": "Обряд", "Ritual": "Ритуал"}, "item": {"Material": "Материал", "Common": "Обычный", "Uncommon": "Необычный", "Rare": "Редкий", "Unique": "Уникальный", "Item": "Предмет", "Consumable": "Расходник", "Weapon": "Оружие", "Armor": "Доспехи", "Gear": "Снаряжение", "Quest": "Задание", "Artifact": "Артефакт", "Head": "Голова", "Body": "Тело", "Legs": "Ноги", "ArmLeft": "Левая рука", "ArmRight": "Правая рука"}, "hair": {"Blonde": "Светлые", "Black": "Чёрные", "White": "Белые", "Brown": "Каштановые", "Ginger": "Рыжие"}, "eyes": {"Blue": "Голубые", "Red": "Красные", "Green": "Зелёные", "Hazel": "Ореховые", "Brown": "Карие"}, "skin": {"Pale": "Светлая", "Beige": "Бежевая", "Olive": "Оливковая", "Ebony": "Тёмная"}});
 setup.ruNoun = ((forms, rules) => (word, n) => { if (!forms[word]) return word; const key = rules.select(n); return forms[word][key === "one" ? 0 : key === "few" ? 1 : 2]; })({"turn": ["ход", "хода", "ходов"], "more turn": ["ход", "хода", "ходов"], "round": ["раунд", "раунда", "раундов"], "season": ["сезон", "сезона", "сезонов"], "tile": ["клетка", "клетки", "клеток"], "potential flaw": ["возможный изъян", "возможных изъяна", "возможных изъянов"], "Action Point": ["ОД", "ОД", "ОД"], "stat point": ["очко навыка", "очка навыка", "очков навыка"], "more stat increase": ["повышение навыка", "повышения навыка", "повышений навыка"], "level": ["уровень", "уровня", "уровней"], "Game level": ["уровень дичи", "уровня дичи", "уровней дичи"], "paired level": ["парный уровень", "парных уровня", "парных уровней"], "hunting ground": ["охотничий участок", "охотничьих участка", "охотничьих участков"], "position": ["должность", "должности", "должностей"], "Important NPC": ["ключевой персонаж", "ключевых персонажа", "ключевых персонажей"], "Camp Follower": ["спутник", "спутника", "спутников"], "Prisoner": ["пленник", "пленника", "пленников"], "Barter Good": ["товар для обмена", "товара для обмена", "товаров для обмена"], "warband": ["отряд", "отряда", "отрядов"], "your warband": ["твой отряд", "твоих отряда", "твоих отрядов"], "allied warband": ["союзный отряд", "союзных отряда", "союзных отрядов"], "defending warband": ["отряд защитников", "отряда защитников", "отрядов защитников"], "available warband": ["доступный отряд", "доступных отряда", "доступных отрядов"], "command point": ["очко приказа", "очка приказа", "очков приказа"], "lane": ["позиция", "позиции", "позиций"], "collection": ["сбор", "сбора", "сборов"], "outpost": ["застава", "заставы", "застав"], "more event": ["событие", "события", "событий"], "illustration": ["иллюстрация", "иллюстрации", "иллюстраций"]}, new Intl.PluralRules("ru"));
 /* ======================================================
    CORE HELPERS (small, safe utilities)
