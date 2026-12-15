@@ -214941,15 +214941,16 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;h2&gt;Спор Союза&lt;/h2&gt;
   &lt;p&gt;Спикеры из &lt;b&gt;&lt;&lt;print _a&gt;&gt;&lt;/b&gt; и &lt;b&gt;&lt;&lt;print _b&gt;&gt;&lt;/b&gt; приходят в твой лагерь с одним и тем же аргументом, рассказанным в двух разных формах. Они смотрят на тебя — на твоего вождя с мягкими бёдрами и тонкими плечами — и пытаются скрыть усмешки. Ни один из лагерей не хочет крови, но оба хотят, чтобы проблема была решена.&lt;/p&gt;
   &lt;p&gt;Тебя, $user, и твоё племя просят рассудить их. Ты знаешь, что твоя сила не в кулаках и не в словах. Ты знаешь, как решать споры — раздвинув ноги и приняв обоих. Что бы ты ни решил, до следующего рассвета об этом узнает весь союз.&lt;/p&gt;
+  &lt;&lt;nsfwimgnew "group bj black/i (8).webp" "Спор союза — твой рот решает всё"&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button _sideA&gt;&gt;
+  &lt;&lt;button &quot;Встань на колени перед обоими племенами и обслужи их&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationDisputeState.choice = &quot;a&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Dispute_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button _sideB&gt;&gt;
+  &lt;&lt;button &quot;Раздвинь ноги и прими обоих спикеров&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationDisputeState.choice = &quot;b&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Dispute_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Не поддерживать никого&quot;&gt;&gt;
+  &lt;&lt;button &quot;Откажись — пусть сами разбираются&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationDisputeState.choice = &quot;none&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Dispute_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="13" name="Event_Federation_Dispute_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3025,1150" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -215957,7 +215958,9 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 Они готовы подождать какое-то время.
 
-Не навсегда.&lt;/div&gt;&#39;&#39;&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Сделать инструменты, в которых они нуждаются.&quot;&gt;&gt;&lt;&lt;run setup.aFavorReturned.recordChoice(setup.aFavorReturned.getCurrentEntry(), &quot;accept&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AFavorReturned_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;button &quot;Оставить их найти другой путь.&quot;&gt;&gt;&lt;&lt;run setup.aFavorReturned.recordChoice(setup.aFavorReturned.getCurrentEntry(), &quot;reject&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AFavorReturned_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="35" name="Event_Major_AFavorReturned_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3625,2950" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _entry = setup.aFavorReturned.getCurrentEntry()&gt;&gt;&lt;&lt;set _state = setup.aFavorReturned.resolveChoice(_entry)&gt;&gt;&lt;&lt;if _state and _state.choice is &quot;accept&quot;&gt;&gt;
+Не навсегда.
+
+&lt;&lt;nsfwimgnew "action ass/inspect.webp" "Они осматривают твоё слабое тело с презрением"&gt;&gt;&lt;/div&gt;&#39;&#39;&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Попытаться сделать инструменты — твои тонкие пальцы дрожат&quot;&gt;&gt;&lt;&lt;run setup.aFavorReturned.recordChoice(setup.aFavorReturned.getCurrentEntry(), &quot;accept&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AFavorReturned_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;button &quot;Предложить своё тело вместо инструментов — встань на колени&quot;&gt;&gt;&lt;&lt;run setup.aFavorReturned.recordChoice(setup.aFavorReturned.getCurrentEntry(), &quot;reject&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AFavorReturned_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="35" name="Event_Major_AFavorReturned_Resolve" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="3625,2950" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _entry = setup.aFavorReturned.getCurrentEntry()&gt;&gt;&lt;&lt;set _state = setup.aFavorReturned.resolveChoice(_entry)&gt;&gt;&lt;&lt;if _state and _state.choice is &quot;accept&quot;&gt;&gt;
   &lt;&lt;set _endLabel = &quot;Пусть они доберутся до работы.&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;
   &lt;&lt;set _endLabel = &quot;Они могут сделать это.&quot;&gt;&gt;
@@ -215997,15 +216000,17 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Он смотрит на тебя — на твоё мягкое лицо, на то, как твоя повязка сползает с узких бёдер. В его глазах читается мысль: «Ты не настоящий вождь. Ты просто дырка племени».
 
 Остаётся вопрос: будешь ли ты развлекать эту идею? Или он захочет чего-то большего, чем просто должности?
+
+&lt;&lt;nsfwimgnew "action ass/i (43).webp" "Он смотрит на твоё мягкое тело с превосходством"&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _data&gt;&gt;
-  &lt;&lt;button &quot;Согласиться&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Allow&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Отказать&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Deny&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Согласиться — пусть он берёт то, что ты не можешь удержать&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Allow&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Отказать — ты всё ещё вождь, даже если слабое&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Deny&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;&lt;if setup.aPlaceInCamp.canProposition(_data)&gt;&gt;
-    &lt;&lt;button &quot;Попросить что-нибудь взамен&quot;&gt;&gt;
+    &lt;&lt;button &quot;Предложить своё тело вместо должности — встань на колени&quot;&gt;&gt;
       &lt;&lt;set _proposition = setup.aPlaceInCamp.startProposition()&gt;&gt;
       &lt;&lt;if _proposition&gt;&gt;&lt;&lt;goto &quot;Event_Major_APlaceInCamp_Proposition&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
@@ -216503,10 +216508,12 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Цель&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Выполняйте любой ритуал, прежде чем терпение племени иссякнет.&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Лимит по времени&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;4 хода&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
+
+&lt;&lt;nsfwimgnew "cum black/cleaner_2.mp4" "Ритуал — твоё тело становится жертвой духам"&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-&lt;&lt;button &quot;Куда я положил эту ритуальную палку…&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="Event_Major_ASacredRemedy" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="4875,2950" size="100,100">&lt;&lt;silently&gt;&gt;
+&lt;&lt;button &quot;Раздвинь ноги и прими их семя как дар духов&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="Event_Major_ASacredRemedy" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="4875,2950" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = setup.aSacredRemedy.getCurrentEntry()&gt;&gt;
 &lt;&lt;set _state = setup.aSacredRemedy.ensureState(_entry)&gt;&gt;
 &lt;&lt;set _cs = !!(_state and _state.data.seatOfSacredLevelId is &quot;chief_spirit&quot;)&gt;&gt;
@@ -216961,13 +216968,15 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Каждый рассказ рисует другую интерпретацию.
 
 Что бы ни посетило этого человека ночью, племя начинает задаваться вопросом, что это что-то значит. Или что это значит для тебя — для их слабого вождя, который служит телом, а не словом.
+
+&lt;&lt;nsfwimgnew "blowjobs fo black/bj5.webp" "Духи говорят через твоё тело — через твой рот"&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Интерпретировать видение сами.&quot;&gt;&gt;&lt;&lt;run setup.voiceInTheNight.selectChoice(_entry, &quot;interpret&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AVoiceInTheNight_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Поощрять племя прислушаться к видению.&quot;&gt;&gt;&lt;&lt;run setup.voiceInTheNight.selectChoice(_entry, &quot;encourage&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AVoiceInTheNight_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Встань на колени и позволь духам говорить через твоё тело&quot;&gt;&gt;&lt;&lt;run setup.voiceInTheNight.selectChoice(_entry, &quot;interpret&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AVoiceInTheNight_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Пусть племя услышит видение — ты слишком слаб, чтобы судить&quot;&gt;&gt;&lt;&lt;run setup.voiceInTheNight.selectChoice(_entry, &quot;encourage&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AVoiceInTheNight_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;&lt;if _riteKeeper&gt;&gt;
-    &lt;&lt;button &quot;Пусть Хранитель обряда судит об этом.&quot;&gt;&gt;&lt;&lt;run setup.voiceInTheNight.selectChoice(_entry, &quot;rite_keeper&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AVoiceInTheNight_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button &quot;Пусть Хранитель обряда использует твоё тело для ритуала&quot;&gt;&gt;&lt;&lt;run setup.voiceInTheNight.selectChoice(_entry, &quot;rite_keeper&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_AVoiceInTheNight_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; aria-disabled=&quot;true&quot; title=&quot;Требуется назначенный Хранитель обрядов.&quot;&gt;Пусть Хранитель обряда судит об этом.&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
@@ -218196,11 +218205,13 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Кто-то смотрел, и они только что ушли. Если ты переедешь сейчас, ты всё равно сможешь поймать их след — хотя твои колени дрожат, и ты не уверен, что сможешь бежать достаточно быстро.
 
 Что ты делаешь?
+
+&lt;&lt;nsfwimgnew "action ass/sissyshake.mp4" "Твой мягкий зад трясётся, когда ты хромаешь через лагерь"&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Отправиться следом&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Похромать следом — твои колени дрожат, но ты должен знать&lt;/span&gt;&quot;&gt;&gt;
   &lt;&lt;goto &quot;Event_Major_EyesInDaytime_Pursue&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="68" name="Event_Major_EyesInDaytime_Aftermath" tags="hideUIscroll tribal hub_earlytribal_raid storyScroll" position="3300,2250" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -219257,19 +219268,21 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Но амбиции — это одно. Результаты — другое.
 
 Вопрос теперь в том, готов ли ты дать ему то, что ему нужно попробовать — или ты слишком слаб, чтобы даже принять решение.
+
+&lt;&lt;nsfwimgnew "action ass/camshow_femshowass3.mp4" "Он смотрит на твоё мягкое тело с превосходством"&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _data&gt;&gt;
   &lt;&lt;if _canApprove&gt;&gt;
-    &lt;&lt;button &quot;Разрешить&quot;&gt;&gt;
+    &lt;&lt;button &quot;Раздвинь ноги и разреши — ты не можешь отказать настоящему мужчине&quot;&gt;&gt;
       &lt;&lt;if setup.followersProposal.setChoice(&quot;approve&quot;)&gt;&gt;&lt;&lt;goto &quot;Event_Major_FollowersProposal_Result&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
   &lt;&lt;else&gt;&gt;
     &lt;span class=&quot;macro-button disabled&quot; title=&quot;Требуется не менее 10 товаров&quot;&gt;Дайте идти вперёд — требуется 10 товаров&lt;/span&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;&lt;button &quot;Отказаться&quot;&gt;&gt;
+  &lt;&lt;button &quot;Отказаться — ты всё ещё вождь, даже если слабый&quot;&gt;&gt;
     &lt;&lt;run setup.followersProposal.setChoice(&quot;refuse&quot;)&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_FollowersProposal_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -219401,16 +219414,18 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Ты можешь говорить. Напомнить им, что они собой представляют друг другу, и что ждёт снаружи кольца света — хотя твой тонкий голос, похожий на испуганную девочку, вряд ли кого-то убедит.
 
 Или ты можешь позволить напряжению гореть, пока оно не станет его собственным ответом, и принять то, что с ним нужно — и, может быть, предложить своё тело в качестве жертвы, чтобы сохранить мир.
+
+&lt;&lt;nsfwimgnew "group  bj/MattyKingplace_GBCum_Feminine.jpg" "Твоё тело становится жертвой, чтобы сохранить мир"&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;Постараться держать их вместе&quot;&gt;&gt;
+  &lt;&lt;button &quot;Встань на колени и попытайсядержать их вместе — твоим телом&quot;&gt;&gt;
     &lt;&lt;set $frayingChoice = &quot;hold&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_FrayingBonds_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Смириться с расколом&quot;&gt;&gt;
+  &lt;&lt;button &quot;Смириться с расколом — ты слишком слаб, чтобы что-то изменить&quot;&gt;&gt;
     &lt;&lt;set $frayingChoice = &quot;accept&quot;&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_FrayingBonds_Resolve&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -219626,11 +219641,13 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 К твоему удивлению, он стоит пустым.
 
 Твоё любопытство всколыхнуло — и не имея ничего лучшего — ты решил искать её, хромая на ноющих коленях.
+
+&lt;&lt;nsfwimgnew "action ass/walk2.webm" "Ты хромаешь через лагерь, твой мягкий зад трясётся с каждым шагом"&gt;&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Найти Халону&lt;/span&gt;&quot;&gt;&gt;
+&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Похромать к Халоне — может быть, она единственная, кто не презирает тебя&lt;/span&gt;&quot;&gt;&gt;
 &lt;&lt;goto &quot;Event_Major_HeartToHeart_Search&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="87" name="Event_Major_HeartToHeart_GoBack" tags="tribal hideUIscroll hub_earlytribal_night storyScroll" position="3400,1850" size="100,100">&lt;&lt;silently&gt;&gt;
@@ -224392,6 +224409,8 @@ setTimeout(function () {
 
 Для людей, привыкших к движению, пребывание слишком долго в одном месте кажется довольно сдерживающим. Особенно когда их вождь — слабое, женственное существо, которое использует своё тело вместо того, чтобы решать проблемы.
 
+&lt;&lt;nsfwimgnew "action ass/walk3.webm" "Ты хромаешь через лагерь, мечтая о месте, где тебя не будут использовать"&gt;&gt;
+
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line good&quot;&gt;
       &lt;span class=&quot;label&quot;&gt;Задание добавлено&lt;/span&gt;
@@ -224401,7 +224420,7 @@ setTimeout(function () {
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Переехать — это жить&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Переехать — может быть, на новом месте ты будешь чем-то большим, чем дырка&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="142" name="Event_Major_ScatteredStores" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="2900,2550" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
 &lt;&lt;if !_entry and $eventQueue and $eventQueue.length&gt;&gt;&lt;&lt;set _entry = $eventQueue.find(e =&gt; e &amp;&amp; String(e.id ?? &quot;&quot;) === &quot;major_scattered_stores&quot;) ?? null&gt;&gt;&lt;&lt;if _entry&gt;&gt;&lt;&lt;set $currentEvent = _entry&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -224417,6 +224436,8 @@ setTimeout(function () {
 
 Хотя до сих пор не ясно, кто был виноват в чём, ясно одно: племя потеряло припасы во время переезда — потому что их вождь был слишком слабым, чтобы управлять чем-либо, кроме своей собственной дырки.
 
+&lt;&lt;nsfwimgnew "cum/MrMorin_lunchblowbangfinish.jpg" "Потерянные припасы — ещё одно напоминание о твоей некомпетентности"&gt;&gt;
+
 &lt;div class=&quot;result-list&quot;&gt;
   &lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Потеряно&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _foodLoss&gt;&gt; Еда&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Потеряно&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _resourcesLoss&gt;&gt; Материалы&lt;/span&gt;&lt;/div&gt;
@@ -224424,7 +224445,7 @@ setTimeout(function () {
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Ты некомпетентен.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Ты некомпетентен — раздвинь ноги и извинись перед племенем&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="143" name="Event_Major_ScoutWilds" tags="Hub_EarlyTribal tribal hideUIscroll storyScroll" position="2500,1550" size="100,100">&lt;&lt;silently&gt;&gt;
 /* ===========================
 Quest spawn + NPC presence checks =========================== */
@@ -224839,6 +224860,8 @@ Quest spawn + NPC presence checks =========================== */
 &lt;/div&gt;
 
 Она поворачивается и смотрит на тебя снова. Затем она наклоняется, медленно, поднимая губы, чтобы встретить тебя.
+
+&lt;&lt;nsfwimgnew "blowjobs/Jackoral_Fem.mp4" "Она наклоняется к тебе — может быть, впервые кто-то видит в тебе человека, а не дырку"&gt;&gt;
 &lt;&lt;else&gt;&gt;
 Тем не менее, ещё до того, как ты вошёл, ты слышишь крики и незнакомые бранные слова. Когда ты смотришь вокруг, ты видишь, что суматоха уже привлекла несколько любопытных глаз из лагеря, даже если никто не понимает ни слова.
 
