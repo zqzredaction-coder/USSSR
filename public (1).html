@@ -64305,6 +64305,38 @@ body[data-ui-passage="Hub_1"] #passages > .passage[data-passage="Hub_1"] .hub-te
   box-shadow: inset 0 0 34px rgba(86, 54, 25, 0.08) !important;
 }
 
+/* Keep scene visuals close to their prose, including when the action tray is fixed. */
+#passages .intro-figure{ margin: 0.6rem 0 0.75rem; white-space: normal; }
+#passages .intro-figure .story-media{ margin: 0 auto; }
+
+/* An early camp decision remains visible without entering Sandbox or changing the hub grid. */
+#passages .hub-hunters-notice{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(93, 55, 27, 0.52);
+  border-radius: 8px;
+  background: rgba(58, 35, 19, 0.11);
+}
+#passages .hub-hunters-notice > div{ display: grid; gap: 3px; }
+#passages .hub-hunters-notice strong{ color: #462810; }
+#passages .hub-hunters-notice span{ color: #4e3421; font-size: 0.9em; }
+#passages .hub-hunters-notice button{
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  color: #f2dfb9;
+  background: rgba(47, 29, 17, 0.82);
+  border: 1px solid rgba(30, 17, 9, 0.78);
+  border-radius: 5px;
+  cursor: pointer;
+}
+@media (max-width: 650px){
+  #passages .hub-hunters-notice{ flex-wrap: wrap; }
+}
+
 /* Hub action controls: a restrained dark companion slab beneath the light
    Living Camp reading surface.  The nine-slice keeps the carved corners and
    edge stones intact without changing the grid's established footprint. */
@@ -132690,6 +132722,24 @@ setup.eventEngine.events = [
   },
 
   {
+    id: "major_hunters_attention",
+    title: "Взгляд охотников",
+    text: "После вечерней тренировки взрослые охотники задерживаются у шатра. Их взгляд на твою задницу уже не кажется случайным; тебе решать, как ответить.",
+    type: "major",
+    passage: "Event_Major_HuntersAttention",
+    repeatable: false,
+    cooldown: 0,
+    rollPool: false,
+    applyOnQueue: false,
+    significance: "major",
+    responsePolicy: "required",
+    lifetime: "persistent",
+    presentation: "dedicated",
+    conditions() { return false; }, // A guaranteed camp beat after the mandatory opening; also available to older saves.
+    effect() {}
+  },
+
+  {
     id: "major_female_love",
     title: "Женская любовь",
     type: "major",
@@ -135339,6 +135389,8 @@ setup.eventEngine.processTurnEvents = function () {
     try {
         setup.tomaso?.tryQueue?.();
     } catch (e) { console.error(e); }
+
+    try { setup.adaptedStory?.queueHuntersAttention?.(); } catch (e) { console.error(e); }
 
     try {
         setup.eventEngine.tryTriggerRandomMajor();
@@ -138165,7 +138217,7 @@ setup.media.createImageFigure = function (src, alt, opts = {}) {
     video.muted = true;
     video.playsInline = true;
     video.controls = true;
-    video.preload = "metadata";
+    video.preload = opts.nsfw && opts.revised && !opts.galleryPreview ? "auto" : "metadata";
     video.setAttribute("playsinline", "");
     const fallback = setup.media.getSceneFallback(src);
     if (fallback) video.addEventListener("error", () => { video.src = fallback; }, { once: true });
@@ -138184,7 +138236,7 @@ setup.media.createImageFigure = function (src, alt, opts = {}) {
 
   const img = document.createElement("img");
   img.alt = alt || "";
-  img.loading = "lazy";
+  img.loading = opts.nsfw && opts.revised && !opts.galleryPreview ? "eager" : "lazy";
   img.decoding = "async";
   setup.media.loadRenderImage(img, src);
   const figure = setup.media.wrapImage(img, opts);
@@ -138798,6 +138850,7 @@ setup.councilFireUI.getEntryPresentation = function (entry) {
 Macro.add("eventList", {
     handler() {
         setup.eventEngine.ensureState();
+        try { setup.adaptedStory?.queueHuntersAttention?.(); } catch (e) { console.error(e); }
 
 const all = State.variables.eventQueue || [];
 const curTurn = Number(State.variables.turn ?? 0);
@@ -214445,7 +214498,7 @@ setup.traditions.syncSessionState = function () {
   const V = () => State.variables || {};
   const finite = (value, fallback) => Number.isFinite(Number(value)) ? Number(value) : fallback;
   const object = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
-  const labels = { stability: "Порядок", zeal: "Рвение", food: "Еда", resources: "Материалы", goods: "Товары", softness: "Мягкость племени" };
+  const labels = { stability: "Порядок", zeal: "Рвение", food: "Еда", resources: "Материалы", goods: "Товары", endurance: "Выносливость", charisma: "Обаяние", softness: "Мягкость племени" };
   const safe = (value) => String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const A = setup.adaptedStory = setup.adaptedStory || {};
 
@@ -214473,7 +214526,7 @@ setup.traditions.syncSessionState = function () {
         const amount = finite(s.effects[key][id], 0);
         if (!amount) return;
         if (id === "softness") s.softness = Math.max(0, Math.min(8, s.softness - amount));
-        else if (labels[id]) v[id] = (id === "food" || id === "resources" || id === "goods") ? Math.max(0, finite(v[id], 0) - amount) : finite(v[id], 0) - amount;
+        else if (labels[id]) v[id] = ["food", "resources", "goods", "endurance", "charisma"].includes(id) ? Math.max(0, finite(v[id], 0) - amount) : finite(v[id], 0) - amount;
       });
     }
     s.choices[key] = choice;
@@ -214487,7 +214540,7 @@ setup.traditions.syncSessionState = function () {
         if (s.softness !== before) applied[id] = s.softness - before;
       } else if (labels[id]) {
         const before = finite(v[id], 0);
-        v[id] = (id === "food" || id === "resources" || id === "goods") ? Math.max(0, before + amount) : before + amount;
+        v[id] = ["food", "resources", "goods", "endurance", "charisma"].includes(id) ? Math.max(0, before + amount) : before + amount;
         applied[id] = v[id] - before;
       }
     });
@@ -214504,6 +214557,42 @@ setup.traditions.syncSessionState = function () {
       const value = Number(effects[id]);
       return '<div class="result-line ' + (value > 0 ? "good" : "bad") + '"><span class="label">' + safe(labels[id]) + '</span><span class="value">' + (value > 0 ? "+" : "") + value + '</span></div>';
     }).join("") + '</div>';
+  };
+
+  A.huntersAttentionId = "major_hunters_attention";
+  A.pendingHuntersAttention = function () {
+    const v = V();
+    return (Array.isArray(v.eventQueue) ? v.eventQueue : []).find(function (entry) {
+      return entry && entry.id === A.huntersAttentionId && !entry.resolved && !setup.eventEngine?.normalizeEntry?.(entry).closed;
+    }) || null;
+  };
+  A.queueHuntersAttention = function () {
+    const v = V();
+    const existing = A.pendingHuntersAttention();
+    if (existing) return existing;
+    setup.eventEngine?.ensureState?.();
+    if (v.firedEvents?.[A.huntersAttentionId] || A.get("huntersAttention")) return null;
+    const turn = Number(v.turn ?? 0);
+    const stage = String(v.prologueStage || "");
+    const openingFinished = !!v.questFlags?.q_tutorial_end_complete || stage === "complete";
+    const establishedSave = !v.tutorialOnboardingActive && turn >= 2;
+    if (turn < 2 || (!openingFinished && !establishedSave)) return null;
+    if ((v.eventQueue || []).some(function (entry) { return entry && setup.eventEngine?.blocksTurn?.(entry); })) return null;
+    const entry = setup.eventEngine?.queueMajorEventById?.(A.huntersAttentionId, {}, { front: true });
+    if (entry) {
+      v.firedEvents ??= {};
+      v.firedEvents[A.huntersAttentionId] = true;
+      v.firedThisTurn ??= { normal: false, major: false };
+      v.firedThisTurn.major = true;
+    }
+    return entry || null;
+  };
+  A.openHuntersAttention = function () {
+    const entry = A.pendingHuntersAttention();
+    if (!entry) return false;
+    V().currentEvent = entry;
+    Engine.play("Event_Major_HuntersAttention");
+    return true;
   };
 
   A.sandboxOptions = function () {
@@ -238307,6 +238396,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Нужно &#39; + _swayCost + &#39; 
     &lt;&lt;goto &quot;Game_Over&quot;&gt;&gt;
   &lt;&lt;/if&gt;&gt;
   &lt;&lt;run setup.tutorial &amp;&amp; setup.tutorial.reconcile ? setup.tutorial.reconcile() : null&gt;&gt;
+  &lt;&lt;run setup.adaptedStory.queueHuntersAttention()&gt;&gt;
   &lt;&lt;run setup.stopSimpleAudioTrack ? setup.stopSimpleAudioTrack(&quot;stars&quot;) : null&gt;&gt;
 &lt;&lt;if !$mainThemeStarted&gt;&gt;
   &lt;&lt;set $mainThemeStarted = true&gt;&gt;
@@ -238324,6 +238414,9 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Нужно &#39; + _swayCost + &#39; 
   &lt;&lt;if $questFlags and $questFlags.q_dominate_region_started&gt;&gt;
     &lt;&lt;updateVictory_DominateRegion&gt;&gt;
   &lt;&lt;/if&gt;&gt;&lt;&lt;/silently&gt;&gt;&#39;&#39;&lt;div class=&quot;hub-wrap&quot;&gt;&lt;div class=&quot;hub-textbox hub-camp-text&quot;&gt;
+&lt;&lt;if setup.adaptedStory.pendingHuntersAttention()&gt;&gt;
+&lt;div class=&quot;hub-hunters-notice&quot;&gt;&lt;div&gt;&lt;strong&gt;Взгляд охотников&lt;/strong&gt;&lt;span&gt;Взрослые охотники ждут твоего ответа после тренировки.&lt;/span&gt;&lt;/div&gt;&lt;&lt;button &quot;Поговорить с охотниками&quot;&gt;&gt;&lt;&lt;run setup.adaptedStory.openHuntersAttention()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;run setup.hubScenes.ensureCache()&gt;&gt;
 &lt;&lt;print setup.hubScenes.render()&gt;&gt;
 &lt;&lt;done&gt;&gt;&lt;&lt;run setup.hubScenes.mount()&gt;&gt;&lt;&lt;/done&gt;&gt;
@@ -238513,6 +238606,8 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Нужно &#39; + _swayCost + &#39; 
 Ты стараешься держаться бодро и по-мужски, но это выходит не слишком убедительно: ты тоньше других, слабее в плечах, голос мягче, а взгляд чаще опускается сам. Всё равно вы не родня. Пока нет. Но по вечерам, когда разжигают костры, никто тебя не гонит.
 
 Как в первые годы ты пытался заслужить своё место среди них? Все, кто предлагает тебе близость, — взрослые; ни один выбор не лишает тебя права отказаться.
+
+У охотников можно нарваться на шутки о заднице. В чужом лагере можно добровольно предложить тело ради мира; взрослые женщины сами решают, участвовать ли в торговой близости.
 
 &lt;div class=&quot;intro-divider&quot;&gt;&lt;/div&gt;
 
@@ -244375,33 +244470,7 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 &lt;&lt;/if&gt;&gt;&lt;&lt;/silently&gt;&gt;
 
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
-  &lt;div class=&quot;result-list&quot;&gt;
-    &lt;&lt;if _doCheck&gt;&gt;
-      &lt;&lt;if $questLastCheck.ok&gt;&gt;
-        &lt;div class=&quot;result-line good&quot;&gt;
-          &lt;span class=&quot;label&quot;&gt;Проверка задания&lt;/span&gt;
-          &lt;span class=&quot;value&quot;&gt;УСПЕХ&lt;/span&gt;
-        &lt;/div&gt;
-      &lt;&lt;else&gt;&gt;
-        &lt;div class=&quot;result-line bad&quot;&gt;
-          &lt;span class=&quot;label&quot;&gt;Проверка задания&lt;/span&gt;
-          &lt;span class=&quot;value&quot;&gt;НЕУДАЧА&lt;/span&gt;
-        &lt;/div&gt;
-      &lt;&lt;/if&gt;&gt;
-
-      &lt;div class=&quot;result-line&quot;&gt;
-        &lt;span class=&quot;label&quot;&gt;&lt;&lt;print $questLastCheck.statKey&gt;&gt; + бросок d20, сложность&lt;/span&gt;
-        &lt;span class=&quot;value&quot;&gt;&lt;&lt;print $questLastCheck.total&gt;&gt; / &lt;&lt;print $questLastCheck.dc&gt;&gt;&lt;/span&gt;
-      &lt;/div&gt;
-    &lt;&lt;else&gt;&gt;
-      &lt;div class=&quot;result-line good&quot;&gt;
-        &lt;span class=&quot;label&quot;&gt;Задание&lt;/span&gt;
-        &lt;span class=&quot;value&quot;&gt;Решено&lt;/span&gt;
-      &lt;/div&gt;
-    &lt;&lt;/if&gt;&gt;
-  &lt;/div&gt;
-
-  &lt;&lt;if _choice is &quot;deal&quot;&gt;&gt;
+  &lt;div class=&quot;result-list&quot;&gt;&lt;&lt;if _doCheck&gt;&gt;&lt;&lt;if $questLastCheck.ok&gt;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Проверка задания&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;УСПЕХ&lt;/span&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Проверка задания&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;НЕУДАЧА&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;&lt;&lt;print $questLastCheck.statKey&gt;&gt; + бросок d20, сложность&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print $questLastCheck.total&gt;&gt; / &lt;&lt;print $questLastCheck.dc&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Задание&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Решено&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;&lt;&lt;if _choice is &quot;deal&quot;&gt;&gt;
 Ты поднимаешь руку и стараешься, чтобы голос звучал твёрдо. Получается не очень — слишком мягко, слишком осторожно. Но драться ты не хочешь, а твои люди и без того напряжены.
 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
@@ -244440,8 +244509,7 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
       &lt;/div&gt;
     &lt;/div&gt;
 
-  &lt;&lt;elseif _choice is &quot;body&quot;&gt;&gt;
-Ты понимаешь, что твои охотники нервничают, а чужаков всё равно больше, чем хотелось бы. Силой ты здесь ничего не решишь. Зато ты ловишь на себе их долгие взгляды — и решаешься на другое.
+  &lt;&lt;elseif _choice is &quot;body&quot;&gt;&gt;&lt;p&gt;Ты понимаешь, что твои охотники нервничают, а чужаков всё равно больше, чем хотелось бы. Силой ты здесь ничего не решишь. Зато ты ловишь на себе их долгие взгляды — и решаешься на другое.&lt;/p&gt;&lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;blowjobs/Jackoral_Fem.mp4&quot; &quot;Добровольная близость с чужаками&quot;&gt;&gt;&lt;/div&gt;
 
 &lt;div class=&quot;dialogue-inset&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;$user&lt;/span&gt;
@@ -244452,9 +244520,7 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 
 Тебя уводят за выступ скалы. Прежде чем кто-то коснётся тебя, вожак спрашивает ещё раз, согласен ли ты. Ты мог бы отступить — и всё равно забрать часть припасов, — но вместо этого киваешь. Ты сам опускаешься перед ним, берёшь его член в рот и терпишь грубые шутки и шлепки по заднице. Ты можешь остановиться в любой момент, но остаёшься, пока вожак не приказывает своим людям отдать оговорённую долю.
 
-  &lt;div class=&quot;intro-figure&quot;&gt;
-    &lt;&lt;nsfwimgnew &quot;blowjobs/Jackoral_Fem.mp4&quot; &quot;Добровольная близость с чужаками&quot;&gt;&gt;
-  &lt;/div&gt;
+
 
     &lt;&lt;silently&gt;&gt;
       /* BODY REWARDS */
@@ -251418,41 +251484,33 @@ setTimeout(function () {
 &lt;&lt;if $introEarlyChoice is &quot;strength&quot;&gt;&gt;
 Ты пытаешься заслужить своё место по-мужски — в строю охотников. На практике из этого выходит совсем другое. Копьё в твоих тонких руках смотрится нелепо, бег ты не тянешь, а на ловушках только путаешься. Зато охотники быстро замечают другое: твой мягкий зад, узкие бёдра и то, как ты неловко наклоняешься за брошенным оружием.
 
-Сначала это шлепки «для подбадривания», потом хохот и откровенные взгляды. Кто-то нарочно задевает тебя на проходе, кто-то хлопает по ягодицам и велит не дуться. Ты злишься и отступаешь, когда шутка переходит границу; охотники отводят руки, хотя хохот ещё долго слышен. К вечеру весь лагерь знает: на тренировке ты снова краснел, а охотники пялились на твой зад.
+  &lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;action ass/walk3.webm&quot; &quot;Тренировка с охотниками&quot;&gt;&gt;&lt;/div&gt;
 
-  &lt;div class=&quot;intro-figure&quot;&gt;
-    &lt;&lt;nsfwimgnew &quot;action ass/walk3.webm&quot; &quot;Тренировка с охотниками&quot;&gt;&gt;
-  &lt;/div&gt;
+Сначала это шлепки «для подбадривания», потом хохот и откровенные взгляды. Кто-то нарочно задевает тебя на проходе, кто-то хлопает по ягодицам и велит не дуться. Ты злишься и отступаешь, когда шутка переходит границу; охотники отводят руки, хотя хохот ещё долго слышен. К вечеру весь лагерь знает: на тренировке ты снова краснел, а охотники пялились на твой зад.
 
   &lt;div class=&quot;intro-notification good&quot;&gt;Ты становишься выносливее — но и дурная слава о тебе идёт по лагерю.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;charisma&quot;&gt;&gt;
 Ты берёшься улаживать ссоры с кочевыми африканскими племенами, стараясь говорить уверенно и держаться как вождь. Но слова путаются, плечи дрожат, а перед рослыми чернокожими воинами твоя показная твёрдость тает слишком быстро.
 
-Переговоры заканчиваются личной уступкой. Чужие воины предлагают отложить спор, если ты сам согласишься на близость; никто не держит тебя силой. Ты обдумываешь предложение и киваешь: в этом лагере мир всё ещё важнее твоей гордости. Ты сам опускаешься на колени и берёшь в рот член первого воина; остальные ждут твоего кивка. Руки не трогают тебя без твоего согласия, а в обмен ты требуешь, чтобы никто не пошёл за оружием. К утру ссора забыта, но о цене мира говорят ещё долго.
+  &lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj5.webp&quot; &quot;Переговоры с кочевниками&quot;&gt;&gt;&lt;/div&gt;
 
-  &lt;div class=&quot;intro-figure&quot;&gt;
-    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj5.webp&quot; &quot;Переговоры с кочевниками&quot;&gt;&gt;
-  &lt;/div&gt;
+Переговоры заканчиваются личной уступкой. Чужие воины предлагают отложить спор, если ты сам согласишься на близость; никто не держит тебя силой. Ты обдумываешь предложение и киваешь: в этом лагере мир всё ещё важнее твоей гордости. Ты сам опускаешься на колени и берёшь в рот член первого воина; остальные ждут твоего кивка. Руки не трогают тебя без твоего согласия, а в обмен ты требуешь, чтобы никто не пошёл за оружием. К утру ссора забыта, но о цене мира говорят ещё долго.
 
   &lt;div class=&quot;intro-notification good&quot;&gt;Ты учишься говорить — но племя запоминает, какой ценой тебе даются переговоры.&lt;/div&gt;
 &lt;&lt;elseif $introEarlyChoice is &quot;wisdom&quot;&gt;&gt;
 Ты пытаешься помочь племени в торговле с африканскими кланами. Считать, договариваться, уговаривать — это у тебя выходит лучше, чем махать копьём. Но когда чужаки начинают давить, требуя лишнее, у тебя не хватает ни силы, ни жёсткости, чтобы настоять на своём.
 
-Тогда ты находишь другой выход. Ты спрашиваешь взрослых женщин из племени, в том числе жён охотников, готовы ли они сами принять приглашение чужаков на ночь, праздник или сделку. Несколько соглашаются, другие отказываются, и ты не вправе их уговаривать. Чужие кланы принимают предложение; у костров женщины сами выбирают компанию, а племя получает еду и шкуры. Ты говоришь себе, что так нужно для выживания, но в лагере это запоминают надолго.
+  &lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;images/events/female_love/scene_solo.png&quot; &quot;Торговая сделка&quot;&gt;&gt;&lt;/div&gt;
 
-  &lt;div class=&quot;intro-figure&quot;&gt;
-    &lt;&lt;nsfwimgnew &quot;images/events/female_love/scene_solo.png&quot; &quot;Торговая сделка&quot;&gt;&gt;
-  &lt;/div&gt;
+Тогда ты находишь другой выход. Ты спрашиваешь взрослых женщин из племени, в том числе жён охотников, готовы ли они сами принять приглашение чужаков на ночь, праздник или сделку. Несколько соглашаются, другие отказываются, и ты не вправе их уговаривать. Чужие кланы принимают предложение; у костров женщины сами выбирают компанию, а племя получает еду и шкуры. Ты говоришь себе, что так нужно для выживания, но в лагере это запоминают надолго.
 
   &lt;div class=&quot;intro-notification good&quot;&gt;Смекалка растёт — но вместе с ней растёт и тень разврата над племенем.&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
 Когда племени нужно было вымолить снисхождение у кочевого африканского племени, идти вызвался ты. Ты хотел выглядеть смелым. Вышло иначе. Чужой лагерь встретил тебя насмешками и прямыми предложениями. Ты мог вернуться ни с чем, но сам решил остаться.
 
-Ты сам оставляешь накидку у входа. Воины ждут твоего кивка, прежде чем отвести тебя в шатёр. Они смеются и говорят грубо, но ты вправе остановить их в любой момент. Ты остаёшься добровольно: они по очереди берут твой узкий анус, а ты кусаешь губу, чтобы не выдать, как трудно держаться. К утру племя получает то, за чем тебя послали. Ты возвращаешься с красными щеками и горьким знанием: мир иногда стоит тебе собственной гордости.
+  &lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;anal black/gang9.webp&quot; &quot;Групповая добровольная уступка в чужом лагере&quot;&gt;&gt;&lt;/div&gt;
 
-  &lt;div class=&quot;intro-figure&quot;&gt;
-    &lt;&lt;nsfwimgnew &quot;anal black/gang9.webp&quot; &quot;Групповая добровольная уступка в чужом лагере&quot;&gt;&gt;
-  &lt;/div&gt;
+Ты сам оставляешь накидку у входа. Воины ждут твоего кивка, прежде чем отвести тебя в шатёр. Они смеются и говорят грубо, но ты вправе остановить их в любой момент. Ты остаёшься добровольно: они по очереди берут твой узкий анус, а ты кусаешь губу, чтобы не выдать, как трудно держаться. К утру племя получает то, за чем тебя послали. Ты возвращаешься с красными щеками и горьким знанием: мир иногда стоит тебе собственной гордости.
 
   &lt;div class=&quot;intro-notification good&quot;&gt;Выносливость растёт — и племя узнаёт, на что ты готов ради него.&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
@@ -251509,11 +251567,9 @@ setTimeout(function () {
 &lt;&lt;if $introLateChoice is &quot;protector&quot;&gt;&gt;
 Ты стараешься быть щитом лагеря, даже когда всем видно, что силы в тебе маловато. В час опасности ты всё равно выходишь вперёд, поднимаешь копьё и пытаешься говорить жёстко. Иногда это даже срабатывает. Но чаще твоя защита выглядит иначе: ты отвлекаешь чужаков улыбкой, терпишь грубые руки, позволяешь себя толкать и хлопать по заду, лишь бы отвести беду от своих.
 
-Воины смеются, но привыкают, что в трудную минуту ты всё равно не прячешься — просто защищаешь племя не кулаками, а собственной шкурой.
+  &lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;action ass/i (43).webp&quot; &quot;Слабый защитник&quot;&gt;&gt;&lt;/div&gt;
 
-  &lt;div class=&quot;intro-figure&quot;&gt;
-    &lt;&lt;nsfwimgnew &quot;action ass/i (43).webp&quot; &quot;Слабый защитник&quot;&gt;&gt;
-  &lt;/div&gt;
+Воины смеются, но привыкают, что в трудную минуту ты всё равно не прячешься — просто защищаешь племя не кулаками, а собственной шкурой.
 
   &lt;div class=&quot;intro-notification good&quot;&gt;Ты крепнешь духом и телом.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Племя привыкает, что ты готов терпеть ради них.&lt;/div&gt;
@@ -251522,9 +251578,7 @@ setTimeout(function () {
 
 Из-за этого вокруг тебя меньше расколов, больше детей и гораздо больше грязных слухов. Племя растёт — и привыкает, что их будущий вождь умеет платить собой.
 
-  &lt;div class=&quot;intro-figure&quot;&gt;
-    &lt;&lt;nsfwimgnew &quot;images/events/intro/popswell.png&quot;&gt;&gt;
-  &lt;/div&gt;
+  &lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;images/events/intro/popswell.png&quot;&gt;&gt;&lt;/div&gt;
 
   &lt;div class=&quot;intro-notification good&quot;&gt;Обаяние растёт.&lt;/div&gt;
   &lt;div class=&quot;intro-notification good&quot;&gt;Население увеличивается.&lt;/div&gt;
@@ -255967,6 +256021,64 @@ TRIBE STUFF
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Вернуться к костру&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
 </tw-passagedata>
+<tw-passagedata pid="669" name="Event_Major_HuntersAttention" tags="tribal hideUIscroll storyScroll tent" position="1200,2500" size="100,100">&lt;&lt;silently&gt;&gt;
+&lt;&lt;set _entry = $currentEvent&gt;&gt;
+&lt;&lt;if !_entry and $eventQueue&gt;&gt;&lt;&lt;set _entry = $eventQueue.find(e =&gt; e &amp;&amp; e.id === &quot;major_hunters_attention&quot; &amp;&amp; !e.resolved)&gt;&gt;&lt;&lt;if _entry&gt;&gt;&lt;&lt;set $currentEvent = _entry&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;/silently&gt;&gt;
+&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
+К вечеру взрослые охотники остаются у тренировочного круга. Они складывают копья, делят мясо и обсуждают завтрашний выход. Ты уже собрался уйти, когда один из них окликает тебя.
+
+&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Охотник&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Вождь, не обижайся. Но сегодня на тренировке все смотрели не на копьё».&lt;/span&gt;&lt;/div&gt;
+
+Он оглядывает твои узкие бёдра и мягкую задницу. Несколько мужчин смеются; никто не подходит и не тянет тебя за руку. Ты выпрямляешься, пытаясь выглядеть суровее, но голос выходит мягче, чем хотелось бы.
+
+&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Охотник&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Можем ещё потренироваться. А можем остаться после остальных — если сам захочешь».&lt;/span&gt;&lt;/div&gt;
+
+Они ждут твоего ответа. У тебя ещё хватает времени вернуть разговор к охоте, позволить несколько шуток и шлепков, если тебе самому это нравится, или остаться с ними наедине. Никто не имеет права требовать от тебя больше. Ты можешь уйти.
+&lt;/div&gt;&#39;&#39;
+&lt;div class=&quot;hub-buttons&quot;&gt;
+  &lt;&lt;button &quot;Потребовать уважения и продолжить тренировку&quot;&gt;&gt;&lt;&lt;set $huntersAttentionChoice = &quot;train&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_HuntersAttention_Result&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Самому дать себя шлёпнуть — только ради игры&quot;&gt;&gt;&lt;&lt;set $huntersAttentionChoice = &quot;flirt&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_HuntersAttention_Result&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;&lt;button &quot;Остаться с охотниками и добровольно отблагодарить их своим ртом&quot;&gt;&gt;&lt;&lt;set $huntersAttentionChoice = &quot;body&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_HuntersAttention_Result&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;/div&gt;</tw-passagedata>
+<tw-passagedata pid="670" name="Event_Major_HuntersAttention_Result" tags="tribal hideUIscroll storyScroll tent" position="1325,2500" size="100,100">&lt;&lt;silently&gt;&gt;
+&lt;&lt;set _entry = $currentEvent&gt;&gt;
+&lt;&lt;if !_entry and $eventQueue&gt;&gt;&lt;&lt;set _entry = $eventQueue.find(e =&gt; e &amp;&amp; e.id === &quot;major_hunters_attention&quot; &amp;&amp; !e.resolved)&gt;&gt;&lt;&lt;if _entry&gt;&gt;&lt;&lt;set $currentEvent = _entry&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;set _choice = $huntersAttentionChoice ?? &quot;train&quot;&gt;&gt;
+&lt;&lt;if _choice is &quot;body&quot;&gt;&gt;
+  &lt;&lt;run setup.adaptedStory.record(&quot;huntersAttention&quot;, &quot;body&quot;, { food: 8, zeal: -1, charisma: 1, softness: 1 })&gt;&gt;
+&lt;&lt;elseif _choice is &quot;flirt&quot;&gt;&gt;
+  &lt;&lt;run setup.adaptedStory.record(&quot;huntersAttention&quot;, &quot;flirt&quot;, { stability: 1, zeal: 1, charisma: 1, softness: 1 })&gt;&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;&lt;run setup.adaptedStory.record(&quot;huntersAttention&quot;, &quot;train&quot;, { stability: 2, endurance: 1 })&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;set $firedEvents[&quot;major_hunters_attention&quot;] = true&gt;&gt;
+&lt;&lt;/silently&gt;&gt;
+&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
+&lt;&lt;if _choice is &quot;body&quot;&gt;&gt;
+Ты сам остаёшься, когда последние охотники расходятся. Трое взрослых мужчин ждут у костра; ты спрашиваешь, хотят ли они того же, и получаешь три кивка. Ты мог бы уйти и сейчас, но подходишь первым.
+
+&lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;blowjobs/Jackoral_Fem.mp4&quot; &quot;Добровольная благодарность взрослым охотникам&quot;&gt;&gt;&lt;/div&gt;
+
+Ты опускаешься на колени, расстёгиваешь пояс ближайшего охотника и берёшь его член в рот. Он держит тебя за волосы, но останавливается, как только ты подаёшь знак. Ты сам выбираешь, когда передать его товарищу и когда закончить. Шлепки по заднице перемежаются с хриплым смехом; вождь, который ещё днём требовал порядка, теперь добровольно отсасывает тем, кто кормит лагерь.
+
+Когда вы заканчиваете, охотники делятся с тобой лишней добычей. Никто не называет это долгом: ты не должен повторять эту ночь. Но слухи всё равно дойдут до лагеря раньше тебя.
+&lt;&lt;elseif _choice is &quot;flirt&quot;&gt;&gt;
+Ты не уходишь, но и не обещаешь больше, чем хочешь. Сам поворачиваешься к взрослым охотникам, кладёшь руки на колени и предлагаешь им один шлепок за удачный бросок. Каждый спрашивает, прежде чем коснуться тебя; ты можешь остановить игру в любой момент.
+
+&lt;div class=&quot;intro-figure&quot;&gt;&lt;&lt;nsfwimgnew &quot;action ass/sissyshake.mp4&quot; &quot;Добровольная игра с охотниками&quot;&gt;&gt;&lt;/div&gt;
+
+Сначала это кажется просто шуткой. Потом кто-то замечает, как ты краснеешь, и смех становится громче. Ты сам просишь ещё, когда очередной охотник замахивается слишком нерешительно. Ты остаёшься вождём, но сегодня никто не спутает твою мягкую задницу с суровым видом, который ты так старательно изображаешь.
+
+В конце ты поднимаешься и прекращаешь игру сам. Охотники смеются уже не так резко; один из них отдаёт тебе свой кусок мяса, другой обещает завтра снова выйти с тобой на тренировку.
+&lt;&lt;else&gt;&gt;
+Ты приказываешь прекратить шутки. Голос дрожит, но ты не отступаешь и не позволяешь себе отворачиваться. Первый охотник выжидает, потом убирает руку и кивает.
+
+Ты снова берёшь копьё и просишь показать, как правильно ставить ноги. Охотники молча возвращаются к тренировке. К вечеру плечи болят, но ты уже не роняешь оружие при каждом броске. Рядом смеются меньше — и хотя бы сегодня тебе это важнее, чем чужое одобрение.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;print setup.adaptedStory.resultRows(&quot;huntersAttention&quot;)&gt;&gt;
+&lt;/div&gt;&#39;&#39;
+&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Вернуться к лагерю&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata>
 </tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */
