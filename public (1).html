@@ -144886,7 +144886,7 @@ setup.traits.renderVesselChoicePanel = function () {
   let cards = setup.traits.vesselOrder.filter(function (id) { return !!setup.traits.vessels[id]; }).map(function (id) {
     return card(setup.traits.vessels[id], false);
   }).join("");
-  if (!setup.traits.vessels.perfect && setup.traits.perfectVesselPreview) cards += card(setup.traits.perfectVesselPreview, true);
+  if (!setup.traits.vessels.perfect && setup.traits.perfectVesselPreview) cards += card(setup.traits.perfectVesselPreview, false);
   const capacity = V.flawCapacity;
   let ticks = "";
   for (let i = 0; i <= setup.traits.FLAW_CAPACITY_MAX; i++) ticks += '<span>' + i + '</span>';
@@ -145049,7 +145049,7 @@ setup.traits.handleCreationVesselSelect = function (card) {
   return true;
 };
 
-setup.traits.placeholderCount = 8;
+setup.traits.placeholderCount = 0;
 setup.traits.forgottenCount = 5;
 
 setup.traits.renderCreationPanel = function () {
@@ -145086,7 +145086,7 @@ setup.traits.renderCreationPanel = function () {
     const previewDefs = Array.isArray(setup.traits.forgottenPreviewDefs) ? setup.traits.forgottenPreviewDefs : [];
     const count = Math.max(previewDefs.length, Number(setup.traits.forgottenCount || 0));
     previewDefs.forEach(function (def) {
-      forgotten += '<span role="button" tabindex="0" class="trait-choice-card trait-choice-card--forgotten vc-trait is-locked" data-fake-trait-id="' + esc(def.id) + '" aria-disabled="true">'
+      forgotten += '<span role="button" tabindex="0" class="trait-choice-card trait-choice-card--forgotten vc-trait" data-trait-id="' + esc(def.id) + '" data-trait-cost="' + esc(setup.traits.getCost(def.id)) + '" aria-pressed="false">'
         + '<strong>' + esc(def.label) + '</strong>' + costChip(setup.traits.getCost(def.id))
         + setup.traits.renderTooltipHtml(def)
         + '</span>';
@@ -145101,7 +145101,7 @@ setup.traits.renderCreationPanel = function () {
     + '<div class="trait-card-grid">' + personal + placeholders + '</div>'
     + '</div>';
   const forgottenBlock = '<div class="trait-subpanel trait-subpanel--forgotten">'
-    + '<div class="vessel-section-head"><span>Забытые черты</span><span class="trait-slot-count trait-forgotten-tag">' + esc(setup.traits.forgottenTierLabel || "Только на Patreon, уровень 4") + '</span></div>'
+    + '<div class="vessel-section-head"><span>Забытые черты</span><span class="trait-slot-count trait-forgotten-tag">' + esc(setup.traits.forgottenTierLabel || "Доступно") + '</span></div>'
     + '<div class="trait-card-grid">' + forgotten + '</div>'
     + '</div>';
   return '<section class="vessel-sheet-section vessel-traits-panel">' + personalBlock + forgottenBlock + '</section>';
@@ -214394,7 +214394,7 @@ setup.traditions.syncSessionState = function () {
       &lt;/div&gt;
       &lt;div class=&quot;worldgen-options worldgen-options--two&quot;&gt;
         &lt;&lt;if $age1WorldGenLegacyArtMode is &quot;legacy_new&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Старые и новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;legacy_new&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = true, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;worldgen-choice&quot;&gt;&lt;&lt;button &quot;Старые и новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;legacy_new&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = true, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
-        &lt;&lt;if $age1WorldGenLegacyArtMode is &quot;new_only&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Только новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;new_only&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = false, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;worldgen-choice&quot;&gt;&lt;&lt;button &quot;Только новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;new_only&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = false, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt;
+        &lt;&lt;if $age1WorldGenLegacyArtMode is &quot;new_only&quot;&gt;&gt;&lt;span class=&quot;worldgen-choice is-selected&quot;&gt;&lt;&lt;button &quot;Только новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;new_only&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = false, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;<span class="worldgen-tooltip"><strong>Только новые</strong><span>Использовать только обновлённые иллюстрации. Старые арты скрыты.</span></span>&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;worldgen-choice&quot;&gt;&lt;&lt;button &quot;Только новые&quot; &quot;Age1_World_Gen&quot;&gt;&gt;&lt;&lt;set $age1WorldGenLegacyArtMode = &quot;new_only&quot;&gt;&gt;&lt;&lt;run (settings.legacyArtEnabled = false, typeof Setting !== &quot;undefined&quot; &amp;&amp; typeof Setting.save === &quot;function&quot; ? Setting.save() : null)&gt;&gt;&lt;&lt;/button&gt;&gt;<span class="worldgen-tooltip"><strong>Только новые</strong><span>Использовать только обновлённые иллюстрации. Старые арты скрыты.</span></span>&lt;/span&gt;&lt;&lt;/if&gt;&gt;
       &lt;/div&gt;
     &lt;/section&gt;
 
@@ -230545,12 +230545,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
-  &lt;&lt;button &quot;Сделать вид, что всё под контролем, и готовить переселение&quot;&gt;&gt;
+  &lt;&lt;button &quot;Изобразить храбрость — пусть племя видит вождя, а не дырку, хотя внутри ты дрожишь&quot;&gt;&gt;
     &lt;&lt;set $mcMask = &quot;brave&quot;&gt;&gt;
     &lt;&lt;endMajorEvent&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Признать про себя страх, но всё равно взять дело в руки&quot;&gt;&gt;
+  &lt;&lt;button &quot;Признать свой страх, но всё равно раздвинуть ноги ради племени — они запомнят это&quot;&gt;&gt;
     &lt;&lt;set $mcMask = &quot;honest&quot;&gt;&gt;
     &lt;&lt;set $charisma += 1&gt;&gt;
     &lt;&lt;endMajorEvent&gt;&gt;
@@ -252935,14 +252935,14 @@ setTimeout(function () {
 &lt;div class=&quot;intro-divider&quot;&gt;&lt;/div&gt;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button &quot;Стараться быть защитником, даже если сил для этого мало&quot;&gt;&gt;
+  &lt;&lt;button &quot;Защищать племя своим телом — встать между ними и опасностью, даже если придётся раздвинуть ноги&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;protector&quot;&gt;&gt;
     &lt;&lt;set $strength += 1&gt;&gt;
     &lt;&lt;set $endurance += 1&gt;&gt;
     &lt;&lt;goto &quot;TheLateYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Сближать людей близостью и уступками, даже постыдными&quot;&gt;&gt;
+  &lt;&lt;button &quot;Рожать детей для племени — пусть твоя дырка работает на будущее клана&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;bloodline&quot;&gt;&gt;
     &lt;&lt;set $pops += 3&gt;&gt;
     &lt;&lt;set $endurance += 1&gt;&gt;
@@ -252950,14 +252950,14 @@ setTimeout(function () {
     &lt;&lt;goto &quot;TheLateYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Учить их думать наперёд и договариваться, пока ты прикрываешь их слабые места&quot;&gt;&gt;
+  &lt;&lt;button &quot;Учить их хитрости — пока ты прикрываешь их задницей, они учатся выживать&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;guidance&quot;&gt;&gt;
     &lt;&lt;set $wisdom += 1&gt;&gt;
     &lt;&lt;set $stewardship += 1&gt;&gt;
     &lt;&lt;goto &quot;TheLateYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 
-  &lt;&lt;button &quot;Поднимать их дух словами, лаской и упрямой нежностью&quot;&gt;&gt;
+  &lt;&lt;button &quot;Поднимать их дух, лежа на спине — твоё тело как знамя, твоя покорность как вдохновение&quot;&gt;&gt;
     &lt;&lt;set $introLateChoice = &quot;inspiration&quot;&gt;&gt;
     &lt;&lt;set $charisma += 1&gt;&gt;
     &lt;&lt;set $leadership += 1&gt;&gt;
