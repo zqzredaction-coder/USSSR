@@ -214371,7 +214371,7 @@ setup.traditions.syncSessionState = function () {
   &lt;&lt;set $age1WorldGenDifficulty = _difficulty&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
-&lt;div class=&quot;worldgen-shell worldgen-shell--locked&quot;&gt;
+&lt;div class=&quot;worldgen-shell&quot;&gt;
   &lt;div class=&quot;worldgen-kicker&quot;&gt;Создание мира · Эпоха I&lt;/div&gt;
   &lt;h1 class=&quot;worldgen-title&quot;&gt;Облик мира&lt;/h1&gt;
   &lt;p class=&quot;worldgen-copy&quot;&gt;Выбери условия первой эпохи.&lt;/p&gt;
@@ -214403,9 +214403,9 @@ setup.traditions.syncSessionState = function () {
         &lt;h2 class=&quot;worldgen-group-title&quot;&gt;Богатство земель&lt;/h2&gt;
       &lt;/div&gt;
       &lt;div class=&quot;worldgen-options&quot;&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;Скудные&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-selected is-disabled worldgen-option--patron&quot;&gt;Обычные&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;Богатые&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option&quot;&gt;&lt;button&gt;Скудные&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Скудные земли&lt;/strong&gt;&lt;span&gt;Меньше ресурсов на старте. Сложнее выживание.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option is-selected&quot;&gt;&lt;button&gt;Обычные&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Обычные земли&lt;/strong&gt;&lt;span&gt;Стандартное количество ресурсов.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option&quot;&gt;&lt;button&gt;Богатые&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Богатые земли&lt;/strong&gt;&lt;span&gt;Больше ресурсов на старте. Легче выживание.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;/div&gt;
     &lt;/section&gt;
 
@@ -214414,12 +214414,12 @@ setup.traditions.syncSessionState = function () {
         &lt;h2 class=&quot;worldgen-group-title&quot;&gt;Жители&lt;/h2&gt;
       &lt;/div&gt;
       &lt;div class=&quot;worldgen-options worldgen-options--inhabitants&quot;&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;2 племени&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;3 племени&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;4 племени&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-selected is-disabled worldgen-option--patron&quot;&gt;5 племён&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Пять племён&lt;/strong&gt;&lt;span&gt;Обычное начало первой эпохи: вместе с тобой здесь живут ещё пять племён.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;6 племён&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class=&quot;worldgen-option is-disabled worldgen-option--patron&quot;&gt;8 племён&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Расширенные настройки мира&lt;/strong&gt;&lt;span&gt;Доступно в версии для подписчиков Patreon 4-го уровня&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option&quot;&gt;&lt;button&gt;2 племени&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;2 племени&lt;/strong&gt;&lt;span&gt;Меньше племён на карте. Больше пространства для расширения.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option&quot;&gt;&lt;button&gt;3 племени&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;3 племени&lt;/strong&gt;&lt;span&gt;Умеренное количество племён.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option&quot;&gt;&lt;button&gt;4 племени&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;4 племени&lt;/strong&gt;&lt;span&gt;Больше племён для взаимодействия.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option is-selected&quot;&gt;&lt;button&gt;5 племён&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;Пять племён&lt;/strong&gt;&lt;span&gt;Обычное начало первой эпохи: вместе с тобой здесь живут ещё пять племён.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option&quot;&gt;&lt;button&gt;6 племён&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;6 племён&lt;/strong&gt;&lt;span&gt;Много племён. Сложнее дипломатия.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;worldgen-option&quot;&gt;&lt;button&gt;8 племён&lt;/button&gt;&lt;span class=&quot;worldgen-tooltip&quot;&gt;&lt;strong&gt;8 племён&lt;/strong&gt;&lt;span&gt;Максимум племён. Очень сложная дипломатия.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;/div&gt;
     &lt;/section&gt;
   &lt;/div&gt;
