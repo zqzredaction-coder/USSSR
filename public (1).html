@@ -89028,9 +89028,10 @@ setup.credits = setup.credits || {};
     const legacyRow = root.querySelector('[data-system-setting-row="legacyArtEnabled"]');
     const legacyButton = root.querySelector('button[data-system-setting="legacyArtEnabled"]');
     const legacyNote = root.querySelector('[data-system-note="legacyArtEnabled"]');
-    if (legacyRow) legacyRow.classList.toggle("is-disabled", !nsfwEnabled);
-    if (legacyButton) legacyButton.disabled = !nsfwEnabled;
-    if (legacyNote) legacyNote.hidden = nsfwEnabled;
+    // ОТКЛЮЧЕНО - настройки всегда активны
+    // if (legacyRow) legacyRow.classList.toggle("is-disabled", !nsfwEnabled);
+    // if (legacyButton) legacyButton.disabled = !nsfwEnabled;
+    // if (legacyNote) legacyNote.hidden = nsfwEnabled;
   };
 
   setup.systemSettings.cleanLayoutWhitespace = function (root) {
@@ -153605,9 +153606,10 @@ setup.traditions.applyInfluenceButtonState = function (button) {
   const def = setup.traditions.defs[axisId];
   const st = setup.traditions.getInfluenceButtonState(axisId, Number(button.getAttribute("data-trad-influence-dir")));
   button.classList.toggle("is-selected", st.selected);
-  button.classList.toggle("is-locked", st.locked);
+  // ОТКЛЮЧЕНО - кнопки всегда активны
+  // button.classList.toggle("is-locked", st.locked);
   button.setAttribute("aria-pressed", st.selected ? "true" : "false");
-  button.setAttribute("aria-disabled", st.locked ? "true" : "false");
+  // button.setAttribute("aria-disabled", st.locked ? "true" : "false");
   button.setAttribute("aria-label", (def ? def.name + ": " : "") + st.tip);
   button.setAttribute("data-trad-tip", st.tip);
 };
