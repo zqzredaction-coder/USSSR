@@ -214885,7 +214885,12 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 &lt;&lt;if $clash&gt;&gt;Окончательное состояние: претендент имел &lt;&lt;print $clash.enemy.hp&gt;&gt; / &lt;&lt;print $clash.enemy.maxHp&gt;&gt; ОЗ в остатке.&lt;&lt;/if&gt;&gt;
 
-&lt;div class=&quot;hub-buttons&quot;&gt;
+&lt;div class=&quot;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/tsride.webm&quot; &quot;Поражение&quot;&gt;&gt;
+  &lt;/div&gt;
+hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Вернуться в лагерь&quot;&gt;&gt;&lt;&lt;if $clash and $clash.returnPassageLoss&gt;&gt;&lt;&lt;goto $clash.returnPassageLoss&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="Clash_V1_Win" tags="darkforest tribal hideUIscroll clashUI" position="1825,1350" size="100,100">&lt;&lt;run setup.clashV1.stopBattleMusic()&gt;&gt;
@@ -214902,7 +214907,12 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 &lt;&lt;if $clash&gt;&gt;Окончательное состояние: у тебя было &lt;&lt;print $clash.player.hp&gt;&gt; / &lt;&lt;print $clash.player.maxHp&gt;&gt; ОЗ в остатке.&lt;&lt;/if&gt;&gt;
 
-&lt;div class=&quot;hub-buttons&quot;&gt;
+&lt;div class=&quot;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/tslost6.gif&quot; &quot;Победа&quot;&gt;&gt;
+  &lt;/div&gt;
+hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Вернуться в лагерь&quot;&gt;&gt;&lt;&lt;if $clash and $clash.returnPassageWin&gt;&gt;&lt;&lt;goto $clash.returnPassageWin&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;goto &quot;Hub_1&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="Crafting" tags="craftUI tent hideUIbordered" position="1800,850" size="100,100">&lt;&lt;nobr&gt;&gt;
@@ -214943,7 +214953,10 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;p&gt;Тебя, $user, и твоё племя просят рассудить их. Что бы ты ни решил, до следующего рассвета об этом узнает весь союз.&lt;/p&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
-  &lt;&lt;button _sideA&gt;&gt;
+    &lt;&lt;button &quot;Предложить устроить оргию для примирения (Унижение)&quot;&gt;&gt;
+    &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationDisputeState.choice = &quot;orgy&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Dispute_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+  &lt;&lt;/button&gt;&gt;
+&lt;&lt;button _sideA&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationDisputeState.choice = &quot;a&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Dispute_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;/button&gt;&gt;
   &lt;&lt;button _sideB&gt;&gt;
@@ -214968,7 +214981,20 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;&lt;if _r&gt;&gt;
     &lt;&lt;if _r.choice is &quot;a&quot;&gt;&gt;
       &lt;p&gt;Ты имя &lt;b&gt;&lt;&lt;print _a&gt;&gt;&lt;/b&gt; как неправомерный лагерь. Их динамики уходят с высоким подбородком, в то время как &lt;b&gt;&lt;&lt;print _b&gt;&gt;&lt;/b&gt; Несет оскорбление домой в сжатых зубах.&lt;/p&gt;
-    &lt;&lt;elseif _r.choice is &quot;b&quot;&gt;&gt;
+    &lt;&lt;elseif _choice is &quot;orgy&quot;&gt;&gt;
+Ты предлагаешь сторонам забыть о ссоре за общей ночью. Несколько воинов фыркают, но большинство — слишком усталые и слишком одинокие, чтобы отказываться.
+
+Костёр разгорается ярче. Одежда исчезает одна за другой. Ты сам оказываешься в центре: чужие руки на твоих бёдрах, чужие рты у твоего уха. Ты терпишь, глотаешь, принимаешь — и к утру стороны уже не помнят, из-за чего ссорились.
+
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group  bj/MrMorin_lunchblowbang2.mp4&quot; &quot;Оргия примирения&quot;&gt;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;intro-notification bad&quot;&gt;Спор улажен. Но о тебе ходят новые слухи.&lt;/div&gt;
+
+&lt;&lt;elseif _r.choice is &quot;b&quot;&gt;&gt;
       &lt;p&gt;Ты имя &lt;b&gt;&lt;&lt;print _b&gt;&gt;&lt;/b&gt; как неправомерный лагерь. Их динамики уходят с высоким подбородком, в то время как &lt;b&gt;&lt;&lt;print _a&gt;&gt;&lt;/b&gt; Несет оскорбление домой в сжатых зубах.&lt;/p&gt;
     &lt;&lt;else&gt;&gt;
       &lt;p&gt;Ты отказываешься отдать любой огонь той победы, которой они хотели. Оба лагеря оставляют недовольными, но ни один из них не может утверждать, что ты согнул присягу для другого.&lt;/p&gt;
@@ -215007,6 +215033,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Просьба&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _amount&gt;&gt; &lt;&lt;print _label&gt;&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;У тебя есть&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _have&gt;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/252714149_38.jpg&quot; &quot;Друг в нужде&quot;&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -215084,6 +215115,16 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Запрос проходит нерешенным.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/bbc5.webp&quot; &quot;Помощь союзнику&quot;&gt;&gt;
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/i (31).webp&quot; &quot;Альтернативная помощь&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Отправить их домой с ответом.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -215108,6 +215149,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Эмиссары никогда не доходят до костра.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/nina_elle_jules_jordan_com_142.jpg&quot; &quot;Хорошие отношения&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Взглянуть на эмиссаров.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -215129,6 +215175,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Элли&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _member&gt;&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Угроза&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _attacker&gt;&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Расстояние&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;if _dist &gt;= 99&gt;&gt;Неизвестно&lt;&lt;else&gt;&gt;&lt;&lt;print _dist&gt;&gt; клетка&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group bj black/i (8).webp&quot; &quot;Мольба о помощи&quot;&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -215175,6 +215226,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Отправить помощь&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;+10 отношений, начать оборонный набег&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Отказаться&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;-20 сплоченность, -20 отношений&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/651553565.mp4&quot; &quot;Ответ на мольбу&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Отправить помощь&quot;&gt;&gt;
@@ -215203,7 +215259,7 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Спонсор&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _sponsor&gt;&gt; (&lt;&lt;print _temp&gt;&gt;)&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Цель&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _target&gt;&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;&#39;&#39;
+\n\n  &lt;div class=&quot;intro-figure&quot;&gt;\n    &lt;&lt;nsfwimgnew &quot;anal black/tsfuck2.webm&quot; &quot;Рейд федерации&quot;&gt;&gt;\n  &lt;/div&gt;\n&lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Поддержать набег&quot;&gt;&gt;
     &lt;&lt;if $currentEvent&gt;&gt;&lt;&lt;set $currentEvent.federationRaidState.choice = &quot;support&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Federation_Raid_Resolve&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -215239,6 +215295,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Аргумент набега ускользает нерешенным.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/i (32).webp&quot; &quot;Итог рейда&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Пусть они будут действовать по твоему слову.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -215258,6 +215319,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Трейдеры союза&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _sponsor&gt;&gt;&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Другое племя&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _target&gt;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/blowjob4.gif&quot; &quot;Торговая охрана&quot;&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -215295,6 +215361,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Запрос ускользает нерешенным.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj6.webp&quot; &quot;Торговая сделка&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Отправить их с ответом.&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -215319,6 +215390,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;div class=&quot;result-list&quot;&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Слабое племя&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _weak&gt;&gt; (Мил &lt;&lt;print _weakMil&gt;&gt;)&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Племя давления&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;&lt;&lt;print _strong&gt;&gt; (Мил &lt;&lt;print _strongMil&gt;&gt;)&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/blowjob11.gif&quot; &quot;Слабое звено&quot;&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -216520,6 +216596,12 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 По-видимому, женщина из племени беспокоила их в течение нескольких дней, ища облегчения от усталости от того, что никакое количество отдыха, кажется, не способно вылечить. Она жалуется на жесткие конечности, увядающую силу и неудобное подозрение, что её лучшие годы могут быть уже позади.
 
+Однако есть и другой путь. Ты слышал, как шептались за твоей спиной: старая знахарка предлагала не травы, а нечто более плотское. «Плоть лечит плоть», — говорила она, глядя на тебя с хитрой усмешкой. Ты чувствуешь, как краснеешь, но не отказываешься.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/blowjob10.gif&quot; &quot;Священное исцеление&quot;&gt;&gt;
+  &lt;/div&gt;
+
 &lt;&lt;print _rk&gt;&gt; Предложили, какие средства они знают. Травы были приготовлены, подношения сделаны, и с духами консультировались.
 
 Никто её не удовлетворил.
@@ -217323,7 +217405,13 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;&lt;set _entry.campDisputeState.data = _data&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_CampDispute_Result&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
-  &lt;&lt;button &quot;Попытаться сгладить всё и не выбирать сторону&quot;&gt;&gt;
+    &lt;&lt;button &quot;Успокоить всех, предложив себя на ночь (Унижение)&quot;&gt;&gt;
+    &lt;&lt;set _entry.campDisputeState.choice = &quot;body&quot;&gt;&gt;
+    &lt;&lt;set _entry.campDisputeState.data = _data&gt;&gt;
+    &lt;&lt;goto &quot;Event_Major_CampDispute_Result&quot;&gt;&gt;
+  &lt;&lt;/button&gt;&gt;
+
+&lt;&lt;button &quot;Попытаться сгладить всё и не выбирать сторону&quot;&gt;&gt;
     &lt;&lt;set _entry.campDisputeState.choice = &quot;abstain&quot;&gt;&gt;
     &lt;&lt;set _entry.campDisputeState.data = _data&gt;&gt;
     &lt;&lt;goto &quot;Event_Major_CampDispute_Result&quot;&gt;&gt;
@@ -217341,6 +217429,21 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;&lt;if !_result&gt;&gt;
 Аргумент разваливается, прежде чем какое-либо суждение может урегулировать его.
+&lt;&lt;elseif _result.choice is &quot;body&quot;&gt;&gt;
+Ты понимаешь, что слова здесь не помогут, а сила твоя слишком мала для приказа. Зато ты знаешь, что действует на разгорячённых воинов.
+
+Ты выходишь в центр круга, сбрасываешь одежду и медленно, на глазах у всего лагеря, опускаешься на колени. Сперва — перед <b>&lt;&lt;print _data.attackerName&gt;&gt;</b>, потом перед <b>&lt;&lt;print _data.defenderName&gt;&gt;</b>. Ты используешь своё тело как оружие: губы, руки, колени — всё работает на то, чтобы погасить их ярость плотью.
+
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group bj black/Alicia_worksex8.mp4&quot; &quot;Успокоение лагеря&quot;&gt;&gt;
+  &lt;/div&gt;
+
+К утру ссора забыта. Но лагерь запомнил, какой ценой ты её погасил.
+
+  &lt;div class=&quot;intro-notification bad&quot;&gt;Порядок восстановлен. Но рвение падает.&lt;/div&gt;
+
 &lt;&lt;elseif _result.choice is &quot;defender&quot;&gt;&gt;
 Ты решишь сделать свою волю известной. Положение было дано тобой, и никакое бормотание вокруг костра не отменит его.
 
@@ -217406,6 +217509,10 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Оскорблённая&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;«Вождь! Эта блядина лезет к моему мужчине! Я требую справедливости!»&lt;/span&gt;
 &lt;/div&gt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/inspect.webp&quot; &quot;Спор о мужчине&quot;&gt;&gt;
+  &lt;/div&gt;
 
 Мужчина, из-за которого всё началось, мечется между ними.
 
@@ -218150,6 +218257,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/ViceCoordinator4-1.mp4&quot; &quot;Эхо&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -218304,7 +218416,7 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Потом, медленно, их глаза поворачиваются к тебе. Ты их вождь, и они ждут тебя, чтобы решить, что будет дальше.
 
 Они ждут суда.
-&lt;/div&gt;&#39;&#39;
+\n\n  &lt;div class=&quot;intro-figure&quot;&gt;\n    &lt;&lt;nsfwimgnew &quot;cum black/cleaner_2.mp4&quot; &quot;Последствия&quot;&gt;&gt;\n  &lt;/div&gt;\n&lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
@@ -218371,7 +218483,12 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 
 Затем что-то прорезает твой фокус. Даже так далеко, твои чувства ловят внезапную суматоху со стороны лагеря, за которым следует запах крови.
 
-Ты остановишься сразу. Отталкивая женщину в сторону, ты уже двигаешься, прежде чем она ударится о землю, возвращаясь к лагерю так быстро, как твоё тело будет нести тебя.&lt;/div&gt;&#39;&#39;
+Ты остановишься сразу. Отталкивая женщину в сторону, ты уже двигаешься, прежде чем она ударится о землю, возвращаясь к лагерю так быстро, как твоё тело будет нести тебя.
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/gang9.webp&quot; &quot;Приманка&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
@@ -218622,6 +218739,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 &lt;/div&gt;
 
 Ты двигаешься, один шаг, потом другой.
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group  bj/MrMorin_lunchblowbang3.mp4&quot; &quot;Кавонок&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -218976,7 +219098,7 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
 Крик разрезает лагерь. Внимание Кавонока смещается сразу, и он поворачивается в сторону Халоны почти лениво.
 
 Он улыбается и открывает рот, возможно, чтобы произнести её имя или предложить любую насмешку, которую уже ждет на его языке, когда что-то его прерывает.
-&lt;/div&gt;&#39;&#39;
+\n\n  &lt;div class=&quot;intro-figure&quot;&gt;\n    &lt;&lt;nsfwimgnew &quot;action ass/ViceCoordinator4-1.mp4&quot; &quot;Бой&quot;&gt;&gt;\n  &lt;/div&gt;\n&lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
@@ -219202,6 +219324,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;span class=&quot;value&quot;&gt;+&lt;&lt;print _wildlingObedienceGain&gt;&gt;&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal/suppliershemale_getfucked.mp4&quot; &quot;Послушание в лихорадке&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 
@@ -219953,7 +220080,7 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Халона&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;Для тебя.&lt;/span&gt;
 &lt;/div&gt;
-&lt;/div&gt;&#39;&#39;
+\n\n  &lt;div class=&quot;intro-figure&quot;&gt;\n    &lt;&lt;nsfwimgnew &quot;cum/hospitalhonorarypractitioner4-2.mp4&quot; &quot;Сердце к сердцу&quot;&gt;&gt;\n  &lt;/div&gt;\n&lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
@@ -221523,6 +221650,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
     &lt;span class=&quot;value&quot;&gt;Всегда есть большая рыба&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/InferiorSourSulphurbutterfly.mp4&quot; &quot;Уход Кавнока&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -221854,6 +221986,11 @@ if (setup.clashV1 &amp;&amp; setup.clashV1.scheduleVictorySequence) {
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Кавнок&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;«Теперь, когда я здесь, я полагаю, мы можем узнать, насколько это правда».&lt;/span&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/tsfuck2.webm&quot; &quot;Слухи о Мишане&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -223851,6 +223988,11 @@ setTimeout(function () {
 Ты оставляешь пару на их работу, хотя и не до того, как поймаешь молодую женщину, украдшую последнюю улыбку к своему спутнику.
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/Alicia_clubblowjob2.mp4&quot; &quot;Нечего скрывать&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -224517,6 +224659,11 @@ Quest spawn + NPC presence checks =========================== */
       &lt;span class=&quot;value&quot;&gt;Исследуйте движущийся холм&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/walk3.webm&quot; &quot;Разведка&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -224754,6 +224901,11 @@ Quest spawn + NPC presence checks =========================== */
   &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/camshow_femshowass3.mp4&quot; &quot;Новые лица&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -225031,6 +225183,11 @@ Quest spawn + NPC presence checks =========================== */
 Её бедра бьют сильнее. Звук удара кожи по коже влажный и острый, эхом звучит в маленьком пространстве. Её маленькие сиськи беспорядочно отскакивают от силы её движений, темные соски жестко указывают на потолок. Её живот сгибается, мышцы завязываются, когда она везет себя на тебя, используя боль проникновения, чтобы заглушить все, что кричит в её голове.
 
 Её пизда сужается вокруг тебя ритмично, невольно, естественная реакция тела, перегруженного стимуляцией. Она чувствует себя невероятно туго, как горячая, бархатная перчатка, которая слишком мала, выжимая жизнь из своего члена с каждой неуклюжей каплей её бедер.
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal/TransProstitute_Masculine2.mp4&quot; &quot;После дня&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -225893,6 +226050,8 @@ Quest spawn + NPC presence checks =========================== */
 &lt;&lt;if _tomasoMishanGreeting&gt;&gt;
 Томазо поднимает руку в тот момент, когда видит тебя, знакомый завиток уже возвращается на один конец своих усов.
 
+Его взгляд скользит по тебе чуть дольше, чем нужно. Уголок рта дёргается — он оценивает, сколько ты стоишь как товар, а не как вождь. Тебе это не нравится, но ты привык.
+
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;
   &lt;span class=&quot;dialogue-speaker&quot;&gt;Томазо Веллари&lt;/span&gt;
   &lt;span class=&quot;dialogue-line&quot;&gt;«Я слышал, ты имел удовольствие встретиться с Кавноком. Красочный парень, не так ли?»&lt;/span&gt;
@@ -226169,6 +226328,11 @@ Quest spawn + NPC presence checks =========================== */
   &lt;span class=&quot;dialogue-line&quot;&gt;«Просто скажи слово, и мой караван откроется для твоего удовольствия от просмотра».&lt;/span&gt;
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj3.webp&quot; &quot;Томазо&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;button &quot;Торговать с Томазо&quot;&gt;&gt;&lt;&lt;goto &quot;Event_Major_Tomaso_Trade&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -226903,6 +227067,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
       &lt;&lt;/if&gt;&gt;
     &lt;/div&gt;
   &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group  bj/Alicia_worksex7.mp4&quot; &quot;Торговая сделка с племенем&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -228010,6 +228179,10 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 Захваченные женщины предстают перед тобой, каждая из которых прекрасна сама по себе. Они стоят в очереди, запястья связаны, выражения, начиная от страха и заканчивая отставкой и тщательным расчетом.
 
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group bj black/livingroomorgy1.webm&quot; &quot;Военное предложение&quot;&gt;&gt;
+  &lt;/div&gt;
+
 Тем не менее, один из них кажется более настойчивым, чем остальные.
 
 Она стоит выше остальных. Её челюсть установлена. Её глаза горят чем-то, что не совсем ненависть, но, конечно, не подчинение. Она не дрогнула с тех пор, как её тащили перед тобой. 
@@ -228226,6 +228399,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;cum/MrMorin_lunchblowbangfinish.jpg&quot; &quot;Результат военного предложения&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -228550,6 +228728,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 
 В конце концов, оба смотрят на тебя.
 &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;group  bj/MattyKingplace_GBCum_Feminine.jpg&quot; &quot;Кто спит рядом&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -228812,6 +228995,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/camshow_femshowass4.mp4&quot; &quot;Кто спит рядом&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -230098,6 +230286,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
       &lt;span class=&quot;value&quot;&gt;&lt;&lt;print _total&gt;&gt; / &lt;&lt;print _dc&gt;&gt;&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/camshow_femshowass3.mp4&quot; &quot;Скрытые следы&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -230313,7 +230506,7 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
     &lt;/div&gt;
 
   &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;&#39;&#39;
+\n\n  &lt;div class=&quot;intro-figure&quot;&gt;\n    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj2.webm&quot; &quot;Скрытое племя&quot;&gt;&gt;\n  &lt;/div&gt;&lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
 
@@ -230624,6 +230817,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
       &lt;span class=&quot;value&quot;&gt;Помогите изгоям спасти её брата&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/Jackoral_Fem.mp4&quot; &quot;Поиск брата&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -230643,6 +230841,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;p&gt;Она уходит до того, как солнце достигнет своей высоты, и возвращается в деревья, не оглядываясь через плечо.&lt;/p&gt;
 &lt;p&gt;Доберется ли она до своего брата до того, как это сделают охотники, остаётся без ответа.&lt;/p&gt;
 &lt;p&gt;Отсюда будут решаться природа и удача. Как они это часто делают.&lt;/p&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/blowjob6.gif&quot; &quot;Отказ искать брата&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -232258,7 +232461,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
   &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;ОБНАРУЖЕНО НОВОЕ ПРЕПЯТСТВО&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Верующие В Мишане&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Скажите ему, чтобы он продолжал строить то, что он начал.&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.completeHiddenFaithMilestone()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="266" name="Ground_Exploration_HiddenFaith_Offerings" tags="tribal groundExploration groundExplorationEvent storyScroll" position="7025,500" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _faith = setup.groundExploration.ensureHiddenFaith(setup.groundExploration.ensureState())&gt;&gt;&lt;&lt;set _action = _faith.offeringsAction&gt;&gt;&lt;&lt;/silently&gt;&gt;
+&lt;/div&gt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/blowjob10.gif&quot; &quot;Скрытая вера&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="266" name="Ground_Exploration_HiddenFaith_Offerings" tags="tribal groundExploration groundExplorationEvent storyScroll" position="7025,500" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _faith = setup.groundExploration.ensureHiddenFaith(setup.groundExploration.ensureState())&gt;&gt;&lt;&lt;set _action = _faith.offeringsAction&gt;&gt;&lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 &lt;&lt;if _action and _action.effectsApplied&gt;&gt;
 &lt;p&gt;Небольшие подношения накапливались вокруг передней части хранилища с момента твоего последнего посещения.&lt;/p&gt;
@@ -233229,7 +233437,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;p&gt;Ты уже потратил достаточно этого на старушку.&lt;/p&gt;
 &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Следовать за Тави вечером&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.completeOldWomanConversation()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="286" name="Ground_Exploration_OldWoman_Jarek" tags="tribal groundExploration groundExplorationEvent storyScroll" position="4500,1000" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
+&lt;/div&gt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/i (43).webp&quot; &quot;Старуха&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="286" name="Ground_Exploration_OldWoman_Jarek" tags="tribal groundExploration groundExplorationEvent storyScroll" position="4500,1000" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 &lt;div class=&quot;ground-exploration-event__kicker&quot;&gt;Проникновение в Мишан&lt;/div&gt;
 &lt;p&gt;Поиск трейдера занимает больше времени, чем следовало бы.&lt;/p&gt;
 &lt;p&gt;Описание пожилой женщины включало значительно больше информации о зубах и семье мужчины, чем его фактическая стойло, но в конечном итоге ты выбираешь его среди рядов, ближайших к озеру.&lt;/p&gt;
@@ -233341,7 +233554,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;p&gt;Для того, чтобы сделать это незамеченным, потребуются лучшие сроки. Ночь здесь бесполезна; шаманы остаются активными вокруг Церемониального участка ещё долго после того, как большая часть Мишана легла спать.&lt;/p&gt;
 &lt;p&gt;Утро может предложить лучшую возможность. Должен быть короткий отрезок после того, как ночные наблюдатели начнут отступать и до того, как участок должным образом оживет снова.&lt;/p&gt;
 &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Возвращение в церемониальный участок&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.completeOldWomanTavi()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="290" name="Ground_Exploration_Orvan_1_Access" tags="tribal groundExploration groundExplorationEvent storyScroll" position="3350,850" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;
+&lt;/div&gt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/camshow_femshowass4.mp4&quot; &quot;Возвращение к старухе&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="290" name="Ground_Exploration_Orvan_1_Access" tags="tribal groundExploration groundExplorationEvent storyScroll" position="3350,850" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;
 &lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 
 &lt;p&gt;Церемониальный участок тише ночью, но не пуст.&lt;/p&gt;
@@ -233927,6 +234145,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;p&gt;Есть ещё много работы для тебя.&lt;/p&gt;
 &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Предстоит ещё много работы.&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.completeOrvanMeeting()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj6.webp&quot; &quot;Орван&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="304" name="Ground_Exploration_Rebel_FirstMeeting" tags="tribal groundExploration groundExplorationEvent storyScroll" position="4325,675" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 
 &lt;p&gt;Дом для сбора становится темным к тому времени, когда ты возвращаешься. Дверь закрыта, обычный шум исчез, и только слабая линия света показывается вокруг одной стороны кадра. Если бы Тован не упомянул, что Иктан иногда оставался здесь после закрытия, было бы мало оснований думать, что кто-то все ещё находится внутри.&lt;/p&gt;&lt;p&gt;Ты стучишь и ждешь, но ничего не происходит. Второй удар, сильнее, чем первый, тоже не зарабатывает ответа.&lt;/p&gt;&lt;p&gt;С третьей попытки ты перестаёшь пытаться быть вежливым и ударять в дверь, пока, наконец, не услышишь движение изнутри.&lt;/p&gt;&lt;p&gt;Через мгновение он открывает только трещину. Хранитель смотрит на тебя, узнавая, быстро уступая место раздражению.&lt;/p&gt;
@@ -233978,7 +234201,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Дайте нам немного времени. К тому времени, когда люди Кавнока закончат гоняться за тем, что мы им даем, ты не должен быть первым человеком, которого они ищут».&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;Он указывает на тебя.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Постарайтесь не исправлять это».&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;ПРИКРЫТИЕ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;+2&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;СИТУАЦИЯ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Организованное Сопротивление — Ослабление&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;«Я попробую»&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.returnToIktanTalkHub()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="307" name="Ground_Exploration_Rebel_IktanTalk_Leave" tags="tribal groundExploration groundExplorationEvent storyScroll" position="7175,1425" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
+&lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;«Я попробую»&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.returnToIktanTalkHub()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/tslost4.webp&quot; &quot;Разговор с Иктаном&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="307" name="Ground_Exploration_Rebel_IktanTalk_Leave" tags="tribal groundExploration groundExplorationEvent storyScroll" position="7175,1425" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 &lt;p&gt;Ты скажешь Иктану, что сейчас тебе ничего не нужно.&lt;/p&gt;&lt;p&gt;Он слегка пожимает плечами.&lt;/p&gt;
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Все в порядке».&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;Он снова тянется к своей чашке.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Ты знаешь, где меня найти».&lt;/span&gt;&lt;/div&gt;
@@ -234047,7 +234275,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;p&gt;Он думает немного дольше.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Могло бы сделать намного хуже, на самом деле».&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;Его внимание возвращается к тебе.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Когда ты придешь за Мишаном, мы поможем».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Он направляет чашку к тебе, прежде чем выпить.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Но помни, кто помог тебе на насыпь».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Ты скажи ему, что хочешь.&lt;/p&gt;
 &lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;РЕЗУЛКТ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Поддержка повстанцев Обеспечена&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;НОВОЕ ПРЕИМУЩЕСТВО В ШТУКЕ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Внутренняя поддержка&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;ОБЕЩАНИЕ, СДЕЛАЕМОЕ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Иктан и его домашнее хозяйство возведено&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Продолжить разговор&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.returnToIktanTalkHub()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="310" name="Ground_Exploration_Rebel_IktanTalk_Offer_Force" tags="tribal groundExploration groundExplorationEvent storyScroll" position="7050,1425" size="100,100">&#39;&#39;&lt;&lt;silently&gt;&gt;&lt;&lt;set _talk = setup.groundExploration.resolveIktanNegotiation(&quot;no_concession&quot;)&gt;&gt;&lt;&lt;/silently&gt;&gt;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
+&lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Продолжить разговор&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.returnToIktanTalkHub()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/tsride.webm&quot; &quot;Предложение клану&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="310" name="Ground_Exploration_Rebel_IktanTalk_Offer_Force" tags="tribal groundExploration groundExplorationEvent storyScroll" position="7050,1425" size="100,100">&#39;&#39;&lt;&lt;silently&gt;&gt;&lt;&lt;set _talk = setup.groundExploration.resolveIktanNegotiation(&quot;no_concession&quot;)&gt;&gt;&lt;&lt;/silently&gt;&gt;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 &lt;p&gt;Ты наклоняешься вперёд.&lt;/p&gt;&lt;p&gt;Если Иктан хочет знать, кто ты такой, пусть хорошенько тебя рассмотрит.&lt;/p&gt;
 &lt;p&gt;Теперь между вами нет ничего. Твои &lt;&lt;print setup.ruLabel(&quot;hair&quot;, $hair)&gt;&gt; волосы обрамляют лицо, а &lt;&lt;print setup.ruLabel(&quot;eyes&quot;, $eyes)&gt;&gt; глаза неотрывно смотрят в его глаза.&lt;/p&gt;
 &lt;p&gt;Ты снова называешь ему своё имя, чтобы на этот раз он его запомнил.&lt;/p&gt;&lt;p&gt;Именно ты нападёшь на Мишан.&lt;/p&gt;&lt;p&gt;Ты тот человек, который намерен вырвать голову Кавнока из его тела и держать её в качестве сувенира.&lt;/p&gt;
@@ -234466,7 +234699,12 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;p&gt;Он поднимает третий палец.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Последнее – это задние часы».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Ты спрашиваешь, что он имеет в виду.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Варок держит воинов вокруг задних подходов во время соревнований. В основном там, чтобы люди не бродили там, где они не должны, и чтобы все, что происходит на площади, не выплескивалось на близлежащие улицы».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Тяжёлый человек наклоняется вперёд.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Грузный мужчина&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Четыре из них в прошлый раз».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Иктан кивает.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Эти четверо становятся проблемой, когда Варок мертв. Мы будем пытаться вывести людей по тем же улицам, и последнее, что нам нужно, это кто-то, кто стоит там, хорошо посмотрит на всех, кто уходит».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Ты спрашиваешь, каков план.&lt;/p&gt;&lt;p&gt;Иктан слегка улыбается.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Это зависит от тебя».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Ты смотришь на него.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Мы знаем, кто должен быть на дежурстве, двое из них иногда пьют здесь. Один любит азартные игры больше, чем он любит хранить свои товары. Четвертый —»&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Он смотрит в сторону пожилого человека.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Пожилой человек&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Пик».&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Четвертое — это укол».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Несколько человек за столом смеются.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Мне все равно, как ты справляешься с этим. Заплати кому-нибудь. Продолжай пить слишком поздно. Дай кому-нибудь причину не появляться завтра. Если все четверо все ещё оказываются там, убедишься, что они не чувствуют себя особенно жаждущими выполнять свою работу».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Ты спрашиваешь, когда.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Вечер был бы лучшим. К тому времени они будут не на службе, и легче напить человека, когда он не думает, что он должен работать».&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;Иктан опускает руку обратно к столу.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Вот и все».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Ты указываешь, что три отдельные работы звучат скорее как больше, чем ничего.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Не сказал, что это ничего».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Он берёт ещё один напиток.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Просто сказал, что тебе не нужно делать все это. Черт, тебе не нужно делать ничего из этого, если у тебя есть что-то более важное завтра».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Он жестикулирует по отношению к остальным.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Эти партии планировали попробовать без тебя, прежде чем ты появился».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Тяжёлый человек поднимает свою чашку.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Грузный мужчина&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«И мы все ещё можем».&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Именно».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Ты комментируешь, что все это звучит скорее в последнюю минуту для плана, который у них предположительно уже был.&lt;/p&gt;&lt;p&gt;Это несколько взглядов вокруг стола.&lt;/p&gt;&lt;p&gt;Иктан царапает сбоку носа и даёт тебе слегка робкую улыбку.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Ну… если честно, мы думали об отмене всего этого, пока ты не объединишься».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Тяжёлый человек смеется.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Грузный мужчина&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Мыслить?»&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Иктан указывает на него.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Я тут подумал».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Он оглядывается на тебя.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Мы могли бы сделать неприятности. Получить Варока в одиночку было возможно. Найти кого-то, кто действительно мог бы убить его до того, как его люди вернулись, было той частью, которую мы никогда не решали».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Он поднимает свою чашку к тебе.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Потом ты появился и разобрался с этими двумя ублюдками на рынке, как будто они ничего не были».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Слабая улыбка возвращается.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Так что да, это немного в последнюю минуту».&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;Иктан берёт ещё один напиток, а затем смотрит в сторону закрытых окон.&lt;/p&gt;&lt;p&gt;Впервые ты заметил, что темнота снаружи начала истончаться.&lt;/p&gt;&lt;p&gt;Он выдыхает и подталкивает себя со скамейки запасных.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Ну… утро скоро будет здесь».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;За столом другие начинают собирать чашки и тянуть себя на ноги.&lt;/p&gt;&lt;p&gt;Иктан смотрит в сторону хранителя.&lt;/p&gt;&lt;div class=&quot;dialogue-inset&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Да ладно, парни, лучше двигаться, пока мы не разозлим его больше, чем у нас уже есть».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Хранитель, наконец, оглядывается.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Хранитель&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Немного поздно для этого».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Это вызывает несколько усталых смехов.&lt;/p&gt;&lt;p&gt;Тяжёлый человек истощает то, что остаётся в его чашке, прежде чем стоять, в то время как другие начинают высасываться в один и два, а не уходить вместе.&lt;/p&gt;&lt;p&gt;Иктан ждет возле стола достаточно долго, чтобы убедиться, что все знают, где они должны быть завтра, а затем даёт тебе окончательный кивок.&lt;/p&gt;&lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Иктан&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Делай, что можешь, мы справимся с остальными».&lt;/span&gt;&lt;/div&gt;&lt;p&gt;С этим встреча распадается.&lt;/p&gt;&lt;p&gt;Ты покидаешь Собрательный дом незадолго до рассвета, улицы на улице все ещё тихие, а подготовка к смерти Варока уже началась.&lt;/p&gt;
-&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;ЦЕЛЬ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Варок&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;ПРЕПАРАТИВЫ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Маски · Припасы · Задние часы&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Уйти до рассвета&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.finishRebelSecondMeeting()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="334" name="Ground_Exploration_Rebel_Varok_Attack" tags="tribal groundExploration groundExplorationEvent storyScroll" position="5175,1425" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _r = setup.groundExploration.getRebelState()&gt;&gt;&lt;&lt;set _masks = _r.preparations.masks.status is &quot;secured&quot;&gt;&gt;&lt;&lt;set _supplies = _r.preparations.supplies.status is &quot;secured&quot;&gt;&gt;&lt;&lt;/silently&gt;&gt;
+&lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;ЦЕЛЬ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Варок&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;ПРЕПАРАТИВЫ&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Маски · Припасы · Задние часы&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Уйти до рассвета&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.finishRebelSecondMeeting()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/walk2.webm&quot; &quot;Подготовка Варока&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="334" name="Ground_Exploration_Rebel_Varok_Attack" tags="tribal groundExploration groundExplorationEvent storyScroll" position="5175,1425" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _r = setup.groundExploration.getRebelState()&gt;&gt;&lt;&lt;set _masks = _r.preparations.masks.status is &quot;secured&quot;&gt;&gt;&lt;&lt;set _supplies = _r.preparations.supplies.status is &quot;secured&quot;&gt;&gt;&lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 &lt;&lt;if _masks&gt;&gt;
 &lt;p&gt;Твоя рука идёт под твоей одеждой и возвращается с одной из деревянных масок, взятых с территории воинов вчера.&lt;/p&gt;
@@ -234894,6 +235132,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;&lt;button &quot;Вернуться к настоящему.&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.returnFromRuvanEcho(1)&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;cum/MrMorin_lunchblowbangfinish.jpg&quot; &quot;Разлад с Рувана&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="342" name="Ground_Exploration_Ruvan_Echo_LastVisit" tags="tribal groundExploration groundExplorationEvent storyScroll" position="4450,1125" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;
 &lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 
@@ -235745,6 +235988,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;&lt;if not _halona.available and not _tomaso.available and not _ghost.available&gt;&gt;&lt;p&gt;Тем не менее, хороший план не пришел к тебе.&lt;/p&gt;
 &lt;p&gt;За Мишаном слишком хорошо следят, чтобы приблизиться без какого-либо объяснения своего присутствия, и на данный момент у тебя нет ни правильной связи, ни средств, чтобы просто игнорировать эту проблему.&lt;/p&gt;
 &lt;p&gt;На данный момент тебе придется оставить идею в покое.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/bj2.webm&quot; &quot;Начало исследования&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _halona.available&gt;&gt;&lt;&lt;button _halonaLabel&gt;&gt;&lt;&lt;run setup.mishanInfiltration.start({ route: &quot;halona&quot; })&gt;&gt;&lt;&lt;goto &quot;Mishan_Infiltration_Halona_1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -236409,6 +236657,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;p&gt;Если ты все ещё собираешься убить Варока перед отъездом из Мишана, тебе придется сами найти эту возможность.&lt;/p&gt;
 &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Покинуть дом Таяна&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.completePostVarokTayanMeeting()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal/TransProstitute_Feminine1.mp4&quot; &quot;Ночная встреча&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="367" name="Ground_Exploration_Tayan_NightMeeting_PostVarok_Survived" tags="tribal groundExploration groundExplorationEvent storyScroll" position="4075,875" size="100,100">&#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;
 &lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 
@@ -237657,6 +237910,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;/div&gt;
 &lt;div class=&quot;hub-buttons story-scroll-actions-inline&quot;&gt;&lt;&lt;button &quot;Выйти из дома собраний&quot;&gt;&gt;&lt;&lt;run setup.groundExploration.completeTovanGatheringHouse()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/livingroomorgy3.webm&quot; &quot;Дом собраний&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="387" name="Ground_Exploration_Tovan_RepeatDrink" tags="tribal groundExploration groundExplorationEvent storyScroll" position="4300,550" size="100,100">&lt;&lt;silently&gt;&gt;&lt;&lt;set _hadCredit = setup.groundExploration.getRebelState().freeDrinkCredit&gt;&gt;&lt;&lt;/silently&gt;&gt;
 &#39;&#39;&lt;div class=&quot;ground-exploration-event ground-exploration-event--traditional&quot;&gt;&lt;div class=&quot;hub-textbox story-scroll-has-inline-actions&quot;&gt;
 
@@ -238523,6 +238781,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs/Alicia_clubblowjob1.mp4&quot; &quot;Разговор с Весой&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="401" name="Help" tags="" position="1325,1400" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;
   &lt;h2&gt;Обзор&lt;/h2&gt;
   &lt;p&gt;Здесь собраны сведения об основных правилах игры.&lt;/p&gt;
@@ -239982,6 +240245,11 @@ title=&quot;&lt;&lt;print _hasSway ? (&#39;Need &#39; + _swayCost + &#39; Belief
     &lt;&lt;goto &quot;Intro_FirstYears&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/inspect.webp&quot; &quot;Предложение племени&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;</tw-passagedata><tw-passagedata pid="418" name="Inventory" tags="invUI hideUIbordered" position="1775,200" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;script&gt;&gt;
   try { if (setup.inventory &amp;&amp; typeof setup.inventory.ensureState === &quot;function&quot;) setup.inventory.ensureState(); } catch (e) {}
@@ -241752,7 +242020,12 @@ try {
     &lt;/footer&gt;
   &lt;/div&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="454" name="Mishan_PunitiveRaid_BattleResult" tags="tribal hideUIscroll raidUI hub_earlytribal_raid" position="3050,3050" size="100,100">&lt;&lt;run setup.mishan.finalizePunitiveRaid()&gt;&gt;&lt;&lt;goto &quot;Mishan_PunitiveRaid_Result&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="455" name="Mishan_PunitiveRaid_Defense_Setup" tags="hub_earlytribal_raid tribal hideUIbordered raidUI" position="2950,3050" size="100,100">&lt;&lt;silently&gt;&gt;
+&lt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/InferiorSourSulphurbutterfly.mp4&quot; &quot;Подготовка к штурму&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="454" name="Mishan_PunitiveRaid_BattleResult" tags="tribal hideUIscroll raidUI hub_earlytribal_raid" position="3050,3050" size="100,100">&lt;&lt;run setup.mishan.finalizePunitiveRaid()&gt;&gt;&lt;&lt;goto &quot;Mishan_PunitiveRaid_Result&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="455" name="Mishan_PunitiveRaid_Defense_Setup" tags="hub_earlytribal_raid tribal hideUIbordered raidUI" position="2950,3050" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _order = setup.mishan.ensureState().pendingPunitiveRaid&gt;&gt;
 &lt;&lt;set _isWarHost = _order and _order.raidType is &quot;war_host&quot;&gt;&gt;
 &lt;&lt;set $raidCtx = $raidCtx ?? {}&gt;&gt;&lt;&lt;set $raidCtx.sourceTribeId = $raidCtx.sourceTribeId ?? setup.mishan.getTribeId()&gt;&gt;&lt;&lt;set $raidCtx.sourceTribeName = &quot;Мишан&quot;&gt;&gt;&lt;&lt;set $raidCtx._active = true&gt;&gt;
@@ -242608,6 +242881,11 @@ try {
 &lt;p&gt;Вместо этого она смотрит на тебя.&lt;/p&gt;
 &lt;p&gt;Она привела тебя сюда, потому что верила, что ты можешь изменить то, что будет дальше.&lt;/p&gt;
 &lt;p&gt;Теперь она ждет, когда ты это докажешь.&lt;/p&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal/MaleProstitute_Fem2.mp4&quot; &quot;Спасение брата&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -244905,6 +245183,11 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 
 Больше нет.
 
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/walk2.webm&quot; &quot;Коррумпированное дерево&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -245093,7 +245376,12 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 &lt;p&gt;&lt;b&gt;Это не значит, что он стремится предать Мишана, чтобы избежать этого. Страх перед Кавоноком в одиночку сделал бы это опасным, и после просмотра его работы, ты сомневаешься, что страх — единственное, что делает его лояльным. Что бы он ни думал о человеке, управляющем городом, сам Мишан, похоже, имеет для него значение.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Тем не менее, человеку, который ценит свою жизнь, есть с чем торговаться.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Ты уже знаешь достаточно о работе Таяна, чтобы понять, что его удаление неудобно для Мишана. Человек, которому доверяли осматривать его аванпосты, перенаправлять работников и решать, где его охват должен распространяться, почти наверняка знает гораздо больше, чем то, что ты узнал, наблюдая за ним.&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;Вопрос в том, нужен ли он ему в живых достаточно долго, чтобы услышать это.&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Немедленно убить Таяна&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveDisposition(&quot;kill&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Kill&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;button &quot;Убеди его поговорить.&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;normal&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _a.sway&gt;&gt;&lt;&lt;button &quot;Использовать Внушение. — 20 Вера&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;sway&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;macro-button disabled&quot; @title=&quot;_a.reason&quot;&gt;Использовать Внушение. — 20 Вера&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="505" name="Quest_Tayan_Capture" tags="woods tribal hideUIscroll storyScroll" position="3300,2350" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;&lt;p&gt;&lt;b&gt;Твои люди держат сайт под контролем к тому времени, когда Таян будет доставлен к тебе.&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Вопрос в том, нужен ли он ему в живых достаточно долго, чтобы услышать это.&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/bbc5.webp&quot; &quot;Пленник Таян&quot;&gt;&gt;
+  &lt;/div&gt;
+hub-buttons&quot;&gt;&lt;&lt;button &quot;Немедленно убить Таяна&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveDisposition(&quot;kill&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Kill&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;button &quot;Убеди его поговорить.&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;normal&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;if _a.sway&gt;&gt;&lt;&lt;button &quot;Использовать Внушение. — 20 Вера&quot;&gt;&gt;&lt;&lt;run setup.tayan.resolveInterrogation(&quot;sway&quot;)&gt;&gt;&lt;&lt;goto &quot;Quest_Tayan_Interrogation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;macro-button disabled&quot; @title=&quot;_a.reason&quot;&gt;Использовать Внушение. — 20 Вера&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="505" name="Quest_Tayan_Capture" tags="woods tribal hideUIscroll storyScroll" position="3300,2350" size="100,100">&lt;div class=&quot;hub-textbox&quot;&gt;&lt;p&gt;&lt;b&gt;Твои люди держат сайт под контролем к тому времени, когда Таян будет доставлен к тебе.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Борьба вокруг поляны угасает. Некоторые из твоих воинов перемещаются между убежищами и ямами, обеспечивая что-либо полезное и заставляя некоторых никого не ускользать незамеченным, в то время как другие имеют дело с тем, что осталось от эскорта, и рабочие, которые все ещё были достаточно близки, чтобы стать проблемой.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Не нужно отдавать каждый приказ самостоятельно. Важная часть уже понятна.&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Никаких свободных концов.&lt;/b&gt;&lt;/p&gt;
@@ -246132,6 +246420,11 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
     &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Итог&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Твой великий подвиг оставит тебя более подготовленным к предстоящему кризису.&lt;/span&gt;&lt;/div&gt;
   &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;cum/hospitalhonorarypractitioner4-2.mp4&quot; &quot;Объединение региона&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -246724,7 +247017,12 @@ Moving Hill – Expedition #2 (FINAL) - Completes quest - Rewards: +5 Zeal, +50 
 &lt;div class=&quot;dialogue-inset dialogue-inset--brief&quot;&gt;&lt;span class=&quot;dialogue-speaker&quot;&gt;Охотник&lt;/span&gt;&lt;span class=&quot;dialogue-line&quot;&gt;«Старый».&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;&lt;&lt;print $wildlingName&gt;&gt; Сначала они уделяют мало внимания останкам, все ещё занятые руинами вокруг нее. Затем она замечает твой интерес. Любопытство берёт верх над ней, и она блуждает ближе.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;hub-buttons&quot;&gt;
+&lt;div class=&quot;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/sissyshake.mp4&quot; &quot;Второй квест дикарки&quot;&gt;&gt;
+  &lt;/div&gt;
+hub-buttons&quot;&gt;
 &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Игнорировать останки и продолжайте поиски.&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;set $questFlags.q_wildling_second_remains_choice = &quot;leave&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_WildlingSecond_04&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;if _echoes.canUse&gt;&gt;
   &lt;&lt;link &quot;&lt;span class=&#39;choice-text&#39;&gt;Третий глаз: затяжные отголоски — 20 вера&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;if setup.wildlingSecondQuest.commitEchoes()&gt;&gt;&lt;&lt;goto &quot;Quest_WildlingSecond_03A&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
@@ -247191,6 +247489,11 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;action ass/sissyshake.mp4&quot; &quot;Дикарка покорена&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
 &lt;div class=&quot;hub-buttons&quot;&gt;
@@ -249088,6 +249391,11 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
       &lt;span class=&quot;label&quot;&gt;Добавлен новый задание&lt;/span&gt;
       &lt;span class=&quot;value&quot;&gt;Пещерное племя&lt;/span&gt;
     &lt;/div&gt;
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/gang9.webp&quot; &quot;Возвращение разведчиков&quot;&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;&#39;&#39;
 
@@ -251417,7 +251725,12 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
        &lt;p&gt;&lt;strong&gt;ТРЕЩИК.&lt;/strong&gt;&lt;/p&gt;
        &lt;p&gt;Он также падает. На мгновение ты рассматриваешь продолжение. Всегда есть больше изъянов, чтобы найти. Больше страха, чтобы вырезать. Но потом ты смотришь на тех, кто остаётся. Нет. Этого достаточно. Слабые звенья очищены. Оставшиеся в живых будут сражаться с большей энергией сейчас, хотя бы для того, чтобы не разделить ту же судьбу. Страх заострит их. По крайней мере, на какое-то время. Пока страх тоже не начинает исчезать из памяти.&lt;/p&gt;
 &lt;&lt;/ritualResultFrame&gt;&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="577" name="Ritual_Result_feastOfHearth" tags="ritualUI tent hideUIbordered" position="1600,750" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;cum black/cleaner_2.mp4&quot; &quot;Отбор слабых&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="577" name="Ritual_Result_feastOfHearth" tags="ritualUI tent hideUIbordered" position="1600,750" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;ritualResultFrame&gt;&gt;
         &lt;p&gt;Пища дается сначала тебе, затем духам, раньше, затем она делится между живыми. Костры горят низко, но люди сидят ближе друг к другу. В тепле они помнят тебя.&lt;/p&gt;
 &lt;&lt;/ritualResultFrame&gt;&gt;
@@ -251682,9 +251995,9 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
     t3Fails: 0,
     t4Fails: 0,
 
-    t2Unlocked: false,
-    t3Unlocked: false,
-    t4Unlocked: false,
+    t2Unlocked: true,
+    t3Unlocked: true,
+    t4Unlocked: true,
 
     output: &quot;&quot;,
     ended: false
@@ -253000,7 +253313,12 @@ setTimeout(function () {
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Назад&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="619" name="Tribe_Friendly_BindTribe_Resolve" tags="tribal hideUIscroll storyScroll tent" position="1925,1450" size="100,100">&lt;&lt;silently&gt;&gt;
+&lt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/redvid_io_2cc94a65d1.mp4&quot; &quot;Союз племён&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="619" name="Tribe_Friendly_BindTribe_Resolve" tags="tribal hideUIscroll storyScroll tent" position="1925,1450" size="100,100">&lt;&lt;silently&gt;&gt;
 /* Diplomacy V2 (D1): displays the committed federation offer ($diplomacyResult). The acceptance roll,
    cooldown and membership change were resolved once by setup.diplomacy.commit(&quot;bind&quot;).
    D3: names come from the result&#39;s own snapshot (setup.diplomacy.narrFor), read-only. */
@@ -253052,6 +253370,11 @@ setTimeout(function () {
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Вернуться в племя&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;if _r and (_r.success or _r.alreadyMember)&gt;&gt;&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Перейти к союзу&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Federation&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
+
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;blowjobs fo black/redvid_io_2cc94a65d1.mp4&quot; &quot;Союз племён&quot;&gt;&gt;
+  &lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="620" name="Tribe_Friendly_BreakTribute" tags="tribal hideUIscroll storyScroll tent" position="2125,1550" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _tid = setup.diplomacy.activeTribeId()&gt;&gt;
 &lt;&lt;set _t = setup.diplomacy.getTribe(_tid)&gt;&gt;
@@ -253250,7 +253573,12 @@ setTimeout(function () {
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Вернуться в племя&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="624" name="Tribe_Friendly_InstigateRaid_Terms" tags="tribal hideUIscroll storyScroll trade" position="2125,1450" size="100,100">&lt;&lt;silently&gt;&gt;
+&lt;
+
+  &lt;div class=&quot;intro-figure&quot;&gt;
+    &lt;&lt;nsfwimgnew &quot;anal black/tslost4.webp&quot; &quot;Подстрекательство к набегу&quot;&gt;&gt;
+  &lt;/div&gt;
+&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="624" name="Tribe_Friendly_InstigateRaid_Terms" tags="tribal hideUIscroll storyScroll trade" position="2125,1450" size="100,100">&lt;&lt;silently&gt;&gt;
 /* Diplomacy V2 — Instigate Raid, passage 2: the leader&#39;s decision and price, then the resolved negotiation (one
    state of this passage). Displays the stored offer only; decisions, prices, DCs and rolls were made by handlers. */
 &lt;&lt;set _tid = setup.diplomacy.activeTribeId()&gt;&gt;
