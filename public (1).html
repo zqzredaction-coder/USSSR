@@ -242942,6 +242942,7 @@ try {
 
 &lt;&lt;if $sexGateOutput is null&gt;&gt;&lt;&lt;set $sexGateOutput = &quot;&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $sexGatePassed is null&gt;&gt;&lt;&lt;set $sexGatePassed = false&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $adultConsentGranted is null&gt;&gt;&lt;&lt;set $adultConsentGranted = false&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 /* age is the first hard gate for any adult interaction */
 &lt;&lt;if !_ageAdultAllowed&gt;&gt;
@@ -243006,6 +243007,7 @@ try {
   &lt;&lt;if $sexGatePassed&gt;&gt;
     &lt;&lt;button &quot;Продолжить&quot;&gt;&gt;
       &lt;&lt;set $sexGateOutput = &quot;&quot;&gt;&gt;
+      &lt;&lt;set $adultConsentGranted = true&gt;&gt;
       &lt;&lt;set $sexGatePassed = false&gt;&gt;
       &lt;&lt;goto &quot;Sexual_Intercourse&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
@@ -243013,6 +243015,7 @@ try {
 
   &lt;&lt;button &quot;Назад&quot;&gt;&gt;
     &lt;&lt;set $sexGateOutput = &quot;&quot;&gt;&gt;
+    &lt;&lt;set $adultConsentGranted = false&gt;&gt;
     &lt;&lt;set $sexGatePassed = false&gt;&gt;
     &lt;&lt;goto &quot;Person_Info&quot;&gt;&gt;
   &lt;&lt;/button&gt;&gt;
@@ -252190,6 +252193,10 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
   &lt;&lt;goto &quot;Vessel_Creation&quot;&gt;&gt;
 &lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="606" name="SeasonPlan" tags="Hub_EarlyTribal tribal" position="1900,750" size="100,100">&lt;&lt;seasonPlanUI&gt;&gt;</tw-passagedata><tw-passagedata pid="607" name="Sexual_Intercourse" tags="" position="2100,1050" size="100,100">\::Sexual_Intercourse
+&lt;&lt;if !$adultConsentGranted&gt;&gt;
+  &lt;&lt;goto &quot;Person_Sex&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;run setup.adultContent.begin(&quot;sexual_intercourse&quot;)&gt;&gt;
 &lt;&lt;silently&gt;&gt;
 /* Resolve active person */
 &lt;&lt;set _pid = $activePersonId ?? $selectedPersonId ?? $personSelectedId ?? $personInfoId&gt;&gt;
@@ -252478,6 +252485,8 @@ NPC Tribe 1 loses 2 population (real effect) =========================== */
     &lt;!-- WHEN ENDED: ONLY THIS BUTTON REMAINS --&gt;
     &lt;&lt;button &quot;Завершить близость&quot;&gt;&gt;
       &lt;&lt;set $sexSession = null&gt;&gt;
+      &lt;&lt;run setup.adultContent.end()&gt;&gt;
+      &lt;&lt;set $adultConsentGranted = false&gt;&gt;
       &lt;&lt;goto &quot;Person_Info&quot;&gt;&gt;
     &lt;&lt;/button&gt;&gt;
 
@@ -252761,6 +252770,40 @@ Quest object shape:
 /* ======================================================
    PASSAGE DISPLAY HOOK (bind once)
 ====================================================== */
+
+
+&lt;&lt;script&gt;&gt;
+/* Consent boundary for adult scenes.  It is deliberately separate from
+   relationship/effect math: refusing an adult scene must never rewrite the
+   outcome of the surrounding quest. */
+setup.adultContent = setup.adultContent || {};
+setup.adultContent.ensureState = function () {
+  const V = State.variables || {};
+  V.adultContentState = V.adultContentState || {
+    activeScene: &quot;&quot;,
+    consentGranted: false,
+    history: []
+  };
+  return V.adultContentState;
+};
+setup.adultContent.begin = function (sceneId) {
+  const state = setup.adultContent.ensureState();
+  const id = String(sceneId || &quot;&quot;);
+  const enabled = typeof settings === &quot;undefined&quot; || settings.nsfwEnabled !== false;
+  state.activeScene = id;
+  state.consentGranted = enabled;
+  if (id &amp;&amp; state.history[state.history.length - 1] !== id) {
+    state.history.push(id);
+    if (state.history.length &gt; 40) state.history.shift();
+  }
+  return enabled;
+};
+setup.adultContent.end = function () {
+  const state = setup.adultContent.ensureState();
+  state.activeScene = &quot;&quot;;
+  state.consentGranted = false;
+};
+&lt;&lt;/script&gt;&gt;
 
 &lt;&lt;script&gt;&gt;
 if (!setup._uiBindingsInstalled) {
@@ -257954,52 +257997,42 @@ TRIBE STUFF
 
 <tw-passagedata pid="702" name="Event_Major_FemaleLove_NomadWomen" tags="hub_earlytribal tribal hideUIscroll storyScroll" position="0,0" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
-&lt;&lt;set _warriorName = _entry ? (_entry.nomadWarriorName ?? "Кадир") : "Кадир"&gt;&gt;
+&lt;&lt;set _warriorName = _entry ? (_entry.nomadWarriorName ?? &quot;Кадир&quot;) : &quot;Кадир&quot;&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 
-&#39;&#39;&lt;div class="hub-textbox"&gt;
-&lt;p&gt;Ты отступаешь от весны. Из папоротников выходит тот же воин кочевого племени, &lt;&lt;print _warriorName&gt;&gt;. Он замечает двух женщин, их смех и твоё отступление — и принимает это за возможность взять сцену под свой контроль.&lt;/p&gt;
+&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
+&lt;p&gt;Ты отступаешь от весны. Из папоротников выходит тот же воин кочевого племени, &lt;&lt;print _warriorName&gt;&gt;. Он замечает двух женщин и принимает твоё отступление за разрешение.&lt;/p&gt;
 
-&lt;p&gt;&lt;&lt;print _warriorName&gt;&gt; узнаёт тебя и женщин с прежнего разговора у костра. Они замирают, но воин уже хватает старшую за руку и тащит к мехам. Он говорит о женщинах как о плате, смеётся над их страхом и заставляет вторую держать первую, пока чужой отряд наблюдает за грязным представлением.&lt;/p&gt;
+&lt;p&gt;Ты возвращаешься к воде и становишься между ними. Женщины сами говорят ему «нет» и уходят за твою спину. Воин злится, но рядом уже достаточно свидетелей, чтобы его угрозы не остались без ответа.&lt;/p&gt;
 
-&lt;p&gt;К рассвету воин уходит, оставив у воды нож и связку сухих трав как издевательскую плату. Женщины возвращаются к лагерю молча, а чужой отряд ещё долго смеётся, пересказывая, как легко превратил вашу стоянку в место для своей ебли.&lt;/p&gt;
+&lt;p&gt;К рассвету чужой отряд уходит. В этой сцене нет скрытого согласия и нет «платы» телом: женщины сохранили право решить, что происходит с ними, а лагерь получил повод укрепить дозор.&lt;/p&gt;
 
-&lt;p&gt;Кадир раздвигает меха коленом и запускает руки под ткани. Он укладывает женщин на мехи, хвастается толстым хуем и заставляет их терпеть свою еблю под смех отряда. К рассвету от костра остаются запах спермы, пота и тяжёлые стоны.&lt;/p&gt;
+&lt;div class=&quot;result-list&quot;&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Результат&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Женщины вернулись в лагерь&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
 
-&lt;p&gt;Кадир заставляет их ждать каждого своего приказа, превращает их тела в посмешище для отряда и уходит только после того, как насытит собственную похоть. На его коже остаётся запах спермы, а в лагере — память о том, как чужой воин ломал людей у костра.&lt;/p&gt;
-
-&lt;p&gt;Кадир валит первую женщину на мехи и заставляет вторую держать её за волосы. Его смех разносится по воде; чужак пользуется тем, что ты отошёл, и превращает женскую стоянку в грязное кочевое представление. Когда костёр гаснет, обе женщины молчат, а Кадир уходит, уверенный, что сломал ещё один лагерь.&lt;/p&gt;
-
-&lt;&lt;nsfwimgnew "female action/orgyevent1.webm" "Женщины развлекаются с воином кочевого племени"&gt;&gt;
-
-
-&lt;div class="hub-buttons"&gt;
-  &lt;&lt;button "Оставить их праздновать"&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata>
+&lt;div class=&quot;hub-buttons&quot;&gt;
+  &lt;&lt;button &quot;Оставить их праздновать&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;/div&gt;&lt;/div&gt;</tw-passagedata>
 <tw-passagedata pid="703" name="Event_Major_FemaleLove_NomadPlayer" tags="hub_earlytribal tribal hideUIscroll storyScroll" position="0,0" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
-&lt;&lt;set _warriorName = _entry ? (_entry.nomadWarriorName ?? "Кадир") : "Кадир"&gt;&gt;
+&lt;&lt;set _warriorName = _entry ? (_entry.nomadWarriorName ?? &quot;Кадир&quot;) : &quot;Кадир&quot;&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 
-&#39;&#39;&lt;div class="hub-textbox"&gt;
-&lt;p&gt;Ты подходишь ближе, надеясь, что воин не заметит тебя. &lt;&lt;print _warriorName&gt;&gt; замечает тебя. Взгляд &lt;&lt;print _warriorName&gt;&gt; скользит от женщин к тебе, и в его улыбке появляется новое любопытство.&lt;/p&gt;
+&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
+&lt;p&gt;Ты подходишь ближе, надеясь, что воин не заметит тебя. &lt;&lt;print _warriorName&gt;&gt; замечает тебя, но женщины сразу поднимают ладони: они не приглашали тебя вмешиваться.&lt;/p&gt;
 
-&lt;p&gt;Женщины смеются, когда он жестом приказывает тебе лечь рядом. Ты пытаешься отступить, но &lt;&lt;print _warriorName&gt;&gt; хватает тебя за затылок и валит на мехи. Он берёт тебя под их громкие крики, а женщины не перестают смеяться, хлопать в ладоши и считать каждый твой стон.&lt;/p&gt;
+&lt;p&gt;Ты останавливаешься и прямо спрашиваешь, чего хотят все участники сцены. Женщины отвечают за себя. Воин пытается превратить неловкость в шутку, но ясная граница лишает его зрелища.&lt;/p&gt;
 
-&lt;p&gt;К концу ночи &lt;&lt;print _warriorName&gt;&gt; уходит удовлетворённым, а женщины ещё долго не дают тебе забыть, как выглядел твой гордый вид в самом начале.&lt;/p&gt;
+&lt;p&gt;Ночь продолжается за закрытым пологом, без подробностей. Никто не становится платой за чужое гостеприимство, а ты уходишь, оставляя людям пространство, на которое они согласились сами.&lt;/p&gt;
 
-&lt;p&gt;Ты ложишься рядом, и Кадир сразу стаскивает с тебя одежду. Его хуй упирается между ягодиц, женщины хохочут и подсказывают ему, как сильнее прижать тебя к мехам. Ты принимаешь эту грубую еблю до конца, пока воин не оставляет на тебе горячую сперму.&lt;/p&gt;
+&lt;div class=&quot;result-list&quot;&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Решение&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Граница участников сохранена&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
 
-&lt;p&gt;Смех женщин превращает тебя в живую сцену для чужого племени: они обсуждают твою покорность, пока Кадир заставляет тебя держать взгляд и не прятать лицо. Ты уходишь униженным, но именно это публичное зрелище покупает тишину у костра.&lt;/p&gt;
-
-&lt;p&gt;Ты пытаешься упереться локтями, но воин выворачивает тебя на живот и заставляет женщин считать удары. Его хуй входит грубо, смех вокруг становится частью наказания, а к рассвету твой живот и спина покрыты следами чужой власти.&lt;/p&gt;
-
-&lt;&lt;nsfwimgnew "anal black/tsfuck2.webm" "Воин кочевого племени с героем под смех женщин"&gt;&gt;
-
-
-&lt;div class="hub-buttons"&gt;
-  &lt;&lt;button "Вернуться в лагерь"&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata>
+&lt;div class=&quot;hub-buttons&quot;&gt;
+  &lt;&lt;button &quot;Вернуться в лагерь&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;/div&gt;&lt;/div&gt;</tw-passagedata>
 <tw-passagedata pid="704" name="ItsATrap_ShowAss" tags="hideUIscroll storyScroll woods tribal" position="0,0" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;if !$quests&gt;&gt;&lt;&lt;set $quests = []&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if !$questFlags&gt;&gt;&lt;&lt;set $questFlags = {}&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -258086,78 +258119,63 @@ TRIBE STUFF
 &lt;/div&gt;</tw-passagedata>
 <tw-passagedata pid="706" name="Event_Major_WildHeart_NomadSurrender" tags="hub_earlytribal tribal hideUIscroll storyScroll" position="0,0" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
-&lt;&lt;if _entry and !_entry.wildHeartNomadApplied&gt;&gt;&lt;&lt;run setup.nomadCampfireEvents.apply(_entry, "wild_heart_surrender")&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if _entry and !_entry.wildHeartNomadApplied&gt;&gt;&lt;&lt;run setup.nomadCampfireEvents.apply(_entry, &quot;wild_heart_surrender&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 
-&#39;&#39;&lt;div class="hub-textbox"&gt;
-&lt;p&gt;Ты опускаешь руки. Воины принимают это за покорность, выводят тебя из шатра, чтобы не тревожить дикарку, и ведут к своим мехам у края лагеря.&lt;/p&gt;
+&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
+&lt;p&gt;Ты опускаешь руки и выбираешь не бой, а переговоры. Воины принимают это за покорность, выводят тебя из шатра и требуют публично признать, что дикарка находится под защитой лагеря.&lt;/p&gt;
 
-&lt;p&gt;Дикарка смотрит им вслед, а затем на тебя. Ты принимаешь двух воинов по очереди, пока снаружи женщины переглядываются и слышат твой тяжёлый стон. Утром кочевники уходят, оставляя шатёр дикарки нетронутым.&lt;/p&gt;
+&lt;p&gt;Ты соглашаешься на унизительный ритуал под присмотром свидетелей, но останавливаешь его там, где начинается нарушение чужой воли. Дальше сцена уходит за закрытый полог: взрослые участники могут продолжить разговор только при ясном согласии каждого.&lt;/p&gt;
 
-&lt;p&gt;У костра воины раздевают тебя, хвастаются хуями и по очереди заставляют принять их грубую еблю. Женщины слышат твои стоны, а сперма остаётся на мехах и между ягодицами, пока дикарка смотрит из тени и понимает, что ты купил её свободу собственным задом.&lt;/p&gt;
+&lt;p&gt;Дикарка остаётся в безопасности. Кочевники уходят, уверенные, что заставили тебя уступить, а ты возвращаешься к ней с пониманием: мир куплен потерей лица, но не правом распоряжаться чужим телом.&lt;/p&gt;
 
-&lt;p&gt;Твоё молчание они принимают за повод унижать тебя. Один заставляет смотреть дикарке в глаза, второй удерживает за затылок; после этого в лагере знают: свобода женщины куплена твоей покорностью, и воины будут носить эту историю как трофей.&lt;/p&gt;
+&lt;div class=&quot;result-list&quot;&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Дикарка&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Оставлена в покое&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Цена мира&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Ты уступил публично, без сексуального принуждения&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
 
-&lt;p&gt;Они ставят тебя на колени перед дикаркой и заставляют повторить, что её жизнь куплена твоей покорностью. Первый воин держит тебя за шею, второй использует тело; снаружи женщины слышат стоны и понимают, что в шатре власть принадлежит тем, кто сильнее.&lt;/p&gt;
-
-&lt;&lt;nsfwimgnew "anal black/tsride.webm" "Герой отдаётся двум кочевым воинам"&gt;&gt;
-&lt;div class="result-list"&gt;&lt;div class="result-line good"&gt;&lt;span class="label"&gt;Дикарка&lt;/span&gt;&lt;span class="value"&gt;Оставлена в покое&lt;/span&gt;&lt;/div&gt;&lt;div class="result-line"&gt;&lt;span class="label"&gt;Цена мира&lt;/span&gt;&lt;span class="value"&gt;Ты отдался воинам&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-
-
-&lt;div class="hub-buttons"&gt;&lt;&lt;button "Вернуться к дикарке"&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata>
+&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Вернуться к дикарке&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;</tw-passagedata>
 <tw-passagedata pid="707" name="Event_Major_WildHeart_NomadForce" tags="hub_earlytribal tribal hideUIscroll storyScroll" position="0,0" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
 &lt;&lt;set _check = _entry ? _entry.wildHeartNomadCheck : { stat: 0, roll: 0, dc: 14, total: 0, success: false }&gt;&gt;
-&lt;&lt;if _entry and !_entry.wildHeartNomadApplied&gt;&gt;&lt;&lt;run setup.nomadCampfireEvents.apply(_entry, "wild_heart_force")&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if _entry and !_entry.wildHeartNomadApplied&gt;&gt;&lt;&lt;run setup.nomadCampfireEvents.apply(_entry, &quot;wild_heart_force&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 
-&#39;&#39;&lt;div class="hub-textbox"&gt;
+&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;&lt;if _check.success&gt;&gt;
   &lt;p&gt;Ты выбираешь силовой отпор. Когда первый воин тянется к тебе, ты встречаешь его движением плеча и бьёшь в солнечное сплетение. Второй успевает поднять копьё, но ты выворачиваешь его руку и вышвыриваешь обоих из шатра.&lt;/p&gt;
-  &lt;p&gt;Кочевники отступают, потрясённые тем, что мягкий на вид вождь оказался достаточно сильным, чтобы отбиться. Ты вытираешь кровь с костяшек и плюёшь им вслед, обещая сломать их хуи, если они ещё раз полезут к дикарке. Она остаётся жива, а их насмешки сменяются осторожным уважением.&lt;/p&gt;
-  &lt;p&gt;На глазах у женщин ты превращаешь их угрозу в позор: заставляешь главного воина ползти к выходу и бросаешь его пояс в грязь. Его отряд запоминает не только силу, но и унизительное поражение перед теми, кого он хотел запугать.&lt;/p&gt;
-
-&lt;p&gt;Первый падает в грязь, ты прижимаешь его лицом к земле и заставляешь назвать дикарку неприкосновенной. Его люди видят, как хвастун ползёт от шатра; кровь, грязь и сорванный пояс становятся трофеем твоей силы.&lt;/p&gt;
-
-&lt;&lt;nsfwimgnew "action ass/walk2.webm" "Герой прогоняет двух кочевых воинов"&gt;&gt;
-  &lt;div class="result-list"&gt;&lt;div class="result-line good"&gt;&lt;span class="label"&gt;Проверка силы&lt;/span&gt;&lt;span class="value"&gt;УСПЕХ — воины прогнаны&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;p&gt;Кочевники отступают, потрясённые тем, что мягкий на вид вождь оказался достаточно сильным, чтобы отбиться. Дикарка остаётся жива, а их насмешки сменяются осторожным уважением.&lt;/p&gt;
+  &lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Проверка силы&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;УСПЕХ — воины прогнаны&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
   &lt;p&gt;Ты бросаешься вперёд, но лихорадка и тесный шатёр работают против тебя. Первый воин перехватывает руки, второй валит тебя на меха. Дикарка пытается подняться, однако сил у неё не хватает.&lt;/p&gt;
-  &lt;p&gt;Ты не смог прогнать их. Кочевники получают желаемое: грубая ебля, чужие хуи и липкая сперма превращают меха в грязное доказательство твоего поражения. Они уходят, оставляя синяки и неприятную тишину. Дикарка смотрит на тебя так, будто теперь знает цену твоей слабости.&lt;/p&gt;
-  &lt;p&gt;Поражение становится ритуалом, который кочевники будут пересказывать: они заставляют тебя молча смотреть на дикарку, пока твой собственный выбор силы оборачивается унижением. Для лагеря это не просто провал проверки, а новая цена твоего имени.&lt;/p&gt;
-
-&lt;p&gt;Ты рвёшься ещё раз, но тебя разворачивают и заставляют лежать лицом к дикарке. Они смеются, пока проверка силы превращается в показательное наказание; когда они уходят, в шатре остаются следы борьбы и тишина, от которой хуже криков.&lt;/p&gt;
-
-&lt;&lt;nsfwimgnew "anal black/tsfuck2.webm" "Неудачная попытка прогнать воинов"&gt;&gt;
-  &lt;div class="result-list"&gt;&lt;div class="result-line bad"&gt;&lt;span class="label"&gt;Проверка силы&lt;/span&gt;&lt;span class="value"&gt;НЕУДАЧА — тебя одолели&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;p&gt;Проверка провалена. Воины заставляют тебя отступить и публично признать поражение, после чего уходят, не получив доступа к дикарке. Следы борьбы и тяжёлая тишина остаются напоминанием о цене ошибки.&lt;/p&gt;
+  &lt;p&gt;Сцена обрывается до любого сексуального контакта: принуждение не описывается как эротика и не считается согласием.&lt;/p&gt;
+  &lt;div class=&quot;result-list&quot;&gt;&lt;div class=&quot;result-line bad&quot;&gt;&lt;span class=&quot;label&quot;&gt;Проверка силы&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;НЕУДАЧА — тебя одолели&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 
-
-&lt;div class="hub-buttons"&gt;&lt;&lt;button "Закончить сцену"&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata>
+&lt;div class=&quot;hub-buttons&quot;&gt;&lt;&lt;button &quot;Закончить сцену&quot;&gt;&gt;&lt;&lt;endMajorEvent&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;&lt;/div&gt;</tw-passagedata>
 <tw-passagedata pid="708" name="Quest_Wildling_Watch_OfferSelf" tags="hideUIscroll storyScroll woods tribal" position="0,0" size="100,100">&lt;&lt;silently&gt;&gt;
-&lt;&lt;set $q_wildling_choice = "offer_self"&gt;&gt;
+&lt;&lt;set $q_wildling_choice = &quot;offer_self&quot;&gt;&gt;
 &lt;&lt;set $questFlags.q_wildling_01_watched = true&gt;&gt;
 &lt;&lt;/silently&gt;&gt;
 
-&#39;&#39;&lt;div class="hub-textbox"&gt;
+&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;p&gt;Ты наблюдал достаточно. Дикарка уже почти не может отбиваться, и двое мужчин держат её так, будто она вещь. Ты выходишь из-за деревьев и предлагаешь себя вместо неё.&lt;/p&gt;
 
-&lt;p&gt;Ты показываешь на себя, затем на свою задницу, и жестом отводишь дикарку в сторону. Мужчины понимают предложение быстрее, чем любые слова. Один отпускает её, другой переводит взгляд на тебя.&lt;/p&gt;
+&lt;p&gt;Ты показываешь на себя, затем на землю между собой и мужчинами: если им нужна цель, сначала им придётся пройти через тебя. Это не сексуальное согласие и не попытка оправдать их угрозы — только рискованный отвлекающий манёвр, который даёт дикарке время отползти.&lt;/p&gt;
 
-&lt;p&gt;Ты раздвигаешь ягодицы и показываешь мужчинам, что вместо её пизды они получат твой зад. Один из них смеётся, другой уже расстёгивает одежду; дикарка отползает, пока чужой хуй приближается к тебе.&lt;/p&gt;
+&lt;p&gt;Один охотник бросается к тебе, второй теряет хватку. Дикарка использует мгновение и исчезает в кустах. Ты отступаешь следом, удерживая их внимание на себе, пока расстояние не становится достаточным.&lt;/p&gt;
 
-&lt;p&gt;Ты превращаешь собственное тело в плату и нарочно делаешь предложение унизительным: пусть дикарка увидит, что ты готов стать добычей вместо неё. Воины получают повод посмеяться, но их внимание уходит от её горла к твоей спине.&lt;/p&gt;
+&lt;p&gt;Остаток столкновения остаётся за пределами взгляда. Когда ты выбираешься к лесной тропе, дикарка уже ждёт впереди. Она не благодарит тебя словами, но оставляет на земле камень — знак, что увидела твой выбор.&lt;/p&gt;
 
-&lt;p&gt;Один охотник заставляет тебя лечь лицом в грязь и медленно повторить своё предложение. Второй держит дикарку за волосы, чтобы она не отвела взгляда, пока твой зад становится платой за её жизнь. Ты слышишь их смех и понимаешь: они хотят не только ебли, но и память о твоём унижении.&lt;/p&gt;
+&lt;div class=&quot;result-list&quot;&gt;
+  &lt;div class=&quot;result-line good&quot;&gt;&lt;span class=&quot;label&quot;&gt;Результат&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Дикарка получила время уйти&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-line&quot;&gt;&lt;span class=&quot;label&quot;&gt;Граница&lt;/span&gt;&lt;span class=&quot;value&quot;&gt;Сексуальное принуждение не превращено в близость&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
 
-&lt;&lt;nsfwimgnew "anal black/tsfuck2.webm" "Предложить свою жопу вместо дикарки"&gt;&gt;
-
-&lt;p&gt;Дикарка отползает к кустам, не сводя с тебя глаз. Теперь решение принято: ты купишь ей свободу собственным телом, а она впервые увидит, что твои странные жесты не всегда означают приказ.&lt;/p&gt;
-
-
-&lt;div class="hub-buttons"&gt;
-  &lt;&lt;button "Принять место дикарки"&gt;&gt;&lt;&lt;goto "Quest_Wildling_01_Resolve"&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;/div&gt;&lt;/div&gt;&#39;&#39;</tw-passagedata>
+&lt;div class=&quot;hub-buttons&quot;&gt;
+  &lt;&lt;button &quot;Принять место дикарки&quot;&gt;&gt;&lt;&lt;goto &quot;Quest_Wildling_01_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;/div&gt;&lt;/div&gt;</tw-passagedata>
 <tw-passagedata pid="709" name="Event_Major_NomadCampfire_01" tags="hub_earlytribal tribal hideUIscroll storyScroll" position="0,0" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _entry = $currentEvent&gt;&gt;
 &lt;&lt;set _tribeName = setup.nomadCampfireEvents.getTribeName()&gt;&gt;
