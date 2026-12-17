@@ -8,6 +8,7 @@ import shutil
 import struct
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,6 +173,40 @@ console.log(JSON.stringify({ output, invalid: setup.africanNomads.choose('missin
         self.assertEqual(resolve.count("<span class='choice-text'>"), 2)
         self.assertIn('<<button "<span class=\'choice-text\'>Назад к выборам</span>">>', resolve)
         self.assertIn('<<button "<span class=\'choice-text\'>Вернуться в племя</span>" "Tribe_Info">><</button>>', resolve)
+
+    def test_narrative_style_matches_original_and_is_scoped_to_the_three_passages(self):
+        def tags(name):
+            match = re.search(r'<tw-passagedata\b[^>]*\bname="' + re.escape(name) + r'"[^>]*\btags="([^"]+)"', self.source)
+            self.assertIsNotNone(match, name)
+            return set(match.group(1).split())
+
+        original = tags("Event_Major_ItsATrap")
+        diplomacy = tags("Tribe_Friendly_Visit")
+        for name in ("Tribe_AfricanNomads_Visit", "Tribe_AfricanNomads_Host", "Tribe_AfricanNomads_Resolve"):
+            with self.subTest(name=name):
+                self.assertEqual(tags(name), diplomacy)
+                self.assertTrue({"tribal", "hideUIscroll", "storyScroll"} <= original & tags(name))
+                self.assertNotIn("HideUIbordered", tags(name))
+                passage = self.story[name]
+                self.assertIn("''<div class=\"hub-textbox\">", passage)
+                self.assertIn("</div>''\n<div class=\"hub-buttons\">", passage)
+        self.assertEqual(tags("Tribe_Info"), {"tribal", "HideUIbordered", "trade"})
+        init = self.story["StoryInit"]
+        self.assertIn("!africanNomadsNarrativePassage && !infiltrationNarrativePassage", init)
+        self.assertIn("!diplomacyNarrativePassage && !africanNomadsNarrativePassage)", init)
+        regex = re.search(r"const africanNomadsNarrativePassage = (/[^/\n]+/)\.test", init)
+        self.assertIsNotNone(regex)
+        script = r'''
+const fs = require('fs'); const pattern = new Function('return ' + fs.readFileSync(0, 'utf8'))();
+const names = ['Tribe_AfricanNomads_Visit', 'Tribe_AfricanNomads_Host', 'Tribe_AfricanNomads_Resolve', 'Tribe_AfricanNomads_Other', 'Tribe_Info', 'Tribe_Friendly_Visit'];
+console.log(JSON.stringify(names.map(name => pattern.test(name))));'''
+        self.assertEqual(self.node(script, regex.group(1)), [True, True, True, False, False, False])
+        for asset in ("parchment.svg", "scroll-edge.svg"):
+            path = f"images/ui/interface/african_nomads/{asset}"
+            self.assertIn(path, self.source)
+            self.assertEqual(ET.parse(ROOT / path).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertIn('body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > p{\n  margin: 0 0 3.8em !important;', self.source)
+        self.assertIn('background-origin: border-box !important;', self.source)
 
     def test_outcome_media_is_local_contextual_and_uses_original_presentation(self):
         script = r'''

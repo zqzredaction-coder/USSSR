@@ -70044,6 +70044,89 @@ body.tribal-narrative-ui #passages :is(.hub-textbox, .intro-grounded) .result-li
   body.tribal-narrative-ui #passages :is(.hub-textbox, .intro-grounded) .result-list:not(.result-list-check) > .result-line{ align-items: flex-start !important; padding-left: 22px !important; padding-right: 22px !important; }
   body.tribal-narrative-ui #passages :is(.hub-textbox, .intro-grounded) .result-list:not(.result-list-check) > .result-line::before{ left: 20px; }
 }
+/* African nomads: the same tribal reading surface as the original major events.
+   The local fallbacks sit beneath the standard art when that art is installed. */
+body[data-ui-passage^="Tribe_AfricanNomads_"] #ui-grid{
+  background: radial-gradient(ellipse at 50% 44%, #302317 0%, #1b150f 53%, #0c0a08 100%) !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #content-wrapper::before{
+  background-image: linear-gradient(rgba(13, 9, 6, 0.28), rgba(13, 9, 6, 0.28)), var(--bg-trade) !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #content-wrapper #passages{
+  width: min(1040px, 100%) !important;
+  max-width: min(1040px, 100%) !important;
+  margin-inline: auto !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox::before{
+  background-image:
+    linear-gradient(rgba(255, 247, 225, 0.34), rgba(246, 226, 188, 0.34)),
+    url("images/ui/interface/textures/age_1_leather.png"),
+    url("images/ui/interface/african_nomads/parchment.svg") !important;
+  background-repeat: no-repeat, repeat, repeat !important;
+  background-size: 100% 100%, 627px 627px, 320px 320px !important;
+  background-blend-mode: screen, normal, normal !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox::after{
+  background:
+    url("images/ui/interface/african_nomads/scroll-edge.svg") left top / 34px 34px repeat-x,
+    url("images/ui/interface/african_nomads/scroll-edge.svg") left bottom / 34px 34px repeat-x,
+    url("images/ui/interface/african_nomads/scroll-edge.svg") left top / 34px 34px repeat-y,
+    url("images/ui/interface/african_nomads/scroll-edge.svg") right top / 34px 34px repeat-y,
+    linear-gradient(180deg, rgba(29, 19, 12, 0.80), rgba(115, 76, 38, 0.34) 10px, transparent 34px) left top / 100% 36px no-repeat,
+    linear-gradient(0deg, rgba(29, 19, 12, 0.80), rgba(115, 76, 38, 0.34) 10px, transparent 34px) left bottom / 100% 36px no-repeat,
+    linear-gradient(90deg, rgba(29, 19, 12, 0.80), rgba(115, 76, 38, 0.34) 10px, transparent 34px) left top / 36px 100% no-repeat,
+    linear-gradient(270deg, rgba(29, 19, 12, 0.80), rgba(115, 76, 38, 0.34) 10px, transparent 34px) right top / 36px 100% no-repeat !important;
+  background-origin: border-box !important;
+  box-shadow: inset 0 0 0 1px rgba(191, 143, 77, 0.48), inset 0 0 0 4px rgba(31, 20, 12, 0.68) !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > p{
+  margin: 0 0 3.8em !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > h2{
+  margin: 0 0 1.35em !important;
+  color: inherit !important;
+  font-weight: 800 !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > p:has(+ .story-media),
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > p:has(+ .hub-buttons){
+  margin-bottom: 1.5em !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > .story-media + p{
+  margin-top: 1.5em !important;
+}
+
+body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > p:last-child{
+  margin-bottom: 0 !important;
+}
+
+body.tribal-narrative-ui[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-buttons > :is(button, .macro-button){
+  background: linear-gradient(180deg, #5a4028, #2e2016) !important;
+  box-shadow: inset 0 0 0 1px rgba(222, 178, 105, 0.32), inset 0 3px 8px rgba(255, 226, 168, 0.10), 0 4px 10px rgba(27, 15, 7, 0.30) !important;
+}
+
+@media (max-width: 760px){
+  body.tribal-narrative-ui[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox{
+    padding-inline: 28px !important;
+  }
+  body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox::after{
+    background-size: 26px 26px, 26px 26px, 26px 26px, 26px 26px, 100% 28px, 100% 28px, 28px 100%, 28px 100% !important;
+  }
+  body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > h2{
+    font-size: 1.3em !important;
+  }
+  body[data-ui-passage^="Tribe_AfricanNomads_"] #passages .hub-textbox > p{
+    margin-bottom: 2.6em !important;
+  }
+}
+
 /* Raid V1 tactical hierarchy overhaul (2026-11-04). */
 body[data-tags~="raidUI"] .passage[data-passage="Raid_V1_Battle"] .raidv1-battlestats .raidv1-optioncard:nth-child(3),
 body[data-tags~="raidUI"] .passage[data-passage="Raid_V1_Battle"] .raidv1-battlestats .raidv1-optioncard:nth-child(4),
@@ -252187,13 +252270,15 @@ if (!setup._uiBindingsInstalled) {
       const excludedNarrativeTags = /(^|\s)(raidui|raidbattleui|mishanfederationui|mapui|questui|charui|invui|craftui|ritualui|relocateui|report|mainmenu|main-menu|trade)(\s|$)/;
       // Diplomacy V2 (D1): player diplomacy choice/result passages use the tribal narrative UI.
       const diplomacyNarrativePassage = /^Tribe_(Friendly_|Hostile_|KnowledgeShare$)/.test(passageTitle);
+      // The nomads share the same narrative scroll, without opting the other tribe screens in.
+      const africanNomadsNarrativePassage = /^Tribe_AfricanNomads_(Visit|Host|Resolve)$/.test(passageTitle);
       // Mishan infiltration story passages (routes and follow-ups) use the tribal narrative UI; other Mishan_ screens do not.
       // Their scene tags (e.g. &quot;trade&quot; on Tomaso_2) only choose the background, as with the diplomacy passages.
       const infiltrationNarrativePassage = /^Mishan_Infiltration_/i.test(passageTitle);
-      const excludedNarrativePassage = /^(Hub_1|Event_Screen|Federation|Mishan_|Tribe_)/i.test(passageTitle) &amp;&amp; !diplomacyNarrativePassage &amp;&amp; !infiltrationNarrativePassage;
-      const excludedChoicePassage = (/^(Hub_1|Event_Screen|Federation|Tribe_)/i.test(passageTitle) &amp;&amp; !diplomacyNarrativePassage) || (/^Mishan_/i.test(passageTitle) &amp;&amp; !/^Mishan_Infiltration_/i.test(passageTitle));
+      const excludedNarrativePassage = /^(Hub_1|Event_Screen|Federation|Mishan_|Tribe_)/i.test(passageTitle) &amp;&amp; !diplomacyNarrativePassage &amp;&amp; !africanNomadsNarrativePassage &amp;&amp; !infiltrationNarrativePassage;
+      const excludedChoicePassage = (/^(Hub_1|Event_Screen|Federation|Tribe_)/i.test(passageTitle) &amp;&amp; !diplomacyNarrativePassage &amp;&amp; !africanNomadsNarrativePassage) || (/^Mishan_/i.test(passageTitle) &amp;&amp; !/^Mishan_Infiltration_/i.test(passageTitle));
       const hasEligibleNarrativeShape = !hasGroundExplorationEventTag || hasTraditionalGroundNarrative;
-      const hasExcludedNarrativeTag = excludedNarrativeTags.test(tags) &amp;&amp; !diplomacyNarrativePassage &amp;&amp; !infiltrationNarrativePassage;
+      const hasExcludedNarrativeTag = excludedNarrativeTags.test(tags) &amp;&amp; !diplomacyNarrativePassage &amp;&amp; !africanNomadsNarrativePassage &amp;&amp; !infiltrationNarrativePassage;
       const useTribalNarrativeUi = hasStoryShell &amp;&amp; hasStoryScrollTag &amp;&amp; hasTribalTag &amp;&amp; hasEligibleNarrativeShape &amp;&amp; !hasExcludedNarrativeTag &amp;&amp; !excludedNarrativePassage;
       const useAdaptiveNarrativeChoices = hasAdaptiveChoiceSurface &amp;&amp; hasStoryScrollTag &amp;&amp; hasTribalTag &amp;&amp; hasEligibleNarrativeShape &amp;&amp; !hasExcludedNarrativeTag &amp;&amp; !excludedChoicePassage;
 
@@ -258275,15 +258360,14 @@ TRIBE STUFF
 &lt;div class=&quot;hub-buttons&quot;&gt;
   &lt;&lt;button &quot;Вернуться к людям&quot;&gt;&gt;&lt;&lt;goto &quot;Interact&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata>
-<tw-passagedata pid="743" name="Tribe_AfricanNomads_Visit" tags="tribal HideUIbordered trade" position="1900,1250" size="100,100">&lt;&lt;silently&gt;&gt;
+<tw-passagedata pid="743" name="Tribe_AfricanNomads_Visit" tags="tribal hideUIscroll storyScroll trade" position="1900,1250" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;run setup.tribes.ensureAfricanNomads()&gt;&gt;
 &lt;&lt;set $activeTribeId = setup.tribes.AFRICAN_NOMADS_ID&gt;&gt;
-&lt;&lt;/silently&gt;&gt;&lt;&lt;nobr&gt;&gt;
-&lt;div class=&quot;hub-textbox&quot;&gt;
+&lt;&lt;/silently&gt;&gt;&lt;&lt;nobr&gt;&gt;&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;h2&gt;Посетить африканских кочевников&lt;/h2&gt;
 &lt;p&gt;У кочевников нет постоянной базы. Вестник знает, где сегодня разбит их шатёр; дорога открыта в любой ход. Ты можешь прийти сам, отправить Аифу или взять с собой жену Каэла и других женщин.&lt;/p&gt;
 &lt;p&gt;Кочевники не предлагают равных переговоров. Они заранее решают, чьё тело сегодня будет служить гостям, и никто не сможет притвориться, что не видел твоего выбора.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Прийти самому и служить кочевникам&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.africanNomads.choose(&quot;visit_self&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_AfricanNomads_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Отправить жену Каэла&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.africanNomads.choose(&quot;visit_wife&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_AfricanNomads_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -258291,15 +258375,14 @@ TRIBE STUFF
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Назад&lt;/span&gt;&quot; &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata>
-<tw-passagedata pid="744" name="Tribe_AfricanNomads_Host" tags="tribal HideUIbordered trade" position="2025,1250" size="100,100">&lt;&lt;silently&gt;&gt;
+<tw-passagedata pid="744" name="Tribe_AfricanNomads_Host" tags="tribal hideUIscroll storyScroll trade" position="2025,1250" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;run setup.tribes.ensureAfricanNomads()&gt;&gt;
 &lt;&lt;set $activeTribeId = setup.tribes.AFRICAN_NOMADS_ID&gt;&gt;
-&lt;&lt;/silently&gt;&gt;&lt;&lt;nobr&gt;&gt;
-&lt;div class=&quot;hub-textbox&quot;&gt;
+&lt;&lt;/silently&gt;&gt;&lt;&lt;nobr&gt;&gt;&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;h2&gt;Принять африканских кочевников в гости&lt;/h2&gt;
 &lt;p&gt;Гости могут прийти в любой ход. Они не спрашивают, где стоит твой лагерь: вестник уже знает дорогу. Ты решаешь, кто примет их и где закончится этот приём.&lt;/p&gt;
 &lt;p&gt;Воины ждут у ограды. Они не скрывают, что пришли за телами, и смотрят, как быстро твой лагерь сделает из гостей хозяев.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Принять гостей у себя в шатре&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.africanNomads.choose(&quot;host_tent&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_AfricanNomads_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Сказать женщинам отправить мужей на охоту и принять гостей в своих палатках&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;run setup.africanNomads.choose(&quot;host_women&quot;)&gt;&gt;&lt;&lt;goto &quot;Tribe_AfricanNomads_Resolve&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -258307,11 +258390,10 @@ TRIBE STUFF
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Назад&lt;/span&gt;&quot; &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata>
-<tw-passagedata pid="745" name="Tribe_AfricanNomads_Resolve" tags="tribal HideUIbordered trade" position="2150,1250" size="100,100">&lt;&lt;silently&gt;&gt;
+<tw-passagedata pid="745" name="Tribe_AfricanNomads_Resolve" tags="tribal hideUIscroll storyScroll trade" position="2150,1250" size="100,100">&lt;&lt;silently&gt;&gt;
 &lt;&lt;set _africanResult = setup.africanNomads.getResult()&gt;&gt;
 &lt;&lt;if _africanResult&gt;&gt;&lt;&lt;set _africanOutcome = _africanResult.outcome&gt;&gt;&lt;&lt;/if&gt;&gt;
-&lt;&lt;/silently&gt;&gt;&lt;&lt;nobr&gt;&gt;
-&lt;div class=&quot;hub-textbox&quot;&gt;
+&lt;&lt;/silently&gt;&gt;&lt;&lt;nobr&gt;&gt;&#39;&#39;&lt;div class=&quot;hub-textbox&quot;&gt;
 &lt;&lt;if _africanResult&gt;&gt;
 &lt;h2&gt;&lt;&lt;print _africanOutcome.title&gt;&gt;&lt;/h2&gt;
 &lt;&lt;for _africanParagraph = 0; _africanParagraph &lt; _africanOutcome.paragraphs.length; _africanParagraph++&gt;&gt;
@@ -258322,7 +258404,7 @@ TRIBE STUFF
 &lt;h2&gt;Кочевники ушли&lt;/h2&gt;
 &lt;p&gt;Ты ещё не выбрал, как принять или посетить африканских кочевников.&lt;/p&gt;
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;
+&lt;/div&gt;&#39;&#39;
 &lt;div class=&quot;hub-buttons&quot;&gt;
 &lt;&lt;if _africanResult&gt;&gt;&lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Назад к выборам&lt;/span&gt;&quot;&gt;&gt;&lt;&lt;goto _africanResult.menu&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;button &quot;&lt;span class=&#39;choice-text&#39;&gt;Вернуться в племя&lt;/span&gt;&quot; &quot;Tribe_Info&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
