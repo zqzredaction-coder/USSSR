@@ -65,8 +65,11 @@ class StoryChoiceTests(unittest.TestCase):
         except (OSError, subprocess.CalledProcessError):
             self.skipTest("base revision is not available in this checkout")
         base = passages(base_source)
-        new_passages = {"Tribe_AfricanNomads_Visit", "Tribe_AfricanNomads_Host", "Tribe_AfricanNomads_Resolve"}
-        self.assertEqual(set(base) | new_passages, set(self.story), "Only the requested tribe passages may be added")
+        new_passages = {
+            "Tribe_AfricanNomads_Visit", "Tribe_AfricanNomads_Host", "Tribe_AfricanNomads_Resolve",
+            "Quest_q_afira_missing_wives_01", "Quest_q_afira_salt_oath_01",
+        }
+        self.assertEqual(set(base) | new_passages, set(self.story), "Only the requested tribe and Afira quest passages may be added")
         self.assertEqual(
             {name: data[0] for name, data in base.items()},
             {name: data[0] for name, data in self.story.items() if name in base},
