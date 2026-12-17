@@ -40,6 +40,7 @@ const fs = require('fs');
 const State = { variables: {} };
 const setup = { seasonPlan: {}, eventEngine: {}, oldBones: {}, map: {} };
 const data = JSON.parse(fs.readFileSync(0, 'utf8'));
+new Function('setup', 'State', data.eventMap)(setup, State);
 new Function('setup', 'State', data.module)(setup, State);
 '''
         if with_handler:
@@ -47,7 +48,6 @@ new Function('setup', 'State', data.module)(setup, State);
 const calls = [];
 const V = State.variables;
 new Function('setup', 'State', data.actions)(setup, State);
-new Function('setup', 'State', data.eventMap)(setup, State);
 setup.oldBones = { tryGatherDiscovery(){ calls.push('oldGather'); }, tryScoutPointOfInterest(){ calls.push('oldScout'); } };
 setup.whiteAntler = { tryScoutRediscovery(){ calls.push('whiteScout'); }, tryHuntDiscovery(){ calls.push('whiteHunt'); } };
 setup.hollowHill = { install(){ calls.push('hollowInstall'); }, tryScoutDiscovery(){ calls.push('hollowScout'); } };
@@ -69,7 +69,7 @@ setup.turnEconomy = { calculateGatherResources(){ return { base:8, statBonus:2, 
 new Function('setup', 'State', data.apply)(setup, State);
 function reset(planId, extra={}) {
   calls.length=0;
-  State.variables = Object.assign({turn:8, pops:10, campX:3, campY:3, food:100, resources:100, goods:0, stability:0, zeal:0, energyMaxBase:2, energyMax:2, seasonPlanFlags:{[planId]:true}, eventQueue:[], turnGains:{food:{},resources:{},goods:{},pops:{},zeal:{},stability:{}}, firedEvents:{}, firedThisTurn:{normal:false,major:false}, eventCooldowns:{}, seasonPlanOutcomeRng:12345},extra);
+  State.variables = Object.assign({turn:8, pops:10, campX:3, campY:3, food:100, resources:100, goods:0, stability:0, zeal:0, energyMaxBase:2, energyMax:2, seasonPlanFlags:{[planId]:true}, eventQueue:[], turnGains:{food:{},resources:{},goods:{},pops:{},zeal:{},stability:{}}, firedEvents:{}, firedThisTurn:{normal:false,major:false}, eventCooldowns:{}, seasonPlanOutcomeRng:12345, seasonPlanOutcomeHistory:{[planId]:{bag:[0],last:0,catalogVersion:setup.seasonPlan.outcomeCatalogVersion}}},extra);
 }
 Math.random = () => .99;
 '''
@@ -129,7 +129,7 @@ console.log(JSON.stringify(output));''')
     def test_bags_are_random_per_plan_without_repeats_and_persist(self):
         result = self.node(r'''
 const all={}; for(const id of Object.keys(setup.seasonPlan.outcomes)) {
- const indices=[]; for(let i=0;i<15;i++) indices.push(setup.seasonPlan.chooseOutcome(id,{random:()=>.37}).index);
+ const indices=[]; for(let i=0;i<18;i++) indices.push(setup.seasonPlan.chooseOutcome(id,{random:()=>.37}).index);
  all[id]=indices;
 }
 State.variables.seasonPlanOutcomeRng=12345; const snapshot=JSON.parse(JSON.stringify(State.variables));
@@ -138,16 +138,59 @@ State.variables=JSON.parse(JSON.stringify(snapshot)); const b=setup.seasonPlan.c
 const invalid=setup.seasonPlan.chooseOutcome('not_a_plan');
 console.log(JSON.stringify({all,seedA:nextA,seedB:State.variables.seasonPlanOutcomeRng,same:a.index===b.index,invalid}));''')
         for plan, indices in result["all"].items():
-            for offset in (0, 5, 10):
-                self.assertEqual(set(indices[offset:offset+5]), set(range(5)), plan)
+            for offset in (0, 6, 12):
+                self.assertEqual(set(indices[offset:offset+6]), set(range(6)), plan)
             self.assertTrue(all(a != b for a, b in zip(indices, indices[1:])), plan)
         self.assertTrue(result["same"])
         self.assertEqual(result["seedA"], result["seedB"])
         self.assertIsNone(result["invalid"])
 
+    def test_original_reports_are_selectable_and_keep_their_exact_text_and_titles(self):
+        result = self.node(r'''
+const originals={}; for(const id of Object.keys(setup.seasonPlan.outcomes)) {
+ const catalog=setup.seasonPlan.getOutcomeCatalog(id); const original=catalog[catalog.length-1];
+ State.variables={turn:8,seasonPlanOutcomeRng:12345,seasonPlanOutcomeHistory:{[id]:{bag:[5],last:5,catalogVersion:setup.seasonPlan.outcomeCatalogVersion}}};
+ const entry={event:{id:'sp_test',title:setup.seasonPlan.eventMap[id]?.title || 'Контакт Сделано: Соседи'}};
+ const selected=setup.seasonPlan.attachOutcome(entry,id,{status:'success',tribeName:'Соседи'});
+ originals[id]={catalog:catalog.length,original,selected,entry,eventMap:setup.seasonPlan.eventMap[id] || null};
+}
+State.variables={turn:8,seasonPlanOutcomeRng:12345,seasonPlanOutcomeHistory:{gather_resources:{bag:[1,2],last:0}}};
+const migrated=[]; for(let i=0;i<3;i++) migrated.push(setup.seasonPlan.chooseOutcome('gather_resources',{random:()=>.99}).index);
+const migratedState=State.variables.seasonPlanOutcomeHistory.gather_resources;
+const failures=[]; for(const title of ['Племена не найдены','Встреча не состоялась']) {
+ State.variables.seasonPlanOutcomeHistory={seek_other_tribes:{bag:[5],last:5,catalogVersion:setup.seasonPlan.outcomeCatalogVersion}};
+ const entry={event:{id:'sp_seek_fail',title}}; setup.seasonPlan.attachOutcome(entry,'seek_other_tribes',{status:'fail'}); failures.push({title:entry.event.title,text:entry.event.text});
+}
+console.log(JSON.stringify({originals,migrated,migratedState,failures}));''')
+        self.assertEqual(set(result["originals"]), PLANS)
+        for plan, row in result["originals"].items():
+            self.assertEqual(row["catalog"], 6, plan)
+            self.assertTrue(row["original"]["original"], plan)
+            self.assertTrue(row["selected"]["original"], plan)
+            self.assertTrue(row["entry"]["seasonPlanOriginal"], plan)
+            self.assertTrue(row["entry"]["event"]["seasonPlanOriginal"], plan)
+            self.assertEqual(row["selected"]["outcomeIndex"], 5, plan)
+            if plan == "seek_other_tribes":
+                self.assertEqual(row["entry"]["event"]["title"], "Контакт Сделано: Соседи")
+                self.assertEqual(row["entry"]["event"]["text"], "")
+                self.assertFalse(row["entry"]["event"]["img"])
+            else:
+                self.assertEqual(row["entry"]["event"]["title"], row["eventMap"]["title"], plan)
+                self.assertEqual(row["entry"]["event"]["text"], row["eventMap"].get("text", ""), plan)
+                if plan == "breed":
+                    self.assertIn(row["entry"]["event"]["img"], row["eventMap"]["imgPool"])
+                    self.assertTrue(row["entry"]["event"]["nsfwImg"])
+                    self.assertEqual(row["entry"]["_imgChosen"], row["entry"]["event"]["img"])
+                    self.assertEqual(row["entry"]["event"]["imgPool"], [row["entry"]["event"]["img"]])
+                else:
+                    self.assertFalse(row["entry"]["event"]["img"], plan)
+        self.assertEqual(set(result["migrated"]), {1, 2, 5})
+        self.assertEqual(result["migratedState"]["catalogVersion"], 2)
+        self.assertEqual(result["failures"], [{"title": "Племена не найдены", "text": ""}, {"title": "Встреча не состоялась", "text": ""}])
+
     def test_presentation_is_fixed_and_does_not_consume_gameplay_random(self):
         result = self.node(r'''
-State.variables={turn:8,seasonPlanOutcomeRng:12345}; let globalCalls=0; Math.random=()=>{globalCalls++;throw Error('gameplay RNG consumed');};
+State.variables={turn:8,seasonPlanOutcomeRng:12345,seasonPlanOutcomeHistory:{preserve_food:{bag:[0],last:0,catalogVersion:setup.seasonPlan.outcomeCatalogVersion},seek_other_tribes:{bag:[0],last:0,catalogVersion:setup.seasonPlan.outcomeCatalogVersion}}}; let globalCalls=0; Math.random=()=>{globalCalls++;throw Error('gameplay RNG consumed');};
 const entry={event:{id:'sp_test',title:'Базовый заголовок'}}; const p=setup.seasonPlan.attachOutcome(entry,'preserve_food'); const snapshot=JSON.stringify(entry); const again=JSON.stringify(entry); const art=setup.seasonPlan.outcomeArt[setup.seasonPlan.outcomes.preserve_food[p.outcomeIndex].media];
 const seek={event:{id:'sp_meet_tribe',title:'Контакт Сделано: Соседи'}}; setup.seasonPlan.attachOutcome(seek,'seek_other_tribes',{status:'success',tribeName:'Соседи'});
 console.log(JSON.stringify({p,entry,seek,art,snapshot,again,globalCalls,seed:State.variables.seasonPlanOutcomeRng}));''')
@@ -227,6 +270,7 @@ console.log(JSON.stringify({output,noNearby,failed,relocation}));''', with_handl
 
     def test_event_feed_uses_fixed_media_and_paragraphs_without_changing_other_events(self):
         self.assertIn("if (ev.seasonPlanOutcome && ev.img)", self.source)
+        self.assertIn('if (ev.seasonPlanOriginal) card.dataset.seasonOriginal = "true";', self.source)
         self.assertIn("ev.imgAlt || (ev.title", self.source)
         self.assertIn("if (Array.isArray(ev.paragraphs) && ev.paragraphs.length)", self.source)
         self.assertIn("paragraph.textContent = String(text || \"\");", self.source)

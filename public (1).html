@@ -140223,6 +140223,7 @@ const queue = all.filter(entry => entry?.event && setup.eventEngine.isEntryVisib
                 card.dataset.eventAccent = isNsfwMinor ? "moonlit" : (isCursedMinor ? "cursed" : (isFederationEvent ? "federation" : (isMajor ? "major" : "minor")));
                 if (ev.seasonPlanId) card.dataset.seasonPlan = String(ev.seasonPlanId);
                 if (ev.seasonPlanOutcome) card.dataset.seasonOutcome = String(ev.seasonPlanOutcome);
+                if (ev.seasonPlanOriginal) card.dataset.seasonOriginal = "true";
 
                 const head = document.createElement("div");
                 head.className = "event-card-head";
@@ -183586,6 +183587,35 @@ setup.seasonPlan.outcomeArt = {};
   };
 
   const own = (object, key) => !!object && Object.prototype.hasOwnProperty.call(object, key);
+  plan.outcomeCatalogVersion = 2;
+
+  // Keep the original season-plan reports as selectable outcomes alongside the five new scenes.
+  // Search and relocation had special routing rather than a fixed narrative; retain their original titles.
+  plan.getOriginalOutcome = function (planId) {
+    if (!own(plan.outcomes, planId)) return null;
+    if (planId === 'seek_other_tribes') {
+      return { id: 'seek_other_tribes_original', title: '', paragraphs: [], original: true };
+    }
+    const def = plan.eventMap?.[planId];
+    if (!def) return null;
+    return {
+      id: planId + '_original', title: String(def.title || ''), original: true,
+      paragraphs: typeof def.text === 'string' && def.text ? [def.text] : [],
+      img: typeof def.img === 'string' ? def.img : '',
+      imgAlt: typeof def.imgAlt === 'string' ? def.imgAlt : String(def.title || ''),
+      imgPool: Array.isArray(def.imgPool) ? def.imgPool.filter(src => typeof src === 'string' && src.trim()) : [],
+      nsfwImg: !!def.nsfwImg,
+      nsfwImgNew: !!def.nsfwImgNew
+    };
+  };
+
+  plan.getOutcomeCatalog = function (planId) {
+    if (!own(plan.outcomes, planId)) return [];
+    const definitions = Array.isArray(plan.outcomes[planId]) ? plan.outcomes[planId] : [];
+    const original = plan.getOriginalOutcome(planId);
+    return original ? definitions.concat([original]) : definitions.slice();
+  };
+
   plan.outcomeRandom = function () {
     const V = State.variables;
     let seed = Number(V.seasonPlanOutcomeRng);
@@ -183600,9 +183630,8 @@ setup.seasonPlan.outcomeArt = {};
   };
 
   plan.chooseOutcome = function (planId, opts = {}) {
-    if (!own(plan.outcomes, planId)) return null;
-    const definitions = plan.outcomes[planId];
-    if (!Array.isArray(definitions) || !definitions.length) return null;
+    const definitions = plan.getOutcomeCatalog(planId);
+    if (!definitions.length) return null;
     const V = State.variables;
     V.seasonPlanOutcomeHistory ||= {};
     const previous = V.seasonPlanOutcomeHistory[planId];
@@ -183610,6 +183639,10 @@ setup.seasonPlan.outcomeArt = {};
     const valid = new Set(definitions.map((entry, index) => index));
     let remaining = Array.isArray(state.bag) ? state.bag.filter(index => valid.has(index)) : [];
     remaining = [...new Set(remaining)];
+    const originalIndex = definitions.findIndex(outcome => outcome.original);
+    // Saves from the five-scene catalog keep their remaining scenes and gain the original once.
+    if (state.catalogVersion !== plan.outcomeCatalogVersion && Array.isArray(state.bag) && remaining.length
+        && originalIndex >= 0 && !remaining.includes(originalIndex)) remaining.push(originalIndex);
     if (!remaining.length) remaining = definitions.map((entry, index) => index);
     // At the boundary, avoid repeating the last scene, but leave it in the bag.
     const candidates = remaining.length === definitions.length && remaining.length > 1 && valid.has(state.last)
@@ -183618,7 +183651,7 @@ setup.seasonPlan.outcomeArt = {};
     const value = Number(random());
     const index = candidates[Math.min(candidates.length - 1, Math.max(0, Math.floor((Number.isFinite(value) ? value : 0) * candidates.length)))];
     const next = remaining.filter(item => item !== index);
-    V.seasonPlanOutcomeHistory[planId] = { bag: next, last: index };
+    V.seasonPlanOutcomeHistory[planId] = { bag: next, last: index, catalogVersion: plan.outcomeCatalogVersion };
     return { index, outcome: definitions[index] };
   };
 
@@ -183639,17 +183672,28 @@ setup.seasonPlan.outcomeArt = {};
     const outcome = selected.outcome;
     const media = plan.outcomeArt[outcome.media] || null;
     const paragraphs = plan.getOutcomeParagraphs(outcome, opts);
+    let img = media?.src || outcome.img || '';
+    let imgAlt = media?.alt || outcome.imgAlt || outcome.title;
+    let nsfw = !!(media?.nsfw || outcome.nsfwImg);
+    let revised = !!(media?.nsfw || outcome.nsfwImgNew);
+    const pool = Array.isArray(outcome.imgPool) ? outcome.imgPool.filter(src => typeof src === 'string' && src.trim()) : [];
+    if (pool.length) {
+      const random = typeof opts.random === 'function' ? opts.random : plan.outcomeRandom;
+      const value = Number(random());
+      img = pool[Math.min(pool.length - 1, Math.max(0, Math.floor((Number.isFinite(value) ? value : 0) * pool.length)))];
+    }
     return {
       outcomeId: outcome.id,
       outcomeIndex: selected.index,
       title: outcome.title,
+      original: !!outcome.original,
       paragraphs,
       text: paragraphs.join('\n\n'),
-      img: media?.src || '',
-      imgAlt: media?.alt || outcome.title,
-      nsfwImg: !!media?.nsfw,
-      nsfwImgNew: !!media?.nsfw,
-      imgPool: media?.src ? [media.src] : []
+      img,
+      imgAlt,
+      nsfwImg: nsfw,
+      nsfwImgNew: revised,
+      imgPool: img ? [img] : []
     };
   };
 
@@ -183659,8 +183703,10 @@ setup.seasonPlan.outcomeArt = {};
     if (!presentation) return null;
     entry.seasonPlanId = planId;
     entry.seasonPlanOutcome = presentation.outcomeId;
+    entry.seasonPlanOriginal = presentation.original;
     entry.event.seasonPlanId = planId;
     entry.event.seasonPlanOutcome = presentation.outcomeId;
+    entry.event.seasonPlanOriginal = presentation.original;
     entry.event.outcomeIndex = presentation.outcomeIndex;
     entry.event.outcomeTitle = presentation.title;
     entry.event.paragraphs = presentation.paragraphs.slice();
@@ -183672,7 +183718,9 @@ setup.seasonPlan.outcomeArt = {};
     entry.event.nsfwImgNew = presentation.nsfwImgNew;
     entry._imgChosen = presentation.img;
     const baseTitle = String(opts.title || entry.event.title || '');
-    entry.event.title = baseTitle ? baseTitle + ' — ' + presentation.title : presentation.title;
+    entry.event.title = presentation.original
+      ? (opts.title || presentation.title || baseTitle)
+      : (baseTitle && presentation.title ? baseTitle + ' — ' + presentation.title : (presentation.title || baseTitle));
     return presentation;
   };
 })();
