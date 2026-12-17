@@ -267,12 +267,10 @@ reset({npcRevealedName:{npc_kael_wife:'Аифа'},npcKnownNames:{npc_kael_wife:t
         self.assertIn('q_afira_missing_wives_01: "side"', self.source)
         self.assertIn('q_afira_salt_oath_01: "side"', self.source)
 
-    def test_instruction_is_latest_and_uses_same_narrative_scroll(self):
-        instruction = (ROOT / "инструкция (2).md").read_text(encoding="utf-8")
-        self.assertIn("Пропавшие женщины", instruction)
-        self.assertIn("Афира", instruction)
-        self.assertIn("все сцены с медиафайлами", instruction)
-        self.assertNotIn("Теперь во вкладки другие племена", instruction)
+    def test_afira_quests_keep_same_narrative_scroll(self):
+        # The latest instruction now covers season plans; the prior quests remain implemented.
+        self.assertIn("Пропавшие жёны", self.module)
+        self.assertIn("Клятва соли", self.module)
         for name in ("Quest_q_afira_missing_wives_01", "Quest_q_afira_salt_oath_01"):
             match = re.search(r'<tw-passagedata\b[^>]*\bname="' + re.escape(name) + r'"[^>]*\btags="([^"]+)"', self.source)
             self.assertIsNotNone(match)
