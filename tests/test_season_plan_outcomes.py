@@ -90,7 +90,7 @@ Math.random = () => .99;
 const output={}; for(const [id,rows] of Object.entries(setup.seasonPlan.outcomes)) output[id]=rows.map(o=>({id:o.id,title:o.title,paragraphs:setup.seasonPlan.getOutcomeParagraphs(o),success:o.success?setup.seasonPlan.getOutcomeParagraphs(o,{status:'success',tribeName:'Проверка'}):null,failure:o.failure?setup.seasonPlan.getOutcomeParagraphs(o,{status:'fail'}):null,art:setup.seasonPlan.outcomeArt[o.media]}));
 console.log(JSON.stringify(output));''')
         self.assertEqual(set(result), PLANS)
-        ids, titles, paragraphs, safe, adult = [], [], [], set(), set()
+        ids, titles, paragraphs, safe, adult, media_sources = [], [], [], set(), set(), []
         for plan, rows in result.items():
             self.assertEqual(len(rows), 5, plan)
             for row in rows:
@@ -106,13 +106,19 @@ console.log(JSON.stringify(output));''')
                     self.assertNotIn("{tribe}", row["success"][-1])
                     paragraphs.append(row["success"][-1])
                 art = row["art"]
-                self.assertTrue((ROOT / art["src"]).is_file(), art["src"])
+                media_path = (ROOT / art["src"]).resolve()
+                self.assertTrue(media_path.is_relative_to(ROOT.resolve()), art["src"])
+                self.assertTrue(media_path.is_file(), art["src"])
+                self.assertIn(media_path.suffix.lower(), {".svg", ".gif", ".webp", ".png", ".jpg", ".jpeg", ".mp4", ".webm", ".m4v", ".ogg"}, art["src"])
+                media_sources.append(art["src"])
                 self.assertRegex(art["alt"], r"[А-Яа-яЁё]")
                 self.assertGreater(len(art["alt"]), 15)
                 (adult if art["nsfw"] else safe).add(plan)
                 if art["src"].endswith(".svg"):
-                    self.assertEqual(ET.parse(ROOT / art["src"]).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+                    self.assertEqual(ET.parse(media_path).getroot().tag, "{http://www.w3.org/2000/svg}svg")
         self.assertEqual(len(ids), 70)
+        self.assertEqual(len(media_sources), 70)
+        self.assertEqual(len(set(media_sources)), 70, "Every new outcome must have its own distinct local media file")
         self.assertEqual(len(set(ids)), 70)
         self.assertEqual(len(set(titles)), 70)
         self.assertEqual(len(paragraphs), len(set(paragraphs)), "Narrative paragraphs must not be copy-pasted across outcomes")

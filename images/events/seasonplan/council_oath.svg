@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Кость вместо клятвы</title><desc id="desc">Племя собралось вокруг камня с костью для клятвы</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#171c27"/><stop offset=".62" stop-color="#765a4c"/><stop offset="1" stop-color="#b17b4d"/></linearGradient>
+  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#252620"/><stop offset="1" stop-color="#171e19"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#d3a45e" stop-opacity=".62"/><stop offset="1" stop-color="#d3a45e" stop-opacity="0"/></radialGradient>
+  <pattern id="grain" width="31" height="27" patternUnits="userSpaceOnUse"><path d="M2 5h2m17 8h2M7 23h2m17-15h2" stroke="#f1d19c" stroke-opacity=".13"/><path d="M13 3h2m9 19h2M3 17h2" stroke="#080e0d" stroke-opacity=".4"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h960v540H0z"/>
+<circle cx="744" cy="125" r="81" fill="url(#haze)" filter="url(#soft)"/><circle cx="744" cy="125" r="27" fill="#e1b77e" opacity=".45"/>
+<path d="M0 312q141-62 269-20t263-13q166-50 428 14v247H0z" fill="#344034"/>
+<path d="M0 389q153-58 318-12t307-11q161-49 335 8v166H0z" fill="url(#earth)"/>
+<path d="M0 459q203-75 369-26t289-17q154-44 302 2v122H0z" fill="#1b231d" opacity=".72"/>
+<g fill="#111c19" opacity=".92"><path d="M45 0h25l19 248H28zM56 67-6 25l-9 16 71 59zm9 61 62-52 11 15-68 72zM901 0h24l18 248h-58zM906 70l-70-49-9 16 80 68zm5 60 58-55 12 14-68 75z"/></g>
+<path d="M78 480q153-81 296-22t275 0q145-52 269 16" fill="none" stroke="#b4804e" stroke-opacity=".38" stroke-width="8"/>
+<ellipse cx="502" cy="478" rx="370" ry="124" fill="url(#haze)" opacity=".18"/>
+
+  <path d="M318 456q142-58 305 0l-28 59H345z" fill="#554735" stroke="#171f1a" stroke-width="9"/>
+  <path d="M388 438h159v20H388z" fill="#9d7045"/><path d="M408 457v57m116-57v57" stroke="#382d21" stroke-width="12"/>
+  <path d="M456 424q-15-20 0-34l13-2 8-13 14 8 13-3 8 15q12 17-1 30l-20 7z" fill="#d9c999" stroke="#514632" stroke-width="6"/>
+  <path d="M472 403q16 12 30 0" stroke="#8a7655" stroke-width="4" fill="none"/>
+  <path d="M267 480q-8-50 36-62 40-11 58 25l7 46zm328 8q5-57 51-62 47-5 61 53l-4 12z" fill="#252d27" stroke="#121a16" stroke-width="6"/>
+  <g transform="translate(226 0)"><circle cx="0" cy="364" r="14" fill="#9d6741"/><path d="M-13 381q-20 18-19 54l9 49h44l5-52q-3-33-19-51z" fill="#344033"/><path d="M-24 395l34 27m-21 63-5 26m27-26 10 26" stroke="#19221d" stroke-width="11" stroke-linecap="round"/></g>
+  <path d="M702 517q26-47 51-8l16 8m-684 0q24-47 49-8l16 8" fill="#bd7440"/>
+
+<path fill="url(#grain)" d="M0 0h960v540H0z"/>
+</svg>
