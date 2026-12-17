@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import unittest
 
@@ -75,7 +76,10 @@ console.log(JSON.stringify({ tribe, same: second === tribe, ordinary, length: St
         self.assertFalse(tribe["staticCamp"])
         for coordinate in ("campX", "campY", "homeX", "homeY"):
             self.assertIsNone(tribe[coordinate], coordinate)
-        self.assertTrue((ROOT / tribe["img"]).is_file())
+        self.assertEqual(tribe["img"], "images/portraits/tribes/african_nomads.png")
+        portrait = (ROOT / tribe["img"]).read_bytes()
+        self.assertEqual(portrait[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", portrait[16:24]), (1024, 1536))
         self.assertEqual(tribe["stats"]["population"], 60)
         self.assertEqual(tribe["stats"]["resources"], 40)
         self.assertEqual(tribe["stats"]["food"], 45)
@@ -155,14 +159,50 @@ console.log(JSON.stringify({ output, invalid: setup.africanNomads.choose('missin
             passage = self.story[f"Tribe_AfricanNomads_{menu.title()}"]
             self.assertEqual(passage.count('<<goto "Tribe_AfricanNomads_Resolve">>'), 3)
             self.assertEqual(passage.count('<<button '), 4)
-            self.assertIn('<<button "Назад" "Tribe_Info">><</button>>', passage)
+            self.assertEqual(passage.count("<span class='choice-text'>"), 4)
+            self.assertIn('<div class="hub-textbox">', passage)
+            self.assertIn('<div class="hub-buttons">', passage)
+            self.assertIn('<<button "<span class=\'choice-text\'>Назад</span>" "Tribe_Info">><</button>>', passage)
             for key, choice_menu in CHOICES.items():
                 self.assertEqual(f'setup.africanNomads.choose("{key}")' in passage, choice_menu == menu)
         resolve = self.story["Tribe_AfricanNomads_Resolve"]
         self.assertIn("setup.africanNomads.getResult()", resolve)
         self.assertNotIn("setup.africanNomads.choose", resolve)
         self.assertIn('<<goto _africanResult.menu>>', resolve)
-        self.assertIn('<<button "Вернуться в племя" "Tribe_Info">><</button>>', resolve)
+        self.assertEqual(resolve.count("<span class='choice-text'>"), 2)
+        self.assertIn('<<button "<span class=\'choice-text\'>Назад к выборам</span>">>', resolve)
+        self.assertIn('<<button "<span class=\'choice-text\'>Вернуться в племя</span>" "Tribe_Info">><</button>>', resolve)
+
+    def test_outcome_media_is_local_contextual_and_uses_original_presentation(self):
+        script = r'''
+const fs = require('fs'); const setup = {}; const State = { variables: {} };
+new Function('setup', 'State', fs.readFileSync(0, 'utf8'))(setup, State);
+console.log(JSON.stringify(setup.africanNomads.choices));'''
+        choices = self.node(script, self.outcomes)
+        primaries, descriptions, all_files = [], [], []
+        for key in CHOICES:
+            outcomes = choices[key]["outcomes"]
+            files = []
+            for outcome in outcomes:
+                filename = outcome["media"]
+                self.assertRegex(filename, r"\.(?:webm|mp4|webp|gif)$", outcome["id"])
+                self.assertTrue((ROOT / filename).is_file(), filename)
+                self.assertGreater(len(outcome["mediaAlt"]), 15, outcome["id"])
+                self.assertRegex(outcome["mediaAlt"], r"[А-Яа-яЁё]", outcome["id"])
+                files.append(filename)
+                all_files.append(filename)
+                descriptions.append(outcome["mediaAlt"])
+            self.assertEqual(len(set(files)), 4, key)
+            primaries.append(files[0])
+        self.assertEqual(len(set(all_files)), 24)
+        self.assertEqual(len(set(primaries)), 6)
+        self.assertEqual(len(set(descriptions)), 24)
+        resolve = self.story["Tribe_AfricanNomads_Resolve"]
+        self.assertEqual(resolve.count('<<nsfwimgnew _africanOutcome.media _africanOutcome.mediaAlt>>'), 1)
+        self.assertNotIn('<<nsfwimg ', resolve)
+        self.assertIn('<p><<print _africanOutcome.paragraphs[_africanParagraph]>></p>\n<<if _africanParagraph is 1 and _africanOutcome.media>><<nsfwimgnew _africanOutcome.media _africanOutcome.mediaAlt>><</if>>\n<</for>>', resolve)
+        self.assertIn('<div class="hub-textbox">', resolve)
+        self.assertIn('<div class="hub-buttons">', resolve)
 
     def test_special_card_does_not_replace_ordinary_actions(self):
         info = self.story["Tribe_Info"]
