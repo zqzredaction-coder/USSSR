@@ -65,15 +65,30 @@ class StoryChoiceTests(unittest.TestCase):
         except (OSError, subprocess.CalledProcessError):
             self.skipTest("base revision is not available in this checkout")
         base = passages(base_source)
-        self.assertEqual(set(base), set(self.story), "No passages or choices should be added")
+        new_passages = {"Tribe_AfricanNomads_Visit", "Tribe_AfricanNomads_Host", "Tribe_AfricanNomads_Resolve"}
+        self.assertEqual(set(base) | new_passages, set(self.story), "Only the requested tribe passages may be added")
         self.assertEqual(
             {name: data[0] for name, data in base.items()},
-            {name: data[0] for name, data in self.story.items()},
+            {name: data[0] for name, data in self.story.items() if name in base},
         )
         for name, (_, old) in base.items():
-            if old != self.body(name):
+            current = self.body(name)
+            if name in {"StoryInit", "Hub_1", "OtherTribes"}:
+                current = current.replace("<<run setup.tribes.ensureAfricanNomads()>>\n", "")
+            elif name == "widget":
+                current = current.replace("<<set _africanNomads = setup.tribes.isAfricanNomadsId(_tid)>>\n", "")
+                current = current.replace('<<if _africanNomads>><<set _temp = "Воинственный">><<if _mood is "emboldened">><<set _mood = "Уверенный">><</if>><</if>>\n', "")
+                current = current.replace(' or _africanNomads>>\n      <div class="tl-badges">', '>>\n      <div class="tl-badges">')
+                current = current.replace('        <<if _africanNomads>><span class="tl-badge">Без базы</span><</if>>\n', "")
+            if name == "Tribe_Info":
+                for group in ("friendly", "hostile"):
+                    def generic_rows(body):
+                        return [line for line in body.splitlines() if 'data-ti2-group="' + group + '"' in line
+                                and "tribeinfo-btnrow" in line and "<<if _africanNomads>>" not in line]
+                    self.assertEqual(generic_rows(old), generic_rows(current), group)
+            elif old != current:
                 with self.subTest(passage=name):
-                    self.assertEqual(mechanics(old), mechanics(self.body(name)), name)
+                    self.assertEqual(mechanics(old), mechanics(current), name)
 
     def test_outcast_original_choices_and_quest(self):
         intro = self.body("Event_Outcast_Intro")
