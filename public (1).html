@@ -99355,7 +99355,7 @@ setup.raidV1.resolveDirectedMomentum = function (state, attacks) {
     if (!state?.lanes?.[targetLane]?.[winner]) return;
     const contributor = winner === attack.side ? attack.band : attack.targetBand;
     contributions[targetLane][winner] += 1;
-    contributions[targetLane][winner + "Этикетки"].push(String(contributor?.label ?? setup.raidV1.getRoleLabelForSide(state, winner)));
+    contributions[targetLane][winner + "Labels"].push(String(contributor?.label ?? setup.raidV1.getRoleLabelForSide(state, winner)));
   });
 
   setup.raidV1.lanes.forEach(function (lane) {
@@ -99381,7 +99381,7 @@ setup.raidV1.resolveDirectedMomentum = function (state, attacks) {
       setup.raidV1.shiftLaneMomentumForCounter(state, lane, winner);
     }
     const after = setup.raidV1.getLaneMomentum(state, lane);
-    const labels = laneContrib[winner + "Этикетки"];
+    const labels = laneContrib[winner + "Labels"];
     const detail = labels.length ? ("Авторы: " + labels.join(", ") + ".") : "";
     setup.raidV1.queueCounterDialog(state, lane, winner, before, after, detail);
   });
