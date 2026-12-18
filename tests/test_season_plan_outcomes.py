@@ -84,10 +84,12 @@ Math.random = () => .99;
 
     def test_latest_instruction_and_all_fourteen_plans_have_five_long_distinct_outcomes(self):
         instruction = (ROOT / "инструкция (2).md").read_text(encoding="utf-8")
-        self.assertIn("4-5 случайных исходов", instruction)
-        self.assertIn("плана размножение", instruction)
+        self.assertIn("сделай описание всех новых ивентов схожим с приведенным ниже референсами", instruction)
+        self.assertIn("показывая превосходство кочевников", instruction)
+        self.assertIn("это должно быть между строк", instruction)
+        self.assertIn("роль рогоносца", instruction)
         result = self.node(r'''
-const output={}; for(const [id,rows] of Object.entries(setup.seasonPlan.outcomes)) output[id]=rows.map(o=>({id:o.id,title:o.title,paragraphs:setup.seasonPlan.getOutcomeParagraphs(o),success:o.success?setup.seasonPlan.getOutcomeParagraphs(o,{status:'success',tribeName:'Проверка'}):null,failure:o.failure?setup.seasonPlan.getOutcomeParagraphs(o,{status:'fail'}):null,art:setup.seasonPlan.outcomeArt[o.media]}));
+const output={}; for(const [id,rows] of Object.entries(setup.seasonPlan.outcomes)) output[id]=rows.map(o=>({id:o.id,title:o.title,paragraphs:setup.seasonPlan.getOutcomeParagraphs(o),epilogue:setup.seasonPlan.outcomeEpilogues[o.id],success:o.success?setup.seasonPlan.getOutcomeParagraphs(o,{status:'success',tribeName:'Проверка'}):null,failure:o.failure?setup.seasonPlan.getOutcomeParagraphs(o,{status:'fail'}):null,art:setup.seasonPlan.outcomeArt[o.media]}));
 console.log(JSON.stringify(output));''')
         self.assertEqual(set(result), PLANS)
         ids, titles, paragraphs, safe, adult, media_sources = [], [], [], set(), set(), []
@@ -96,6 +98,10 @@ console.log(JSON.stringify(output));''')
             for row in rows:
                 ids.append(row["id"]); titles.append(row["title"])
                 self.assertEqual(len(row["paragraphs"]), 3, row["id"])
+                self.assertTrue(row["epilogue"], row["id"])
+                self.assertIn("женщ", row["epilogue"].lower(), row["id"])
+                self.assertNotRegex(row["epilogue"].lower(), r"\b(?:хотят|хочет|желают|желает|обожают)\b", row["id"])
+                self.assertIn(row["epilogue"], row["paragraphs"][-1], row["id"])
                 self.assertGreaterEqual(len(" ".join(row["paragraphs"])), 550, row["id"])
                 self.assertTrue(all(len(p) >= 100 for p in row["paragraphs"]), row["id"])
                 paragraphs.extend(row["paragraphs"])
