@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Знаки на корзинах</title><desc id="desc">Корзины с припасами стоят у коптильни с отметками учёта</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182025"/><stop offset=".62" stop-color="#986440"/><stop offset="1" stop-color="#b17b4d"/></linearGradient>
+  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#292a20"/><stop offset="1" stop-color="#171e19"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#d99550" stop-opacity=".62"/><stop offset="1" stop-color="#d99550" stop-opacity="0"/></radialGradient>
+  <pattern id="grain" width="31" height="27" patternUnits="userSpaceOnUse"><path d="M2 5h2m17 8h2M7 23h2m17-15h2" stroke="#f1d19c" stroke-opacity=".13"/><path d="M13 3h2m9 19h2M3 17h2" stroke="#080e0d" stroke-opacity=".4"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h960v540H0z"/>
+<circle cx="744" cy="125" r="81" fill="url(#haze)" filter="url(#soft)"/><circle cx="744" cy="125" r="27" fill="#e1b77e" opacity=".45"/>
+<path d="M0 312q141-62 269-20t263-13q166-50 428 14v247H0z" fill="#344034"/>
+<path d="M0 389q153-58 318-12t307-11q161-49 335 8v166H0z" fill="url(#earth)"/>
+<path d="M0 459q203-75 369-26t289-17q154-44 302 2v122H0z" fill="#1b231d" opacity=".72"/>
+<g fill="#111c19" opacity=".92"><path d="M45 0h25l19 248H28zM56 67-6 25l-9 16 71 59zm9 61 62-52 11 15-68 72zM901 0h24l18 248h-58zM906 70l-70-49-9 16 80 68zm5 60 58-55 12 14-68 75z"/></g>
+<path d="M78 480q153-81 296-22t275 0q145-52 269 16" fill="none" stroke="#b4804e" stroke-opacity=".38" stroke-width="8"/>
+<ellipse cx="502" cy="478" rx="370" ry="124" fill="url(#haze)" opacity=".18"/>
+
+  <path d="M596 259h174v207H596z" fill="#473a2b" stroke="#171f1a" stroke-width="10"/>
+  <path d="M610 281h146M610 340h146M610 400h146" stroke="#9a6b41" stroke-width="10"/>
+  <path d="M640 281l9 58m48-58 8 58m-42 61 9 58m49-58 7 57" stroke="#c3874c" stroke-width="15" stroke-linecap="round"/>
+  <path d="M633 306q28 25 39 0m18 0q27 25 41 0m-90 61q28 25 39 0m19 0q28 25 41 0" fill="none" stroke="#e1b36d" stroke-width="5"/>
+  <g transform="translate(356 420)"><path d="M-64-20q14-28 34-29h59q25 2 38 30l-12 95q-53 20-107-1z" fill="#a97a47" stroke="#372b1f" stroke-width="8"/><path d="M-51-8H52m-109 23H56m-109 23H53m-87-90v112m31-114v118m32-117v116" fill="none" stroke="#583e28" stroke-width="5"/><path d="M-51-48q52-47 105 0" fill="none" stroke="#d2a165" stroke-width="8"/></g>
+  <g transform="translate(493 0)"><circle cx="0" cy="332" r="14" fill="#9a6743"/><path d="M-12 348q-18 17-17 53l5 53h43l6-54q-3-37-19-52z" fill="#29352b"/><path d="M-23 363l-27 35m46-35 25 29M-12 452l-5 47m28-47 8 47" stroke="#151e1a" stroke-width="11" stroke-linecap="round"/></g>
+
+<path fill="url(#grain)" d="M0 0h960v540H0z"/>
+</svg>

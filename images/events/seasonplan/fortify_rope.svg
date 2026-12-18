@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Верёвка у ворот</title><desc id="desc">Натянутые верёвки удерживают колья и створки лагерных ворот</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#191f25"/><stop offset=".62" stop-color="#876044"/><stop offset="1" stop-color="#b17b4d"/></linearGradient>
+  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#222820"/><stop offset="1" stop-color="#171e19"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#c99355" stop-opacity=".62"/><stop offset="1" stop-color="#c99355" stop-opacity="0"/></radialGradient>
+  <pattern id="grain" width="31" height="27" patternUnits="userSpaceOnUse"><path d="M2 5h2m17 8h2M7 23h2m17-15h2" stroke="#f1d19c" stroke-opacity=".13"/><path d="M13 3h2m9 19h2M3 17h2" stroke="#080e0d" stroke-opacity=".4"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h960v540H0z"/>
+<circle cx="744" cy="125" r="81" fill="url(#haze)" filter="url(#soft)"/><circle cx="744" cy="125" r="27" fill="#e1b77e" opacity=".45"/>
+<path d="M0 312q141-62 269-20t263-13q166-50 428 14v247H0z" fill="#344034"/>
+<path d="M0 389q153-58 318-12t307-11q161-49 335 8v166H0z" fill="url(#earth)"/>
+<path d="M0 459q203-75 369-26t289-17q154-44 302 2v122H0z" fill="#1b231d" opacity=".72"/>
+<g fill="#111c19" opacity=".92"><path d="M45 0h25l19 248H28zM56 67-6 25l-9 16 71 59zm9 61 62-52 11 15-68 72zM901 0h24l18 248h-58zM906 70l-70-49-9 16 80 68zm5 60 58-55 12 14-68 75z"/></g>
+<path d="M78 480q153-81 296-22t275 0q145-52 269 16" fill="none" stroke="#b4804e" stroke-opacity=".38" stroke-width="8"/>
+<ellipse cx="502" cy="478" rx="370" ry="124" fill="url(#haze)" opacity=".18"/>
+
+  <path d="M190 510V300l45-102 45 102v210m29 0V274l48-111 49 111v236m34 0V300l45-102 45 102v210m32 0V271l47-108 49 108v239m34 0V302l45-104 44 104v208" fill="#493a2b" stroke="#171e19" stroke-width="10"/>
+  <path d="M180 348q280 94 620 0M184 427q286-87 621 0" fill="none" stroke="#d0a15e" stroke-width="12"/>
+  <path d="M176 345q10-28 30-3m559 7q13-29 31-8m-588 86q10-28 31-4m527 2q14-26 28-4" fill="none" stroke="#f0c781" stroke-width="6"/>
+  <path d="M436 512V392q39-75 80 0v120" fill="#292b23" stroke="#171e19" stroke-width="9"/>
+  <g transform="translate(716 0)"><circle cx="0" cy="340" r="14" fill="#9c6742"/><path d="M-12 357q-19 17-19 53l8 50h44l7-50q-4-36-20-53z" fill="#2d392f"/><path d="M-23 377l-45 20m60-22 24 32" stroke="#151f1a" stroke-width="12" stroke-linecap="round"/><path d="M-13 458l-5 43m28-43 9 43" stroke="#151e19" stroke-width="11" stroke-linecap="round"/></g>
+  <path d="M200 510h580" stroke="#d3a466" stroke-opacity=".6" stroke-width="6"/>
+
+<path fill="url(#grain)" d="M0 0h960v540H0z"/>
+</svg>

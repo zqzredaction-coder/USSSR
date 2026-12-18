@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Верёвка на тропе</title><desc id="desc">Ветви скрывают проход, а тонкая верёвка отмечает путь в лесу</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101d20"/><stop offset=".62" stop-color="#657557"/><stop offset="1" stop-color="#b17b4d"/></linearGradient>
+  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#1b2620"/><stop offset="1" stop-color="#171e19"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#c7955b" stop-opacity=".62"/><stop offset="1" stop-color="#c7955b" stop-opacity="0"/></radialGradient>
+  <pattern id="grain" width="31" height="27" patternUnits="userSpaceOnUse"><path d="M2 5h2m17 8h2M7 23h2m17-15h2" stroke="#f1d19c" stroke-opacity=".13"/><path d="M13 3h2m9 19h2M3 17h2" stroke="#080e0d" stroke-opacity=".4"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h960v540H0z"/>
+<circle cx="744" cy="125" r="81" fill="url(#haze)" filter="url(#soft)"/><circle cx="744" cy="125" r="27" fill="#e1b77e" opacity=".45"/>
+<path d="M0 312q141-62 269-20t263-13q166-50 428 14v247H0z" fill="#344034"/>
+<path d="M0 389q153-58 318-12t307-11q161-49 335 8v166H0z" fill="url(#earth)"/>
+<path d="M0 459q203-75 369-26t289-17q154-44 302 2v122H0z" fill="#1b231d" opacity=".72"/>
+<g fill="#111c19" opacity=".92"><path d="M45 0h25l19 248H28zM56 67-6 25l-9 16 71 59zm9 61 62-52 11 15-68 72zM901 0h24l18 248h-58zM906 70l-70-49-9 16 80 68zm5 60 58-55 12 14-68 75z"/></g>
+<path d="M78 480q153-81 296-22t275 0q145-52 269 16" fill="none" stroke="#b4804e" stroke-opacity=".38" stroke-width="8"/>
+<ellipse cx="502" cy="478" rx="370" ry="124" fill="url(#haze)" opacity=".18"/>
+
+  <path d="M0 308q145-62 303 10t286-14 371 12v224H0z" fill="#23332c"/>
+  <path d="M0 383q172-83 349-4t292-9 319 11v159H0z" fill="#303c2b"/>
+  <path d="M241 540q81-120 213-164t223-32q-131 57-184 196z" fill="#9b774b" opacity=".6"/>
+  <path d="M125 0h37l21 298-42 21zM802 0h35l-27 298-43 15z" fill="#111d19"/>
+  <path d="M146 100Q28 14 23 75q86 7 148 79m676-78q90-80 109-28-78 22-150 95M164 174Q44 113 35 167q80 2 128 67m668-58q79-77 106-27-79 21-127 77" fill="#17251f" stroke="#354232" stroke-width="18"/>
+  <path d="M330 333q137 22 268-10 73-18 121-3" fill="none" stroke="#d0a15f" stroke-width="7"/>
+  <path d="M487 321q10-23 27-1 15 21 30 0m-48 0q20 27 43 0" fill="none" stroke="#edc479" stroke-width="6"/>
+  <path d="M404 402l15-7m33-8 15-7m33-7 14-6m36-9 14-4" stroke="#3a2e23" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(696 0)"><circle cx="0" cy="354" r="13" fill="#9a6742"/><path d="M-12 370q-18 17-18 48l8 48h42l5-48q-2-31-18-48z" fill="#22332a"/><path d="M-21 387l-36 32m51-34 30 15" stroke="#141e19" stroke-width="11" stroke-linecap="round"/><path d="M-13 465l-5 36m26-36 8 36" stroke="#151e19" stroke-width="11" stroke-linecap="round"/></g>
+
+<path fill="url(#grain)" d="M0 0h960v540H0z"/>
+</svg>
